@@ -1,0 +1,136 @@
+/**
+ * Line tabs — neon underline แบบ mobile category nav (CosmicLineTabs)
+ */
+.cosmic-line-tablist {
+  position: relative;
+  border-bottom: 0;
+  padding-bottom: 0.125rem;
+}
+
+.cosmic-line-tablist::before {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  height: 2.5px;
+  border-radius: 999px;
+  background: var(--line-tab-track);
+  content: "";
+  pointer-events: none;
+}
+
+.cosmic-line-tablist--cols-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cosmic-line-tablist--cols-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.cosmic-line-tablist--cols-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.cosmic-line-tablist--scroll {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  padding-bottom: 0.125rem;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.cosmic-line-tablist--scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.cosmic-line-tab {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 0.125rem 0.25rem 0.875rem;
+  border: 0;
+  background: transparent;
+  text-align: center;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition:
+    color var(--motion-fast) ease,
+    text-shadow var(--motion-fast) ease;
+}
+
+.cosmic-line-tablist--scroll .cosmic-line-tab {
+  flex: 0 0 auto;
+  min-width: max(5.5rem, 28%);
+  padding-inline: 0.75rem;
+  white-space: nowrap;
+}
+
+@media (min-width: 380px) {
+  .cosmic-line-tab {
+    padding-inline: 0.5rem;
+    font-size: 0.875rem;
+  }
+}
+
+.cosmic-line-tab--with-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+}
+
+.cosmic-line-tab:hover {
+  color: var(--text-secondary);
+}
+
+.cosmic-line-tab:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.cosmic-line-tab.is-active {
+  color: var(--text-gold-strong);
+  text-shadow: 0 0 16px rgba(255, 194, 62, 0.35);
+}
+
+.cosmic-line-tab.is-active::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  height: 2.5px;
+  border-radius: 999px;
+  background: var(--line-tab-neon-gradient);
+  box-shadow: var(--line-tab-neon-glow);
+  content: "";
+}
+
+/* แท็บคอลัมน์เท่ากัน: เส้นใต้เลื่อนไปแท็บใหม่ (Motion System 9.3 m-tab-slide) */
+.cosmic-line-tablist--slide .cosmic-line-tab.is-active::after {
+  display: none;
+}
+
+.cosmic-line-tab-thumb {
+  position: absolute;
+  bottom: 0.125rem;
+  left: 0;
+  z-index: 2;
+  width: calc(100% / var(--tabs, 2));
+  height: 2.5px;
+  border-radius: 999px;
+  background: var(--line-tab-neon-gradient);
+  box-shadow: var(--line-tab-neon-glow);
+  transform: translateX(calc(var(--tab-index, 0) * 100%));
+  transition: transform var(--motion-base, 240ms) var(--ease-out, ease-out);
+  pointer-events: none;
+}

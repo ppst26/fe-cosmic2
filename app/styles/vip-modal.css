@@ -1,0 +1,236 @@
+/*
+ * VipModal — hub-modal-shell · ขนาดคงที่ desktop · typography อ่านง่ายบนพื้นม่วงเทา
+ */
+.hub-modal-shell.vip-modal {
+  --text-secondary: #c4bfd2;
+  --text-muted: #a39eb2;
+}
+
+.hub-modal-shell.vip-modal .vip-modal-subtitle {
+  color: var(--text-secondary);
+}
+
+@media (min-width: 1024px) {
+  .hub-modal-shell.vip-modal .vip-modal__header .vip-modal__segment-track {
+    width: 100%;
+    max-width: 28rem;
+  }
+}
+
+.hub-modal-shell.vip-modal .vip-modal-typography h3 {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+@media (min-width: 1024px) {
+  .cosmic-mobile-sheet.hub-modal-shell.vip-modal {
+    width: min(94vw, 1040px);
+    /* ไม่ฟิกความสูง — ขยายตามเนื้อหาได้จนถึง max แล้วเลื่อนใน .vip-modal__body */
+    height: auto;
+    min-height: min(520px, 82dvh);
+    max-height: min(92dvh, 680px);
+  }
+
+  .vip-modal__scroll {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .vip-modal__body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-bottom: 0.75rem;
+    scrollbar-width: thin;
+  }
+}
+
+.vip-modal-desktop {
+  /* min-height: 0 คงไว้ — ต่อ chain ความสูงคงที่ของ .vip-modal ที่ lg (ดู @media ด้านล่าง) */
+  min-height: 0;
+}
+
+@media (min-width: 1024px) {
+  .vip-modal-desktop {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+}
+
+@media (min-width: 1024px) {
+  .vip-modal-desktop__split {
+    /* min-height: 0 คงไว้ — ต่อ chain ความสูงคงที่ */
+    flex: 1;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+}
+
+.vip-modal-desktop__panel {
+  /* min-height: 0 คงไว้ — ต่อ chain ความสูงคงที่ */
+  min-height: 0;
+}
+
+@media (min-width: 1024px) {
+  .vip-modal-desktop__panel {
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}
+
+.vip-benefits-table--desktop-full .vip-benefits-table__scroll-wrap--desktop-full {
+  border: 0;
+  background: transparent;
+}
+
+/* ตารางสิทธิประโยชน์ VIP — คอลัมน์ซ้าย sticky · แถวสลับสี (มือถือ + desktop) */
+.vip-modal {
+  --vip-benefits-row-base: color-mix(in srgb, var(--surface-solid-inner) 28%, transparent);
+  --vip-benefits-row-alt: color-mix(in srgb, var(--surface-solid-inner) 62%, transparent);
+  --vip-benefits-label-base: #141414;
+  --vip-benefits-label-alt: #1d1d1d;
+  --vip-benefits-label-head-bg: #181818;
+  --vip-benefits-fade-base: var(--cosmic-page-base);
+}
+
+.hub-modal-shell.vip-modal {
+  --vip-benefits-row-base: color-mix(in srgb, var(--hub-modal-lift) 18%, var(--hub-modal-base));
+  --vip-benefits-row-alt: color-mix(in srgb, var(--hub-modal-lift) 38%, var(--hub-modal-base));
+  --vip-benefits-label-base: #121212;
+  --vip-benefits-label-alt: #1b1b1b;
+  --vip-benefits-label-head-bg: #161616;
+  --vip-benefits-fade-base: var(--hub-modal-base);
+}
+
+.vip-modal .vip-benefits-table__scroll-wrap {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* ไม่ใช้พื้นโปร่งของ cosmic-inset-card ทับตาราง */
+.vip-modal .vip-benefits-table__scroll-wrap.cosmic-inset-card {
+  background: transparent;
+  box-shadow: none;
+}
+
+.vip-modal .vip-benefits-table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.vip-modal .vip-benefits-table__value,
+.vip-modal .vip-benefits-table__rank-head {
+  position: relative;
+  z-index: 1;
+}
+
+.vip-modal .vip-benefits-table__scroller {
+  -webkit-overflow-scrolling: touch;
+}
+
+.vip-modal .vip-benefits-table__edge-fade {
+  background: linear-gradient(
+    to left,
+    var(--vip-benefits-fade-base) 0%,
+    color-mix(in srgb, var(--vip-benefits-fade-base) 55%, transparent) 55%,
+    transparent 100%
+  );
+}
+
+.vip-modal .vip-benefits-table__label-head,
+.vip-modal .vip-benefits-table__label {
+  position: sticky;
+  left: 0;
+  isolation: isolate;
+  border: 0;
+  color: var(--text-primary);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+
+.vip-modal .vip-benefits-table__label-head {
+  z-index: 30;
+  background-color: var(--vip-benefits-label-head-bg);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  box-shadow: 8px 0 18px rgb(0 0 0 / 0.45);
+}
+
+.vip-modal .vip-benefits-table__label {
+  z-index: 20;
+  box-shadow: 8px 0 18px rgb(0 0 0 / 0.38);
+}
+
+.vip-modal .vip-benefits-table__label::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: inherit;
+}
+
+.vip-modal .vip-benefits-table__row:not(.vip-benefits-table__row--alt) .vip-benefits-table__label {
+  background-color: var(--vip-benefits-label-base);
+}
+
+.vip-modal .vip-benefits-table__row--alt .vip-benefits-table__label {
+  background-color: var(--vip-benefits-label-alt);
+}
+
+.vip-modal .vip-benefits-table__row:not(.vip-benefits-table__row--alt) .vip-benefits-table__value:not(.vip-benefits-table__value--current) {
+  background: var(--vip-benefits-row-base);
+}
+
+.vip-modal .vip-benefits-table__row--alt .vip-benefits-table__value:not(.vip-benefits-table__value--current) {
+  background: var(--vip-benefits-row-alt);
+}
+
+.vip-modal .vip-benefits-table__row--alt .vip-benefits-table__value--current {
+  background: color-mix(in srgb, var(--hub-modal-lift, var(--surface-selected)) 48%, var(--vip-benefits-row-alt));
+}
+
+@media (min-width: 1024px) {
+  .vip-modal .vip-benefits-table__label-head {
+    font-size: 0.8125rem;
+  }
+
+  .vip-modal .vip-benefits-table__label {
+    font-size: 0.875rem;
+  }
+}
+
+.vip-modal .vip-benefits-table__rank-head--current {
+  background: color-mix(in srgb, var(--hub-modal-lift, var(--surface-selected)) 55%, rgb(106 102 120 / 0.22));
+  border-radius: var(--radius-control) var(--radius-control) 0 0;
+}
+
+.vip-modal .vip-benefits-table__value--current {
+  background: color-mix(in srgb, var(--hub-modal-lift, var(--surface-selected)) 42%, transparent);
+  color: var(--text-primary);
+}
+
+.vip-modal .vip-benefits-table__hint {
+  border-top: 0;
+  opacity: 0.85;
+}
+
+@media (min-width: 1024px) {
+  .vip-modal-desktop--benefits {
+    flex: 1;
+    min-height: 0;
+  }
+}
+
+.vip-modal.cosmic-modal-shell--hub .hub-desktop-card {
+  border-radius: var(--radius-panel);
+}

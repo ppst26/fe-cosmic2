@@ -1,0 +1,380 @@
+/*
+ * ระบบปุ่มหลัก Cosmicbet (3 ชั้น) — รายละเอียด design.md § ปุ่มหลัก
+ * 1) Outline glass: .glass-control + .glass-pill | .glass-icon-btn (View All, carousel, tab รอง)
+ *    Log in header: .glass-card--soft (โทนเดียวกัน ไม่ใช่ CTA)
+ * 2) White solid nav: .cosmic-btn-nav — ลิงก์หน้าอื่น / external
+ * 3) Primary CTA: .cosmic-cta-primary — สมัคร, ส่งข้อมูล, รับโบนัส
+ */
+
+/**
+ * ปุ่มเล็กแบบ glass — ไม่ backdrop-blur (View All, carousel arrows) · CategoryNav ใช้ soft glass ใน .category-nav__chip
+ */
+.glass-control {
+  border: 1px solid var(--glass-border);
+  background: var(--glass-fill-subtle);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.07),
+    0 4px 14px rgb(0 0 0 / 0.14);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transition:
+    border-color var(--motion-fast) ease,
+    background var(--motion-fast) ease,
+    color var(--motion-fast) ease,
+    box-shadow var(--motion-fast) ease;
+}
+
+.glass-control:hover:not(:disabled):not(.is-active) {
+  border-color: rgb(255 255 255 / 0.14);
+  background: linear-gradient(
+    135deg,
+    rgb(255 255 255 / 0.09),
+    rgb(249 201 60 / 0.13)
+  );
+  color: var(--text-primary);
+}
+
+.glass-control.is-active,
+.glass-control--active {
+  border-color: rgb(249 201 60 / 0.42);
+  background: linear-gradient(
+    135deg,
+    rgb(249 201 60 / 0.34),
+    rgb(240 185 43 / 0.22)
+  );
+  color: var(--text-primary);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    0 6px 18px rgb(249 201 60 / 0.22);
+}
+
+.glass-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding-inline: 0.875rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.glass-pill:hover {
+  color: var(--text-primary);
+}
+
+.glass-icon-btn {
+  position: relative;
+  display: inline-flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  color: var(--icon-default);
+}
+
+/* ปุ่มปิด sheet มุม — class absolute ชนะ position:relative ของ .glass-icon-btn */
+button.glass-icon-btn:is(.absolute, .\!absolute),
+a.glass-icon-btn:is(.absolute, .\!absolute) {
+  position: absolute;
+}
+
+.glass-icon-btn::after {
+  position: absolute;
+  inset: -4px;
+  content: "";
+}
+
+.glass-icon-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.glass-icon-btn:not(:disabled):hover {
+  color: var(--icon-active);
+}
+
+/**
+ * ชั้น 2 — ปุ่มขาวทึบ (นำทาง) pill · หน้าอื่น / external link
+ * ใช้ <Link> / <a> หรือ Button variant="navSolid"
+ */
+.cosmic-btn-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0.55rem 1.25rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: var(--cta-white-fg);
+  background: var(--cta-white-bg);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.12);
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background var(--motion-fast) ease,
+    box-shadow var(--motion-fast) ease,
+    transform var(--motion-fast) ease;
+}
+
+.cosmic-btn-nav:hover {
+  background: var(--cta-white-hover);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.16);
+}
+
+.cosmic-btn-nav:active {
+  transform: scale(0.98);
+}
+
+.cosmic-btn-nav:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.cosmic-btn-nav:disabled,
+.cosmic-btn-nav[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.cosmic-btn-nav--sm {
+  min-height: 2.125rem;
+  padding: 0.45rem 1rem;
+  font-size: 0.8125rem;
+}
+
+.cosmic-btn-nav--lg {
+  min-height: 2.75rem;
+  padding: 0.65rem 1.5rem;
+  font-size: 0.9375rem;
+}
+
+/**
+ * CTA ปุ่มขาวมุมโค้ง — คู่กับ glass card (ปุ่มหลักในการ์ด feature)
+ * นำทางทั่วไปให้ใช้ .cosmic-btn-nav แทน
+ */
+.cosmic-cta-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 0;
+  border-radius: 14px;
+  padding: 0.65rem 1.35rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: var(--cta-white-fg);
+  background: var(--cta-white-bg);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 12%);
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background var(--motion-fast) ease,
+    box-shadow var(--motion-fast) ease,
+    transform var(--motion-fast) ease;
+}
+
+.cosmic-cta-white:hover {
+  background: var(--cta-white-hover);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 16%);
+}
+
+.cosmic-cta-white:active {
+  transform: scale(0.98);
+}
+
+.cosmic-cta-white:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.cosmic-cta-white:disabled,
+.cosmic-cta-white[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.cosmic-cta-white--sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  border-radius: 12px;
+}
+
+.cosmic-cta-white--lg {
+  padding: 0.75rem 1.5rem;
+  font-size: 0.9375rem;
+  border-radius: 16px;
+}
+
+/** alias ชั้น 2 — pill เหมือน cosmic-btn-nav */
+.cosmic-cta-white--pill {
+  border-radius: var(--radius-pill);
+  min-height: 2.5rem;
+  padding: 0.55rem 1.25rem;
+  font-weight: 500;
+}
+
+/**
+ * CTA รองบน glass card — โปร่งแสง outline (ไม่ใช่ชั้น 2 — อยู่ใกล้ glass มากกว่า)
+ */
+.cosmic-cta-muted {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 0.65rem 1.35rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background var(--motion-fast) ease,
+    border-color var(--motion-fast) ease;
+}
+
+.cosmic-cta-muted:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.cosmic-cta-muted:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/**
+ * CTA หลัก gradient — ปุ่ม Deposit / Sign up (pill, ขาว, เงา + highlight บน)
+ * ใช้เป็น <button> / <a> หรือ Button variant="ctaPrimary"
+ */
+.cosmic-cta-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--cta-gold-border);
+  border-radius: var(--radius-pill);
+  padding: 0.55rem 1.35rem;
+  min-height: 2.25rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: var(--cta-gold-fg);
+  /* ค่าสีเดียวกับ .gold-tab ใน surfaces.css (sample จากภาพอ้างอิง) */
+  background:
+    linear-gradient(
+      90deg,
+      rgba(170, 92, 20, 0.42) 0%,
+      rgba(170, 92, 20, 0.2) 18%,
+      rgba(170, 92, 20, 0) 45%,
+      rgba(170, 92, 20, 0) 70%,
+      rgba(170, 92, 20, 0.14) 100%
+    ),
+    linear-gradient(
+      180deg,
+      #fdf9da 0%,
+      #fef0b6 3%,
+      #f5d98d 10%,
+      #f2d386 18%,
+      #ebc26a 40%,
+      #e9ba58 62%,
+      #eebb52 76%,
+      #f6c552 86%,
+      #fed159 93%,
+      #fde977 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 230, 0.9),
+    inset 0 -1px 0 rgba(255, 236, 130, 0.9),
+    0 1px 2px rgba(60, 28, 8, 0.5),
+    0 0 10px rgba(255, 178, 60, 0.3);
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    filter var(--motion-fast) ease,
+    transform var(--motion-fast) ease,
+    box-shadow var(--motion-fast) ease;
+}
+
+.cosmic-cta-primary::before {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 8px;
+  right: 8px;
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.45),
+    rgba(255, 255, 255, 0)
+  );
+  pointer-events: none;
+}
+
+.cosmic-cta-primary > * {
+  position: relative;
+  z-index: 1;
+}
+
+.cosmic-cta-primary:hover {
+  filter: brightness(1.05);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 230, 0.95),
+    inset 0 -1px 0 rgba(255, 236, 130, 0.95),
+    0 1px 2px rgba(60, 28, 8, 0.5),
+    0 0 16px rgba(255, 186, 60, 0.45);
+}
+
+.cosmic-cta-primary:active {
+  transform: translateY(1px) scale(0.985);
+  box-shadow:
+    inset 0 2px 5px rgba(112, 55, 0, 0.3),
+    0 0 8px rgba(255, 185, 40, 0.25);
+}
+
+.cosmic-cta-primary:focus-visible {
+  outline: 2px solid rgb(255 255 255 / 0.45);
+  outline-offset: 2px;
+}
+
+.cosmic-cta-primary:disabled,
+.cosmic-cta-primary[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+  filter: none;
+}
+
+.cosmic-cta-primary--sm {
+  min-height: 2rem;
+  padding: 0.45rem 1.05rem;
+  font-size: 0.8125rem;
+}
+
+.cosmic-cta-primary--lg {
+  min-height: 2.625rem;
+  padding: 0.65rem 1.65rem;
+  font-size: 0.9375rem;
+}
+

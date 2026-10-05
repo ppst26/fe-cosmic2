@@ -1,0 +1,164 @@
+"use client";
+
+import React, { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { useAuth } from "@/context/AuthContext";
+
+export const QuickActionCards: React.FC = () => {
+  const { user, isLoggedIn } = useAuth();
+  const [copied, setCopied] = useState(false);
+
+  // Dynamic referral link based on login status
+  const referralLink = isLoggedIn && user
+    ? `https://cm-legend.pro/ref/${user.username}`
+    : "https://cm-legend.pro/ref/vip888";
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(referralLink);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  return (
+    <div className="w-full grid grid-cols-1 md:grid-cols-12 gap-3 lg:gap-4 mb-4">
+      {/* Card 1: Promotions Shortcut (Thrill Borderless + Solid Style) */}
+      <Link
+        href="/promotions"
+        className="md:col-span-3 group relative rounded-3xl border-0 bg-[#161616] p-4 sm:p-5 overflow-hidden cursor-pointer transition-all duration-300 transform hover:-translate-y-1 hover:scale-[1.01] shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_30px_-4px_rgba(0,0,0,0.65)] hover:bg-[#1e1e1e] flex flex-col justify-between min-h-[140px] no-underline"
+      >
+        {/* Background Ambient Glow */}
+        <div className="absolute top-0 right-0 w-32 h-32 bg-pink-500/10 rounded-full filter blur-xl group-hover:bg-pink-500/20 transition-all pointer-events-none" />
+
+        <div className="relative z-10 flex items-center justify-between">
+          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#1e1e1e] text-pink-400">
+            HOT PROMO
+          </span>
+          <div className="relative w-9 h-9 sm:w-10 sm:h-10 shrink-0 group-hover:scale-110 transition-transform">
+            <Image
+              src="/menu-icon/promotion.avif"
+              alt="โปรโมชั่น"
+              fill
+              className="object-contain"
+            />
+          </div>
+        </div>
+
+        <div className="relative z-10 mt-4 text-center">
+          <h3 className="text-lg font-extrabold text-white transition-all">
+            ดูโปรโมชั่น
+          </h3>
+          <p className="text-[11px] text-zinc-400 font-medium mt-0.5">
+            โบนัสจัดเต็มทุกยอดฝาก
+          </p>
+        </div>
+      </Link>
+
+      {/* Card 2: Events / Activities Shortcut (Thrill Borderless + Solid Style) */}
+      <Link
+        href="/activities"
+        className="md:col-span-3 group relative rounded-3xl border-0 bg-[#161616] p-4 sm:p-5 overflow-hidden cursor-pointer transition-all duration-300 transform hover:-translate-y-1 hover:scale-[1.01] shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_30px_-4px_rgba(0,0,0,0.65)] hover:bg-[#1e1e1e] flex flex-col justify-between min-h-[140px] no-underline"
+      >
+        <div className="absolute top-0 right-0 w-32 h-32 bg-purple-500/10 rounded-full filter blur-xl group-hover:bg-purple-500/20 transition-all pointer-events-none" />
+
+        <div className="relative z-10 flex items-center justify-between">
+          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#1e1e1e] text-purple-300">
+            QUEST & REWARD
+          </span>
+          <div className="relative w-9 h-9 sm:w-10 sm:h-10 shrink-0 group-hover:scale-110 transition-transform">
+            <Image
+              src="/menu-icon/event.avif"
+              alt="กิจกรรม"
+              fill
+              className="object-contain"
+            />
+          </div>
+        </div>
+
+        <div className="relative z-10 mt-4 text-center">
+          <h3 className="text-lg font-extrabold text-white transition-all">
+            ดูกิจกรรม
+          </h3>
+          <p className="text-[11px] text-zinc-400 font-medium mt-0.5">
+            ภารกิจสะสมแต้มแลกทอง
+          </p>
+        </div>
+      </Link>
+
+      {/* Card 3: Referral / Affiliate Card (Thrill Solid Surface) */}
+      <div className="md:col-span-6 relative rounded-3xl border-0 bg-[#161616] p-4 lg:p-5 flex items-center justify-between overflow-hidden shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]">
+        {/* Background Purple Ambient Glow */}
+        <div className="absolute -right-6 -bottom-6 w-36 h-36 bg-purple-600/10 rounded-full filter blur-xl pointer-events-none" />
+
+        <div className="relative z-10 flex-1 pr-3">
+          <div className="flex items-center gap-2">
+            <div className="relative w-6 h-6 shrink-0">
+              <Image
+                src="/menu-icon/referral.avif"
+                alt="แนะนำเพื่อน"
+                fill
+                className="object-contain"
+              />
+            </div>
+            <Link
+              href="/referral"
+              className="text-base sm:text-lg font-extrabold text-white hover:text-purple-300 transition-colors no-underline flex items-center gap-1.5"
+            >
+              <span>ชวนเพื่อนรับรายได้</span>
+              <span className="text-xs text-purple-400 font-bold">➔</span>
+            </Link>
+            {isLoggedIn && (
+              <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#1e1e1e] text-purple-300">
+                สมาชิก VIP
+              </span>
+            )}
+          </div>
+
+          <p className="text-xs text-zinc-400 font-medium mt-1 mb-2.5">
+            {isLoggedIn && user ? (
+              <span className="text-purple-300 font-semibold">
+                ชวนเพื่อนแล้ว {user.referralCount} คน • ค่าคอมสะสม ฿{user.commissionEarned.toLocaleString("en-US", { minimumFractionDigits: 2 })}
+              </span>
+            ) : (
+              "ยิ่งแชร์มาก ยิ่งได้มาก เพียงชวนเพื่อนผ่านลิงก์"
+            )}
+          </p>
+
+          {/* Copy Link Input Container (Thrill Recessed Well) */}
+          <div className="flex items-center h-10 px-4 bg-[#0e0e0e] border-0 rounded-full max-w-sm">
+            <input
+              type="text"
+              readOnly
+              value={referralLink}
+              className="w-full bg-transparent text-xs text-zinc-300 outline-none select-all"
+            />
+            <button
+              onClick={handleCopy}
+              className="ml-2 text-xs font-bold text-purple-400 hover:text-purple-300 transition-colors flex items-center gap-1 cursor-pointer flex-shrink-0"
+            >
+              {copied ? "คัดลอกแล้ว!" : "คัดลอก"}
+              <svg
+                className="w-3.5 h-3.5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        {/* 3D Gold Mascot Graphic */}
+        <div className="relative z-10 flex-shrink-0 text-5xl sm:text-6xl filter drop-shadow-[0_8px_16px_rgba(0,0,0,0.7)] animate-float">
+          💰
+        </div>
+      </div>
+    </div>
+  );
+};

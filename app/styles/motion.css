@@ -1,0 +1,397 @@
+/**
+ * Motion System — ดู design.md หัวข้อ 9
+ * หลักการ: animate เฉพาะ transform / opacity · เคารพ prefers-reduced-motion
+ * ไฟล์นี้ import เป็นลำดับสุดท้ายใน globals-lottery.css
+ */
+
+:root {
+  --motion-instant: 90ms;
+  --motion-base: 240ms;
+  --motion-slow: 360ms;
+  --motion-out: 200ms;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --stagger: 40ms;
+}
+
+/* ───────── Keyframes ───────── */
+@keyframes m-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes m-fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes m-pop {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes m-pop-soft {
+  0% { transform: scale(0.94); }
+  60% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+@keyframes m-slide-in-right {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes m-sheet-in {
+  from { translate: 0 100%; }
+  to { translate: 0 0; }
+}
+
+@keyframes m-sheet-out {
+  from { translate: 0 0; }
+  to { translate: 0 100%; }
+}
+
+@keyframes m-modal-in {
+  from { opacity: 0; scale: 0.96; }
+  to { opacity: 1; scale: 1; }
+}
+
+@keyframes m-modal-out {
+  from { opacity: 1; scale: 1; }
+  to { opacity: 0; scale: 0.96; }
+}
+
+@keyframes m-shimmer-move {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+@keyframes m-glow-pulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(255, 178, 60, 0.3); }
+  50% { box-shadow: 0 0 22px rgba(255, 178, 60, 0.55); }
+}
+
+@keyframes m-bell-ring {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(12deg); }
+  40% { transform: rotate(-10deg); }
+  60% { transform: rotate(6deg); }
+  80% { transform: rotate(-4deg); }
+}
+
+@keyframes m-heart-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* ───────── Presets ───────── */
+.m-fade { animation: m-fade var(--motion-base) var(--ease-out) both; }
+
+.m-fade-up {
+  animation: m-fade-up var(--motion-base) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * var(--stagger));
+}
+
+.m-pop {
+  animation: m-pop var(--motion-base) var(--ease-spring) both;
+  animation-delay: calc(var(--i, 0) * var(--stagger));
+}
+
+.m-pop-soft { animation: m-pop-soft var(--motion-base) var(--ease-spring) both; }
+
+.m-slide-in-right { animation: m-slide-in-right var(--motion-slow) var(--ease-out) both; }
+
+.m-bell-ring { animation: m-bell-ring 600ms ease-in-out 1; transform-origin: 50% 0; }
+
+.m-heart-pop { animation: m-heart-pop 320ms var(--ease-spring) 1; }
+
+.m-glow-pulse { animation: m-glow-pulse 2.4s ease-in-out infinite; }
+
+.m-press {
+  transition: transform var(--motion-instant) var(--ease-out);
+}
+.m-press:active { transform: scale(0.97); }
+
+/* hover lift — เฉพาะอุปกรณ์ที่ hover ได้จริง (ไม่ทำให้มือถือค้างสถานะ) */
+.m-lift {
+  transition:
+    transform var(--motion-base) var(--ease-out),
+    box-shadow var(--motion-base) var(--ease-out);
+}
+@media (hover: hover) {
+  .m-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover, 0 14px 30px -4px rgba(0, 0, 0, 0.65));
+  }
+}
+
+/* Skeleton — ใส่ .m-shimmer บน element ที่มีพื้นหลังทึบ */
+.m-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.m-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.07) 50%,
+    transparent 100%
+  );
+  animation: m-shimmer-move 1.4s linear infinite;
+  pointer-events: none;
+}
+
+/* ปุ่มทอง — สถานะ loading: แสงไล่ผ่านปุ่ม */
+:is(.gold-tab, .cosmic-cta-primary, .btn-gold-primary, .button-dark-purple, .theme-primary-button).is-loading {
+  overflow: hidden;
+  pointer-events: none;
+  cursor: progress;
+}
+:is(.gold-tab, .cosmic-cta-primary, .btn-gold-primary, .button-dark-purple, .theme-primary-button).is-loading::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: auto;
+  border-radius: inherit;
+  filter: none;
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 80%
+  );
+  animation: m-shimmer-move 1.1s linear infinite;
+}
+
+/* ปุ่มทอง — กดแล้วหด (มี :active อยู่แล้วใน surfaces.css) + ease เดียวกันทั้งระบบ */
+:is(.gold-tab, .cosmic-cta-primary, .btn-gold-primary, .button-dark-purple, .theme-primary-button) {
+  transition:
+    transform var(--motion-instant) var(--ease-out),
+    filter var(--motion-fast) ease,
+    box-shadow var(--motion-fast) ease;
+}
+
+/* ───────── Modal / Bottom sheet (Radix data-state) ───────── */
+.cosmic-dialog-overlay[data-state="open"] { animation: m-fade var(--motion-base) ease-out both; }
+.cosmic-dialog-overlay[data-state="closed"] { animation: m-fade var(--motion-out) ease-in reverse both; }
+
+/* มือถือ: sheet เลื่อนขึ้นจากล่าง (ใช้ property `translate` ไม่ชนกับ transform) */
+@media (max-width: 1023.98px) {
+  .cosmic-mobile-sheet.cosmic-modal-shell[data-state="open"] {
+    animation: m-sheet-in var(--motion-slow) var(--ease-out) both;
+  }
+  .cosmic-mobile-sheet.cosmic-modal-shell[data-state="closed"] {
+    animation: m-sheet-out var(--motion-out) var(--ease-in) both;
+  }
+}
+
+/* desktop: modal กลางจอ fade + scale (ใช้ `scale` ไม่ชนกับ -translate-1/2 ของ Tailwind) */
+@media (min-width: 1024px) {
+  .cosmic-mobile-sheet.cosmic-modal-shell[data-state="open"] {
+    animation: m-modal-in var(--motion-slow) var(--ease-out) both;
+  }
+  .cosmic-mobile-sheet.cosmic-modal-shell[data-state="closed"] {
+    animation: m-modal-out var(--motion-out) var(--ease-in) both;
+  }
+}
+
+/* ───────── Tab slide indicator (3 แท็บเท่ากัน) ───────── */
+.m-tab-slider {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--tabs, 3), minmax(0, 1fr));
+  gap: var(--tab-gap, 0.25rem);
+}
+.m-tab-slider__thumb {
+  position: absolute;
+  top: var(--tab-pad, 0px);
+  left: var(--tab-pad, 0px);
+  width: calc(
+    (100% - 2 * var(--tab-pad, 0px) - (var(--tabs, 3) - 1) * var(--tab-gap, 0.25rem)) /
+      var(--tabs, 3)
+  );
+  height: calc(100% - 2 * var(--tab-pad, 0px));
+  min-width: 0;
+  transform: translateX(calc(var(--tab-index, 0) * (100% + var(--tab-gap, 0.25rem))));
+  transition: transform var(--motion-base) var(--ease-out);
+  pointer-events: none;
+}
+.m-tab-slider__item {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+
+/* ───────── Reduced motion: หยุด loop ทั้งหมด ───────── */
+@media (prefers-reduced-motion: reduce) {
+  .m-glow-pulse,
+  .m-shimmer::after,
+  .is-loading::after,
+  .m-bell-ring {
+    animation: none !important;
+  }
+  .m-lift:hover { transform: none; }
+}
+
+/* ───────── Alias สำหรับ class ที่ component เดิมเรียกใช้อยู่แล้วแต่ยังไม่เคยนิยาม ───────── */
+.animate-fade-in { animation: m-fade var(--motion-base) var(--ease-out) both; }
+.animate-scale-up { animation: m-pop var(--motion-slow) var(--ease-spring) both; }
+.animate-slide-up { animation: m-fade-up var(--motion-slow) var(--ease-out) both; }
+
+/* dialog กลางจอ: มือถือ (bottom) ใช้ slide-up, อื่นๆ ใช้ scale-up */
+.m-dialog-panel { animation: m-pop var(--motion-slow) var(--ease-spring) both; }
+
+/* ═════════ Exit animation (usePresence / <Presence>) ═════════
+   root ที่มี data-presence="closed" → ลูกที่มี class enter จะเล่นย้อนกลับ/ออกแทน */
+[data-presence="closed"] { pointer-events: none; }
+
+@keyframes m-modal-exit {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.96); }
+}
+@keyframes m-slide-out-right {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+@keyframes m-sheet-exit {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(32px); }
+}
+@keyframes m-dropdown-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes m-dropdown-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-6px) scale(0.97); }
+}
+
+[data-presence="closed"] :is(.animate-fade-in, .m-fade),
+[data-presence="closed"]:is(.animate-fade-in, .m-fade) {
+  animation: m-fade var(--motion-out) var(--ease-in) reverse both;
+}
+[data-presence="closed"] :is(.m-dialog-panel, .animate-scale-up, .m-pop),
+[data-presence="closed"]:is(.m-dialog-panel, .animate-scale-up, .m-pop) {
+  animation: m-modal-exit var(--motion-out) var(--ease-in) both;
+}
+[data-presence="closed"] .m-slide-in-right {
+  animation: m-slide-out-right var(--motion-out) var(--ease-in) both;
+}
+[data-presence="closed"] .animate-slide-up {
+  animation: m-sheet-exit var(--motion-out) var(--ease-in) both;
+}
+
+.m-dropdown {
+  transform-origin: top right;
+  animation: m-dropdown-in var(--motion-fast) var(--ease-out) both;
+}
+[data-presence="closed"] .m-dropdown {
+  animation: m-dropdown-out 140ms var(--ease-in) both;
+}
+
+/* Toast — เลื่อนลงจากบนพร้อม pop, ออกด้วยการเลื่อนขึ้น */
+@keyframes m-toast-in {
+  from { opacity: 0; transform: translateY(-16px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes m-toast-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-12px) scale(0.97); }
+}
+.m-toast { animation: m-toast-in var(--motion-base) var(--ease-spring) both; }
+.m-toast[data-presence="closed"] { animation: m-toast-out 180ms var(--ease-in) both; }
+
+/* ───────── Line slider: เส้นใต้เลื่อนระหว่างแท็บ (ตำแหน่งเดียวกับ underline เดิม) ─────────
+   ใช้: <div class="m-line-slider" style="--tabs:2;--tab-index:0"><span class="m-line-slider__thumb"/>…tabs</div>
+   --line-ratio = สัดส่วนที่เว้นซ้าย/ขวาต่อแท็บ (ค่าเริ่มต้น 0.1) */
+.m-line-slider {
+  position: relative;
+}
+.m-line-slider__thumb {
+  position: absolute;
+  bottom: 0;
+  left: calc(100% / var(--tabs, 2) * var(--line-ratio, 0.1));
+  z-index: 2;
+  width: calc(100% / var(--tabs, 2) * (1 - 2 * var(--line-ratio, 0.1)));
+  height: 2.5px;
+  border-radius: 999px;
+  transform: translateX(calc(var(--tab-index, 0) * 100% / (1 - 2 * var(--line-ratio, 0.1))));
+  transition: transform var(--motion-base) var(--ease-out);
+  pointer-events: none;
+}
+
+/* ───────── Active state "pop" ทั่วทั้งโปรเจกต์ ─────────
+   เล่นทุกครั้งที่ class active ถูกใส่ (animation เริ่มใหม่เมื่อ selector เริ่ม match) */
+:is(
+  [role="tab"][aria-selected="true"],
+  .category-nav__chip.is-active,
+  .category-nav-desktop__item.is-active .category-nav-desktop__icon,
+  .category-nav-mobile__item.is-active .category-nav-desktop__icon,
+  .cosmic-segment-btn.is-active,
+  .thai-lotto-type-chip.is-active,
+  .yiki-type-chip.is-active,
+  .thai-lotto-toggle.is-active,
+  .quick-nav-item-active,
+  .gaming-tab--active
+) {
+  animation: m-pop-soft var(--motion-base) var(--ease-spring) both;
+}
+
+/* เส้นใต้ของแท็บที่ไม่ได้ใช้ slider: ยืดออกจากกลาง */
+@keyframes m-line-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.cosmic-line-tab.is-active::after,
+.thai-lotto-mode-tabs__tab.is-active::after {
+  transform-origin: center;
+  animation: m-line-grow var(--motion-base) var(--ease-out) both;
+}
+.cosmic-line-tablist--slide .cosmic-line-tab.is-active::after,
+.thai-lotto-mode-tabs--slide .thai-lotto-mode-tabs__tab.is-active::after {
+  display: none;
+}
+
+/* ไอคอนในเมนู/แท็บ: เด้งเบาๆ ตอน hover (เฉพาะอุปกรณ์ hover ได้) */
+@media (hover: hover) {
+  .category-nav-desktop__item:hover .category-nav-desktop__icon {
+    transform: translateY(-2px);
+  }
+}
+.category-nav-desktop__icon { transition: transform var(--motion-fast) var(--ease-out); }
+
+@media (prefers-reduced-motion: reduce) {
+  .m-tab-slider__thumb,
+  .m-line-slider__thumb,
+  .cosmic-line-tab-thumb {
+    transition: none;
+  }
+}
+
+/* ชิป/ปุ่มเลือกที่เหลือ: pagination, ราคา, หวย (ตารางเลข/ตลาด), toggle */
+:is(
+  .cosmic-choice-btn.is-active,
+  .lottery-price-chip.is-active,
+  .lottery-market-sidebar__item.is-active,
+  .thai-lotto-hundreds__btn.is-active,
+  .thai-lotto-grid__btn.is-active,
+  .yiki-howto__badge
+) {
+  animation: m-pop-soft var(--motion-base) var(--ease-spring) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  [role="tab"][aria-selected="true"],
+  .is-active {
+    animation: none !important;
+  }
+}

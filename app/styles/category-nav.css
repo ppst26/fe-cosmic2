@@ -1,0 +1,155 @@
+/* Desktop category bar — ไอคอน + ข้อความ, active = glow ม่วง + เส้นล่าง */
+
+.category-nav-desktop {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--surface-0);
+  border-top: 1px solid var(--border-gold-soft);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  user-select: none;
+}
+
+.category-nav-desktop__track {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  min-height: 52px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.category-nav-desktop__track::-webkit-scrollbar {
+  display: none;
+}
+
+.category-nav-desktop__item {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  min-width: 5.5rem;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.35rem 0.55rem;
+  color: #9ca3af;
+  text-decoration: none;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.category-nav-desktop__item:hover {
+  color: #e4e4e7;
+}
+
+.category-nav-desktop__item.is-active {
+  color: #ffffff;
+}
+
+.category-nav-desktop__glow {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse 85% 120% at 50% 100%,
+    rgba(255, 194, 62, 0.35) 0%,
+    rgba(247, 200, 92, 0.12) 45%,
+    transparent 72%
+  );
+  transition: opacity 0.2s ease;
+}
+
+.category-nav-desktop__item.is-active .category-nav-desktop__glow {
+  opacity: 1;
+}
+
+.category-nav-desktop__indicator {
+  pointer-events: none;
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  opacity: 0;
+  background: var(--surface-gold);
+  box-shadow: var(--shadow-gold);
+  transition: opacity 0.2s ease;
+}
+
+.category-nav-desktop__item.is-active .category-nav-desktop__indicator {
+  opacity: 1;
+}
+
+.category-nav-desktop__icon {
+  position: relative;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.category-nav-desktop__label {
+  position: relative;
+  z-index: 1;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+}
+
+.category-nav-desktop__item.is-active .category-nav-desktop__icon img {
+  filter: drop-shadow(0 2px 8px rgba(255, 194, 62, 0.45));
+}
+
+/* Mobile — เลื่อนแนวนอน สไตล์เดียวกันแต่กะทัดรัด */
+.category-nav-mobile__track {
+  display: flex;
+  gap: 0.35rem;
+  overflow-x: auto;
+  padding: 0.35rem 0.25rem 0.5rem;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-snap-type: x proximity;
+}
+
+.category-nav-mobile__track::-webkit-scrollbar {
+  display: none;
+}
+
+.category-nav-mobile__item {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.75rem 0.55rem;
+  border-radius: 0.75rem;
+  color: #a1a1aa;
+  text-decoration: none;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.category-nav-mobile__item.is-active {
+  color: #fff;
+}
+
+.category-nav-mobile__item .category-nav-desktop__glow {
+  border-radius: 0.75rem;
+}
+
+.category-nav-mobile__item .category-nav-desktop__indicator {
+  left: 18%;
+  right: 18%;
+  height: 2px;
+}
