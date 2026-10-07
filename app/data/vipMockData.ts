@@ -82,8 +82,8 @@ export const VIP_MISSION_BASE = {
 export const VIP_PLAYER_MOCK: VipPlayerState = {
   currentRankId: "gold",
   nextRankId: "platinum",
-  depositProgress: 24_500_000,
-  turnoverProgress: 21_800_000,
+  depositProgress: 25_000_000,
+  turnoverProgress: 22_000_000,
   missions: [
     { id: "login", label: "ล็อกอิน", progress: 5, target: 28, unit: "วัน", icon: "login" },
     { id: "deposit", label: "ฝากเงิน", progress: 3, target: 20, unit: "ครั้ง", icon: "deposit" },

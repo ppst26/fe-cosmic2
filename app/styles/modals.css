@@ -98,7 +98,41 @@
   min-height: 3rem;
   border-radius: 9999px;
   font-size: 0.875rem;
-  font-weight: 800;
+  font-weight: 600;
+}
+
+/* คู่ปุ่มในโมดอล — CMB primary + secondary (ไม่มีขอบ คงพื้น/เงา) */
+.modal-action-row {
+  display: flex;
+  gap: 0.625rem;
+  width: 100%;
+  max-width: none;
+  padding-top: 0.5rem;
+}
+
+.modal-action-row > .button-dark-purple,
+.modal-action-row > .btn-gold-outline {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  height: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 0.75rem;
+}
+
+.modal-action-row > .button-dark-purple:hover,
+.modal-action-row > .button-dark-purple:active,
+.modal-action-row > .btn-gold-outline:hover,
+.modal-action-row > .btn-gold-outline:active {
+  border: none;
+}
+
+.modal-action-row > .btn-gold-outline::before {
+  display: none;
 }
 
 /** โครงสร้างสำหรับ .cosmic-mobile-sheet / .bottom-sheet ทั้งบน mobile และ desktop */

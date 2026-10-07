@@ -131,7 +131,7 @@
   outline: none;
   appearance: none;
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.01em;
   line-height: 1;
   cursor: pointer;
@@ -400,7 +400,7 @@
   font-size: 0.8125rem;
 }
 
-/* แถบเติมเงิน/ถอน — mobile chrome (มินิมอล) */
+/* แถบเติมเงิน/ถอน — mobile chrome (ขอบบางๆ แยกจากพื้นการ์ด) */
 .mobile-chrome-surface .header-wallet-actions .button-dark-purple,
 .mobile-chrome-surface .header-wallet-actions .btn-gold-outline {
   min-width: 0;
@@ -409,8 +409,36 @@
   min-height: 2.25rem;
   padding: 0 0.5rem;
   font-size: 0.8125rem;
-  font-weight: 700;
+  font-weight: 600;
   gap: 0.25rem;
+  border-width: 1px;
+  border-style: solid;
+}
+
+.mobile-chrome-surface .header-wallet-actions .button-dark-purple {
+  border-color: color-mix(in srgb, var(--brand-violet-400) 38%, rgb(255 255 255 / 0.12));
+}
+
+.mobile-chrome-surface .header-wallet-actions .btn-gold-outline {
+  border-color: color-mix(in srgb, var(--cta-secondary-border) 72%, rgb(255 255 255 / 0.08));
+}
+
+.mobile-chrome-surface .header-wallet-actions .button-dark-purple:hover {
+  border-color: color-mix(in srgb, var(--brand-violet-300) 48%, rgb(255 255 255 / 0.16));
+}
+
+.mobile-chrome-surface .header-wallet-actions .btn-gold-outline:hover {
+  border-color: var(--cta-secondary-border-hover);
+}
+
+.mobile-chrome-surface .header-wallet-actions .button-dark-purple:active,
+.mobile-chrome-surface .header-wallet-actions .btn-gold-outline:active {
+  border-color: color-mix(in srgb, var(--cta-secondary-border) 85%, transparent);
+}
+
+/* วงไล่ขอบของปุ่มรอง — ปิด (ไม่ใช่พื้น gradient) */
+.mobile-chrome-surface .header-wallet-actions .btn-gold-outline::before {
+  display: none;
 }
 
 /* ปุ่ม เข้าสู่ระบบ / สมัครสมาชิก — mobile chrome (guest) */
@@ -421,8 +449,20 @@
   min-height: 2rem;
   padding: 0 0.75rem;
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   white-space: nowrap;
+  border: none;
+}
+
+.mobile-chrome-surface .header-guest-actions .button-dark-purple:hover,
+.mobile-chrome-surface .header-guest-actions .btn-gold-outline:hover,
+.mobile-chrome-surface .header-guest-actions .button-dark-purple:active,
+.mobile-chrome-surface .header-guest-actions .btn-gold-outline:active {
+  border: none;
+}
+
+.mobile-chrome-surface .header-guest-actions .btn-gold-outline::before {
+  display: none;
 }
 
 @media (min-width: 640px) {
@@ -441,15 +481,6 @@
   right: 10px;
   left: 10px;
   height: 32%;
-}
-
-.mobile-chrome-surface .header-wallet-actions .button-dark-purple::after,
-.mobile-chrome-surface .header-guest-actions .button-dark-purple::after {
-  right: 20%;
-  bottom: -2px;
-  left: 20%;
-  height: 5px;
-  filter: blur(5px);
 }
 
 @media (min-width: 640px) {
@@ -484,6 +515,34 @@
   }
 }
 
+/* แท็บสไลด์ (เกมฮิต / wallet) — ไม่มี border คง gradient + เงา */
+.m-tab-slider__thumb.gold-tab,
+.m-tab-slider__thumb.gold-tab--pill-tab,
+.m-tab-slider__thumb.gold-tab--cta {
+  border: none;
+}
+
+/* Sidebar หมวดเกมมือถือ — active outline ไม่มีขอบ คงพื้น secondary */
+.control-outline--sidebar,
+.control-outline--sidebar:hover,
+.control-outline--sidebar:active {
+  border: none;
+}
+
+.control-outline--sidebar::before {
+  display: none;
+}
+
+/* แท็บเกมฮิต desktop (ปุ่ม gold-tab--compact) */
+.gold-tab.gold-tab--compact {
+  border: none;
+}
+
+.gold-tab.gold-tab--compact:hover,
+.gold-tab.gold-tab--compact:active {
+  border: none;
+}
+
 /* Sidebar หมวดเกมมือถือ */
 .gold-tab--sidebar {
   flex-direction: column;
@@ -516,7 +575,7 @@
   position: relative;
   isolation: isolate;
   background: var(--cta-primary-gradient) !important;
-  border: 1px solid var(--cta-gold-border) !important;
+  border: none !important;
   color: var(--cta-gold-fg) !important;
   box-shadow: var(--cta-primary-box-shadow) !important;
 }
@@ -527,7 +586,12 @@
 }
 
 .quick-nav-item-active span {
-  font-weight: 800;
+  font-weight: 600;
+}
+
+/* แท็บสไลด์ — ไม่หนักกว่า semibold */
+.m-tab-slider__item {
+  font-weight: 600;
 }
 
 .lobby-tab-inactive {

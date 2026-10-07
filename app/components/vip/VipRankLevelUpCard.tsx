@@ -74,15 +74,15 @@ export function VipRankLevelUpCard({
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 text-left">
-          <h3 className="text-base font-semibold text-[var(--text-primary)] sm:text-lg">
+          <h3 className="vip-panel-card__title">
             {cleared ? targetTier.label : `เลื่อนขึ้นสู่ ${targetTier.label}`}
           </h3>
-          <p className="mt-1 text-xs text-[var(--text-secondary)] sm:text-sm">
+          <p className="vip-maintain-rank-panel__subtitle mt-1">
             ต้องครบทั้งสองเงื่อนไข
           </p>
         </div>
         <span
-          className="vip-level-up-card__percent shrink-0 text-2xl font-semibold tabular-nums sm:text-[1.75rem]"
+          className="vip-level-up-card__percent shrink-0 text-[1.625rem] font-semibold tabular-nums sm:text-[1.75rem]"
           aria-label={`ความคืบหน้ารวม ${Math.round(overallPct)} เปอร์เซ็นต์`}
         >
           {Math.round(overallPct)}%
@@ -134,32 +134,41 @@ function LevelUpMetric({
 
   return (
     <div className="min-w-0">
-      <div className="mb-2 flex items-center gap-1.5">
-        {iconKind === "deposit" ? (
-          <WalletMiniIcon className="vip-level-up-card__icon h-4 w-4 shrink-0" />
-        ) : (
-          <TurnoverMiniIcon className="vip-level-up-card__icon h-4 w-4 shrink-0" />
-        )}
-        <span className="vip-level-up-card__label text-sm font-medium">{label}</span>
+      <div className="vip-metric-head">
+        <div className="vip-metric-head__label">
+          {iconKind === "deposit" ? (
+            <WalletMiniIcon className="vip-level-up-card__icon h-4 w-4 shrink-0" />
+          ) : (
+            <TurnoverMiniIcon className="vip-level-up-card__icon h-4 w-4 shrink-0" />
+          )}
+          <span className="vip-level-up-card__label text-sm font-semibold">{label}</span>
+        </div>
+        <p className="vip-metric-head__amount">
+          {formatVipCompactAmount(progress)} / {formatVipCompactAmount(target)}
+        </p>
       </div>
-      <p className="text-xs font-medium tabular-nums text-[var(--text-primary)] sm:text-sm">
-        {formatVipCompactAmount(progress)} / {formatVipCompactAmount(target)}
-      </p>
-      <div className={`vip-progress-track mt-2 ${locked ? "vip-progress-track--locked" : ""}`}>
+      <div className={`vip-progress-track mt-1.5 ${locked ? "vip-progress-track--locked" : ""}`}>
         <div
-          className={`vip-progress-fill vip-progress-fill--level-up ${complete ? "is-complete" : ""}`}
+          className={cn(
+            "vip-progress-fill",
+            iconKind === "deposit"
+              ? "vip-progress-fill--deposit"
+              : "vip-progress-fill--turnover",
+            complete && "is-complete",
+          )}
           style={{ width: locked ? "0%" : `${percent}%` }}
         />
       </div>
       <p
-        className={`mt-2 text-xs leading-snug ${
-          complete ? "text-[var(--success)]" : "text-[var(--text-secondary)]"
-        }`}
+        className={cn(
+          "vip-metric-footnote",
+          complete && "is-complete",
+        )}
       >
         {locked
           ? `เป้า ${formatVipCompactAmount(target)}`
           : complete
-            ? "ครบแล้ว"
+            ? "✓ ครบแล้ว"
             : `ขาดอีก ${formatVipCompactAmount(remaining)}`}
       </p>
     </div>

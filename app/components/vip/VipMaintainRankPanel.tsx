@@ -2,7 +2,13 @@
 
 import React from "react";
 import type { VipRankId } from "@/app/types/vip";
-import { formatVipAmount, getVipMaintainState, getVipRankTier } from "@/app/data/vipMockData";
+import {
+  formatVipAmount,
+  getVipMaintainState,
+  getVipRankTier,
+  VIP_RANK_TIERS,
+} from "@/app/data/vipMockData";
+import { cn } from "@/lib/utils";
 
 interface VipMaintainRankPanelProps {
   /** ต้องเป็นแรงค์ปัจจุบันของผู้เล่นเท่านั้น */
@@ -17,17 +23,21 @@ export function VipMaintainRankPanel({ activeRankId }: VipMaintainRankPanelProps
   if (!maintain) return null;
 
   const tier = getVipRankTier(activeRankId);
+  const tierIndex = VIP_RANK_TIERS.findIndex((t) => t.id === activeRankId);
+  const dropTier = tierIndex > 0 ? VIP_RANK_TIERS[tierIndex - 1] : null;
 
   return (
     <section className="vip-panel-card vip-maintain-rank-panel vip-maintain-rank-panel--flat vip-maintain-rank-panel--desktop-stretch">
       <div className="flex items-start justify-between gap-2">
-        <h3 className="text-sm font-medium text-[var(--text-primary)]">รักษาระดับ VIP</h3>
-        <span className="vip-maintain-rank-panel__days shrink-0 text-xs font-medium tabular-nums">
+        <h3 className="vip-panel-card__title">รักษาระดับ VIP</h3>
+        <span className="vip-maintain-rank-panel__days shrink-0 text-xs sm:text-sm tabular-nums">
           {maintain.daysRemaining} วันคงเหลือ
         </span>
       </div>
-      <p className="mt-1 text-xs leading-snug text-[var(--text-secondary)]">
-        ทำครบทั้งสองเงื่อนไขเพื่อรักษาระดับ {tier.label.charAt(0) + tier.label.slice(1).toLowerCase()}
+      <p className="vip-maintain-rank-panel__subtitle mt-1">
+        {dropTier
+          ? `ต้องครบทั้งคู่ ไม่เช่นนั้นลดเป็น ${dropTier.label}`
+          : `ทำครบทั้งสองเงื่อนไขเพื่อรักษาระดับ ${tier.label}`}
       </p>
 
       <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4">
@@ -44,8 +54,6 @@ export function VipMaintainRankPanel({ activeRankId }: VipMaintainRankPanelProps
           target={maintain.turnoverTarget}
         />
       </div>
-
-      <p className="mt-2.5 text-center text-xs text-[var(--text-secondary)]">ตัวเลขตัวอย่าง</p>
     </section>
   );
 }
@@ -67,29 +75,33 @@ function MaintainMetric({
 
   return (
     <div className="vip-maintain-metric min-w-0">
-      <div className="mb-2 flex items-center gap-1.5">
-        {iconKind === "deposit" ? (
-          <WalletMiniIcon className="vip-level-up-card__icon h-4 w-4 shrink-0" />
-        ) : (
-          <TurnoverMiniIcon className="vip-level-up-card__icon h-4 w-4 shrink-0" />
-        )}
-        <span className="text-sm font-medium text-[var(--text-secondary)]">{label}</span>
+      <div className="vip-metric-head">
+        <div className="vip-metric-head__label">
+          {iconKind === "deposit" ? (
+            <WalletMiniIcon className="vip-level-up-card__icon h-4 w-4 shrink-0" />
+          ) : (
+            <TurnoverMiniIcon className="vip-level-up-card__icon h-4 w-4 shrink-0" />
+          )}
+          <span className="vip-level-up-card__label text-sm font-semibold">{label}</span>
+        </div>
+        <p className="vip-metric-head__amount">
+          {formatVipAmount(progress)} / {formatVipAmount(target)}
+        </p>
       </div>
-      <p className="text-xs font-medium tabular-nums text-[var(--text-primary)] sm:text-sm">
-        {formatVipAmount(progress)} / {formatVipAmount(target)}
-      </p>
-      <div className="vip-progress-track mt-2">
+      <div className="vip-progress-track mt-1.5">
         <div
-          className={`vip-progress-fill vip-progress-fill--maintain ${complete ? "is-complete" : ""}`}
+          className={cn(
+            "vip-progress-fill",
+            iconKind === "deposit"
+              ? "vip-progress-fill--deposit"
+              : "vip-progress-fill--turnover vip-progress-fill--maintain-turnover",
+            complete && "is-complete",
+          )}
           style={{ width: `${pct}%` }}
         />
       </div>
-      <p
-        className={`mt-2 text-xs leading-snug ${
-          complete ? "text-[var(--success)]" : "text-[var(--text-secondary)]"
-        }`}
-      >
-        {complete ? "ครบแล้ว" : `ขาดอีก ${formatVipAmount(remaining)}`}
+      <p className={cn("vip-metric-footnote", complete && "is-complete")}>
+        {complete ? "✓ ครบแล้ว" : `ขาดอีก ${formatVipAmount(remaining)}`}
       </p>
     </div>
   );

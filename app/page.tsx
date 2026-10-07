@@ -105,7 +105,7 @@ export default function HomePage() {
               <div className="flex items-center gap-2 pb-2">
                 <button
                   onClick={() => setGameSubTab("hot")}
-                  className={`flex items-center gap-1.5 font-bold transition-all cursor-pointer ${
+                  className={`flex items-center gap-1.5 font-semibold transition-all cursor-pointer ${
                     gameSubTab === "hot"
                       ? "gold-tab gold-tab--compact"
                       : "px-4 py-2 rounded-full border-0 text-xs sm:text-sm bg-[var(--surface-2)] lobby-tab-inactive hover:bg-[var(--surface-3)]"
@@ -117,7 +117,7 @@ export default function HomePage() {
 
                 <button
                   onClick={() => setGameSubTab("recent")}
-                  className={`flex items-center gap-1.5 font-bold transition-all cursor-pointer ${
+                  className={`flex items-center gap-1.5 font-semibold transition-all cursor-pointer ${
                     gameSubTab === "recent"
                       ? "gold-tab gold-tab--compact"
                       : "px-4 py-2 rounded-full border-0 text-xs sm:text-sm bg-[var(--surface-2)] lobby-tab-inactive hover:bg-[var(--surface-3)]"
@@ -129,7 +129,7 @@ export default function HomePage() {
 
                 <button
                   onClick={() => setGameSubTab("fav")}
-                  className={`flex items-center gap-1.5 font-bold transition-all cursor-pointer ${
+                  className={`flex items-center gap-1.5 font-semibold transition-all cursor-pointer ${
                     gameSubTab === "fav"
                       ? "gold-tab gold-tab--compact"
                       : "px-4 py-2 rounded-full border-0 text-xs sm:text-sm bg-[var(--surface-2)] lobby-tab-inactive hover:bg-[var(--surface-3)]"
@@ -146,7 +146,7 @@ export default function HomePage() {
               <div className="mb-4 flex items-center justify-between rounded-xl border-0 bg-[#161616] px-4 py-2.5 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]">
                 <div className="flex items-center gap-2">
                   <span className="text-xl">🔥</span>
-                  <h2 className="text-base sm:text-lg font-bold text-white tracking-wide">
+                  <h2 className="text-base sm:text-lg font-semibold text-white tracking-wide">
                     50 เกมฮิตช่วงนี้
                   </h2>
                 </div>
@@ -175,7 +175,7 @@ export default function HomePage() {
               <div className="mb-4 flex items-center justify-between rounded-xl border-0 bg-[#161616] px-4 py-2.5 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]">
                 <div className="flex items-center gap-2">
                   <span className="text-xl">🎰</span>
-                  <h2 className="text-base sm:text-lg font-bold text-white tracking-wide">
+                  <h2 className="text-base sm:text-lg font-semibold text-white tracking-wide">
                     ค่ายเกมของเรา
                   </h2>
                 </div>

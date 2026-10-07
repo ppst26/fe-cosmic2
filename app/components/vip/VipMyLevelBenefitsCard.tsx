@@ -24,10 +24,8 @@ export function VipMyLevelBenefitsCard({ player }: { player: VipPlayerState }) {
   return (
     <section className="vip-my-level-benefits w-full">
       <div className="vip-panel-card vip-my-level-benefits__group">
-        <h3 className="mb-2.5 text-center text-lg font-semibold tracking-wide text-[var(--text-primary)] sm:mb-3 sm:text-xl">
-          สิทธิประโยชน์
-        </h3>
-        <ul className="grid grid-cols-2 gap-1.5 sm:gap-2">
+        <h3 className="vip-panel-card__title mb-2 text-left sm:mb-2.5">สิทธิประโยชน์</h3>
+        <ul className="grid grid-cols-2 gap-x-3 gap-y-1 sm:gap-x-4 sm:gap-y-1.5">
           {MY_LEVEL_BENEFIT_ROWS.map((row, index) => {
             const value = getVipBenefitCellValue(
               row.id,
@@ -43,12 +41,12 @@ export function VipMyLevelBenefitsCard({ player }: { player: VipPlayerState }) {
                 )}
               >
                 <BenefitRowIcon rowId={row.id} />
-                <span className="min-w-0 flex-1 truncate text-sm text-[var(--text-secondary)] sm:text-base">
+                <span className="vip-my-level-benefits__label min-w-0 flex-1 truncate">
                   {row.label}
                 </span>
                 <p
                   className={cn(
-                    "vip-my-level-benefits__value shrink-0 text-right text-lg font-bold leading-none tabular-nums sm:text-xl",
+                    "vip-my-level-benefits__value shrink-0 text-right leading-none tabular-nums",
                     benefitValueTone(value),
                   )}
                 >

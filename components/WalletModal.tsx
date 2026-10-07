@@ -202,7 +202,7 @@ export function WalletModal({
             </button>
 
             <div className="text-center">
-              <h3 className="text-base font-extrabold text-white leading-tight">
+              <h3 className="text-base font-semibold text-white leading-tight">
                 ยืนยันการฝากเงิน
               </h3>
               <span className="text-[11px] text-zinc-400 font-medium">
@@ -247,7 +247,7 @@ export function WalletModal({
                   setDepositStep(1);
                   setWithdrawStep(1);
                 }}
-                className={`m-tab-slider__item m-press text-center text-xs font-extrabold cursor-pointer border-0 transition-colors sm:text-[13px] ${
+                className={`m-tab-slider__item m-press text-center text-xs font-semibold cursor-pointer border-0 transition-colors sm:text-[13px] ${
                   activeMainTab === "deposit-withdraw"
                     ? "text-[var(--cta-gold-fg)]"
                     : "text-zinc-400 hover:text-white"
@@ -263,7 +263,7 @@ export function WalletModal({
                   setDepositStep(1);
                   setWithdrawStep(1);
                 }}
-                className={`m-tab-slider__item m-press text-center text-xs font-extrabold cursor-pointer border-0 transition-colors sm:text-[13px] ${
+                className={`m-tab-slider__item m-press text-center text-xs font-semibold cursor-pointer border-0 transition-colors sm:text-[13px] ${
                   activeMainTab === "promo"
                     ? "text-[var(--cta-gold-fg)]"
                     : "text-zinc-400 hover:text-white"
@@ -279,7 +279,7 @@ export function WalletModal({
                   setDepositStep(1);
                   setWithdrawStep(1);
                 }}
-                className={`m-tab-slider__item m-press text-center text-xs font-extrabold cursor-pointer border-0 transition-colors sm:text-[13px] ${
+                className={`m-tab-slider__item m-press text-center text-xs font-semibold cursor-pointer border-0 transition-colors sm:text-[13px] ${
                   activeMainTab === "history"
                     ? "text-[var(--cta-gold-fg)]"
                     : "text-zinc-400 hover:text-white"
@@ -312,7 +312,7 @@ export function WalletModal({
                     setActiveActionTab("deposit");
                     setDepositStep(1);
                   }}
-                  className={`flex-1 py-2.5 text-center text-sm sm:text-base font-extrabold transition-colors cursor-pointer border-0 relative ${
+                  className={`flex-1 py-2.5 text-center text-sm sm:text-base font-semibold transition-colors cursor-pointer border-0 relative ${
                     activeActionTab === "deposit"
                       ? "text-white"
                       : "text-zinc-400 hover:text-zinc-200"
@@ -327,7 +327,7 @@ export function WalletModal({
                     setActiveActionTab("withdraw");
                     setDepositStep(1);
                   }}
-                  className={`flex-1 py-2.5 text-center text-sm sm:text-base font-extrabold transition-colors cursor-pointer border-0 relative ${
+                  className={`flex-1 py-2.5 text-center text-sm sm:text-base font-semibold transition-colors cursor-pointer border-0 relative ${
                     activeActionTab === "withdraw"
                       ? "text-white"
                       : "text-zinc-400 hover:text-zinc-200"
@@ -357,7 +357,7 @@ export function WalletModal({
                       <span className="text-[11px] text-zinc-400 font-medium block leading-tight">
                         โอนเข้าบัญชีของคุณ
                       </span>
-                      <span className="text-sm sm:text-[15px] font-extrabold text-white block leading-tight mt-0.5">
+                      <span className="text-sm sm:text-[15px] font-semibold text-white block leading-tight mt-0.5">
                         กสิกรไทย
                       </span>
                       <span className="text-xs text-zinc-300 font-mono tracking-wider block leading-tight mt-0.5">
@@ -456,7 +456,7 @@ export function WalletModal({
                     type="button"
                     disabled={isSubmittingWithdraw}
                     onClick={requestWithdrawConfirm}
-                    className="w-full h-12 rounded-xl button-dark-purple flex items-center justify-center gap-2 text-[15px] font-extrabold cursor-pointer border-0 active:scale-98 disabled:opacity-60"
+                    className="w-full h-12 rounded-xl button-dark-purple flex items-center justify-center gap-2 text-[15px] font-semibold cursor-pointer border-0 active:scale-98 disabled:opacity-60"
                   >
                     {isSubmittingWithdraw ? (
                       <span className="flex items-center gap-2">
@@ -610,7 +610,7 @@ export function WalletModal({
                     </div>
 
                     <div className="flex-1 min-w-0">
-                      <h4 className="text-sm sm:text-[15px] font-extrabold text-white leading-tight">
+                      <h4 className="text-sm sm:text-[15px] font-semibold text-white leading-tight">
                         ธนาคารกสิกรไทย
                       </h4>
                       <p className="text-xs text-zinc-300 font-medium mt-0.5 truncate">
@@ -646,7 +646,7 @@ export function WalletModal({
 
                 {/* 3. ส่วนแนบสลิปการโอน */}
                 <div>
-                  <label className="text-xs sm:text-[13px] font-extrabold text-white mb-2 block">
+                  <label className="text-xs sm:text-[13px] font-semibold text-white mb-2 block">
                     แนบสลิปการโอน
                   </label>
 
@@ -697,7 +697,7 @@ export function WalletModal({
                     type="button"
                     disabled={isSubmittingDeposit}
                     onClick={requestDepositConfirm}
-                    className="w-full h-12 rounded-xl button-dark-purple flex items-center justify-center gap-2 text-[15px] font-extrabold cursor-pointer border-0 active:scale-98 disabled:opacity-60"
+                    className="w-full h-12 rounded-xl button-dark-purple flex items-center justify-center gap-2 text-[15px] font-semibold cursor-pointer border-0 active:scale-98 disabled:opacity-60"
                   >
                     {isSubmittingDeposit ? (
                       <span className="flex items-center gap-2">
@@ -722,7 +722,7 @@ export function WalletModal({
             <div className="flex items-center justify-between p-3 rounded-2xl bg-[#151515] border-0">
               <div className="flex items-center gap-2.5">
                 <Bell className="w-4 h-4 text-purple-300" />
-                <span className="text-xs sm:text-[13px] font-extrabold text-white">
+                <span className="text-xs sm:text-[13px] font-semibold text-white">
                   รับโปรโมชั่นด้วยตนเอง
                 </span>
               </div>
@@ -738,7 +738,7 @@ export function WalletModal({
             <div className="wallet-surface-card space-y-3 border-0 bg-[#191919]">
               <div className="flex items-center justify-between text-xs font-bold">
                 <span className="text-white">-</span>
-                <span className="text-purple-300 font-extrabold">เติมครั้งแรก</span>
+                <span className="text-purple-300 font-semibold">เติมครั้งแรก</span>
               </div>
 
               <div className="p-2.5 rounded-xl bg-rose-500/15 border border-rose-500/25 flex items-center gap-2 text-[11px] font-bold text-rose-300 text-center justify-center">
@@ -748,7 +748,7 @@ export function WalletModal({
 
               <div className="space-y-2 pt-1 text-xs">
                 <div className="flex items-center justify-between font-bold">
-                  <span className="text-white font-extrabold">เงื่อนไขที่ 1</span>
+                  <span className="text-white font-semibold">เงื่อนไขที่ 1</span>
                 </div>
 
                 <div className="flex items-center justify-between text-zinc-400">
@@ -776,7 +776,7 @@ export function WalletModal({
               <button
                 type="button"
                 onClick={() => alert("เปิดหน้าต่างตั้งค่าและจัดการบัญชีธนาคาร")}
-                className="w-full h-12 rounded-xl button-dark-purple flex items-center justify-center text-[15px] font-extrabold cursor-pointer border-0 active:scale-98"
+                className="w-full h-12 rounded-xl button-dark-purple flex items-center justify-center text-[15px] font-semibold cursor-pointer border-0 active:scale-98"
               >
                 <span>จัดการบัญชี</span>
               </button>

@@ -69,7 +69,7 @@ function GameCard({
         {game.badge && (
           <span
             className={[
-              "absolute left-1 sm:left-2 top-1 sm:top-2 rounded-md px-1.5 sm:px-2.5 py-0.5 text-[9px] sm:text-[10px] font-extrabold text-white z-10 shadow-sm",
+              "absolute left-1 sm:left-2 top-1 sm:top-2 rounded-md px-1.5 sm:px-2.5 py-0.5 text-[9px] sm:text-[10px] font-semibold text-white z-10 shadow-sm",
               game.badge === "ใหม่" ? "bg-[#16a943]" : "bg-[#ef1519]",
             ].join(" ")}
           >
@@ -230,7 +230,7 @@ export function GameLobbySection() {
                   {!sidebarCompact && (
                     <span
                       className={[
-                        "mt-0.5 block text-[9.5px] sm:text-[11px] md:text-[12px] font-extrabold leading-none whitespace-nowrap",
+                        "mt-0.5 block text-[9.5px] sm:text-[11px] md:text-[12px] font-semibold leading-none whitespace-nowrap",
                         active ? "" : "text-white/90",
                       ].join(" ")}
                     >
@@ -339,7 +339,7 @@ export function GameLobbySection() {
                 <button
                   type="button"
                   onClick={() => setShowAllProviderGames((v) => !v)}
-                  className="mt-3 sm:mt-4 h-9 sm:h-11 w-full rounded-full border-0 bg-[#161616] text-[13px] sm:text-[15px] font-extrabold text-purple-300 transition hover:bg-[#1e1e1e] hover:text-white active:scale-98 cursor-pointer"
+                  className="mt-3 sm:mt-4 h-9 sm:h-11 w-full rounded-full border-0 bg-[#161616] text-[13px] sm:text-[15px] font-semibold text-purple-300 transition hover:bg-[#1e1e1e] hover:text-white active:scale-98 cursor-pointer"
                 >
                   {showAllProviderGames ? (
                     <span className="flex items-center justify-center gap-1.5">
@@ -396,7 +396,7 @@ export function GameLobbySection() {
                   {/* Section title */}
                   <div className="mb-2 flex h-9 items-center rounded-xl border-0 bg-[#161616] px-2.5 sm:mb-2.5 sm:h-11 sm:px-4">
                     <Flame className="mr-1 sm:mr-2 h-4 sm:h-5 w-4 sm:w-5 fill-[var(--gold-500)] text-[var(--text-gold)]" />
-                    <h2 className="truncate text-[13px] sm:text-[16px] md:text-[18px] font-extrabold text-white">
+                    <h2 className="truncate text-[13px] sm:text-[16px] md:text-[18px] font-semibold text-white">
                       {activeTab === "hot"
                         ? "50 เกมฮิตช่วงนี้"
                         : activeTab === "recent"
@@ -445,7 +445,7 @@ export function GameLobbySection() {
                 <button
                   type="button"
                   onClick={() => setShowAll((v) => !v)}
-                  className="mt-3 sm:mt-4 h-9 sm:h-11 w-full rounded-full border-0 bg-[#161616] text-[13px] sm:text-[15px] font-extrabold text-purple-300 transition hover:bg-[#1e1e1e] hover:text-white active:scale-98 cursor-pointer"
+                  className="mt-3 sm:mt-4 h-9 sm:h-11 w-full rounded-full border-0 bg-[#161616] text-[13px] sm:text-[15px] font-semibold text-purple-300 transition hover:bg-[#1e1e1e] hover:text-white active:scale-98 cursor-pointer"
                 >
                   {showAll ? "แสดงน้อยลง" : "แสดงทั้งหมด"}
                 </button>

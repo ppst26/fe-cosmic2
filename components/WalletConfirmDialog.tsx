@@ -107,12 +107,12 @@ export function WalletConfirmDialog({
             : "หลังยืนยัน เงินจะโอนเข้าบัญชีที่ลงทะเบียน โปรดตรวจสอบยอดอีกครั้ง"}
         </p>
 
-        <div className="pt-1 flex items-center gap-2.5">
+        <div className="modal-action-row !pt-1">
           <button
             type="button"
             disabled={loading}
             onClick={onClose}
-            className="flex-1 h-11 rounded-xl bg-[#1e1e1e] hover:bg-[#282828] text-zinc-300 font-extrabold text-sm border-0 cursor-pointer transition-colors disabled:opacity-50"
+            className="btn-gold-outline cursor-pointer transition-[transform,filter] active:scale-[0.98] disabled:opacity-50"
           >
             ยกเลิก
           </button>
@@ -120,7 +120,7 @@ export function WalletConfirmDialog({
             type="button"
             disabled={loading || amount <= 0}
             onClick={onConfirm}
-            className="flex-1 h-11 rounded-xl button-dark-purple font-extrabold text-sm border-0 cursor-pointer active:scale-95 transition-transform disabled:opacity-60"
+            className="button-dark-purple cursor-pointer transition-[transform,filter] active:scale-[0.98] disabled:opacity-60"
           >
             {loading ? "กำลังส่ง..." : "ยืนยัน"}
           </button>

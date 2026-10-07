@@ -16,7 +16,7 @@ export function VipMyLevelPanel({ player }: { player: VipPlayerState }) {
   const nextTier = player.nextRankId ? getVipRankTier(player.nextRankId) : null;
 
   return (
-    <div className="flex flex-col items-center gap-4">
+    <div className="flex w-full flex-col items-center gap-3 sm:gap-3.5">
       <p className="text-sm font-medium text-[var(--text-secondary)]">ระดับปัจจุบัน</p>
       <VipRankEmblem rankId={player.currentRankId} size="lg" />
       <p

@@ -371,11 +371,11 @@ export default function ShopPage() {
             </div>
 
             {/* Modal Actions */}
-            <div className="pt-2 flex items-center gap-2.5">
+            <div className="modal-action-row">
               <button
                 type="button"
                 onClick={() => setSelectedPkg(null)}
-                className="flex-1 h-11 rounded-xl bg-[#1e1e1e] hover:bg-[#282828] text-zinc-300 font-extrabold text-sm border-0 cursor-pointer transition-colors"
+                className="btn-gold-outline cursor-pointer transition-[transform,filter] active:scale-[0.98]"
               >
                 ยกเลิก
               </button>
@@ -383,7 +383,7 @@ export default function ShopPage() {
                 type="button"
                 onClick={handleConfirmExchange}
                 disabled={isRedeeming}
-                className="flex-1 h-11 rounded-xl button-dark-purple font-extrabold text-sm border-0 cursor-pointer active:scale-95 transition-transform"
+                className="button-dark-purple cursor-pointer transition-[transform,filter] active:scale-[0.98] disabled:opacity-60"
               >
                 {isRedeeming ? "กำลังแลก..." : "ยืนยันการแลก"}
               </button>

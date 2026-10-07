@@ -405,7 +405,7 @@ export function Header({
                         <span>เพชร</span>
                         <span className="text-[10px]">💎</span>
                       </div>
-                      <span className="font-extrabold font-mono text-display-accent text-[12px]">
+                      <span className="font-semibold font-mono text-display-accent text-[12px]">
                         {isBalanceHidden
                           ? "••••"
                           : (user?.diamonds ?? 28450).toLocaleString("en-US")}
@@ -415,7 +415,7 @@ export function Header({
                     {/* แถวเครดิต (เครดิตคงเหลือ: 1,580.00) */}
                     <div className="flex items-center justify-between gap-2 pt-0.5">
                       <span className="font-bold text-white/80">เครดิต</span>
-                      <span className="font-extrabold font-mono text-white text-[12px]">
+                      <span className="font-semibold font-mono text-white text-[12px]">
                         {(user?.points ?? 1580).toLocaleString("en-US", {
                           minimumFractionDigits: 2,
                           maximumFractionDigits: 2,

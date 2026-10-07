@@ -106,7 +106,7 @@ function SideNavButton({
         )}
       >
         <NavIcon id={id} />
-        <span className="whitespace-nowrap text-[10px] font-bold leading-none">{label}</span>
+        <span className="whitespace-nowrap text-[10px] font-semibold leading-none">{label}</span>
       </span>
     </button>
   );
@@ -145,7 +145,7 @@ function CenterMenuButton({
           </svg>
         </span>
       </button>
-      <span className={cn("mt-0.5 text-[10px] font-bold leading-none", open ? "text-white" : "text-zinc-300")}>
+      <span className={cn("mt-0.5 text-[10px] font-semibold leading-none", open ? "text-white" : "text-zinc-300")}>
         {label}
       </span>
     </div>
