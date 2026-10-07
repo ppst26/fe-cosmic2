@@ -52,7 +52,7 @@ function GameCard({
       <div
         onClick={onClick}
         className={[
-          "game-media-thumb group relative aspect-[142/188] bg-[#161616] border-0 shadow-[0_4px_16px_rgba(0,0,0,0.4)] transition-all duration-300 transform",
+          "game-media-thumb group relative aspect-[142/188] bg-[#161616] border-0 shadow-[0_2px_10px_rgba(0,0,0,0.4)] transition-all duration-300 transform",
           isDrillable
             ? "cursor-pointer group-hover:scale-[1.03] group-hover:-translate-y-1 group-hover:shadow-[0_12px_24px_rgba(249,201,60,0.3)] active:scale-95"
             : "group-hover:scale-[1.03] group-hover:-translate-y-1 group-hover:shadow-[0_12px_24px_rgba(0,0,0,0.6)]",
@@ -69,7 +69,7 @@ function GameCard({
         {game.badge && (
           <span
             className={[
-              "absolute left-1.5 sm:left-2 top-1.5 sm:top-2 rounded-md px-2 sm:px-2.5 py-0.5 text-[9px] sm:text-[10px] font-extrabold text-white z-10 shadow-sm",
+              "absolute left-1 sm:left-2 top-1 sm:top-2 rounded-md px-1.5 sm:px-2.5 py-0.5 text-[9px] sm:text-[10px] font-extrabold text-white z-10 shadow-sm",
               game.badge === "ใหม่" ? "bg-[#16a943]" : "bg-[#ef1519]",
             ].join(" ")}
           >
@@ -84,10 +84,10 @@ function GameCard({
             e.stopPropagation();
             setLiked((v) => !v);
           }}
-          className="absolute right-1.5 sm:right-2 top-1.5 sm:top-2 grid h-6 w-6 place-items-center rounded-full bg-black/40 backdrop-blur-sm cursor-pointer hover:bg-black/70 transition-colors z-10 m-press"
+          className="absolute right-1 sm:right-2 top-1 sm:top-2 grid h-5 w-5 sm:h-6 sm:w-6 place-items-center rounded-full bg-black/40 backdrop-blur-sm cursor-pointer hover:bg-black/70 transition-colors z-10 m-press"
         >
           <Heart
-            className={`h-3.5 w-3.5 transition-colors ${liked ? "fill-[#f9c93c] text-[#f9c93c] m-heart-pop" : "text-white/80"}`}
+            className={`h-3 w-3 sm:h-3.5 sm:w-3.5 transition-colors ${liked ? "fill-[#f9c93c] text-[#f9c93c] m-heart-pop" : "text-white/80"}`}
           />
         </button>
 
@@ -100,7 +100,7 @@ function GameCard({
           </div>
         )}
 
-        <div className="absolute inset-x-0 bottom-0 flex items-center justify-end gap-1 bg-gradient-to-t from-black/90 via-black/50 to-transparent px-1.5 sm:px-2 pb-1.5 sm:pb-2 pt-6 text-[9px] sm:text-[10px] font-bold">
+        <div className="absolute inset-x-0 bottom-0 flex items-center justify-end gap-1 bg-gradient-to-t from-black/90 via-black/50 to-transparent px-1 sm:px-2 pb-1 sm:pb-2 pt-5 text-[9px] sm:text-[10px] font-bold">
           <UsersRound className="h-3 sm:h-3.5 w-3 sm:w-3.5 text-white/90" />
           {game.trend === "up" ? (
             <TrendingUp className="h-3 w-3 text-[#16cf81]" />
@@ -116,7 +116,7 @@ function GameCard({
       <h3
         onClick={onClick}
         className={[
-          "mt-1.5 sm:mt-2 min-h-[30px] sm:min-h-[34px] line-clamp-2 text-center text-[11px] sm:text-[12px] md:text-[13px] font-semibold leading-[15px] sm:leading-[17px] text-[#efefef]",
+          "mt-1 sm:mt-1.5 line-clamp-1 text-center text-[11px] sm:text-[12px] md:text-[13px] font-semibold leading-[15px] sm:leading-[17px] text-[#efefef]",
           isDrillable ? "cursor-pointer hover:text-purple-300 transition-colors" : "",
         ].join(" ")}
       >
@@ -172,19 +172,19 @@ export function GameLobbySection() {
 
   return (
     <section className="md:hidden w-full bg-[#0b0b0b] text-white select-none">
-      <div className="mx-auto flex w-full max-w-[1440px] items-start gap-2 px-1.5 sm:px-3 pb-5 pt-1 md:gap-4 md:px-6">
+      <div className="mx-auto flex w-full max-w-[1440px] items-start gap-1.5 sm:gap-2 px-2 sm:px-3 pb-4 pt-1 md:gap-4 md:px-6">
         {/* Sidebar (Sticky) */}
         <aside
           className={[
             "shrink-0 sticky top-2 sm:top-3 z-30 self-start transition-all duration-300 max-h-[calc(100dvh-16px)] overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden",
-            sidebarCompact ? "w-[48px] sm:w-[54px]" : "w-[68px] sm:w-[78px]",
+            sidebarCompact ? "w-[44px] sm:w-[54px]" : "w-[58px] min-[390px]:w-[62px] sm:w-[76px]",
             "md:w-[92px]",
           ].join(" ")}
         >
           <button
             type="button"
             onClick={() => setSidebarCompact((v) => !v)}
-            className="mb-1.5 sm:mb-2 grid h-6 sm:h-7 w-full place-items-center rounded-2xl border-0 bg-[#161616] text-purple-300 cursor-pointer hover:bg-[#1e1e1e] active:scale-95 transition-all"
+            className="mb-1 sm:mb-2 grid h-5 sm:h-7 w-full place-items-center rounded-xl border-0 bg-[#161616] text-purple-300 cursor-pointer hover:bg-[#1e1e1e] active:scale-95 transition-all"
             aria-label="ย่อหรือขยายเมนูหมวดหมู่"
           >
             {sidebarCompact ? (
@@ -194,7 +194,7 @@ export function GameLobbySection() {
             )}
           </button>
 
-          <div className="space-y-1.5 sm:space-y-2">
+          <div className="space-y-1 sm:space-y-2">
             {categories.map((cat) => {
               const { key, label, icon } = cat as any;
               const Icon = (cat as any).Icon;
@@ -204,7 +204,7 @@ export function GameLobbySection() {
               const content = (
                 <>
                   {icon ? (
-                    <div className="relative h-6 w-6 sm:h-7 sm:w-7 shrink-0 transition-transform">
+                    <div className="relative h-5 w-5 sm:h-7 sm:w-7 shrink-0 transition-transform">
                       <Image
                         src={icon}
                         alt={label}
@@ -220,7 +220,7 @@ export function GameLobbySection() {
                   ) : Icon ? (
                     <Icon
                       className={[
-                        "h-5 sm:h-6 w-5 sm:w-6 transition-transform",
+                        "h-[18px] sm:h-6 w-[18px] sm:w-6 transition-transform",
                         active ? "scale-110" : "text-purple-300/80",
                       ].join(" ")}
                       strokeWidth={1.7}
@@ -230,7 +230,7 @@ export function GameLobbySection() {
                   {!sidebarCompact && (
                     <span
                       className={[
-                        "mt-1 block text-[10px] sm:text-[11px] md:text-[12px] font-extrabold leading-none",
+                        "mt-0.5 block text-[9.5px] sm:text-[11px] md:text-[12px] font-extrabold leading-none whitespace-nowrap",
                         active ? "" : "text-white/90",
                       ].join(" ")}
                     >
@@ -244,7 +244,7 @@ export function GameLobbySection() {
                 "relative flex w-full flex-col items-center justify-center cursor-pointer",
                 active
                   ? "control-outline control-outline--sidebar m-pop-soft"
-                  : "h-[60px] sm:h-[68px] overflow-hidden rounded-2xl border border-transparent px-0.5 sm:px-1 bg-[var(--surface-2)] text-white/85 hover:bg-[var(--surface-4)] transition-all active:scale-95",
+                  : "h-[52px] sm:h-[64px] overflow-hidden rounded-[14px] sm:rounded-2xl border border-transparent px-0.5 sm:px-1 bg-[var(--surface-2)] text-white/85 hover:bg-[var(--surface-4)] transition-all active:scale-95",
               ].join(" ");
 
               if (isLottery) {
@@ -276,7 +276,7 @@ export function GameLobbySection() {
           <button
             type="button"
             onClick={() => setSidebarCompact((v) => !v)}
-            className="mt-1.5 sm:mt-2 grid h-6 sm:h-7 w-full place-items-center rounded-2xl border-0 bg-[#161616] text-purple-300 cursor-pointer hover:bg-[#1e1e1e] active:scale-95 transition-all hover:text-white"
+            className="mt-1 sm:mt-2 grid h-5 sm:h-7 w-full place-items-center rounded-xl border-0 bg-[#161616] text-purple-300 cursor-pointer hover:bg-[#1e1e1e] active:scale-95 transition-all hover:text-white"
             aria-label="ย่อหรือขยายเมนูหมวดหมู่"
           >
             <ChevronDown className="h-3.5 sm:h-4 w-3.5 sm:w-4 text-purple-300" />
@@ -309,7 +309,7 @@ export function GameLobbySection() {
 
               {/* Grid เกมในค่าย — 3 คอลัมน์ (layout อ้างอิง lobby) */}
               {visibleProviderGames.length > 0 ? (
-                <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
+                <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5">
                   {visibleProviderGames.map((game, idx) => (
                     <ProviderGameListCard
                       key={game.id}
@@ -339,7 +339,7 @@ export function GameLobbySection() {
                 <button
                   type="button"
                   onClick={() => setShowAllProviderGames((v) => !v)}
-                  className="mt-3.5 sm:mt-5 h-[42px] sm:h-[46px] w-full rounded-full border-0 bg-[#161616] text-[14px] sm:text-[16px] font-extrabold text-purple-300 transition hover:bg-[#1e1e1e] hover:text-white active:scale-98 cursor-pointer"
+                  className="mt-3 sm:mt-4 h-9 sm:h-11 w-full rounded-full border-0 bg-[#161616] text-[13px] sm:text-[15px] font-extrabold text-purple-300 transition hover:bg-[#1e1e1e] hover:text-white active:scale-98 cursor-pointer"
                 >
                   {showAllProviderGames ? (
                     <span className="flex items-center justify-center gap-1.5">
@@ -359,7 +359,7 @@ export function GameLobbySection() {
               {activeCategory === "home" && (
                 <>
                   {/* Tabs */}
-                  <div className="mb-2 sm:mb-3 rounded-xl border-0 bg-[#161616] p-1">
+                  <div className="mb-1.5 sm:mb-3 rounded-full border-0 bg-[#161616] p-1">
                     <div
                       className="m-tab-slider [--tab-gap:0.25rem] sm:[--tab-gap:0.375rem]"
                       style={{
@@ -382,7 +382,7 @@ export function GameLobbySection() {
                               setShowAll(false);
                             }}
                             className={[
-                              "m-tab-slider__item m-press h-[38px] sm:h-[44px] rounded-full border-0 text-[13px] sm:text-[15px] font-bold cursor-pointer transition-colors",
+                              "m-tab-slider__item m-press h-8 sm:h-10 rounded-full border-0 text-[12px] sm:text-[14px] font-bold whitespace-nowrap cursor-pointer transition-colors",
                               active ? "text-[var(--cta-gold-fg)]" : "lobby-tab-inactive",
                             ].join(" ")}
                           >
@@ -394,9 +394,9 @@ export function GameLobbySection() {
                   </div>
 
                   {/* Section title */}
-                  <div className="mb-2 flex h-11 items-center rounded-xl border-0 bg-[#161616] px-3 sm:mb-2.5 sm:h-12 sm:px-4">
-                    <Flame className="mr-1.5 sm:mr-2 h-5 sm:h-6 w-5 sm:w-6 fill-[var(--gold-500)] text-[var(--text-gold)]" />
-                    <h2 className="text-[15px] sm:text-[18px] md:text-[20px] font-extrabold text-white">
+                  <div className="mb-2 flex h-9 items-center rounded-xl border-0 bg-[#161616] px-2.5 sm:mb-2.5 sm:h-11 sm:px-4">
+                    <Flame className="mr-1 sm:mr-2 h-4 sm:h-5 w-4 sm:w-5 fill-[var(--gold-500)] text-[var(--text-gold)]" />
+                    <h2 className="truncate text-[13px] sm:text-[16px] md:text-[18px] font-extrabold text-white">
                       {activeTab === "hot"
                         ? "50 เกมฮิตช่วงนี้"
                         : activeTab === "recent"
@@ -411,7 +411,7 @@ export function GameLobbySection() {
               {visibleGames.length > 0 ? (
                 <div
                   key={`${activeCategory}-${activeTab}`}
-                  className="grid grid-cols-3 gap-x-1.5 sm:gap-x-2 gap-y-3 sm:gap-y-4"
+                  className="grid grid-cols-3 gap-x-1.5 sm:gap-x-2 gap-y-2 sm:gap-y-3"
                 >
                   {visibleGames.map((game, index) => {
                     const isDrillable = DRILLABLE_CATEGORIES.includes(game.category);
@@ -445,7 +445,7 @@ export function GameLobbySection() {
                 <button
                   type="button"
                   onClick={() => setShowAll((v) => !v)}
-                  className="mt-3.5 sm:mt-5 h-[42px] sm:h-[46px] w-full rounded-full border-0 bg-[#161616] text-[14px] sm:text-[16px] font-extrabold text-purple-300 transition hover:bg-[#1e1e1e] hover:text-white active:scale-98 cursor-pointer"
+                  className="mt-3 sm:mt-4 h-9 sm:h-11 w-full rounded-full border-0 bg-[#161616] text-[13px] sm:text-[15px] font-extrabold text-purple-300 transition hover:bg-[#1e1e1e] hover:text-white active:scale-98 cursor-pointer"
                 >
                   {showAll ? "แสดงน้อยลง" : "แสดงทั้งหมด"}
                 </button>
@@ -454,7 +454,7 @@ export function GameLobbySection() {
           )}
 
           {/* Most Online Section (6 Items) - อยู่ต่อด้านล่าง Game Lobby ไม่กินพื้นที่ Sidebar */}
-          <div className="mt-4 sm:mt-5">
+          <div className="mt-3 sm:mt-5">
             <MostOnlineSection />
           </div>
         </div>

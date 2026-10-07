@@ -112,7 +112,7 @@ body {
 /* เว้นล่างให้เนื้อหาไม่โดน GlobalBottomNav (fixed) บนมือถือ */
 @media (max-width: 1023px) {
   body:not(.bottom-nav-suppressed) {
-    padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
   }
 }
 

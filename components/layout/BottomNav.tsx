@@ -68,7 +68,7 @@ function NavIcon({ id }: { id: NavId }) {
       strokeWidth="1.85"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="h-[22px] w-[22px]"
+      className="h-5 w-5"
       aria-hidden="true"
     >
       {shapes[id]}
@@ -92,7 +92,7 @@ function SideNavButton({
       type="button"
       onClick={onClick}
       className={cn(
-        "flex min-h-[44px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-1 pb-2 pt-1.5 transition-all duration-200 active:scale-95 border-0 cursor-pointer bg-transparent",
+        "flex min-h-[44px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-0.5 pb-1.5 pt-1 transition-all duration-200 active:scale-95 border-0 cursor-pointer bg-transparent",
         selected
           ? "text-[var(--brand-violet-300)]"
           : "text-zinc-500 hover:text-zinc-300",
@@ -101,12 +101,12 @@ function SideNavButton({
     >
       <span
         className={cn(
-          "flex flex-col items-center justify-center gap-1 rounded-2xl px-2.5 py-1.5 transition-[transform,color,background-color] duration-200 ease-out",
+          "flex flex-col items-center justify-center gap-1 rounded-xl px-2 py-1 transition-[transform,color,background-color] duration-200 ease-out",
           selected && "m-pop-soft -translate-y-0.5 border-b-2 border-[var(--brand-violet-400)] bg-[#1b1b1b] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]",
         )}
       >
         <NavIcon id={id} />
-        <span className="whitespace-nowrap text-[11px] font-bold leading-none">{label}</span>
+        <span className="whitespace-nowrap text-[10px] font-bold leading-none">{label}</span>
       </span>
     </button>
   );
@@ -122,12 +122,12 @@ function CenterMenuButton({
   onClick: () => void;
 }) {
   return (
-    <div className="relative flex flex-col items-center justify-end pb-1.5">
+    <div className="relative flex flex-col items-center justify-end pb-1">
       <button
         type="button"
         onClick={onClick}
         className={cn(
-          "m-glow-pulse relative z-20 -mt-7 flex h-[58px] w-[58px] items-center justify-center rounded-full border-0 cursor-pointer transition-transform active:scale-95",
+          "m-glow-pulse relative z-20 -mt-6 flex h-[50px] w-[50px] items-center justify-center rounded-full border-0 cursor-pointer transition-transform active:scale-95",
           "bg-[var(--surface-gold)]",
           "shadow-[var(--shadow-gold-strong),0_0_0_3px_var(--surface-0),inset_0_2px_4px_rgba(255,255,255,0.45)]",
           open && "ring-2 ring-[var(--border-gold)] ring-offset-2 ring-offset-[var(--surface-0)]",
@@ -137,15 +137,15 @@ function CenterMenuButton({
         aria-label={label}
       >
         <span
-          className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#282828] to-[#101010] text-[var(--brand-violet-300)] shadow-inner"
+          className="flex h-[38px] w-[38px] items-center justify-center rounded-full bg-gradient-to-br from-[#282828] to-[#101010] text-[var(--brand-violet-300)] shadow-inner"
           aria-hidden="true"
         >
-          <svg viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor">
+          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor">
             <path d="M5 6a2 2 0 0 1 2-2h2v4H5V6zm0 6h4v4H7a2 2 0 0 1-2-2v-2zm10-8h2a2 2 0 0 1 2 2v2h-4V4zM15 12h4v2a2 2 0 0 1-2 2h-2v-4z" />
           </svg>
         </span>
       </button>
-      <span className={cn("mt-1 text-[11px] font-bold leading-none", open ? "text-white" : "text-zinc-300")}>
+      <span className={cn("mt-0.5 text-[10px] font-bold leading-none", open ? "text-white" : "text-zinc-300")}>
         {label}
       </span>
     </div>
@@ -200,8 +200,8 @@ export function BottomNav({
     }
   };
 
-  const barHeight = "calc(76px + env(safe-area-inset-bottom, 0px))";
-  const spacerHeight = "calc(92px + env(safe-area-inset-bottom, 0px))";
+  const barHeight = "calc(64px + env(safe-area-inset-bottom, 0px))";
+  const spacerHeight = "calc(80px + env(safe-area-inset-bottom, 0px))";
 
   return (
     <>
@@ -229,7 +229,7 @@ export function BottomNav({
           <div className="mobile-chrome-surface mobile-chrome-surface--bottom absolute inset-0 rounded-t-[22px]" />
 
           <div
-            className="relative grid h-[76px] grid-cols-5 items-end"
+            className="relative grid h-[64px] grid-cols-5 items-end"
             style={{
               paddingBottom: "env(safe-area-inset-bottom, 0px)",
               paddingInline:

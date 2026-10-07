@@ -25,8 +25,8 @@ export function HeroSection() {
   return (
     <section className="w-full overflow-hidden bg-[#0b0b0b]">
       {/* Mobile carousel */}
-      <div className="px-2 pb-2 md:hidden">
-        <div className="game-media-thumb relative h-[120px] sm:h-[140px] border-0 bg-[#161616] shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]">
+      <div className="px-2 pb-1 md:hidden">
+        <div className="game-media-thumb relative aspect-[3/1] max-h-[160px] w-full border-0 bg-[#161616] shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]">
           {slides.map((slide, index) => (
             <div
               key={`${slide.src}-${index}`}
@@ -52,17 +52,17 @@ export function HeroSection() {
 
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/15 via-transparent to-black/5" />
 
-          <div className="absolute bottom-2 left-1/2 z-10 flex -translate-x-1/2 gap-1.5">
+          <div className="absolute bottom-1.5 left-1/2 z-10 flex -translate-x-1/2 gap-1">
             {slides.map((_, index) => (
               <button
                 key={index}
                 aria-label={`ไปสไลด์ ${index + 1}`}
                 onClick={() => goTo(index)}
                 className={[
-                  "h-1.5 rounded-full transition-all cursor-pointer border-0",
+                  "h-1 rounded-full transition-all cursor-pointer border-0",
                   index === active
-                    ? "w-5 bg-[#f9c93c]"
-                    : "w-1.5 bg-white/35",
+                    ? "w-4 bg-[#f9c93c]"
+                    : "w-1 bg-white/35",
                 ].join(" ")}
               />
             ))}

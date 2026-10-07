@@ -9,7 +9,7 @@ const SIZE_CLASS = {
   sm: "h-7 w-auto",
   md: "h-8 w-auto",
   lg: "h-10 w-auto",
-  header: "h-9 w-auto sm:h-10",
+  header: "h-5 w-auto min-[360px]:h-7 min-[390px]:h-8 sm:h-10",
   hero: "h-11 w-auto sm:h-12",
 } as const;
 
