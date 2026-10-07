@@ -25,13 +25,13 @@ export const ProviderCard: React.FC<ProviderCardProps> = ({
   return (
     <div
       onClick={onClick}
-      className="group relative flex flex-col aspect-square w-full rounded-3xl border-0 bg-[#161616] overflow-hidden cursor-pointer transition-all duration-300 transform hover:-translate-y-1.5 hover:scale-[1.02] shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_30px_-4px_rgba(0,0,0,0.65)] hover:bg-[#1e1e1e]"
+      className="game-media-thumb group relative flex flex-col aspect-square w-full border-0 bg-[#161616] cursor-pointer transition-all duration-300 transform hover:-translate-y-1.5 hover:scale-[1.02] shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_30px_-4px_rgba(0,0,0,0.65)] hover:bg-[#1e1e1e]"
     >
       {/* Dynamic Ambient Background Art */}
       <div
         className={`relative w-full h-full ${
           provider.accentGradient ? `bg-gradient-to-b ${provider.accentGradient}` : "bg-[#161616]"
-        } flex flex-col items-center justify-center p-3 overflow-hidden rounded-3xl`}
+        } game-media-thumb flex flex-col items-center justify-center p-3`}
       >
         {provider.image ? (
           <Image

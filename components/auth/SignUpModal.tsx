@@ -18,6 +18,7 @@ import {
 import type { SignUpStep, SignUpStepOneData, SignUpStepTwoData } from "@/types/signup";
 import { SignUpPickerGridItem, SignUpPickerSheet } from "@/components/auth/SignUpPickerSheet";
 import { SignUpStepTwo } from "@/components/auth/SignUpStepTwo";
+import { CosmicLogo } from "@/components/brand/CosmicLogo";
 import { useToast } from "@/context/ToastContext";
 
 const EMPTY_STEP_ONE: SignUpStepOneData = {
@@ -190,7 +191,7 @@ export function SignUpModal({ isOpen, onClose, onLoginClick }: SignUpModalProps)
   return (
     <div data-presence={presence.state} className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
       <div
-        className="relative w-full max-w-[440px] max-h-[min(92dvh,720px)] flex flex-col bg-[#161616] border-0 rounded-[24px] sm:rounded-[28px] shadow-[0_25px_60px_rgba(0,0,0,0.85)] overflow-hidden"
+        className="m-dialog-panel relative w-full max-w-[440px] max-h-[min(92dvh,720px)] flex flex-col border-0 rounded-[24px] sm:rounded-[28px] shadow-[0_25px_60px_rgba(0,0,0,0.85)] overflow-hidden"
       >
         <button
           type="button"
@@ -206,13 +207,9 @@ export function SignUpModal({ isOpen, onClose, onLoginClick }: SignUpModalProps)
 
         {step === 1 && (
           <div className="relative shrink-0 overflow-hidden px-6 pt-8 pb-4 bg-gradient-to-b from-purple-950/50 to-[#161616]">
-            <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#f9c93c] p-[2px] mb-2">
-              <div className="w-full h-full bg-[#0b0b0b] rounded-[14px] flex items-center justify-center text-xl font-black text-purple-300">
-                XG
-              </div>
-            </div>
-            <p className="text-lg font-extrabold text-white">ยินดีต้อนรับสู่ XGAMBET</p>
-            <p className="text-xs text-zinc-400 mt-0.5">เริ่มต้นความสนุกในแบบคุณ</p>
+            <CosmicLogo size="hero" className="mb-2 max-w-[10rem]" />
+            <p className="text-sm font-bold text-zinc-300">ยินดีต้อนรับ</p>
+            <p className="mt-0.5 text-xs text-zinc-400">เริ่มต้นความสนุกในแบบคุณ</p>
           </div>
         )}
 

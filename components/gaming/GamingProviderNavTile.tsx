@@ -18,7 +18,7 @@ export function GamingProviderNavTile({ provider, href, active }: GamingProvider
     <Link
       href={href}
       className={`gaming-provider-nav-tile relative flex items-center justify-center overflow-hidden p-1.5 ${
-        active ? "gaming-provider-nav-tile--active" : ""
+        active ? "gaming-provider-nav-tile--active control-outline" : ""
       }`}
       title={provider.title}
       aria-current={active ? "page" : undefined}

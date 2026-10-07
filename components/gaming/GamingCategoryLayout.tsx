@@ -58,7 +58,7 @@ export function GamingCategoryLayout({
       <CategoryNav activeCat={activeCat} onSelectCat={() => {}} />
 
       <div className="w-full max-w-[1440px] mx-auto flex-1 px-2 sm:px-4 lg:px-6 py-3 sm:py-4">
-        <GameSearchBar placeholder={`ค้นหาใน${meta.title}`} />
+        <GameSearchBar className="my-2 sm:my-2.5" placeholder={`ค้นหาใน${meta.title}`} />
 
         <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
           <div

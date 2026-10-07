@@ -124,7 +124,7 @@ export default function CommissionPage() {
             }`}
           >
             <span>คืนยอดเล่น</span>
-            <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-purple-400 text-[#26262a] font-extrabold font-mono">
+            <span className="badge-pill-accent text-[10px] px-1.5 py-0.5 font-extrabold font-mono">
               0.5%
             </span>
           </button>
@@ -162,7 +162,7 @@ export default function CommissionPage() {
 
             {/* Right Side: Currency & Status */}
             <div className="text-right">
-              <div className="text-2xl sm:text-3xl font-black font-mono text-amber-400 tracking-tight">
+              <div className="text-2xl sm:text-3xl font-black font-mono text-display-accent tracking-tight">
                 ฿ {currentAmount.toFixed(2)}
               </div>
               <span className="text-[11px] font-bold text-zinc-400 block mt-0.5">

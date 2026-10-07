@@ -5,28 +5,9 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import {
-  X,
-  ChevronRight,
-  Sparkles,
-  Trophy,
-  Coins,
-  Users,
-  Ticket,
-  Video,
-  Gift,
-  Megaphone,
-  Package,
-  ClipboardList,
-  Bell,
-  PlaySquare,
-  FileQuestion,
-  ThumbsUp,
-  Globe,
-  LogOut,
-  User as UserIcon,
-} from "lucide-react";
+import { ChevronRight, X } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import { CosmicLogoLink } from "@/components/brand/CosmicLogo";
 
 export interface MobileMenuDialogProps {
   isOpen: boolean;
@@ -36,6 +17,96 @@ export interface MobileMenuDialogProps {
   onOpenDeposit?: () => void;
   onOpenWithdraw?: () => void;
   onOpenCoupon?: () => void;
+}
+
+type MobileMenuListItem = {
+  id: string;
+  title?: string;
+  label?: string;
+  icon?: string;
+  emoji?: string;
+  tag?: string;
+  href?: string;
+  action?: () => void;
+};
+
+const MOBILE_MENU_VERTICAL_ROW_CLASS =
+  "m-pop m-press group flex w-full min-h-11 items-center gap-2.5 rounded-lg border border-white/[0.06] bg-[var(--surface-2)] px-2.5 py-2 text-left transition-colors hover:border-[color-mix(in_srgb,var(--accent-primary)_35%,transparent)] hover:bg-[var(--surface-3)] cursor-pointer";
+
+/** แถวเมนูบนใน MobileMenuDialog — แยกไฟล์ระดับโมดูลเพื่อลดปัญหา HMR อ้างตัวแปรที่ถูกลบ */
+function MobileMenuVerticalRow({
+  item,
+  animIndex,
+  onClose,
+}: {
+  item: MobileMenuListItem;
+  animIndex: number;
+  onClose: () => void;
+}) {
+  const title = item.title ?? item.label ?? "";
+  const iconBox = item.icon
+    ? (
+        <div className="relative h-8 w-8 shrink-0 transition-transform duration-200 group-hover:scale-110 sm:h-9 sm:w-9">
+          <Image src={item.icon} alt="" fill sizes="40px" className="object-contain" />
+        </div>
+      )
+    : (
+        <span className="text-xl transition-transform duration-200 group-hover:scale-110 sm:text-2xl">
+          {item.emoji}
+        </span>
+      );
+
+  const inner = (
+    <>
+      {iconBox}
+      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <span className="truncate text-xs font-bold leading-snug text-zinc-100 transition-colors group-hover:text-white">
+          {title}
+        </span>
+        {item.tag ? (
+          <span
+            className="inline-flex w-fit max-w-full items-center rounded-md px-1.5 py-px text-[9px] font-extrabold leading-tight text-[var(--cta-gold-fg)]"
+            style={{
+              background:
+                "linear-gradient(180deg, var(--accent-primary) 0%, color-mix(in srgb, var(--accent-primary) 82%, #000) 100%)",
+            }}
+          >
+            {item.tag}
+          </span>
+        ) : null}
+      </div>
+      <span
+        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/[0.06] bg-[var(--surface-1)] text-zinc-500 transition-colors group-hover:border-[color-mix(in_srgb,var(--accent-primary)_40%,transparent)] group-hover:text-[var(--accent-primary)]"
+        aria-hidden="true"
+      >
+        <ChevronRight className="h-4 w-4" strokeWidth={2.5} />
+      </span>
+    </>
+  );
+
+  if (item.href) {
+    return (
+      <Link
+        href={item.href}
+        onClick={onClose}
+        className={`${MOBILE_MENU_VERTICAL_ROW_CLASS} no-underline`}
+        style={{ ["--i" as string]: animIndex }}
+      >
+        {inner}
+      </Link>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={item.action}
+      className={MOBILE_MENU_VERTICAL_ROW_CLASS}
+      style={{ ["--i" as string]: animIndex }}
+    >
+      {inner}
+    </button>
+  );
 }
 
 export function MobileMenuDialog({
@@ -95,7 +166,7 @@ export function MobileMenuDialog({
     {
       id: "coupon",
       title: "คูปอง",
-      icon: "/menu-icon/ticket.avif",
+      icon: "/assets/3d/menuicon/coupon.avif",
       emoji: "🎫",
       tag: "โค้ดฟรี",
       action: () => {
@@ -137,6 +208,7 @@ export function MobileMenuDialog({
     {
       id: "news",
       label: "ข่าวสาร",
+      icon: "/assets/3d/menuicon/news.avif",
       emoji: "📢",
       action: () => alert("เปิดหน้าข่าวสารและประกาศจากระบบ"),
     },
@@ -166,6 +238,7 @@ export function MobileMenuDialog({
       id: "notifications",
       label: "แจ้งเตือน",
       emoji: "🔔",
+      icon: "/assets/3d/menuicon/bell.avif",
       action: () => alert("คุณไม่มีการแจ้งเตือนใหม่ในขณะนี้"),
     },
     {
@@ -183,12 +256,14 @@ export function MobileMenuDialog({
       id: "guide",
       label: "แนะนำการใช้งาน",
       emoji: "📄",
+      icon: "/assets/3d/menuicon/doc.avif",
       action: () => alert("เปิดคู่มือการใช้งานและคำถามที่พบบ่อย (FAQ)"),
     },
     {
       id: "wheel",
       label: "วงล้อ",
       emoji: "🎡",
+      icon: "/assets/3d/menuicon/wheel.avif",
       href: "/wheel",
       action: () => {
         onClose();
@@ -207,6 +282,77 @@ export function MobileMenuDialog({
     },
   ];
 
+  type MenuGridItem = MobileMenuListItem;
+
+  const gridCellClass =
+    "m-pop m-press flex flex-col items-center justify-center gap-1.5 p-2 rounded-xl hover:bg-[#1e1e1e] transition-colors cursor-pointer group border-0 text-center";
+
+  function renderMenuIcon(item: MenuGridItem, size: "sm" | "md" = "md") {
+    const box =
+      size === "sm"
+        ? "relative h-8 w-8 shrink-0 sm:h-9 sm:w-9"
+        : "relative h-9 w-9 shrink-0 sm:h-10 sm:w-10";
+    if (item.icon) {
+      return (
+        <div className={`${box} transition-transform duration-200 group-hover:scale-110`}>
+          <Image src={item.icon} alt="" fill sizes="40px" className="object-contain" />
+        </div>
+      );
+    }
+    return (
+      <span
+        className={`transition-transform duration-200 group-hover:scale-110 ${
+          size === "sm" ? "text-xl sm:text-2xl" : "text-2xl sm:text-[26px]"
+        }`}
+      >
+        {item.emoji}
+      </span>
+    );
+  }
+
+  function renderGridItem(item: MenuGridItem, animIndex: number) {
+    const text = item.label ?? item.title ?? "";
+    const inner = (
+      <>
+        {renderMenuIcon(item, "sm")}
+        <span className="line-clamp-2 text-[11px] font-bold leading-tight text-zinc-300 transition-colors group-hover:text-purple-300 sm:text-[11.5px]">
+          {text}
+        </span>
+        {item.tag ? (
+          <span className="badge-pill-accent rounded-md px-1.5 py-0.5 text-[9px] font-extrabold leading-none">
+            {item.tag}
+          </span>
+        ) : null}
+      </>
+    );
+
+    if (item.href) {
+      return (
+        <Link
+          key={item.id}
+          href={item.href}
+          onClick={onClose}
+          className={`${gridCellClass} no-underline`}
+          style={{ ["--i" as string]: animIndex }}
+        >
+          {inner}
+        </Link>
+      );
+    }
+
+    return (
+      <button
+        key={item.id}
+        type="button"
+        onClick={item.action}
+        className={gridCellClass}
+        style={{ ["--i" as string]: animIndex }}
+      >
+        {inner}
+      </button>
+    );
+  }
+
   return (
     <div data-presence={presence.state} className="fixed inset-0 z-[100] flex justify-end select-none m-fade">
       {/* 1. Backdrop Overlay */}
@@ -217,17 +363,10 @@ export function MobileMenuDialog({
       />
 
       {/* 2. Slideover Panel (Dark Purple & Black Theme) */}
-      <div className="m-slide-in-right relative z-[101] w-full max-w-[340px] sm:max-w-[380px] h-full bg-[#0c0c0c] text-white flex flex-col p-4 sm:p-5 shadow-[-12px_0_35px_rgba(0,0,0,0.85)] border-l border-white/[0.04] overflow-y-auto">
+      <div className="m-slide-in-right modal-surface-bg relative z-[101] flex h-full w-full max-w-[340px] flex-col overflow-y-auto border-0 border-l border-white/[0.04] p-4 text-white shadow-[-12px_0_35px_rgba(0,0,0,0.85)] sm:max-w-[380px] sm:p-5">
         {/* Top Header: Brand Logo & Close Button */}
         <div className="flex items-center justify-between pb-3.5 mb-2 border-b border-white/[0.04]">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-[#f9c93c] flex items-center justify-center font-black text-[#26262a] text-xs shadow-none">
-              XG
-            </div>
-            <span className="text-xl font-black text-white tracking-wider">
-              XGAMBET <span className="text-purple-400">PRO</span>
-            </span>
-          </div>
+          <CosmicLogoLink size="lg" onClick={onClose} />
 
           <button
             type="button"
@@ -241,160 +380,54 @@ export function MobileMenuDialog({
 
         {/* Member Status Pill if Logged In */}
         {isLoggedIn && (
-          <div className="flex items-center justify-between p-3 rounded-full bg-[#161616] mb-3 border-0">
+          <div className="mb-3 flex items-center justify-between rounded-xl border-0 bg-[#161616] p-2.5">
             <div
               onClick={() => {
                 onClose();
                 router.push("/profile");
               }}
-              className="flex items-center gap-2.5 cursor-pointer hover:opacity-85 transition-opacity"
+              className="flex cursor-pointer items-center gap-2.5 transition-opacity hover:opacity-85"
             >
-              <div className="w-8 h-8 rounded-full bg-[#f9c93c] flex items-center justify-center text-xs font-bold text-[#26262a]">
-                <UserIcon className="w-4 h-4 text-[#26262a]" />
+              <div className="relative h-8 w-8 shrink-0">
+                <Image
+                  src="/assets/3d/menuicon/profile.avif"
+                  alt=""
+                  fill
+                  sizes="32px"
+                  className="object-contain"
+                />
               </div>
               <div className="flex flex-col text-left">
-                <span className="text-xs font-bold text-white leading-tight">
+                <span className="text-xs font-bold leading-tight text-white">
                   {user?.displayName || "Test User"}
                 </span>
-                <span className="text-[10px] text-zinc-400 font-mono">
+                <span className="font-mono text-[10px] text-zinc-400">
                   ฿{(user?.points ?? 1580).toFixed(2)}
                 </span>
               </div>
             </div>
             <button
+              type="button"
               onClick={async () => {
                 onClose();
                 await logout();
               }}
-              className="text-[11px] font-bold text-rose-400 hover:text-rose-300 px-3 py-1 rounded-full bg-rose-500/10 border-0 cursor-pointer"
+              className="cursor-pointer rounded-lg border-0 bg-rose-500/10 px-2.5 py-1 text-[11px] font-bold text-rose-400 hover:text-rose-300"
             >
               ออกจากระบบ
             </button>
           </div>
         )}
 
-        {/* ========================================================= */}
-        {/* Card 1: กล่องรายการเมนูแนวยาว (5 รายการ)                    */}
-        {/* ========================================================= */}
-        <div className="rounded-3xl bg-[#161616] p-1.5 sm:p-2 border-0 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] mb-3.5 space-y-0.5">
-          {verticalListItems.map((item, idx) => {
-            const inner = (
-              <>
-                <div className="flex items-center gap-3 min-w-0">
-                  {item.icon ? (
-                    <div className="relative w-6 h-6 sm:w-7 sm:h-7 shrink-0 transition-transform group-hover:scale-110">
-                      <Image
-                        src={item.icon}
-                        alt={item.title}
-                        fill
-                        className="object-contain"
-                      />
-                    </div>
-                  ) : (
-                    <span className="text-xl sm:text-2xl filter drop-shadow-sm group-hover:scale-110 transition-transform">
-                      {item.emoji}
-                    </span>
-                  )}
-                  <span className="text-xs sm:text-[13.5px] font-bold text-zinc-200 group-hover:text-white truncate">
-                    {item.title}
-                  </span>
-                </div>
-
-                <div className="flex items-center gap-2 flex-shrink-0">
-                  {item.tag && (
-                    <span className="m-pop px-2 py-0.5 rounded-full bg-purple-400 text-[#26262a] text-[10px] font-extrabold" style={{ ["--i" as string]: idx + 3 }}>
-                      {item.tag}
-                    </span>
-                  )}
-                  <div className="w-6 h-6 rounded-full bg-[#1e1e1e] group-hover:bg-[#252525] text-purple-300 flex items-center justify-center transition-transform group-hover:translate-x-0.5">
-                    <ChevronRight className="w-3.5 h-3.5" />
-                  </div>
-                </div>
-              </>
-            );
-
-            if (item.href) {
-              return (
-                <Link
-                  key={item.id}
-                  href={item.href}
-                  onClick={onClose}
-                  className="m-fade-up m-press w-full flex items-center justify-between px-3 py-2.5 rounded-full hover:bg-[#1e1e1e] transition-colors cursor-pointer group text-left border-0 no-underline"
-                  style={{ ["--i" as string]: idx }}
-                >
-                  {inner}
-                </Link>
-              );
-            }
-
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={item.action}
-                className="m-fade-up m-press w-full flex items-center justify-between px-3 py-2.5 rounded-full hover:bg-[#1e1e1e] transition-colors cursor-pointer group text-left border-0"
-                style={{ ["--i" as string]: idx }}
-              >
-                {inner}
-              </button>
-            );
-          })}
+        <div className="mb-3.5 flex flex-col gap-1.5">
+          {verticalListItems.map((item, idx) => (
+            <MobileMenuVerticalRow key={item.id} item={item} animIndex={idx} onClose={onClose} />
+          ))}
         </div>
 
-        {/* ========================================================= */}
-        {/* Card 2: กล่องเมนูแบบกริด 3x3 (9 รายการ)                    */}
-        {/* ========================================================= */}
-        <div className="rounded-3xl bg-[#161616] p-3 sm:p-3.5 border-0 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] mb-4">
-          <div className="grid grid-cols-3 gap-y-3.5 gap-x-1.5">
-            {gridMenuItems.map((item, gIdx) => {
-              const gridInner = (
-                <>
-                  {item.icon ? (
-                    <div className="relative w-8 h-8 sm:w-9 sm:h-9 shrink-0 transition-transform group-hover:scale-110 duration-200">
-                      <Image
-                        src={item.icon}
-                        alt={item.label}
-                        fill
-                        className="object-contain"
-                      />
-                    </div>
-                  ) : (
-                    <span className="text-2xl sm:text-[26px] filter drop-shadow-sm group-hover:scale-115 transition-transform duration-200">
-                      {item.emoji}
-                    </span>
-                  )}
-                  <span className="text-[11px] sm:text-[11.5px] font-bold text-zinc-300 group-hover:text-purple-300 transition-colors leading-tight line-clamp-1">
-                    {item.label}
-                  </span>
-                </>
-              );
-
-              if (item.href) {
-                return (
-                  <Link
-                    key={item.id}
-                    href={item.href}
-                    onClick={onClose}
-                    className="m-pop m-press flex flex-col items-center justify-center gap-1.5 p-2 rounded-2xl hover:bg-[#1e1e1e] transition-colors cursor-pointer group border-0 text-center no-underline"
-                    style={{ ["--i" as string]: gIdx + 6 }}
-                  >
-                    {gridInner}
-                  </Link>
-                );
-              }
-
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={item.action}
-                  className="m-pop m-press flex flex-col items-center justify-center gap-1.5 p-2 rounded-2xl hover:bg-[#1e1e1e] transition-colors cursor-pointer group border-0 text-center"
-                  style={{ ["--i" as string]: gIdx + 6 }}
-                >
-                  {gridInner}
-                </button>
-              );
-            })}
+        <div className="mb-4 rounded-3xl border-0 bg-[#161616] p-3 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] sm:p-3.5">
+          <div className="grid grid-cols-3 gap-x-1.5 gap-y-3.5">
+            {gridMenuItems.map((item, gIdx) => renderGridItem(item, gIdx + 6))}
           </div>
         </div>
 

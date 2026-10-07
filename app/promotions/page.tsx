@@ -140,7 +140,7 @@ export default function PromotionsPage() {
             onClick={() => setActiveTab("all")}
             className={`py-2.5 sm:py-3 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer border-0 active:scale-98 ${
               activeTab === "all"
-                ? "button-dark-purple text-white shadow-none"
+                ? "button-dark-purple shadow-none"
                 : "bg-transparent text-zinc-400 hover:text-white"
             }`}
           >
@@ -152,7 +152,7 @@ export default function PromotionsPage() {
             onClick={() => setActiveTab("special")}
             className={`py-2.5 sm:py-3 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer border-0 active:scale-98 ${
               activeTab === "special"
-                ? "button-dark-purple text-white shadow-none"
+                ? "button-dark-purple shadow-none"
                 : "bg-transparent text-zinc-400 hover:text-white"
             }`}
           >
@@ -274,10 +274,10 @@ export default function PromotionsPage() {
           />
 
           {/* Dialog Container */}
-          <div className="relative z-10 w-full max-w-[460px] bg-[#121212] border border-white/[0.08] rounded-[26px] p-5 shadow-[0_20px_60px_rgba(0,0,0,0.9)] space-y-4 max-h-[90vh] overflow-y-auto">
+          <div className="m-dialog-panel relative z-10 w-full max-w-[460px] max-h-[90vh] overflow-y-auto rounded-[26px] border-0 p-5 space-y-4">
             {/* Header */}
             <div className="flex items-center justify-between pb-2 border-b border-white/[0.06]">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-purple-400 text-[#26262a]">
+              <span className="badge-pill-accent inline-flex items-center gap-1.5 px-3 py-1 text-xs font-black">
                 <Sparkles className="w-3.5 h-3.5" />
                 {selectedPromo.tag}
               </span>

@@ -111,7 +111,7 @@ export function TournamentsSection({ items, title = "กิจกรรม" }: T
       >
         {items.map((item) => {
           const cardClass =
-            "tournament-feature-card relative block w-[72%] max-w-[280px] shrink-0 snap-start overflow-hidden rounded-[18px] aspect-[4/5] sm:w-[45%] lg:w-[28%] lg:aspect-[3/4]";
+            "game-media-thumb tournament-feature-card relative block w-[72%] max-w-[280px] shrink-0 snap-start aspect-[4/5] sm:w-[45%] lg:w-[28%] lg:aspect-[3/4]";
           const image = (
             <Image
               src={item.imageSrc}

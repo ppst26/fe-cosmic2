@@ -73,7 +73,7 @@ export function GameSearchView() {
         <label htmlFor="game-search-page-input" className="sr-only">
           ค้นหาเกม
         </label>
-        <div className="flex h-14 items-center gap-3 rounded-2xl border border-white/10 bg-[var(--surface-1)] px-4 transition-colors focus-within:border-[#f9c93c]/60">
+        <div className="control-outline control-outline--field flex h-14 items-center gap-3 rounded-2xl px-4 transition-[border-color,box-shadow,transform] duration-150">
           <Search className="h-6 w-6 shrink-0 text-zinc-400" strokeWidth={2} aria-hidden="true" />
           <input
             ref={inputRef}

@@ -8,7 +8,21 @@
 
 .gaming-provider-sidebar {
   scrollbar-width: thin;
-  scrollbar-color: rgba(249,201,60, 0.35) transparent;
+  scrollbar-color: color-mix(in srgb, var(--brand-violet-500) 35%, transparent) transparent;
+}
+
+/* ลิสต์เกมในค่าย — แถบค่ายแนวตั้ง (มือถือ + desktop) */
+.gaming-provider-sidebar--strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.375rem;
+}
+
+@media (min-width: 1024px) {
+  .gaming-provider-sidebar--strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
 }
 
 .gaming-provider-sidebar::-webkit-scrollbar {
@@ -28,14 +42,21 @@
 }
 
 .gaming-provider-nav-tile:hover {
-  border-color: rgba(249,201,60, 0.35);
+  border-color: var(--cta-secondary-border);
+}
+
+.gaming-provider-nav-tile.control-outline {
+  border-width: 1px;
 }
 
 .gaming-provider-nav-tile--active {
-  border-color: #f9c93c;
-  box-shadow:
-    0 0 0 1px rgba(249,201,60, 0.5),
-    0 0 16px rgba(249,201,60, 0.25);
+  border-color: var(--cta-secondary-border-hover);
+  background: var(--cta-secondary-bg);
+  box-shadow: var(--cta-secondary-box-shadow);
+}
+
+.gaming-provider-nav-tile.control-outline:hover {
+  transform: none;
 }
 
 .gaming-tab {
@@ -68,8 +89,23 @@
   background: linear-gradient(90deg, #f9c93c, #f9c93c);
 }
 
-.gaming-game-card {
-  border-radius: 0.75rem;
+.gaming-game-card,
+.provider-game-list-card {
+  border-radius: var(--radius-card);
   overflow: hidden;
   background: #161616;
+}
+
+.gaming-games-layout {
+  display: flex;
+  min-width: 0;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+@media (min-width: 1024px) {
+  .gaming-games-layout {
+    gap: 1rem;
+  }
 }

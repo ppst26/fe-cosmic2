@@ -76,11 +76,11 @@ export function CouponModal({ isOpen, onClose }: CouponModalProps) {
       />
 
       {/* 2. Modal Card (Black-Purple Theme) */}
-      <div className="m-dialog-panel relative z-10 w-full max-w-[380px] rounded-[24px] bg-[#161616] border-0 p-5 sm:p-6 shadow-[-4px_20px_50px_rgba(0,0,0,0.85)] text-white">
+      <div className="m-dialog-panel relative z-10 w-full max-w-[380px] rounded-[24px] border-0 p-5 sm:p-6 shadow-[-4px_20px_50px_rgba(0,0,0,0.85)] text-white">
         {/* Header */}
         <div className="flex items-center justify-between pb-3 mb-4 border-b border-white/[0.06]">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-purple-400 text-[#26262a] flex items-center justify-center">
+            <div className="icon-chip-accent w-8 h-8 rounded-xl">
               <Ticket className="w-4 h-4" />
             </div>
             <h2 className="text-lg font-black text-white tracking-wide">คูปอง</h2>

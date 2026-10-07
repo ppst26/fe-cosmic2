@@ -45,7 +45,7 @@ export function SignUpPickerSheet({
         role="dialog"
         aria-modal="true"
         aria-label={ariaLabel}
-        className="animate-slide-up relative z-10 flex max-h-[min(72dvh,520px)] w-full flex-col overflow-hidden rounded-t-3xl bg-[#161616] pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[0_25px_60px_rgba(0,0,0,0.85)] sm:max-h-[min(70dvh,420px)] sm:max-w-sm sm:rounded-3xl"
+        className="cosmic-mobile-sheet cosmic-modal-shell animate-slide-up relative z-10 flex max-h-[min(72dvh,520px)] w-full flex-col overflow-hidden rounded-t-3xl pb-[max(1rem,env(safe-area-inset-bottom))] sm:max-h-[min(70dvh,420px)] sm:max-w-sm sm:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex shrink-0 justify-center pt-3 pb-2 sm:hidden">

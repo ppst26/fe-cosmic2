@@ -28,20 +28,50 @@
   --gold-500: #e89114;
   --gold-600: #ba6d0c;
 
-  --surface-gold: linear-gradient(180deg, #ffe994 0%, #ffc94f 42%, #e69215 100%);
-  --surface-gold-dark: linear-gradient(180deg, #6b4317 0%, #342112 100%);
+  /* CTA หลัก — โทนม่วงน้ำเงินเดียวกับโลโก้ cosmic (~#6a55ff) */
+  --brand-logo: #6a55ff;
+  --brand-violet-50: #f0eeff;
+  --brand-violet-100: #e3deff;
+  --brand-violet-200: #cbc4ff;
+  --brand-violet-300: #a899ff;
+  --brand-violet-400: #8578ff;
+  --brand-violet-500: #6a55ff;
+  --brand-violet-600: #5745e6;
+  --brand-violet-700: #4538c4;
 
-  --purple-300: #f9c93c;
-  --purple-400: #f5be24;
-  --purple-500: #eaab10;
-  --purple-600: #d6990a;
+  /* CMB — สเกลม่วงปุ่มสไตล์ใหม่ */
+  --cmb-purple-1: #c8b7ff;
+  --cmb-purple-2: #9d7bff;
+  --cmb-purple-3: #7e57f6;
+  --cmb-purple-4: #5b38d6;
+  --cmb-purple-5: #2b1e56;
+  --cmb-text-light: #f7f4ff;
+  --cmb-text-dim: #d8d2ea;
+  --cmb-stroke-soft: rgba(181, 153, 255, 0.45);
+  --cmb-stroke-dark: rgba(132, 107, 219, 0.4);
+  --cmb-shadow-purple: 0 0 18px rgba(128, 91, 255, 0.28);
+  --cmb-shadow-purple-strong: 0 0 28px rgba(128, 91, 255, 0.38);
+
+  --surface-gold: linear-gradient(
+    180deg,
+    #8c63ff 0%,
+    #7446f2 28%,
+    #6034d8 62%,
+    #4824ad 100%
+  );
+  --surface-gold-dark: linear-gradient(180deg, #3d32a8 0%, #1a1438 100%);
+
+  --purple-300: var(--brand-violet-300);
+  --purple-400: var(--brand-violet-400);
+  --purple-500: var(--brand-violet-500);
+  --purple-600: var(--brand-violet-600);
 
   --surface-purple-gradient: linear-gradient(135deg, #3c3c43 0%, #1a1a1e 100%);
 
   --border-default: #35353c;
   --border-strong: #4c4c55;
-  --border-gold: #f7c85c;
-  --border-gold-soft: rgba(247, 200, 92, 0.35);
+  --border-gold: #8f7dff;
+  --border-gold-soft: rgba(106, 85, 255, 0.42);
 
   --text-tertiary: #7d7d86;
   --text-gold: #ffd56c;
@@ -53,8 +83,8 @@
 
   --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.28);
   --shadow-elevated: 0 14px 40px rgba(0, 0, 0, 0.42);
-  --shadow-gold: 0 0 20px rgba(255, 194, 62, 0.24);
-  --shadow-gold-strong: 0 0 28px rgba(255, 185, 45, 0.42);
+  --shadow-gold: 0 0 20px rgba(106, 85, 255, 0.3);
+  --shadow-gold-strong: 0 0 28px rgba(106, 85, 255, 0.48);
 
   --radius-ui-sm: 8px;
   --radius-ui-md: 12px;
@@ -93,33 +123,18 @@
     rgb(30 29 38 / 0.8),
     rgb(14 13 20 / 0.86)
   );
-  /* Shell hub/sheet (desktop) — เทาเข้มทึบพอ อ่านข้อความชัด พร้อม radial โทนม่วงอมเทาตรงกลางด้านบน */
-  --cosmic-dialog-shell-bg: radial-gradient(
-      ellipse 75% 55% at 50% 0%,
-      rgba(120, 120, 130, 0.34) 0%,
-      rgba(60, 60, 68, 0.18) 42%,
-      transparent 72%
-    ),
-    linear-gradient(
-      165deg,
-      rgb(40 39 48 / 0.94),
-      rgb(26 25 32 / 0.97)
-    );
   /**
-   * Surface modal & bottom sheet — มี radial gradient ด้านบนตรงกลางสีม่วงออกไปทางเทา
-   * ใช้กับ .cosmic-mobile-sheet · .sign-up-picker-sheet · .cosmic-modal-shell
+   * พื้น modal / sheet ร่วม — เทาเข้มด้านบนไล่ลงเทาเข้มเกือบดำ
+   * .cosmic-modal-shell · .cosmic-mobile-sheet · .m-dialog-panel · hub shell
    */
-  --cosmic-mobile-sheet-bg: radial-gradient(
-      ellipse 75% 55% at 50% 0%,
-      rgba(122, 122, 132, 0.36) 0%,
-      rgba(62, 62, 70, 0.2) 42%,
-      transparent 72%
-    ),
-    linear-gradient(
-      180deg,
-      #17171a 0%,
-      #0b0b0d 100%
-    );
+  --cosmic-modal-surface-bg: linear-gradient(
+    180deg,
+    var(--surface-2) 0%,
+    var(--surface-1) 48%,
+    var(--surface-0) 100%
+  );
+  --cosmic-dialog-shell-bg: var(--cosmic-modal-surface-bg);
+  --cosmic-mobile-sheet-bg: var(--cosmic-modal-surface-bg);
   /** Header / bottom nav มือถือ — linear โทนม่วง cosmic (ไม่เทา metallic แบบ sheet base) */
   --cosmic-chrome-surface-bg: linear-gradient(
     180deg,
@@ -202,16 +217,21 @@
   --text-secondary: #bcbcc4;
   --text-muted: #606068;
   --icon-default: #bcbcc4;
-  --icon-active: #ffd56c;
+  --icon-active: var(--brand-violet-300);
   --border-subtle: #27272c;
   --border-active: var(--border-gold-soft);
-  --focus-ring: var(--gold-300);
-  /** accent UI — แทน hex ม่วงกระจายใน component */
-  --accent-primary: #f9c93c;
+  --focus-ring: var(--brand-violet-400);
+  /** accent UI — แทน hex กระจายใน component */
+  --accent-primary: var(--brand-violet-400);
   --accent-highlight: var(--focus-ring);
   --accent-muted: var(--border-active);
   --line-tab-track: rgb(255 255 255 / 0.1);
-  --line-tab-neon-gradient: var(--surface-gold);
+  --line-tab-neon-gradient: linear-gradient(
+    90deg,
+    var(--brand-violet-300) 0%,
+    var(--brand-violet-500) 50%,
+    var(--brand-violet-400) 100%
+  );
   --line-tab-neon-glow: var(--shadow-gold);
   --vip-progress-gradient: linear-gradient(
     90deg,
@@ -267,22 +287,80 @@
   --cosmic-page-base: var(--surface-0);
 
   /* CTA / แท็บ active — สีทึบ (gradient เก็บไว้สำหรับ legacy ที่ยังไม่ migrate) */
-  --action-solid: #f5c43a;
-  --action-solid-hover: #ffe08a;
+  --action-solid: var(--brand-violet-500);
+  --action-solid-hover: var(--brand-violet-300);
   /* CTA ปุ่มขาว (primary บน glass card / โปรโมชัน) */
   --cta-white-bg: #ffffff;
   --cta-white-fg: #0a0a0f;
   --cta-white-hover: #f4f4f2;
-  --action-gradient: linear-gradient(90deg, #f9c93c, #f5c43a);
-  /* CTA หลักแบบ Deposit / Bottom sheet — ทอง */
+  --action-gradient: linear-gradient(
+    90deg,
+    var(--brand-violet-400),
+    var(--brand-violet-500)
+  );
+  /* CTA ปุ่ม custom (.gold-tab · เติมเงิน · แท็บ active) */
+  --cta-primary-shine-overlay: none;
   --cta-primary-gradient: var(--surface-gold);
+  --cta-primary-highlight: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.06) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
   --cta-primary-fg: var(--cta-gold-fg);
+  --cta-primary-box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -3px 7px rgba(30, 12, 82, 0.45),
+    0 0 0 1px rgba(105, 69, 220, 0.28),
+    0 4px 10px rgba(18, 8, 48, 0.38),
+    0 0 12px rgba(106, 66, 244, 0.24);
+  --cta-primary-box-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -3px 7px rgba(30, 12, 82, 0.45),
+    0 0 0 1px rgba(105, 69, 220, 0.32),
+    0 6px 14px rgba(18, 8, 48, 0.42),
+    0 0 16px rgba(106, 66, 244, 0.32);
+  --cta-primary-box-shadow-active:
+    inset 0 3px 9px rgba(30, 12, 82, 0.52),
+    0 0 10px rgba(106, 66, 244, 0.2);
+  --cta-primary-inset-top: rgba(255, 255, 255, 0.2);
+  --cta-primary-inset-bottom: rgba(30, 12, 82, 0.45);
+  --cta-primary-shadow: rgba(18, 8, 48, 0.38);
+  --cta-primary-glow: rgba(106, 66, 244, 0.24);
+  --cta-primary-glow-strong: rgba(106, 66, 244, 0.32);
+  --cta-primary-rim: rgba(102, 61, 230, 0.3);
+  --cta-secondary-bg:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(107, 78, 199, 0.2) 0%,
+      rgba(107, 78, 199, 0) 45%
+    ),
+    linear-gradient(180deg, #161922 0%, #12151d 100%);
+  --cta-secondary-border: rgba(132, 107, 219, 0.55);
+  --cta-secondary-border-hover: rgba(160, 132, 255, 0.65);
+  --cta-secondary-box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(120, 86, 223, 0.08);
+  --cta-secondary-box-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(120, 86, 223, 0.1),
+    0 0 16px rgba(104, 76, 196, 0.14);
+  --cta-secondary-box-shadow-active:
+    inset 0 3px 8px rgba(0, 0, 0, 0.45),
+    0 0 10px rgba(104, 76, 196, 0.1);
+  --cta-secondary-ring-gradient: linear-gradient(
+    180deg,
+    rgba(177, 150, 255, 0.55),
+    rgba(111, 81, 212, 0.25)
+  );
   --category-active-gradient:
-    linear-gradient(180deg, rgba(255, 215, 112, 0.12), rgba(255, 177, 38, 0.05)),
+    linear-gradient(180deg, rgba(106, 85, 255, 0.14), rgba(69, 56, 196, 0.07)),
     var(--surface-3);
   --gold-gradient: var(--surface-gold);
-  --cta-gold-fg: #26262a;
-  --cta-gold-border: #a3692a;
+  --cta-gold-fg: #ffffff;
+  --cta-gold-border: rgba(143, 103, 255, 0.9);
   --success: #41d995;
 
   --space-1: 4px;

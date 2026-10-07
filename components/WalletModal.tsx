@@ -13,7 +13,6 @@ import {
   Clock,
   Sparkles,
   Bell,
-  Coins,
   ChevronRight,
   ShieldCheck,
   AlertCircle,
@@ -28,6 +27,8 @@ import { useToast } from "@/context/ToastContext";
 import { usePendingTransaction } from "@/context/PendingTransactionContext";
 import { useRouter } from "next/navigation";
 import { WalletConfirmDialog, type WalletConfirmKind } from "@/components/WalletConfirmDialog";
+import { TransactionsPageContent } from "@/app/components/transactions/TransactionsPageContent";
+import type { TransactionKind } from "@/app/types/transaction";
 
 export interface WalletModalProps {
   isOpen: boolean;
@@ -60,9 +61,8 @@ export function WalletModal({
   // Sub-tabs for deposit-withdraw: "deposit" | "withdraw"
   const [activeActionTab, setActiveActionTab] = useState<"deposit" | "withdraw">(initialSubTab);
 
-  // Sub-tabs for history: "deposit-history" | "withdraw-history"
-  const [historySubTab, setHistorySubTab] = useState<"deposit-history" | "withdraw-history">(
-    initialHistorySubTab,
+  const [historyKind, setHistoryKind] = useState<TransactionKind>(
+    initialHistorySubTab === "withdraw-history" ? "withdraw" : "deposit",
   );
 
   // Deposit Channel selection & amounts
@@ -85,7 +85,7 @@ export function WalletModal({
     if (isOpen) {
       setActiveMainTab(initialTab);
       setActiveActionTab(initialSubTab);
-      setHistorySubTab(initialHistorySubTab);
+      setHistoryKind(initialHistorySubTab === "withdraw-history" ? "withdraw" : "deposit");
       setDepositStep(1);
       setWithdrawStep(1);
       setConfirmKind(null);
@@ -186,7 +186,7 @@ export function WalletModal({
       />
 
       {/* 2. Modal Container (Black-Purple Theme & Thrill Borderless Aesthetic) */}
-      <div className="m-dialog-panel relative z-10 w-full max-w-[440px] bg-[#121212] border border-white/[0.06] rounded-[26px] sm:rounded-[30px] shadow-[0_20px_60px_rgba(0,0,0,0.85)] p-4 sm:p-5 flex flex-col max-h-[92vh] overflow-y-auto">
+      <div className="m-dialog-panel wallet-modal-panel relative z-10 flex w-full max-w-[440px] max-h-[92vh] flex-col overflow-y-auto border-0 rounded-[26px] shadow-[0_20px_60px_rgba(0,0,0,0.85)] sm:rounded-[30px]">
         {/* ========================================================= */}
         {/* Step 2 Header: สำหรับฝากเงิน Step 2                          */}
         {/* ========================================================= */}
@@ -218,7 +218,7 @@ export function WalletModal({
           /* ========================================================= */
           <>
             {/* Grabber Bar + ปุ่มปิด — แถวเดียวกัน ไม่ลอยทับแท็บ */}
-            <div className="mb-3 flex items-center justify-between">
+            <div className="mb-2 flex items-center justify-between">
               <span className="h-8 w-8" aria-hidden="true" />
               <div className="h-1 w-10 rounded-full bg-white/20" />
               <button
@@ -233,7 +233,7 @@ export function WalletModal({
 
             {/* Top 3 Segmented Tabs: [ฝาก/ถอน]  [โปรโมชั่น]  [ประวัติ] — พื้นทองเลื่อนตามแท็บ */}
             <div
-              className="m-tab-slider mb-4 rounded-2xl border-0 bg-[#0d0d0d] p-1 [--tab-gap:0.375rem] [--tab-pad:0.25rem]"
+              className="wallet-main-tabs m-tab-slider mb-3 border-0 bg-[#0d0d0d]"
               style={{
                 ["--tabs" as string]: 3,
                 ["--tab-index" as string]: ["deposit-withdraw", "promo", "history"].indexOf(activeMainTab),
@@ -247,7 +247,7 @@ export function WalletModal({
                   setDepositStep(1);
                   setWithdrawStep(1);
                 }}
-                className={`m-tab-slider__item m-press py-2 px-1 text-center rounded-xl text-xs sm:text-[13px] font-extrabold cursor-pointer border-0 transition-colors ${
+                className={`m-tab-slider__item m-press text-center text-xs font-extrabold cursor-pointer border-0 transition-colors sm:text-[13px] ${
                   activeMainTab === "deposit-withdraw"
                     ? "text-[var(--cta-gold-fg)]"
                     : "text-zinc-400 hover:text-white"
@@ -263,7 +263,7 @@ export function WalletModal({
                   setDepositStep(1);
                   setWithdrawStep(1);
                 }}
-                className={`m-tab-slider__item m-press py-2 px-1 text-center rounded-xl text-xs sm:text-[13px] font-extrabold cursor-pointer border-0 transition-colors ${
+                className={`m-tab-slider__item m-press text-center text-xs font-extrabold cursor-pointer border-0 transition-colors sm:text-[13px] ${
                   activeMainTab === "promo"
                     ? "text-[var(--cta-gold-fg)]"
                     : "text-zinc-400 hover:text-white"
@@ -279,7 +279,7 @@ export function WalletModal({
                   setDepositStep(1);
                   setWithdrawStep(1);
                 }}
-                className={`m-tab-slider__item m-press py-2 px-1 text-center rounded-xl text-xs sm:text-[13px] font-extrabold cursor-pointer border-0 transition-colors ${
+                className={`m-tab-slider__item m-press text-center text-xs font-extrabold cursor-pointer border-0 transition-colors sm:text-[13px] ${
                   activeMainTab === "history"
                     ? "text-[var(--cta-gold-fg)]"
                     : "text-zinc-400 hover:text-white"
@@ -295,17 +295,17 @@ export function WalletModal({
         {/* TAB 1: ฝาก / ถอน (Deposit & Withdraw)                     */}
         {/* ========================================================= */}
         {activeMainTab === "deposit-withdraw" && (
-          <div key="tab-dw" className="m-fade-up flex-1 flex flex-col space-y-3.5">
+          <div key="tab-dw" className="wallet-modal-stack m-fade-up flex-1">
             {/* ซ่อนแถบ Sub-tabs ถ้าอยู่ใน Step 2 ของฝาก */}
             {!(activeActionTab === "deposit" && depositStep === 2) && (
               <div
-                className="m-line-slider relative grid grid-cols-2 border-b border-white/[0.08] mb-1"
+                className="wallet-sub-tabs m-line-slider relative grid grid-cols-2 border-b border-white/[0.08]"
                 style={{
                   ["--tabs" as string]: 2,
                   ["--tab-index" as string]: activeActionTab === "deposit" ? 0 : 1,
                 }}
               >
-                <span aria-hidden="true" className="m-line-slider__thumb bg-[#f9c93c]" />
+                <span aria-hidden="true" className="m-line-slider__thumb bg-[var(--brand-violet-500)]" />
                 <button
                   type="button"
                   onClick={() => {
@@ -342,7 +342,7 @@ export function WalletModal({
             {/* 1.1 โหมด "ถอน" - แสดงแบบฟอร์มถอนเงินทันทีในขั้นตอนแรก     */}
             {/* ----------------------------------------------------- */}
             {activeActionTab === "withdraw" && (
-              <div className="space-y-4 animate-fade-in pt-1">
+              <div className="wallet-modal-stack animate-fade-in">
                 {/* 1. การ์ดบัญชีปลายทางของผู้ใช้ (โอนเข้าบัญชีของคุณ) */}
                 <div className="rounded-[20px] bg-[#151515] p-3.5 flex items-center justify-between border border-white/[0.04] shadow-sm">
                   <div className="flex items-center gap-3 min-w-0">
@@ -389,7 +389,7 @@ export function WalletModal({
                   </span>
 
                   <div className="inline-flex items-baseline justify-center gap-1.5 sm:gap-2">
-                    <span className="text-2xl sm:text-3xl font-black text-purple-400">
+                    <span className="text-2xl sm:text-3xl font-black text-display-accent">
                       ฿
                     </span>
                     <input
@@ -478,15 +478,15 @@ export function WalletModal({
             {/* 1.2 โหมด "ฝาก" - STEP 1                               */}
             {/* ----------------------------------------------------- */}
             {activeActionTab === "deposit" && depositStep === 1 && (
-              <div className="space-y-3.5">
+              <div className="wallet-modal-stack">
                 {/* เลือกช่องทางฝาก */}
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-3 gap-2.5">
                   <button
                     type="button"
                     onClick={() => setDepositChannel("bank")}
                     className={`p-2.5 rounded-2xl flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer border-0 ${
                       depositChannel === "bank"
-                        ? "bg-[#202020] ring-1 ring-[#f9c93c] text-white m-pop-soft"
+                        ? "bg-[#202020] ring-1 ring-[var(--brand-violet-400)] text-white m-pop-soft"
                         : "bg-[#151515] text-zinc-400 hover:bg-[#191919]"
                     }`}
                   >
@@ -499,7 +499,7 @@ export function WalletModal({
                     onClick={() => setDepositChannel("promptpay")}
                     className={`p-2.5 rounded-2xl flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer border-0 ${
                       depositChannel === "promptpay"
-                        ? "bg-[#202020] ring-1 ring-[#f9c93c] text-white m-pop-soft"
+                        ? "bg-[#202020] ring-1 ring-[var(--brand-violet-400)] text-white m-pop-soft"
                         : "bg-[#151515] text-zinc-400 hover:bg-[#191919]"
                     }`}
                   >
@@ -512,7 +512,7 @@ export function WalletModal({
                     onClick={() => setDepositChannel("truemoney")}
                     className={`p-2.5 rounded-2xl flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer border-0 ${
                       depositChannel === "truemoney"
-                        ? "bg-[#202020] ring-1 ring-[#f9c93c] text-white m-pop-soft"
+                        ? "bg-[#202020] ring-1 ring-[var(--brand-violet-400)] text-white m-pop-soft"
                         : "bg-[#151515] text-zinc-400 hover:bg-[#191919]"
                     }`}
                   >
@@ -522,12 +522,12 @@ export function WalletModal({
                 </div>
 
                 {/* กล่องจำนวนเงินที่ต้องการฝาก */}
-                <div className="rounded-[22px] bg-[#191919] p-4 border-0">
-                  <span className="text-xs font-bold text-zinc-400 block mb-2">
+                <div className="wallet-surface-card border-0 bg-[#191919]">
+                  <span className="mb-2.5 block text-xs font-bold text-zinc-400">
                     เลือกหรือระบุจำนวนเงินฝาก (บาท)
                   </span>
 
-                  <div className="grid grid-cols-3 gap-2 mb-3">
+                  <div className="mb-3 grid grid-cols-3 gap-2">
                     {quickAmounts.map((amt) => {
                       const cleanAmt = amt.replace(/,/g, "");
                       const isActive = depositAmount === cleanAmt;
@@ -538,7 +538,7 @@ export function WalletModal({
                           onClick={() => setDepositAmount(cleanAmt)}
                           className={`py-2 px-1 rounded-xl text-xs font-black transition-all cursor-pointer border-0 ${
                             isActive
-                              ? "bg-[#f9c93c] text-[#26262a]"
+                              ? "bg-[var(--brand-violet-400)] text-[var(--cta-gold-fg)]"
                               : "bg-[#121212] text-zinc-300 hover:bg-[#1d1d1d]"
                           }`}
                         >
@@ -557,25 +557,25 @@ export function WalletModal({
                       value={depositAmount}
                       onChange={(e) => setDepositAmount(e.target.value)}
                       placeholder="ระบุจำนวนเงิน (ขั้นต่ำ 100)"
-                      className="w-full h-11 pl-9 pr-3 rounded-xl bg-[#0d0d0d] border-0 text-white font-mono font-bold text-sm focus:outline-none focus:ring-1 focus:ring-[#f9c93c]"
+                      className="w-full h-11 pl-9 pr-3 rounded-xl bg-[#0d0d0d] border-0 text-white font-mono font-bold text-sm focus:outline-none focus:ring-1 focus:ring-[var(--brand-violet-400)]"
                     />
                   </div>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (!parsedDepositAmount || parsedDepositAmount <= 0) {
-                        showToast("กรุณาระบุจำนวนเงินที่ต้องการฝาก", "error");
-                        return;
-                      }
-                      setDepositStep(2);
-                    }}
-                    className="w-full mt-3.5 h-12 rounded-xl button-dark-purple flex items-center justify-center gap-2 text-sm font-extrabold cursor-pointer border-0 active:scale-98"
-                  >
-                    <span>ขั้นตอนถัดไป (ยืนยันการฝาก)</span>
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
                 </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!parsedDepositAmount || parsedDepositAmount <= 0) {
+                      showToast("กรุณาระบุจำนวนเงินที่ต้องการฝาก", "error");
+                      return;
+                    }
+                    setDepositStep(2);
+                  }}
+                  className="wallet-cta-gold gold-tab gold-tab--cta m-press flex cursor-pointer items-center justify-center gap-2 border-0 active:scale-[0.98]"
+                >
+                  <span>ขั้นตอนถัดไป (ยืนยันการฝาก)</span>
+                  <ChevronRight className="h-4 w-4" />
+                </button>
               </div>
             )}
 
@@ -583,14 +583,14 @@ export function WalletModal({
             {/* 1.3 โหมด "ฝาก" - STEP 2 (ยืนยันและแนบสลิป)             */}
             {/* ----------------------------------------------------- */}
             {activeActionTab === "deposit" && depositStep === 2 && (
-              <div className="space-y-3.5 animate-fade-in">
+              <div className="wallet-modal-stack animate-fade-in">
                 {/* 1. การ์ดยอดเงินที่ต้องโอน */}
                 <div className="rounded-[22px] bg-[#191919] p-4 text-center border-0">
                   <span className="text-xs sm:text-[13px] font-bold text-zinc-400 block mb-1">
                     ยอดเงินที่ต้องโอน
                   </span>
                   <div className="inline-flex items-baseline justify-center gap-1.5 my-1">
-                    <span className="text-xl sm:text-2xl font-black text-purple-300">
+                    <span className="text-xl sm:text-2xl font-black text-display-accent">
                       ฿
                     </span>
                     <span className="text-3xl sm:text-4xl font-black text-white font-mono tracking-tight">
@@ -681,7 +681,7 @@ export function WalletModal({
                       </div>
                     </div>
 
-                    <div className="w-7 h-7 rounded-full bg-[#212121] group-hover:bg-[#f9c93c] text-white group-hover:text-[#26262a] flex items-center justify-center flex-shrink-0 transition-colors">
+                    <div className="w-7 h-7 rounded-full bg-[#212121] text-white group-hover:bg-[var(--brand-violet-400)] group-hover:text-[var(--cta-gold-fg)] flex items-center justify-center flex-shrink-0 transition-colors">
                       <Plus className="w-4 h-4 stroke-[2.5]" />
                     </div>
                   </label>
@@ -718,7 +718,7 @@ export function WalletModal({
         {/* TAB 2: โปรโมชั่น (Turnover & Bonus Progress)              */}
         {/* ========================================================= */}
         {activeMainTab === "promo" && (
-          <div key="tab-promo" className="m-fade-up flex-1 flex flex-col space-y-3.5">
+          <div key="tab-promo" className="wallet-modal-stack m-fade-up flex-1">
             <div className="flex items-center justify-between p-3 rounded-2xl bg-[#151515] border-0">
               <div className="flex items-center gap-2.5">
                 <Bell className="w-4 h-4 text-purple-300" />
@@ -735,7 +735,7 @@ export function WalletModal({
               </button>
             </div>
 
-            <div className="rounded-[22px] bg-[#191919] p-4 border-0 space-y-3">
+            <div className="wallet-surface-card space-y-3 border-0 bg-[#191919]">
               <div className="flex items-center justify-between text-xs font-bold">
                 <span className="text-white">-</span>
                 <span className="text-purple-300 font-extrabold">เติมครั้งแรก</span>
@@ -788,105 +788,14 @@ export function WalletModal({
         {/* TAB 3: ประวัติ (History: Deposit & Withdraw)              */}
         {/* ========================================================= */}
         {activeMainTab === "history" && (
-          <div key="tab-history" className="m-fade-up flex-1 flex flex-col space-y-3.5">
-            <div
-              className="m-line-slider relative grid grid-cols-2 border-b border-white/[0.08] mb-1"
-              style={{
-                ["--tabs" as string]: 2,
-                ["--tab-index" as string]: historySubTab === "deposit-history" ? 0 : 1,
-              }}
-            >
-              <span aria-hidden="true" className="m-line-slider__thumb bg-[#f9c93c]" />
-              <button
-                type="button"
-                onClick={() => setHistorySubTab("deposit-history")}
-                className={`flex-1 py-2 text-center text-xs sm:text-sm font-extrabold transition-colors cursor-pointer border-0 relative ${
-                  historySubTab === "deposit-history"
-                    ? "text-white"
-                    : "text-zinc-400 hover:text-zinc-200"
-                }`}
-              >
-                ประวัติการฝาก
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setHistorySubTab("withdraw-history")}
-                className={`flex-1 py-2 text-center text-xs sm:text-sm font-extrabold transition-colors cursor-pointer border-0 relative ${
-                  historySubTab === "withdraw-history"
-                    ? "text-white"
-                    : "text-zinc-400 hover:text-zinc-200"
-                }`}
-              >
-                ประวัติการถอน
-              </button>
-            </div>
-
-            <div className="text-center text-[11px] font-bold text-zinc-400">
-              ( 5 รายการล่าสุด )
-            </div>
-
-            <div className="space-y-2">
-              <div className="flex items-center justify-between p-3 rounded-xl bg-[#151515] hover:bg-[#1b1b1b] transition-colors border-0">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-[#212121] flex items-center justify-center text-amber-400 border border-white/[0.04]">
-                    <Coins className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-xs sm:text-[13px] font-bold text-white block">
-                      โอนแบบบัญชี
-                    </span>
-                    <span className="text-[10px] text-zinc-400 block font-mono">
-                      23 ก.ย. พ.ศ. 2569 17:00
-                    </span>
-                  </div>
-                </div>
-
-                <div className="text-right">
-                  <span className="text-xs sm:text-sm font-black text-emerald-400 font-mono block">
-                    ฿ 2,000.00
-                  </span>
-                  <span className="text-[9.5px] font-bold text-emerald-400/80">
-                    สำเร็จ
-                  </span>
-                </div>
-              </div>
-
-              <div className="flex items-center justify-between p-3 rounded-xl bg-[#151515] hover:bg-[#1b1b1b] transition-colors border-0">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-[#212121] flex items-center justify-center text-amber-400 border border-white/[0.04]">
-                    <Coins className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-xs sm:text-[13px] font-bold text-white block">
-                      โอนแบบบัญชี
-                    </span>
-                    <span className="text-[10px] text-zinc-400 block font-mono">
-                      23 มิ.ย. พ.ศ. 2569 11:22
-                    </span>
-                  </div>
-                </div>
-
-                <div className="text-right">
-                  <span className="text-xs sm:text-sm font-black text-emerald-400 font-mono block">
-                    ฿ 100.00
-                  </span>
-                  <span className="text-[9.5px] font-bold text-emerald-400/80">
-                    สำเร็จ
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-2 mt-auto">
-              <button
-                type="button"
-                onClick={() => alert("เปิดหน้าต่างตั้งค่าและจัดการบัญชีธนาคาร")}
-                className="w-full h-12 rounded-xl button-dark-purple flex items-center justify-center text-[15px] font-extrabold cursor-pointer border-0 active:scale-98"
-              >
-                <span>จัดการบัญชี</span>
-              </button>
-            </div>
+          <div key="tab-history" className="m-fade-up flex min-h-0 flex-1 flex-col">
+            <TransactionsPageContent
+              activeKind={historyKind}
+              onSelectKind={setHistoryKind}
+              isAuthenticated={Boolean(user)}
+              embedded
+              compact
+            />
           </div>
         )}
       </div>

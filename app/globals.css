@@ -89,7 +89,7 @@
 
     /* Border & Glow */
     --border-primary: var(--border-gold-soft);
-    --border-accent: rgba(249,201,60, 0.45);
+    --border-accent: rgba(106, 85, 255, 0.45);
     --active-gradient-border: var(--border-gold);
 
     /* Ambient Elevation Shadows */
@@ -189,6 +189,12 @@ body {
 
 .animate-float {
   animation: float-subtle 3s ease-in-out infinite;
+}
+
+/* Thumbnail เกม/ค่าย/แบนเนอร์รูป — มุมน้อยตาม token (หลีกเลี่ยง rounded-3xl) */
+.game-media-thumb {
+  border-radius: var(--radius-card);
+  overflow: hidden;
 }
 
 /* Primary Button Styles — ทอง CTA อยู่ใน surfaces.css (.button-dark-purple / .btn-gold-primary) */

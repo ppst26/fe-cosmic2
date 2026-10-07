@@ -57,7 +57,7 @@ export function WalletConfirmDialog({
         role="alertdialog"
         aria-labelledby="wallet-confirm-title"
         aria-describedby="wallet-confirm-desc"
-        className="relative w-full max-w-[360px] rounded-[24px] bg-[#161616] p-5 sm:p-6 text-white shadow-[0_20px_50px_rgba(0,0,0,0.85)] animate-scale-up"
+        className="m-dialog-panel relative w-full max-w-[360px] rounded-[24px] p-5 sm:p-6 text-white"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -97,7 +97,7 @@ export function WalletConfirmDialog({
           <div className="h-px bg-white/[0.06]" />
           <div className="flex items-center justify-between text-zinc-400">
             <span>{isDeposit ? "ยอดที่แจ้งฝาก" : "ยอดที่ต้องการถอน"}</span>
-            <span className="font-black text-purple-300 font-mono text-base">฿{formatBaht(amount)}</span>
+            <span className="font-black text-display-accent font-mono text-base">฿{formatBaht(amount)}</span>
           </div>
         </div>
 

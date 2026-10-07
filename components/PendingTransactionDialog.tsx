@@ -41,7 +41,7 @@ export function PendingTransactionDialog({ payload, onClose }: PendingTransactio
         role="dialog"
         aria-labelledby="pending-tx-title"
         aria-describedby="pending-tx-desc"
-        className="relative w-full max-w-[400px] rounded-[24px] bg-[#161616] border border-white/[0.06] px-5 pb-5 pt-4 text-white shadow-[0_24px_56px_rgba(0,0,0,0.75)] animate-scale-up"
+        className="m-dialog-panel relative w-full max-w-[400px] rounded-[24px] px-5 pb-5 pt-4 text-white"
         onClick={(e) => e.stopPropagation()}
       >
         <button

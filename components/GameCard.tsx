@@ -25,7 +25,7 @@ export const GameCard: React.FC<GameCardProps> = ({ game, featured = false }) =>
   const [isFavorite, setIsFavorite] = useState(false);
   const href = resolveProviderRoute(game.provider);
 
-  const className = `group relative flex flex-col rounded-3xl overflow-hidden cursor-pointer border-0 bg-[#161616] transition-all duration-300 transform hover:-translate-y-1.5 hover:scale-[1.03] hover:z-20 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_30px_-4px_rgba(0,0,0,0.65)] hover:bg-[#1e1e1e] no-underline ${
+  const className = `game-media-thumb group relative flex flex-col cursor-pointer border-0 bg-[#161616] transition-all duration-300 transform hover:-translate-y-1.5 hover:scale-[1.03] hover:z-20 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_30px_-4px_rgba(0,0,0,0.65)] hover:bg-[#1e1e1e] no-underline ${
     featured ? "row-span-2 aspect-[3/4]" : "aspect-[3/4]"
   }`;
 
@@ -35,7 +35,7 @@ export const GameCard: React.FC<GameCardProps> = ({ game, featured = false }) =>
       <div
         className={`relative w-full h-full ${
           game.bgGradient ? `bg-gradient-to-br ${game.bgGradient}` : "bg-[#161616]"
-        } flex items-center justify-center overflow-hidden rounded-3xl`}
+        } game-media-thumb flex items-center justify-center`}
       >
         {game.image ? (
           <Image
@@ -65,7 +65,7 @@ export const GameCard: React.FC<GameCardProps> = ({ game, featured = false }) =>
         {game.tag && (
           <div className="absolute top-2.5 left-2.5 z-10">
             <span
-              className={`inline-block px-2.5 py-0.5 text-[10px] font-black rounded-full text-white uppercase tracking-wider ${
+              className={`inline-block px-2.5 py-0.5 text-[10px] font-black rounded-md text-white uppercase tracking-wider ${
                 game.tag === "HOT" ? "bg-[#e10000]" : "bg-[#34a200]"
               }`}
             >
@@ -119,7 +119,7 @@ export const GameCard: React.FC<GameCardProps> = ({ game, featured = false }) =>
 
         {/* Hover Play Button Overlay (Solid Color, No Drop Shadow) */}
         <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-200 z-20 pointer-events-none">
-          <div className="w-12 h-12 rounded-full bg-[#f9c93c] flex items-center justify-center transform scale-75 group-hover:scale-100 transition-transform pl-0.5">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#f9c93c] pl-0.5 transition-transform group-hover:scale-100">
             <svg className="w-5 h-5 text-[#26262a] fill-current" viewBox="0 0 24 24">
               <path d="M8 5v14l11-7z" />
             </svg>

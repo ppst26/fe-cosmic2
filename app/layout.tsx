@@ -3,9 +3,10 @@ import { Noto_Sans_Thai, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { AppProviders } from "@/components/AppProviders";
 
+/** variable weight — ลด @font-face หลายไฟล์ (แก้ Turbopack build บน Vercel) */
 const notoSansThai = Noto_Sans_Thai({
   subsets: ["thai", "latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+  weight: "variable",
   variable: "--font-noto-sans-thai",
   display: "swap",
 });

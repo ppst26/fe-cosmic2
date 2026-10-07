@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { CosmicLogoLink } from "@/components/brand/CosmicLogo";
 
 export const Footer: React.FC = () => {
   const banks = [
@@ -28,14 +29,7 @@ export const Footer: React.FC = () => {
         {/* Brand & Description Grid */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/[0.06]">
           <div className="md:col-span-5 space-y-3">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-[#f9c93c] p-0 flex items-center justify-center font-black text-[#26262a]">
-                XG
-              </div>
-              <span className="text-xl font-black text-white tracking-wider">
-                XGAMBET <span className="text-purple-400">PRO</span>
-              </span>
-            </div>
+            <CosmicLogoLink size="lg" />
             <p className="text-zinc-400 leading-relaxed max-w-md">
               ศูนย์รวมความบันเทิงเกมออนไลน์ชั้นนำระดับเอเชีย เว็บตรงมาตรฐานสากล
               บริการเกมสล็อต คาสิโนสด กีฬา หวย และอาร์เคดครบวงจร

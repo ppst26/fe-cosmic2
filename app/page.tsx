@@ -143,7 +143,7 @@ export default function HomePage() {
 
             {/* Section 1: 50 เกมฮิตช่วงนี้ (Popular Games - Thrill Borderless Card Well) */}
             <section>
-              <div className="flex items-center justify-between px-6 py-3.5 bg-[#161616] rounded-full border-0 mb-4 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]">
+              <div className="mb-4 flex items-center justify-between rounded-xl border-0 bg-[#161616] px-4 py-2.5 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]">
                 <div className="flex items-center gap-2">
                   <span className="text-xl">🔥</span>
                   <h2 className="text-base sm:text-lg font-bold text-white tracking-wide">
@@ -172,7 +172,7 @@ export default function HomePage() {
 
             {/* Section 2: ค่ายเกมของเรา (Game Providers - Thrill Borderless Grid) */}
             <section className="pt-2">
-              <div className="flex items-center justify-between px-6 py-3.5 bg-[#161616] rounded-full border-0 mb-4 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]">
+              <div className="mb-4 flex items-center justify-between rounded-xl border-0 bg-[#161616] px-4 py-2.5 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]">
                 <div className="flex items-center gap-2">
                   <span className="text-xl">🎰</span>
                   <h2 className="text-base sm:text-lg font-bold text-white tracking-wide">

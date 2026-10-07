@@ -26,7 +26,7 @@ export function HeroSection() {
     <section className="w-full overflow-hidden bg-[#0b0b0b]">
       {/* Mobile carousel */}
       <div className="px-2 pb-2 md:hidden">
-        <div className="relative h-[120px] sm:h-[140px] overflow-hidden rounded-3xl border-0 bg-[#161616] shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]">
+        <div className="game-media-thumb relative h-[120px] sm:h-[140px] border-0 bg-[#161616] shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]">
           {slides.map((slide, index) => (
             <div
               key={`${slide.src}-${index}`}

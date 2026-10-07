@@ -6,9 +6,9 @@ export interface MostOnlineItem {
   category: string;
   players: string;
   badge: string;
-  accentColor: string; // Hex for badge/highlight
-  bgGradient: string; // Atmospheric background styling for game banner
-  motifEmojis: string[];
+  accentColor: string;
+  /** ภาพค่ายจาก public/slots หรือ public/casino */
+  thumbnail: string;
   featureHighlight: string;
 }
 
@@ -22,8 +22,7 @@ export const MOST_ONLINE_GAMES: MostOnlineItem[] = [
     players: "30,000",
     badge: "HOT",
     accentColor: "#f43f5e",
-    bgGradient: "from-[#1a1429] via-[#231b3d] to-[#0d0a17]",
-    motifEmojis: ["🐰", "💎", "🏮"],
+    thumbnail: "/slots/pg.webp",
     featureHighlight: "โบนัสแตกง่าย x5000",
   },
   {
@@ -35,8 +34,7 @@ export const MOST_ONLINE_GAMES: MostOnlineItem[] = [
     players: "18,200",
     badge: "HOT",
     accentColor: "#f43f5e",
-    bgGradient: "from-[#2b1022] via-[#3a152d] to-[#120810]",
-    motifEmojis: ["💃", "🎲", "♠️"],
+    thumbnail: "/casino/ae.webp",
     featureHighlight: "ดีลเลอร์สาวสวย 24 ชม.",
   },
   {
@@ -48,8 +46,7 @@ export const MOST_ONLINE_GAMES: MostOnlineItem[] = [
     players: "7,278",
     badge: "HOT",
     accentColor: "#f43f5e",
-    bgGradient: "from-[#241c14] via-[#332719] to-[#0e0b08]",
-    motifEmojis: ["🃏", "💰", "👑"],
+    thumbnail: "/casino/sa.webp",
     featureHighlight: "โต๊ะสปีดบาคาร่า",
   },
   {
@@ -61,8 +58,7 @@ export const MOST_ONLINE_GAMES: MostOnlineItem[] = [
     players: "7,807",
     badge: "HOT",
     accentColor: "#f43f5e",
-    bgGradient: "from-[#291717] via-[#3b1c1c] to-[#120909]",
-    motifEmojis: ["👑", "🏆", "🪙"],
+    thumbnail: "/slots/Goldy.webp",
     featureHighlight: "รางวัลแจ็คพอตใหญ่",
   },
   {
@@ -74,8 +70,7 @@ export const MOST_ONLINE_GAMES: MostOnlineItem[] = [
     players: "24,650",
     badge: "HOT",
     accentColor: "#f43f5e",
-    bgGradient: "from-[#102030] via-[#162e45] to-[#08111a]",
-    motifEmojis: ["⚡", "🏛️", "🍬"],
+    thumbnail: "/slots/pragmaticplay.webp",
     featureHighlight: "ตัวคูณคอมโบต่อเนื่อง",
   },
   {
@@ -87,8 +82,7 @@ export const MOST_ONLINE_GAMES: MostOnlineItem[] = [
     players: "14,320",
     badge: "HOT",
     accentColor: "#f43f5e",
-    bgGradient: "from-[#1d142b] via-[#2a1a40] to-[#0d0914]",
-    motifEmojis: ["🃏", "🎰", "🔥"],
+    thumbnail: "/slots/joker.webp",
     featureHighlight: "ฟันสิงโตโบนัสฟรีสปิน",
   },
 ];

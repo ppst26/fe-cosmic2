@@ -415,7 +415,7 @@ export default function ReferralPage() {
             onClick={() => setTimeFilter("all")}
             className={`py-2 px-1 text-center rounded-xl text-xs sm:text-[13px] font-extrabold transition-all cursor-pointer border-0 active:scale-95 ${
               timeFilter === "all"
-                ? "button-dark-purple text-white shadow-none"
+                ? "button-dark-purple shadow-none"
                 : "bg-transparent text-zinc-400 hover:text-white"
             }`}
           >
@@ -427,7 +427,7 @@ export default function ReferralPage() {
             onClick={() => setTimeFilter("today")}
             className={`py-2 px-1 text-center rounded-xl text-xs sm:text-[13px] font-extrabold transition-all cursor-pointer border-0 active:scale-95 ${
               timeFilter === "today"
-                ? "button-dark-purple text-white shadow-none"
+                ? "button-dark-purple shadow-none"
                 : "bg-transparent text-zinc-400 hover:text-white"
             }`}
           >
@@ -439,7 +439,7 @@ export default function ReferralPage() {
             onClick={() => setTimeFilter("last_week")}
             className={`py-2 px-1 text-center rounded-xl text-xs sm:text-[13px] font-extrabold transition-all cursor-pointer border-0 active:scale-95 ${
               timeFilter === "last_week"
-                ? "button-dark-purple text-white shadow-none"
+                ? "button-dark-purple shadow-none"
                 : "bg-transparent text-zinc-400 hover:text-white"
             }`}
           >
@@ -451,7 +451,7 @@ export default function ReferralPage() {
             onClick={() => setTimeFilter("last_month")}
             className={`py-2 px-1 text-center rounded-xl text-xs sm:text-[13px] font-extrabold transition-all cursor-pointer border-0 active:scale-95 ${
               timeFilter === "last_month"
-                ? "button-dark-purple text-white shadow-none"
+                ? "button-dark-purple shadow-none"
                 : "bg-transparent text-zinc-400 hover:text-white"
             }`}
           >
@@ -548,7 +548,7 @@ export default function ReferralPage() {
                       ฿{item.betAmount.toLocaleString("en-US", { minimumFractionDigits: 2 })}
                     </div>
 
-                    <div className="text-right font-mono font-black text-purple-300">
+                    <div className="text-right font-mono font-black text-display-accent">
                       +฿{item.commission.toLocaleString("en-US", { minimumFractionDigits: 2 })}
                     </div>
                   </div>
@@ -594,7 +594,7 @@ export default function ReferralPage() {
             className="fixed inset-0 bg-black/80 backdrop-blur-sm"
             onClick={() => setIsWithdrawModalOpen(false)}
           />
-          <div className="relative z-10 w-full max-w-[420px] bg-[#121212] border border-white/[0.08] rounded-[26px] p-5 space-y-4">
+          <div className="m-dialog-panel relative z-10 w-full max-w-[420px] rounded-[26px] border-0 p-5 space-y-4">
             <div className="flex items-center justify-between pb-2 border-b border-white/[0.06]">
               <h3 className="text-base font-extrabold text-white flex items-center gap-2">
                 <Coins className="w-4 h-4 text-purple-400" />
@@ -614,7 +614,7 @@ export default function ReferralPage() {
                 <span className="text-xs text-zinc-400 font-bold block mb-1">
                   ยอดรายได้ที่ถอนได้
                 </span>
-                <span className="text-3xl font-black text-purple-300 font-mono">
+                <span className="text-3xl font-black text-display-accent font-mono">
                   ฿{withdrawableCommission.toLocaleString("en-US", { minimumFractionDigits: 2 })}
                 </span>
               </div>
@@ -633,7 +633,7 @@ export default function ReferralPage() {
                   <button
                     type="button"
                     onClick={() => setWithdrawAmountInput(withdrawableCommission.toString())}
-                    className="h-11 px-3 rounded-xl bg-purple-400 text-[#26262a] text-xs font-bold hover:bg-purple-500/30 transition-colors"
+                    className="badge-pill-accent h-11 px-3 rounded-xl text-xs font-bold hover:brightness-110 transition-[filter]"
                   >
                     ทั้งหมด
                   </button>
@@ -674,7 +674,7 @@ export default function ReferralPage() {
             className="fixed inset-0 bg-black/80 backdrop-blur-sm"
             onClick={() => setIsGuideModalOpen(false)}
           />
-          <div className="relative z-10 w-full max-w-[440px] bg-[#121212] border border-white/[0.08] rounded-[26px] p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+          <div className="m-dialog-panel relative z-10 w-full max-w-[440px] max-h-[90vh] overflow-y-auto rounded-[26px] border-0 p-5 space-y-4">
             <div className="flex items-center justify-between pb-2 border-b border-white/[0.06]">
               <h3 className="text-base font-extrabold text-white flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-purple-400" />
@@ -692,7 +692,7 @@ export default function ReferralPage() {
             <div className="space-y-3 text-xs sm:text-[13px] leading-relaxed">
               {/* Step 1 */}
               <div className="p-3 rounded-2xl bg-[#1b1b1b] border border-white/[0.04] space-y-1">
-                <span className="font-black text-purple-300 block">
+                <span className="font-black text-display-accent block">
                   1. คัดลอกลิงก์หรือรหัสแนะนำของคุณ
                 </span>
                 <p className="text-zinc-300">
@@ -702,7 +702,7 @@ export default function ReferralPage() {
 
               {/* Step 2 */}
               <div className="p-3 rounded-2xl bg-[#1b1b1b] border border-white/[0.04] space-y-1">
-                <span className="font-black text-purple-300 block">
+                <span className="font-black text-display-accent block">
                   2. เพื่อนสมัครสมาชิกและเริ่มเล่นเกม
                 </span>
                 <p className="text-zinc-300">
@@ -712,7 +712,7 @@ export default function ReferralPage() {
 
               {/* Step 3 */}
               <div className="p-3 rounded-2xl bg-[#1b1b1b] border border-white/[0.04] space-y-1">
-                <span className="font-black text-purple-300 block">
+                <span className="font-black text-display-accent block">
                   3. รับค่าคอมมิชชั่นตลอดชีพ
                 </span>
                 <p className="text-zinc-300">

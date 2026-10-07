@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { HeaderBar } from "@/components/layout/HeaderBar";
@@ -22,24 +23,63 @@ import {
 import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/context/ToastContext";
 
+const DIAMOND_GEM_SRC = "/assets/gems/diamond.avif";
+
+/** ไอคอนเครดิต/เหรียญ — จำนวนน้อย → มาก (coins1 → coins4) */
+const COIN_PACK_ART = {
+  small: "/assets/coins/coins1.webp",
+  medium: "/assets/coins/coins2.webp",
+  large: "/assets/coins/coins3.webp",
+  mega: "/assets/coins/coins4.webp",
+} as const;
+
+/** ไอคอนเพชรมาตรฐานหน้าร้านค้า — ใช้ public/assets/gems/diamond.avif */
+function DiamondGemIcon({
+  boxClassName = "relative h-4 w-4 shrink-0",
+  sizes = "16px",
+}: {
+  boxClassName?: string;
+  sizes?: string;
+}) {
+  return (
+    <span className={boxClassName} aria-hidden="true">
+      <Image src={DIAMOND_GEM_SRC} alt="" fill sizes={sizes} className="object-contain" />
+    </span>
+  );
+}
+
+/** ภาพกองเหรียญ/ธนิบัตในการ์ดแพ็ก — จาก public/assets/coins */
+function CoinPackArt({
+  src,
+  boxClassName = "relative h-12 w-12 shrink-0 sm:h-14 sm:w-14",
+}: {
+  src: string;
+  boxClassName?: string;
+}) {
+  return (
+    <span className={boxClassName} aria-hidden="true">
+      <Image src={src} alt="" fill sizes="56px" className="object-contain object-center drop-shadow-[0_6px_12px_rgba(0,0,0,0.35)]" />
+    </span>
+  );
+}
+
 export interface ExchangePackage {
   id: string;
   credits: number;
   cost: number;
   popular?: boolean;
-  visualIcon: string;
-  visualColor: string;
+  coinArt: (typeof COIN_PACK_ART)[keyof typeof COIN_PACK_ART];
 }
 
 const EXCHANGE_PACKAGES: ExchangePackage[] = [
-  { id: "p1", credits: 50, cost: 1000, visualIcon: "🪙", visualColor: "from-zinc-400 to-zinc-600" },
-  { id: "p2", credits: 100, cost: 2000, popular: true, visualIcon: "🪙", visualColor: "from-zinc-400 to-zinc-600" },
-  { id: "p3", credits: 250, cost: 5000, visualIcon: "🪙", visualColor: "from-zinc-300 to-zinc-500" },
-  { id: "p4", credits: 500, cost: 10000, visualIcon: "🪙", visualColor: "from-zinc-300 to-zinc-500" },
-  { id: "p5", credits: 1000, cost: 20000, visualIcon: "💵", visualColor: "from-amber-400 to-amber-600" },
-  { id: "p6", credits: 2000, cost: 40000, visualIcon: "💵", visualColor: "from-amber-400 to-amber-600" },
-  { id: "p7", credits: 3000, cost: 60000, visualIcon: "💰", visualColor: "from-yellow-400 to-amber-500" },
-  { id: "p8", credits: 5000, cost: 100000, visualIcon: "💰", visualColor: "from-yellow-400 to-amber-500" },
+  { id: "p1", credits: 50, cost: 1000, coinArt: COIN_PACK_ART.small },
+  { id: "p2", credits: 100, cost: 2000, popular: true, coinArt: COIN_PACK_ART.small },
+  { id: "p3", credits: 250, cost: 5000, coinArt: COIN_PACK_ART.medium },
+  { id: "p4", credits: 500, cost: 10000, coinArt: COIN_PACK_ART.medium },
+  { id: "p5", credits: 1000, cost: 20000, coinArt: COIN_PACK_ART.large },
+  { id: "p6", credits: 2000, cost: 40000, coinArt: COIN_PACK_ART.large },
+  { id: "p7", credits: 3000, cost: 60000, coinArt: COIN_PACK_ART.mega },
+  { id: "p8", credits: 5000, cost: 100000, coinArt: COIN_PACK_ART.mega },
 ];
 
 export default function ShopPage() {
@@ -110,9 +150,7 @@ export default function ShopPage() {
           <div className="flex items-start justify-between gap-3">
             <div>
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl bg-purple-400 text-[#26262a] flex items-center justify-center text-sm">
-                  💎
-                </div>
+                <DiamondGemIcon boxClassName="relative h-8 w-8 shrink-0 sm:h-9 sm:w-9" sizes="36px" />
                 <h1 className="text-lg sm:text-xl font-black text-white tracking-wide">
                   เพชรคงเหลือ
                 </h1>
@@ -124,7 +162,7 @@ export default function ShopPage() {
 
             {/* Right Diamond Counter */}
             <div className="text-right">
-              <div className="text-2xl sm:text-3xl font-black font-mono text-purple-300 tracking-tight">
+              <div className="text-2xl sm:text-3xl font-black font-mono text-display-accent tracking-tight">
                 {diamonds.toLocaleString("en-US")}
               </div>
               <span className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider">
@@ -140,7 +178,7 @@ export default function ShopPage() {
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-[13px]">
             {/* Daily Quota */}
             <div className="flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-purple-400" />
+              <Calendar className="w-4 h-4 text-icon-accent" />
               <span className="text-zinc-300">วันนี้</span>
               <span className="font-bold text-white font-mono bg-[#1e1e1e] px-2 py-0.5 rounded-md">
                 {dailyCount} / {dailyLimit}
@@ -149,7 +187,7 @@ export default function ShopPage() {
 
             {/* Weekly Quota */}
             <div className="flex items-center gap-2">
-              <Clock className="w-4 h-4 text-purple-400" />
+              <Clock className="w-4 h-4 text-icon-accent" />
               <span className="text-zinc-300">สัปดาห์นี้</span>
               <span className="font-bold text-white font-mono bg-[#1e1e1e] px-2 py-0.5 rounded-md">
                 {weeklyCount} / {weeklyLimit}
@@ -163,7 +201,7 @@ export default function ShopPage() {
             <span>•</span>
             <span>รีเซ็ตรายสัปดาห์ทุกวันจันทร์ 00:00</span>
             <span>•</span>
-            <span className="text-purple-300 font-bold">อัตราแลก: 20 Gems = 1 เครดิต</span>
+            <span className="text-meta-gold font-bold">อัตราแลก: 20 Gems = 1 เครดิต</span>
           </div>
         </div>
 
@@ -173,7 +211,7 @@ export default function ShopPage() {
             <h2 className="text-base sm:text-lg font-black text-white tracking-wide">
               แลกเครดิต
             </h2>
-            <span className="px-2 py-0.5 rounded-full bg-purple-400 text-[#26262a] text-[10px] font-extrabold">
+            <span className="badge-pill-accent px-2 py-0.5 text-[10px] font-extrabold">
               8 รายการ
             </span>
           </div>
@@ -182,15 +220,15 @@ export default function ShopPage() {
           </span>
         </div>
 
-        {/* 5. Exchange Packages Grid (3 Columns Mobile / Tablet) */}
-        <div className="grid grid-cols-3 gap-2.5 sm:gap-3.5 mb-5 select-none">
+        {/* 5. Exchange Packages Grid — 4 คอลัมน์ */}
+        <div className="grid grid-cols-4 gap-1.5 sm:gap-2.5 mb-5 select-none">
           {EXCHANGE_PACKAGES.map((pkg) => {
             const canAfford = diamonds >= pkg.cost;
 
             return (
               <div
                 key={pkg.id}
-                className={`relative rounded-[20px] bg-[#161616] p-3 sm:p-4 flex flex-col items-center justify-between text-center transition-all ${
+                className={`relative rounded-2xl bg-[#161616] p-2 sm:p-2.5 flex flex-col items-center justify-between text-center transition-all ${
                   canAfford
                     ? "hover:bg-[#1c1c1c] border-0"
                     : "opacity-65"
@@ -198,38 +236,41 @@ export default function ShopPage() {
               >
                 {/* Popular Badge */}
                 {pkg.popular && (
-                  <span className="absolute -top-1.5 right-2 px-2 py-0.5 rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 text-[#26262a] font-extrabold text-[9px] shadow-sm">
+                  <span className="absolute -top-1 left-1/2 z-[1] -translate-x-1/2 whitespace-nowrap px-1.5 py-px rounded-full bg-gradient-to-r from-[var(--brand-violet-600)] to-[var(--brand-violet-500)] text-white font-extrabold text-[7px] sm:text-[8px] shadow-sm">
                     ยอดนิยม
                   </span>
                 )}
 
-                {/* 3D Tier Icon / Graphic */}
-                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#0d0d0d] flex items-center justify-center text-2xl sm:text-3xl my-1 shadow-inner">
-                  {pkg.visualIcon}
+                {/* ภาพเครดิตตามระดับยอด (coins1 น้อย → coins4 มาก) */}
+                <div className="my-0.5 flex min-h-[2.5rem] items-center justify-center sm:min-h-[2.75rem]">
+                  <CoinPackArt
+                    src={pkg.coinArt}
+                    boxClassName="relative h-10 w-10 shrink-0 sm:h-11 sm:w-11"
+                  />
                 </div>
 
                 {/* Credit Title */}
-                <div className="mt-1">
-                  <h3 className="text-xs sm:text-sm font-black text-white leading-tight">
+                <div className="mt-0.5 w-full min-w-0">
+                  <h3 className="text-[9px] sm:text-[11px] font-black text-white leading-tight">
                     {pkg.credits.toLocaleString("en-US")} เครดิต
                   </h3>
 
                   {/* Cost in Gems */}
-                  <div className="flex items-center justify-center gap-1 mt-1">
-                    <span className="text-xs">💎</span>
-                    <span className="text-xs sm:text-[13px] font-black font-mono text-purple-300">
+                  <div className="flex items-center justify-center gap-0.5 mt-0.5">
+                    <DiamondGemIcon boxClassName="relative h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" sizes="14px" />
+                    <span className="text-[9px] sm:text-[11px] font-black font-mono text-display-accent leading-none">
                       {pkg.cost.toLocaleString("en-US")}
                     </span>
                   </div>
                 </div>
 
                 {/* Action Button: แลก / ไม่พอ */}
-                <div className="w-full mt-3">
+                <div className="w-full mt-1.5 sm:mt-2">
                   {canAfford ? (
                     <button
                       type="button"
                       onClick={() => handleOpenConfirm(pkg)}
-                      className="w-full h-8 sm:h-9 rounded-xl button-dark-purple text-xs sm:text-sm font-extrabold cursor-pointer border-0 active:scale-95 transition-transform flex items-center justify-center"
+                      className="w-full h-7 sm:h-8 rounded-lg button-dark-purple text-[10px] sm:text-xs font-extrabold cursor-pointer border-0 active:scale-95 transition-transform flex items-center justify-center px-0.5"
                     >
                       แลก
                     </button>
@@ -237,7 +278,7 @@ export default function ShopPage() {
                     <button
                       type="button"
                       disabled
-                      className="w-full h-8 sm:h-9 rounded-xl bg-[#1d1d1d] text-zinc-500 text-xs sm:text-sm font-extrabold cursor-not-allowed border-0 flex items-center justify-center"
+                      className="w-full h-7 sm:h-8 rounded-lg bg-[#1d1d1d] text-zinc-500 text-[10px] sm:text-xs font-extrabold cursor-not-allowed border-0 flex items-center justify-center px-0.5"
                     >
                       ไม่พอ
                     </button>
@@ -256,7 +297,7 @@ export default function ShopPage() {
             className="w-full flex items-center justify-between p-4 text-left cursor-pointer hover:bg-white/[0.02] transition-colors border-0 bg-transparent"
           >
             <div className="flex items-center gap-2.5">
-              <div className="w-7 h-7 rounded-lg bg-purple-400 text-[#26262a] flex items-center justify-center text-xs">
+              <div className="icon-chip-accent w-7 h-7 rounded-lg text-xs">
                 <Info className="w-4 h-4" />
               </div>
               <span className="text-sm font-bold text-zinc-200">
@@ -273,7 +314,7 @@ export default function ShopPage() {
           {isTermsOpen && (
             <div className="px-4 pb-4 pt-1 text-xs text-zinc-400 border-t border-white/[0.04] space-y-2 animate-fade-in">
               <ul className="space-y-1.5 list-disc list-inside text-zinc-300">
-                <li>อัตราแลกเปลี่ยนคงที่: <strong className="text-purple-300">20 เพชร = 1 เครดิต</strong></li>
+                <li>อัตราแลกเปลี่ยนคงที่: <strong className="text-meta-gold">20 เพชร = 1 เครดิต</strong></li>
                 <li>จำกัดการแลกสูงสุด <strong>3 ครั้งต่อวัน</strong> และ <strong>10 ครั้งต่อสัปดาห์</strong></li>
                 <li>เครดิตที่ได้รับจากการแลกจะเข้ากระเป๋าหลักทันที สามารถนำไปเล่นเกมหรือถอนเงินได้โดยไม่มีเงื่อนไขเทิร์นโอเวอร์</li>
                 <li>ระบบจะรีเซ็ตโควตารายวันทุกเที่ยงคืน (00:00 น.) และรีเซ็ตโควตารายสัปดาห์ทุกคืนวันอาทิตย์ข้ามวันจันทร์ (00:00 น.)</li>
@@ -287,7 +328,7 @@ export default function ShopPage() {
       {/* 7. Exchange Confirmation Modal */}
       {selectedPkg && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-[3px] animate-fade-in select-none">
-          <div className="relative w-full max-w-[360px] rounded-[24px] bg-[#161616] p-5 sm:p-6 text-white shadow-[0_20px_50px_rgba(0,0,0,0.85)] animate-scale-up">
+          <div className="m-dialog-panel relative w-full max-w-[360px] rounded-[24px] p-5 text-white sm:p-6 animate-scale-up">
             {/* Close Button */}
             <button
               type="button"
@@ -299,8 +340,8 @@ export default function ShopPage() {
 
             {/* Header */}
             <div className="text-center pb-3">
-              <div className="w-14 h-14 rounded-2xl bg-purple-400 text-[#26262a] flex items-center justify-center text-3xl mx-auto mb-2">
-                💎
+              <div className="relative mx-auto mb-2 h-14 w-14 sm:h-16 sm:w-16">
+                <DiamondGemIcon boxClassName="relative h-full w-full" sizes="64px" />
               </div>
               <h3 className="text-lg font-black text-white">ยืนยันการแลกเครดิต</h3>
               <p className="text-xs text-zinc-400 mt-0.5">ตรวจสอบรายละเอียดก่อนทำรายการ</p>
@@ -323,7 +364,7 @@ export default function ShopPage() {
               <div className="h-[1px] bg-white/[0.06] my-1" />
               <div className="flex items-center justify-between text-zinc-400">
                 <span>เพชรคงเหลือหลังแลก:</span>
-                <span className="font-bold text-purple-300 font-mono">
+                <span className="font-bold text-display-accent font-mono">
                   {(diamonds - selectedPkg.cost).toLocaleString("en-US")} เพชร
                 </span>
               </div>

@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
+import { Calendar } from "lucide-react";
 import { formatTransactionDateRangeLabel } from "@/app/lib/transactionDateUtils";
 import { TransactionDateRangeDialog } from "./TransactionDateRangeDialog";
-import { COSMIC_BTN_GLASS_PILL, COSMIC_BTN_PRIMARY } from "../ui/cosmicButtonClasses";
 
 interface TransactionDateFilterProps {
   draftFrom: Date;
@@ -11,10 +11,11 @@ interface TransactionDateFilterProps {
   onDraftChange: (from: Date, to: Date) => void;
   onSearch: () => void;
   onClear: () => void;
+  compact?: boolean;
 }
 
 /**
- * ฟิลเตอร์วันที่ — ช่องเลือกช่วง · ล้าง · ค้นหา
+ * ฟิลเตอร์วันที่ — ช่องช่วง · ปฏิทิน · ล้าง · ค้นหา (แถวเดียวตาม layout อ้างอิง)
  */
 export function TransactionDateFilter({
   draftFrom,
@@ -22,36 +23,40 @@ export function TransactionDateFilter({
   onDraftChange,
   onSearch,
   onClear,
+  compact = false,
 }: TransactionDateFilterProps) {
   const [pickerOpen, setPickerOpen] = useState(false);
 
+  const openPicker = () => setPickerOpen(true);
+
   return (
-    <div className="flex flex-col gap-2.5">
-      <label className="text-sm text-[var(--text-secondary)]">เลือกวันที่</label>
+    <div className={`tx-date-filter ${compact ? "tx-date-filter--compact" : ""}`}>
+      <span className="tx-date-filter__label">เลือกวันที่</span>
 
-      <button
-        type="button"
-        onClick={() => setPickerOpen(true)}
-        className="tx-date-field w-full"
-      >
-        <span className="min-w-0 flex-1 truncate text-sm tabular-nums">
-          {formatTransactionDateRangeLabel(draftFrom, draftTo)}
-        </span>
-        <CalendarIcon className="h-5 w-5 shrink-0 text-[var(--icon-default)]" />
-      </button>
+      <div className="tx-date-filter__toolbar">
+        <button type="button" onClick={openPicker} className="tx-date-field tx-date-field--grow">
+          <span className="min-w-0 flex-1 truncate text-left text-sm tabular-nums">
+            {formatTransactionDateRangeLabel(draftFrom, draftTo)}
+          </span>
+        </button>
 
-      <div className="grid grid-cols-2 gap-2">
         <button
           type="button"
-          onClick={onClear}
-          className={`${COSMIC_BTN_GLASS_PILL} !min-h-11 w-full text-sm font-medium`}
+          onClick={openPicker}
+          className="tx-date-field tx-date-field--icon"
+          aria-label="เปิดปฏิทินเลือกวันที่"
         >
+          <Calendar className="h-[1.125rem] w-[1.125rem]" aria-hidden="true" />
+        </button>
+
+        <button type="button" onClick={onClear} className="tx-date-filter__clear">
           ล้าง
         </button>
+
         <button
           type="button"
           onClick={onSearch}
-          className={`${COSMIC_BTN_PRIMARY} cosmic-cta-primary--sm !min-h-11 w-full text-sm font-medium`}
+          className="tx-date-filter__search gold-tab gold-tab--compact !min-h-10 !h-10 shrink-0 border-0 px-4 text-sm font-extrabold"
         >
           ค้นหา
         </button>
@@ -65,14 +70,5 @@ export function TransactionDateFilter({
         onConfirm={onDraftChange}
       />
     </div>
-  );
-}
-
-function CalendarIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <rect x="3" y="4" width="18" height="18" rx="3" stroke="currentColor" strokeWidth="1.6" />
-      <path d="M3 10h18M8 2v4M16 2v4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-    </svg>
   );
 }

@@ -98,8 +98,8 @@
 }
 
 .cosmic-line-tab.is-active {
-  color: var(--text-gold-strong);
-  text-shadow: 0 0 16px rgba(255, 194, 62, 0.35);
+  color: var(--brand-violet-200);
+  text-shadow: 0 0 16px rgba(106, 85, 255, 0.42);
 }
 
 .cosmic-line-tab.is-active::after {

@@ -25,6 +25,8 @@ interface TransactionsPageContentProps {
   onSelectKind: (kind: TransactionKind) => void;
   isAuthenticated: boolean;
   embedded?: boolean;
+  /** ใน Wallet modal — ฟิลเตอร์แถบเดียว ตัวอักษรเล็กลง */
+  compact?: boolean;
 }
 
 /**
@@ -35,6 +37,7 @@ export function TransactionsPageContent({
   onSelectKind,
   isAuthenticated,
   embedded = false,
+  compact = false,
 }: TransactionsPageContentProps) {
   const transactionData = fetchTransactions();
   const defaultRange = useMemo(() => getDefaultTransactionDateRange(), []);
@@ -99,12 +102,14 @@ export function TransactionsPageContent({
     }).format(value);
 
   const shellClass = cn(
-    "flex flex-col gap-4",
-    embedded && `${COSMIC_PANEL_GLASS} px-3.5 py-4 sm:px-4`,
+    "tx-history-panel",
+    embedded && "tx-history-panel--embedded",
+    compact && "tx-history-panel--compact",
+    !embedded && `${COSMIC_PANEL_GLASS} px-3.5 py-4 sm:px-4`,
   );
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex min-h-0 flex-col gap-4">
       <section className={shellClass}>
         <TransactionKindTabs
           tabs={transactionData.tabs}
@@ -115,6 +120,7 @@ export function TransactionsPageContent({
         <TransactionDateFilter
           draftFrom={draftFrom}
           draftTo={draftTo}
+          compact={compact}
           onDraftChange={(from, to) => {
             setDraftFrom(from);
             setDraftTo(to);

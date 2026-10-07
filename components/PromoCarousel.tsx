@@ -87,7 +87,7 @@ export function PromoCarousel({ items }: PromoCarouselProps) {
               key={item.id}
               href={item.href}
               aria-label={[item.title, item.subtitle].filter(Boolean).join(" — ")}
-              className="group relative aspect-[2.35/1] w-[85%] max-w-[420px] shrink-0 snap-start overflow-hidden rounded-[18px] transition-all duration-150 hover:brightness-110 sm:w-[78%] sm:rounded-[20px]"
+              className="game-media-thumb group relative aspect-[2.35/1] w-[85%] max-w-[420px] shrink-0 snap-start transition-all duration-150 hover:brightness-110 sm:w-[78%]"
               style={
                 !item.bannerSrc
                   ? {

@@ -4,6 +4,7 @@ import { usePresence } from "@/lib/usePresence";
 import React, { useState } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/context/ToastContext";
+import { CosmicLogo } from "@/components/brand/CosmicLogo";
 
 interface LoginModalProps {
   isOpen: boolean;
@@ -48,7 +49,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
 
   return (
     <div data-presence={presence.state} className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
-      <div className="m-dialog-panel relative w-full max-w-[440px] bg-[#161616] border-0 rounded-[24px] sm:rounded-[28px] shadow-[0_25px_60px_rgba(0,0,0,0.85)] p-6 sm:p-8">
+      <div className="m-dialog-panel relative w-full max-w-[440px] border-0 rounded-[24px] sm:rounded-[28px] shadow-[0_25px_60px_rgba(0,0,0,0.85)] p-6 sm:p-8">
         {/* Close Button */}
         <button
           onClick={onClose}
@@ -58,16 +59,9 @@ export const LoginModal: React.FC<LoginModalProps> = ({
         </button>
 
         {/* Center Logo */}
-        <div className="text-center mb-5">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#f9c93c] p-[2px] mb-2">
-            <div className="w-full h-full bg-[#0b0b0b] rounded-[14px] flex items-center justify-center text-xl font-black text-purple-300">
-              XG
-            </div>
-          </div>
-          <h3 className="text-lg font-extrabold text-white tracking-wider">
-            XGAMBET
-          </h3>
-          <p className="text-xs text-zinc-400">เข้าสู่ระบบเพื่อเริ่มเล่นเกม</p>
+        <div className="mb-5 text-center">
+          <CosmicLogo size="hero" className="mx-auto max-w-[10rem] object-center" />
+          <p className="mt-3 text-xs text-zinc-400">เข้าสู่ระบบเพื่อเริ่มเล่นเกม</p>
         </div>
 
         {/* One-Click Quick Demo Login Button for Testing */}
@@ -198,9 +192,8 @@ export const LoginModal: React.FC<LoginModalProps> = ({
           </button>
         </div>
 
-        <div className="mt-4 pt-3 border-t border-purple-500/15 flex items-center justify-center gap-2 text-[11px] text-zinc-500">
-          <span>🇹🇭 Supported by</span>
-          <span className="font-bold text-zinc-300">XGAMBET</span>
+        <div className="mt-4 flex items-center justify-center border-t border-purple-500/15 pt-3">
+          <CosmicLogo size="sm" className="opacity-80" />
         </div>
       </div>
     </div>

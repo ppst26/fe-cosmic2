@@ -94,7 +94,7 @@ function SideNavButton({
       className={cn(
         "flex min-h-[44px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-1 pb-2 pt-1.5 transition-all duration-200 active:scale-95 border-0 cursor-pointer bg-transparent",
         selected
-          ? "text-amber-400"
+          ? "text-[var(--brand-violet-300)]"
           : "text-zinc-500 hover:text-zinc-300",
       )}
       aria-current={selected ? "page" : undefined}
@@ -102,7 +102,7 @@ function SideNavButton({
       <span
         className={cn(
           "flex flex-col items-center justify-center gap-1 rounded-2xl px-2.5 py-1.5 transition-[transform,color,background-color] duration-200 ease-out",
-          selected && "m-pop-soft -translate-y-0.5 bg-[#1b1b1b] border-b-2 border-amber-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]",
+          selected && "m-pop-soft -translate-y-0.5 border-b-2 border-[var(--brand-violet-400)] bg-[#1b1b1b] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]",
         )}
       >
         <NavIcon id={id} />
@@ -137,7 +137,7 @@ function CenterMenuButton({
         aria-label={label}
       >
         <span
-          className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#282828] to-[#101010] text-amber-300 shadow-inner"
+          className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#282828] to-[#101010] text-[var(--brand-violet-300)] shadow-inner"
           aria-hidden="true"
         >
           <svg viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor">
@@ -215,7 +215,7 @@ export function BottomNav({
         {/* พื้นหลัง + รอยเว้าโค้งกลาง */}
         <div className="pointer-events-auto absolute inset-x-0 bottom-0 top-0">
           <svg
-            className="absolute -top-[14px] left-0 w-full h-[22px] text-[#141414]"
+            className="absolute -top-[14px] left-0 w-full h-[22px] text-[var(--surface-2)]"
             viewBox="0 0 400 22"
             preserveAspectRatio="none"
             aria-hidden="true"
@@ -226,13 +226,7 @@ export function BottomNav({
             />
           </svg>
 
-          <div
-            className="absolute inset-0 rounded-t-[22px] border-t border-white/[0.08]"
-            style={{
-              background: "linear-gradient(180deg, var(--surface-2) 0%, var(--surface-1) 48%, var(--surface-0) 100%)",
-              boxShadow: "0 -8px 32px rgba(0,0,0, 0.55), 0 -1px 0 var(--border-gold-soft)",
-            }}
-          />
+          <div className="mobile-chrome-surface mobile-chrome-surface--bottom absolute inset-0 rounded-t-[22px]" />
 
           <div
             className="relative grid h-[76px] grid-cols-5 items-end"

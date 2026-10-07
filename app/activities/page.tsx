@@ -173,7 +173,7 @@ export default function ActivitiesPage() {
                 <span>กิจกรรม</span>
                 <span className="w-2 h-2 rounded-full bg-purple-500 animate-pulse" />
               </h1>
-              <span className="px-2.5 py-0.5 rounded-full bg-purple-400 text-[#26262a] text-[11px] font-extrabold">
+              <span className="badge-pill-accent px-2.5 py-0.5 text-[11px] font-extrabold">
                 {ACTIVITIES.length} กิจกรรม
               </span>
             </div>
@@ -274,7 +274,7 @@ export default function ActivitiesPage() {
 
                     {/* Reward description tag */}
                     {item.rewardText && (
-                      <p className="text-[11px] sm:text-xs text-purple-300 font-semibold mt-1 truncate">
+                      <p className="text-[11px] sm:text-xs text-meta-gold font-semibold mt-1 truncate">
                         {item.rewardText}
                       </p>
                     )}
@@ -321,7 +321,7 @@ export default function ActivitiesPage() {
       {/* 5. Activity Detail Modal */}
       {selectedActivity && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-[3px] animate-fade-in">
-          <div className="relative w-full max-w-md rounded-[24px] bg-[#161616] border-0 p-5 sm:p-6 shadow-[0_20px_50px_rgba(0,0,0,0.85)] text-white">
+          <div className="m-dialog-panel relative w-full max-w-md rounded-[24px] border-0 p-5 text-white sm:p-6">
             {/* Close Button */}
             <button
               type="button"
@@ -342,7 +342,7 @@ export default function ActivitiesPage() {
                 />
               </div>
               <div className="min-w-0 pr-6">
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-400 text-[#26262a]">
+                <span className="badge-pill-accent text-[10px] font-bold px-2 py-0.5">
                   {selectedActivity.badge || "กิจกรรมพิเศษ"}
                 </span>
                 <h3 className="text-base sm:text-lg font-black text-white mt-1 truncate">

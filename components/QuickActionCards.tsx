@@ -125,7 +125,7 @@ export const QuickActionCards: React.FC = () => {
           </p>
 
           {/* Copy Link Input Container (Thrill Recessed Well) */}
-          <div className="flex items-center h-10 px-4 bg-[#0e0e0e] border-0 rounded-full max-w-sm">
+          <div className="flex h-10 items-center rounded-lg border-0 bg-[#0e0e0e] px-3 max-w-sm">
             <input
               type="text"
               readOnly

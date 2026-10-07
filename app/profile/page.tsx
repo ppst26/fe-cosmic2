@@ -584,7 +584,7 @@ export default function ProfilePage() {
                       {/* Status / Primary Badge (Top Right) */}
                       <div className="absolute top-3 right-3 flex items-center gap-1.5">
                         {b.isPrimary ? (
-                          <span className="px-2 py-0.5 rounded-md bg-purple-400 text-[#26262a] text-[10px] sm:text-[11px] font-extrabold border border-purple-500/30">
+                          <span className="badge-pill-accent px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] font-extrabold border border-[color-mix(in_srgb,var(--brand-violet-500)_35%,transparent)]">
                             บัญชีหลัก
                           </span>
                         ) : b.status === "pending" ? (
@@ -694,7 +694,7 @@ export default function ProfilePage() {
       {isPasswordModalOpen && (
         <div className="fixed inset-0 z-[120] flex items-center justify-center p-3 select-none animate-fade-in">
           <div className="fixed inset-0 bg-black/80 backdrop-blur-sm" onClick={() => setIsPasswordModalOpen(false)} />
-          <div className="relative z-10 w-full max-w-[400px] bg-[#121212] border border-white/[0.08] rounded-[24px] p-5 space-y-4">
+          <div className="m-dialog-panel relative z-10 w-full max-w-[400px] rounded-[24px] border-0 p-5 space-y-4">
             <div className="flex items-center justify-between pb-2 border-b border-white/[0.06]">
               <h3 className="text-base font-extrabold text-white flex items-center gap-2">
                 <Lock className="w-4 h-4 text-purple-400" />
@@ -749,7 +749,7 @@ export default function ProfilePage() {
       {isPinModalOpen && (
         <div className="fixed inset-0 z-[120] flex items-center justify-center p-3 select-none animate-fade-in">
           <div className="fixed inset-0 bg-black/80 backdrop-blur-sm" onClick={() => setIsPinModalOpen(false)} />
-          <div className="relative z-10 w-full max-w-[400px] bg-[#121212] border border-white/[0.08] rounded-[24px] p-5 space-y-4">
+          <div className="m-dialog-panel relative z-10 w-full max-w-[400px] rounded-[24px] border-0 p-5 space-y-4">
             <div className="flex items-center justify-between pb-2 border-b border-white/[0.06]">
               <h3 className="text-base font-extrabold text-white flex items-center gap-2">
                 <KeyRound className="w-4 h-4 text-purple-400" />
@@ -792,7 +792,7 @@ export default function ProfilePage() {
       {isLineModalOpen && (
         <div className="fixed inset-0 z-[120] flex items-center justify-center p-3 select-none animate-fade-in">
           <div className="fixed inset-0 bg-black/80 backdrop-blur-sm" onClick={() => setIsLineModalOpen(false)} />
-          <div className="relative z-10 w-full max-w-[400px] bg-[#121212] border border-white/[0.08] rounded-[24px] p-5 space-y-4">
+          <div className="m-dialog-panel relative z-10 w-full max-w-[400px] rounded-[24px] border-0 p-5 space-y-4">
             <div className="flex items-center justify-between pb-2 border-b border-white/[0.06]">
               <h3 className="text-base font-extrabold text-white">ผูกบัญชี LINE</h3>
               <button onClick={() => setIsLineModalOpen(false)} className="text-zinc-400 hover:text-white p-1">
@@ -827,7 +827,7 @@ export default function ProfilePage() {
       {isBirthModalOpen && (
         <div className="fixed inset-0 z-[120] flex items-center justify-center p-3 select-none animate-fade-in">
           <div className="fixed inset-0 bg-black/80 backdrop-blur-sm" onClick={() => setIsBirthModalOpen(false)} />
-          <div className="relative z-10 w-full max-w-[400px] bg-[#121212] border border-white/[0.08] rounded-[24px] p-5 space-y-4">
+          <div className="m-dialog-panel relative z-10 w-full max-w-[400px] rounded-[24px] border-0 p-5 space-y-4">
             <div className="flex items-center justify-between pb-2 border-b border-white/[0.06]">
               <h3 className="text-base font-extrabold text-white flex items-center gap-2">
                 <Calendar className="w-4 h-4 text-purple-400" />
@@ -873,7 +873,7 @@ export default function ProfilePage() {
       {isAddBankModalOpen && (
         <div className="fixed inset-0 z-[120] flex items-center justify-center p-3 select-none animate-fade-in">
           <div className="fixed inset-0 bg-black/80 backdrop-blur-sm" onClick={() => setIsAddBankModalOpen(false)} />
-          <div className="relative z-10 w-full max-w-[420px] bg-[#121212] border border-white/[0.08] rounded-[24px] p-5 space-y-4">
+          <div className="m-dialog-panel relative z-10 w-full max-w-[420px] rounded-[24px] border-0 p-5 space-y-4">
             <div className="flex items-center justify-between pb-2 border-b border-white/[0.06]">
               <h3 className="text-base font-extrabold text-white flex items-center gap-2">
                 <Landmark className="w-4 h-4 text-purple-400" />
@@ -935,7 +935,7 @@ export default function ProfilePage() {
       {isAddWalletModalOpen && (
         <div className="fixed inset-0 z-[120] flex items-center justify-center p-3 select-none animate-fade-in">
           <div className="fixed inset-0 bg-black/80 backdrop-blur-sm" onClick={() => setIsAddWalletModalOpen(false)} />
-          <div className="relative z-10 w-full max-w-[420px] bg-[#121212] border border-white/[0.08] rounded-[24px] p-5 space-y-4">
+          <div className="m-dialog-panel relative z-10 w-full max-w-[420px] rounded-[24px] border-0 p-5 space-y-4">
             <div className="flex items-center justify-between pb-2 border-b border-white/[0.06]">
               <h3 className="text-base font-extrabold text-white flex items-center gap-2">
                 <Smartphone className="w-4 h-4 text-purple-400" />
@@ -973,7 +973,7 @@ export default function ProfilePage() {
       {isChangePrimaryModalOpen && (
         <div className="fixed inset-0 z-[120] flex items-center justify-center p-3 select-none animate-fade-in">
           <div className="fixed inset-0 bg-black/80 backdrop-blur-sm" onClick={() => setIsChangePrimaryModalOpen(false)} />
-          <div className="relative z-10 w-full max-w-[420px] bg-[#121212] border border-white/[0.08] rounded-[24px] p-5 space-y-4">
+          <div className="m-dialog-panel relative z-10 w-full max-w-[420px] rounded-[24px] border-0 p-5 space-y-4">
             <div className="flex items-center justify-between pb-2 border-b border-white/[0.06]">
               <h3 className="text-base font-extrabold text-white">เลือกบัญชีหลักสำหรับถอนเงิน</h3>
               <button onClick={() => setIsChangePrimaryModalOpen(false)} className="text-zinc-400 hover:text-white p-1">

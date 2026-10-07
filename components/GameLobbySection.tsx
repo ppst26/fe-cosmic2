@@ -22,16 +22,16 @@ import {
   LOBBY_CATEGORIES as categories,
   LOBBY_GAMES as games,
   getGamesForProvider,
-  InnerGame,
 } from "@/data";
 import { MostOnlineSection } from "./MostOnlineSection";
+import { ProviderGameListCard } from "@/components/gaming/ProviderGameListCard";
 import { resolveLobbyGameHref } from "@/lib/gamingRoutes";
 
 function formatNumber(value?: number) {
   return new Intl.NumberFormat("en-US").format(value ?? 0);
 }
 
-// 1. การ์ดค่ายเกมในหน้ารวม (Grid 2 แถว / grid-cols-2)
+// 1. การ์ดค่ายเกมในหน้ารวม (มือถือ grid-cols-3)
 function GameCard({
   game,
   onClick,
@@ -52,7 +52,7 @@ function GameCard({
       <div
         onClick={onClick}
         className={[
-          "group relative aspect-[142/188] overflow-hidden rounded-3xl bg-[#161616] border-0 shadow-[0_4px_16px_rgba(0,0,0,0.4)] transition-all duration-300 transform",
+          "game-media-thumb group relative aspect-[142/188] bg-[#161616] border-0 shadow-[0_4px_16px_rgba(0,0,0,0.4)] transition-all duration-300 transform",
           isDrillable
             ? "cursor-pointer group-hover:scale-[1.03] group-hover:-translate-y-1 group-hover:shadow-[0_12px_24px_rgba(249,201,60,0.3)] active:scale-95"
             : "group-hover:scale-[1.03] group-hover:-translate-y-1 group-hover:shadow-[0_12px_24px_rgba(0,0,0,0.6)]",
@@ -62,14 +62,14 @@ function GameCard({
           src={game.image}
           alt={game.title}
           fill
-          sizes="(max-width: 767px) 50vw, 220px"
+          sizes="(max-width: 767px) 33vw, 220px"
           className="object-cover transition duration-300 group-hover:scale-[1.04]"
         />
 
         {game.badge && (
           <span
             className={[
-              "absolute left-1.5 sm:left-2 top-1.5 sm:top-2 rounded-full px-2 sm:px-2.5 py-0.5 text-[9px] sm:text-[10px] font-extrabold text-white z-10 shadow-sm",
+              "absolute left-1.5 sm:left-2 top-1.5 sm:top-2 rounded-md px-2 sm:px-2.5 py-0.5 text-[9px] sm:text-[10px] font-extrabold text-white z-10 shadow-sm",
               game.badge === "ใหม่" ? "bg-[#16a943]" : "bg-[#ef1519]",
             ].join(" ")}
           >
@@ -94,7 +94,7 @@ function GameCard({
         {/* Hover hint badge for drillable providers */}
         {isDrillable && (
           <div className="absolute inset-x-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity z-10 flex justify-center pointer-events-none">
-            <span className="rounded-full bg-purple-600/90 backdrop-blur-md px-2.5 py-1 text-[11px] font-black text-white shadow-lg flex items-center gap-0.5">
+            <span className="flex items-center gap-0.5 rounded-md bg-purple-600/90 px-2 py-0.5 text-[11px] font-black text-white shadow-lg backdrop-blur-md">
               เข้าดูเกม <ChevronRight className="h-3 w-3" />
             </span>
           </div>
@@ -126,61 +126,6 @@ function GameCard({
   );
 }
 
-// 2. การ์ดเกมเดี่ยวภายในค่าย (Grid 3 แถว / grid-cols-3)
-function InnerGameCard({ game }: { game: InnerGame }) {
-  return (
-    <article className="min-w-0">
-      <div className="group relative aspect-[142/188] overflow-hidden rounded-2xl bg-[#161616] border-0 shadow-[0_4px_16px_rgba(0,0,0,0.4)] transition-all duration-300 transform group-hover:scale-[1.03] group-hover:-translate-y-1 group-hover:shadow-[0_12px_24px_rgba(0,0,0,0.6)] cursor-pointer">
-        <Image
-          src={game.image}
-          alt={game.title}
-          fill
-          sizes="(max-width: 767px) 33vw, 200px"
-          className="object-cover transition duration-300 group-hover:scale-[1.04]"
-        />
-
-        {game.badge && (
-          <span
-            className={[
-              "absolute left-1.5 top-1.5 rounded-full px-2 py-0.5 text-[9px] font-extrabold text-white z-10 shadow-sm",
-              game.badge === "ใหม่" ? "bg-[#16a943]" : "bg-[#ef1519]",
-            ].join(" ")}
-          >
-            {game.badge}
-          </span>
-        )}
-
-        <button
-          type="button"
-          aria-label={`เพิ่ม ${game.title} เป็นเกมโปรด`}
-          onClick={(e) => {
-            e.stopPropagation();
-          }}
-          className="absolute right-1.5 top-1.5 grid h-6 w-6 place-items-center rounded-full bg-black/40 backdrop-blur-sm cursor-pointer hover:bg-black/70 transition-colors z-10"
-        >
-          <Heart className="h-3.5 w-3.5 text-white/80" />
-        </button>
-
-        <div className="absolute inset-x-0 bottom-0 flex items-center justify-end gap-1 bg-gradient-to-t from-black/90 via-black/50 to-transparent px-1.5 pb-1.5 pt-6 text-[9px] font-bold">
-          <UsersRound className="h-3 w-3 text-white/90" />
-          {game.trend === "up" ? (
-            <TrendingUp className="h-3 w-3 text-[#16cf81]" />
-          ) : (
-            <TrendingUp className="h-3 w-3 rotate-180 text-[#ff4444]" />
-          )}
-          <span className={game.trend === "up" ? "text-[#19d98a]" : "text-[#ff4d4d]"}>
-            {formatNumber(game.players)}
-          </span>
-        </div>
-      </div>
-
-      <h3 className="mt-1.5 min-h-[30px] line-clamp-2 text-center text-[11px] font-semibold leading-[15px] text-[#efefef]">
-        {game.title}
-      </h3>
-    </article>
-  );
-}
-
 const DRILLABLE_CATEGORIES: CategoryKey[] = ["slot", "casino", "sport", "fish", "card"];
 
 export function GameLobbySection() {
@@ -193,6 +138,7 @@ export function GameLobbySection() {
   // State สำหรับค่ายเกมที่เลือกเข้าไปดูด้านใน
   const [selectedProvider, setSelectedProvider] = useState<Game | null>(null);
   const [showAllProviderGames, setShowAllProviderGames] = useState(false);
+  const [providerFavorites, setProviderFavorites] = useState<Set<string>>(new Set());
 
   // กรองค่ายเกมตาม Category
   const filteredGames = useMemo(() => {
@@ -297,8 +243,8 @@ export function GameLobbySection() {
               const btnClass = [
                 "relative flex w-full flex-col items-center justify-center cursor-pointer",
                 active
-                  ? "gold-tab gold-tab--sidebar m-pop-soft"
-                  : "h-[60px] sm:h-[68px] overflow-hidden rounded-2xl border-0 px-0.5 sm:px-1 bg-[var(--surface-2)] text-white/85 hover:bg-[var(--surface-4)] transition-all active:scale-95",
+                  ? "control-outline control-outline--sidebar m-pop-soft"
+                  : "h-[60px] sm:h-[68px] overflow-hidden rounded-2xl border border-transparent px-0.5 sm:px-1 bg-[var(--surface-2)] text-white/85 hover:bg-[var(--surface-4)] transition-all active:scale-95",
               ].join(" ");
 
               if (isLottery) {
@@ -343,43 +289,43 @@ export function GameLobbySection() {
           {selectedProvider ? (
             <div>
               {/* Header ค่ายเกม พร้อมปุ่มย้อนกลับ */}
-              <div className="mb-3 rounded-2xl bg-[#161616] p-2 sm:p-2.5 flex items-center justify-between gap-2 border border-purple-500/10">
+              <div className="mb-2 flex items-center justify-between gap-2 border-b border-white/[0.06] pb-2">
                 <button
                   type="button"
                   onClick={() => {
                     setSelectedProvider(null);
                     setShowAllProviderGames(false);
                   }}
-                  className="flex items-center gap-1 rounded-xl bg-purple-600/20 hover:bg-purple-600/30 text-purple-300 hover:text-white px-2.5 py-1.5 text-xs font-bold transition active:scale-95 cursor-pointer shrink-0"
+                  className="flex shrink-0 items-center gap-0.5 rounded-lg border-0 bg-[var(--surface-2)] px-2 py-1.5 text-[11px] font-bold text-zinc-300 transition active:scale-95 hover:text-white"
                 >
                   <ChevronLeft className="h-4 w-4" />
-                  <span>กลับ</span>
+                  กลับ
                 </button>
-
-                <div className="flex items-center gap-2 min-w-0 flex-1 justify-center">
-                  <div className="relative h-7 w-7 rounded-lg overflow-hidden shrink-0 bg-[#0d0d0d] border border-purple-500/20">
-                    <Image
-                      src={selectedProvider.image}
-                      alt={selectedProvider.title}
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
-                  <span className="font-extrabold text-xs sm:text-sm text-white truncate">
-                    {selectedProvider.title}
-                  </span>
-                </div>
-
-                <span className="text-[10px] sm:text-[11px] text-purple-300 bg-purple-950/80 border border-purple-800/40 rounded-full px-2 py-0.5 font-bold shrink-0">
-                  {providerGames.length} เกม
-                </span>
+                <h2 className="min-w-0 flex-1 truncate text-center text-sm font-black uppercase tracking-wide text-[var(--accent-primary)]">
+                  {selectedProvider.title}
+                </h2>
+                <span className="shrink-0 text-[10px] font-bold text-zinc-500">{providerGames.length}</span>
               </div>
 
-              {/* Grid เกมด้านในค่าย: แสดงเป็น 3 แถว (grid-cols-3) */}
+              {/* Grid เกมในค่าย — 3 คอลัมน์ (layout อ้างอิง lobby) */}
               {visibleProviderGames.length > 0 ? (
-                <div className="grid grid-cols-3 gap-x-1.5 sm:gap-x-2 gap-y-3 sm:gap-y-4">
-                  {visibleProviderGames.map((game) => (
-                    <InnerGameCard key={game.id} game={game} />
+                <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
+                  {visibleProviderGames.map((game, idx) => (
+                    <ProviderGameListCard
+                      key={game.id}
+                      game={game}
+                      providerLabel={selectedProvider.title}
+                      favorite={providerFavorites.has(game.id) || Boolean(game.favorite)}
+                      onToggleFavorite={() => {
+                        setProviderFavorites((prev) => {
+                          const next = new Set(prev);
+                          if (next.has(game.id)) next.delete(game.id);
+                          else next.add(game.id);
+                          return next;
+                        });
+                      }}
+                      index={idx}
+                    />
                   ))}
                 </div>
               ) : (
@@ -408,12 +354,12 @@ export function GameLobbySection() {
               )}
             </div>
           ) : (
-            /* หน้ารวมค่ายเกมปกติ (Grid 2 แถว / grid-cols-2) */
+            /* หน้ารวมค่ายเกมปกติ (มือถือ grid-cols-3) */
             <>
               {activeCategory === "home" && (
                 <>
                   {/* Tabs */}
-                  <div className="mb-2 sm:mb-3 rounded-full bg-[#161616] p-1.5 border-0">
+                  <div className="mb-2 sm:mb-3 rounded-xl border-0 bg-[#161616] p-1">
                     <div
                       className="m-tab-slider [--tab-gap:0.25rem] sm:[--tab-gap:0.375rem]"
                       style={{
@@ -448,7 +394,7 @@ export function GameLobbySection() {
                   </div>
 
                   {/* Section title */}
-                  <div className="mb-2.5 sm:mb-3 flex h-[44px] sm:h-[50px] items-center rounded-full bg-[#161616] px-4 sm:px-5 border-0">
+                  <div className="mb-2 flex h-11 items-center rounded-xl border-0 bg-[#161616] px-3 sm:mb-2.5 sm:h-12 sm:px-4">
                     <Flame className="mr-1.5 sm:mr-2 h-5 sm:h-6 w-5 sm:w-6 fill-[var(--gold-500)] text-[var(--text-gold)]" />
                     <h2 className="text-[15px] sm:text-[18px] md:text-[20px] font-extrabold text-white">
                       {activeTab === "hot"
@@ -461,11 +407,11 @@ export function GameLobbySection() {
                 </>
               )}
 
-              {/* Game grid (แสดงเป็น 2 คอลัมน์) */}
+              {/* Game grid (มือถือ 3 คอลัมน์ — ตรงกับ sidebar lobby) */}
               {visibleGames.length > 0 ? (
                 <div
                   key={`${activeCategory}-${activeTab}`}
-                  className="grid grid-cols-2 gap-x-2.5 sm:gap-x-3 gap-y-3.5 sm:gap-y-4 sm:grid-cols-3"
+                  className="grid grid-cols-3 gap-x-1.5 sm:gap-x-2 gap-y-3 sm:gap-y-4"
                 >
                   {visibleGames.map((game, index) => {
                     const isDrillable = DRILLABLE_CATEGORIES.includes(game.category);

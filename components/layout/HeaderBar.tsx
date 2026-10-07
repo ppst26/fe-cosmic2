@@ -3,6 +3,7 @@
 import { Presence } from "@/components/Presence";
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { CosmicLogoLink } from "@/components/brand/CosmicLogo";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -36,7 +37,7 @@ import { useDeposit } from "@/context/DepositContext";
 /* Custom SVG Icons Matching the Exact Visual in User's Screenshot           */
 /* ========================================================================= */
 
-export function PodiumRankIcon({ className = "w-5 h-5 text-purple-400" }: { className?: string }) {
+export function PodiumRankIcon({ className = "w-5 h-5 text-icon-accent" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
       {/* Sparkles around star */}
@@ -58,7 +59,7 @@ export function PodiumRankIcon({ className = "w-5 h-5 text-purple-400" }: { clas
   );
 }
 
-export function PhonePromoIcon({ className = "w-5 h-5 text-purple-400" }: { className?: string }) {
+export function PhonePromoIcon({ className = "w-5 h-5 text-icon-accent" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="currentColor" xmlns="http://www.w3.org/2000/svg">
       {/* Handset */}
@@ -70,7 +71,7 @@ export function PhonePromoIcon({ className = "w-5 h-5 text-purple-400" }: { clas
   );
 }
 
-export function MoneyBagIcon({ className = "w-5 h-5 text-purple-400" }: { className?: string }) {
+export function MoneyBagIcon({ className = "w-5 h-5 text-icon-accent" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
       {/* Tied Pouch Bag */}
@@ -88,7 +89,7 @@ export function MoneyBagIcon({ className = "w-5 h-5 text-purple-400" }: { classN
   );
 }
 
-export function VipCrownIcon({ className = "w-5 h-5 text-purple-400" }: { className?: string }) {
+export function VipCrownIcon({ className = "w-5 h-5 text-icon-accent" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="currentColor" xmlns="http://www.w3.org/2000/svg">
       <path d="M2.5 7l4 6 5.5-8 5.5 8 4-6v11.5a1.5 1.5 0 01-1.5 1.5h-16A1.5 1.5 0 012.5 18.5V7z" />
@@ -129,7 +130,7 @@ export function HeaderQuickNav({
 
   return (
     <div
-      className={`flex w-full items-center gap-1 sm:gap-1.5 rounded-2xl border-0 bg-[var(--surface-2)] p-1.5 shadow-[var(--shadow-card)] select-none ${className}`}
+      className={`mobile-chrome-surface flex w-full items-center gap-1 sm:gap-1.5 rounded-2xl border border-white/[0.06] p-1.5 shadow-[var(--shadow-card)] select-none ${className}`}
     >
       {/* 1. ค้นหาเกม */}
       <button
@@ -346,27 +347,14 @@ export function Header({
         {/* fixed: โลโก้ + ยอด + เติมเงิน/ถอน (sticky บน body+overflow-x:clip มักไม่ทำงาน) */}
         <div
           ref={mobileChromeRef}
-          className="fixed inset-x-0 top-0 z-40 bg-[#0b0b0b] shadow-[0_4px_24px_rgba(0,0,0,0.35)]"
+          className="mobile-chrome-surface mobile-chrome-surface--top fixed inset-x-0 top-0 z-40"
           style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}
         >
         {!isLoggedIn ? (
           /* GUEST: ก่อนเข้าสู่ระบบ (Thrill Style: Borderless + Solid Dark + Black-Purple) */
-          <div className="border-b border-white/[0.04] bg-[#0b0b0b] px-3.5 py-3 flex items-center justify-between shadow-md">
+          <div className="border-0 bg-transparent px-3.5 py-3 flex items-center justify-between">
             {/* Logo */}
-            <Link
-              href="/"
-              className="shrink-0 cursor-pointer"
-              onClick={() => onSelectCat?.("home")}
-            >
-              <Image
-                src="/assets/logo.png"
-                alt="XGAMBET"
-                width={56}
-                height={42}
-                className="h-9 w-auto object-contain"
-                priority
-              />
-            </Link>
+            <CosmicLogoLink size="header" priority onClick={() => onSelectCat?.("home")} />
 
             {/* Buttons: เข้าสู่ระบบ / สมัครสมาชิก / เมนู Slideover (Black-Purple Solid Style) */}
             <div className="flex items-center gap-2">
@@ -396,24 +384,11 @@ export function Header({
           </div>
         ) : (
           /* MEMBER: หลังเข้าสู่ระบบ (Black-Purple Solid Style) */
-          <div className="border-b border-white/[0.04] bg-[#0b0b0b] px-3.5 pt-3 pb-3">
+          <div className="border-0 bg-transparent px-3.5 pt-3 pb-3">
             {/* ด้านบน: โลโก้, เครดิตคงเหลือ, กระดิ่ง, เมนู */}
             <div className="flex items-center justify-between gap-2">
               {/* โลโก้ */}
-              <Link
-                href="/"
-                className="shrink-0 cursor-pointer"
-                onClick={() => onSelectCat?.("home")}
-              >
-                <Image
-                  src="/assets/logo.png"
-                  alt="XGAMBET"
-                  width={56}
-                  height={42}
-                  className="h-9 w-auto object-contain"
-                  priority
-                />
-              </Link>
+              <CosmicLogoLink size="header" priority onClick={() => onSelectCat?.("home")} />
 
               {/* ขวา: เครดิตคงเหลือ, กระดิ่ง, เมนู */}
               <div className="flex items-center gap-2 sm:gap-2.5">
@@ -424,13 +399,13 @@ export function Header({
                     <Link
                       href="/shop"
                       title="เปิดหน้าร้านค้าเพชร"
-                      className="flex items-center justify-between gap-2 pb-0.5 border-b border-purple-500/30 no-underline cursor-pointer hover:opacity-80"
+                      className="flex items-center justify-between gap-2 pb-0.5 border-b border-[color-mix(in_srgb,var(--brand-violet-500)_35%,transparent)] no-underline cursor-pointer hover:opacity-80"
                     >
-                      <div className="flex items-center gap-1 font-bold text-purple-300">
+                      <div className="flex items-center gap-1 font-bold text-meta-gold">
                         <span>เพชร</span>
                         <span className="text-[10px]">💎</span>
                       </div>
-                      <span className="font-extrabold font-mono text-purple-300 text-[12px]">
+                      <span className="font-extrabold font-mono text-display-accent text-[12px]">
                         {isBalanceHidden
                           ? "••••"
                           : (user?.diamonds ?? 28450).toLocaleString("en-US")}
@@ -454,10 +429,10 @@ export function Header({
                     type="button"
                     onClick={refreshBalance}
                     title="โยกเงิน / อัปเดตยอดเงิน"
-                    className="w-6 h-6 rounded-full bg-purple-600 flex items-center justify-center text-[#26262a] shrink-0 cursor-pointer hover:bg-purple-700 active:scale-95 transition-all border-0"
+                    className="bg-chip-accent w-6 h-6 rounded-full flex items-center justify-center shrink-0 cursor-pointer hover:brightness-110 active:scale-95 transition-all border-0"
                   >
                     <ArrowLeftRight
-                      className={`w-3.5 h-3.5 text-[#26262a] stroke-[2.5] ${
+                      className={`w-3.5 h-3.5 text-white stroke-[2.5] ${
                         isRefreshingBalance ? "animate-spin" : ""
                       }`}
                     />
@@ -469,9 +444,9 @@ export function Header({
                   type="button"
                   aria-label="แจ้งเตือน"
                   onClick={() => alert(`คุณมีการแจ้งเตือน ${user?.unreadNotiCount || 0} รายการ`)}
-                  className="relative grid h-9 w-9 place-items-center rounded-full border-0 bg-[#161616] text-purple-300 cursor-pointer active:scale-95 transition-transform hover:bg-[#1e1e1e]"
+                  className="relative grid h-9 w-9 place-items-center rounded-full border-0 bg-[#161616] text-icon-accent cursor-pointer active:scale-95 transition-transform hover:bg-[#1e1e1e]"
                 >
-                  <Bell className="h-4 w-4 fill-purple-400 text-purple-400" />
+                  <Bell className="h-4 w-4 fill-[var(--brand-violet-400)] text-icon-accent" />
                   {user && user.unreadNotiCount > 0 && (
                     <span className="absolute -top-1 -right-1 h-3.5 w-3.5 rounded-full bg-red-600 text-[9px] font-bold text-white flex items-center justify-center">
                       {user.unreadNotiCount}
@@ -541,12 +516,12 @@ export function Header({
       {/* ========================================================= */}
       {/* 2. DESKTOP HEADER (hidden md:block) */}
       {/* ========================================================= */}
-      <div className="hidden md:block bg-[#0b0b0b]">
+      <div className="hidden md:block mobile-chrome-surface mobile-chrome-surface--top">
         {/* Top row */}
-        <div className="relative h-[82px] border-b border-white/[0.04] bg-[#0b0b0b]">
+        <div className="relative h-[82px] border-0 bg-transparent">
           <div className="mx-auto flex h-full max-w-[1980px] items-center px-10">
             {/* Search */}
-            <label className="flex h-12 w-64 items-center rounded-full border-0 bg-[#161616] px-5 text-zinc-400 focus-within:ring-2 focus-within:ring-purple-500/50 transition-all">
+            <label className="control-outline control-outline--field flex h-12 w-64 items-center rounded-full px-5 text-zinc-400 transition-[border-color,box-shadow,transform] duration-150">
               <input
                 type="text"
                 placeholder="ค้นหาเกมที่นี่"
@@ -554,24 +529,16 @@ export function Header({
                 onChange={(e) => setSearchValue(e.target.value)}
                 className="w-full bg-transparent text-[15px] font-semibold outline-none placeholder:text-zinc-500 text-white"
               />
-              <Search className="h-5 w-5 shrink-0 text-purple-400" strokeWidth={2.2} />
+              <Search className="h-5 w-5 shrink-0 text-icon-accent" strokeWidth={2.2} />
             </label>
 
             {/* Center logo */}
-            <Link
-              href="/"
+            <CosmicLogoLink
+              size="hero"
+              priority
               onClick={() => onSelectCat?.("home")}
-              className="cursor-pointer absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 hover:scale-105 transition-transform"
-            >
-              <Image
-                src="/assets/desktop-logo.png"
-                alt="XGAMBET"
-                width={66}
-                height={58}
-                className="h-[58px] w-[66px] object-contain"
-                priority
-              />
-            </Link>
+              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 transition-transform hover:scale-105"
+            />
 
             {/* Account controls */}
             <div className="ml-auto flex items-center gap-2.5">
@@ -605,7 +572,7 @@ export function Header({
                       <span className="text-[10px] text-zinc-400 leading-none">เพชร คงเหลือ</span>
                       <div className="flex items-center gap-1.5 mt-0.5">
                         <span className="text-xs">💎</span>
-                        <span className="text-[15px] font-black font-mono text-purple-300">
+                        <span className="text-[15px] font-black font-mono text-display-accent">
                           {isBalanceHidden
                             ? "••••••••"
                             : (user?.diamonds ?? 28450).toLocaleString("en-US")}
@@ -614,7 +581,7 @@ export function Header({
                     </Link>
 
                     {/* เส้นแบ่งแนวตั้ง */}
-                    <div className="h-6 w-[1px] bg-purple-500/30" />
+                    <div className="h-6 w-[1px] bg-[color-mix(in_srgb,var(--brand-violet-500)_35%,transparent)]" />
 
                     {/* เครดิตคงเหลือ: 1,580.00 */}
                     <div className="flex flex-col text-left">
@@ -641,8 +608,8 @@ export function Header({
                       <button
                         onClick={refreshBalance}
                         title="รีเฟรชยอด"
-                        className={`text-zinc-400 hover:text-purple-300 text-xs cursor-pointer p-0.5 transition-transform ${
-                          isRefreshingBalance ? "animate-spin text-purple-300" : ""
+                        className={`text-zinc-400 hover:text-icon-accent text-xs cursor-pointer p-0.5 transition-transform ${
+                          isRefreshingBalance ? "animate-spin text-icon-accent" : ""
                         }`}
                       >
                         <RotateCw className="w-3.5 h-3.5" />
@@ -671,7 +638,7 @@ export function Header({
                   {/* Notification Bell */}
                   <button
                     onClick={() => alert(`คุณมีการแจ้งเตือนใหม่ ${user?.unreadNotiCount} รายการ`)}
-                    className="relative grid h-11 w-11 place-items-center rounded-xl border-0 bg-[#161616] text-purple-400 cursor-pointer hover:bg-[#1e1e1e] transition-colors"
+                    className="relative grid h-11 w-11 place-items-center rounded-xl border-0 bg-[#161616] text-icon-accent cursor-pointer hover:bg-[#1e1e1e] transition-colors"
                   >
                     <Bell className="h-5 w-5" />
                     {user && user.unreadNotiCount > 0 && (
@@ -694,7 +661,7 @@ export function Header({
                         <span className="text-xs font-bold text-white max-w-[90px] truncate">
                           {user?.username}
                         </span>
-                        <span className="text-[10px] text-purple-300 font-semibold leading-none">
+                        <span className="text-[10px] text-meta-gold font-semibold leading-none">
                           {user?.vipTier}
                         </span>
                       </div>
@@ -707,7 +674,7 @@ export function Header({
                           <p className="text-[11px] text-zinc-400 font-mono mt-0.5">{user?.phone}</p>
                           <div className="flex items-center justify-between mt-2 pt-2 border-t border-white/10 text-[11px]">
                             <span className="text-zinc-400">เพชรคงเหลือ:</span>
-                            <span className="font-bold text-purple-300">💎 {(user?.diamonds ?? 28450).toLocaleString("en-US")}</span>
+                            <span className="font-bold text-display-accent">💎 {(user?.diamonds ?? 28450).toLocaleString("en-US")}</span>
                           </div>
                           <div className="flex items-center justify-between mt-1 text-[11px]">
                             <span className="text-zinc-400">เครดิตคงเหลือ:</span>

@@ -5,14 +5,14 @@
   backdrop-filter: none;
 }
 
-/** โครง modal / bottom sheet — borderless ไล่สี #131313 ไป #0c0c0c จากบนลงล่าง */
+/** โครง modal / bottom sheet — borderless ไล่สีเทาเข้ม → เกือบดำ ( --cosmic-modal-surface-bg ) */
 .cosmic-modal-shell,
 .cosmic-mobile-sheet,
 .bottom-sheet,
 .cosmic-bottom-sheet {
   border: 0;
   border-radius: var(--radius-panel);
-  background: var(--cosmic-mobile-sheet-bg);
+  background: var(--cosmic-modal-surface-bg);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   box-shadow:
@@ -20,12 +20,93 @@
     0 4px 16px rgb(0 0 0 / 0.3);
 }
 
+/**
+ * Dialog / sheet shell — พื้นไล่สีเทาเข้ม → เกือบดำ (ทุก modal)
+ * ใส่คลาสนี้ที่ panel กลางจอ, bottom sheet, หรือ drawer
+ */
+.m-dialog-panel,
+.modal-surface-bg {
+  background: var(--cosmic-modal-surface-bg);
+  border: 0;
+  color: var(--foreground);
+}
+
+.m-dialog-panel {
+  box-shadow:
+    0 24px 56px rgb(0 0 0 / 0.65),
+    0 4px 16px rgb(0 0 0 / 0.3);
+}
+
+/** WalletModal — rhythm ภายใน + capsule แท็บหลัก (ฝาก/ถอน · โปร · ประวัติ) */
+.wallet-modal-panel {
+  padding: 0.875rem 1rem 1rem;
+}
+
+@media (min-width: 640px) {
+  .wallet-modal-panel {
+    padding: 1rem 1.25rem 1.25rem;
+  }
+}
+
+.wallet-modal-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.wallet-main-tabs {
+  border-radius: 9999px;
+  padding: 0.25rem;
+  --tab-gap: 0.25rem;
+  --tab-pad: 0.25rem;
+}
+
+.wallet-main-tabs .m-tab-slider__thumb.gold-tab {
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border-radius: 9999px;
+}
+
+.wallet-main-tabs .m-tab-slider__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.25rem;
+  border-radius: 9999px;
+  padding-inline: 0.5rem;
+}
+
+.wallet-sub-tabs {
+  margin-bottom: 0.25rem;
+}
+
+.wallet-surface-card {
+  border-radius: 20px;
+  padding: 0.875rem 1rem;
+}
+
+@media (min-width: 640px) {
+  .wallet-surface-card {
+    padding: 1rem;
+  }
+}
+
+.wallet-cta-gold {
+  width: 100%;
+  min-width: 0;
+  min-height: 3rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+
 /** โครงสร้างสำหรับ .cosmic-mobile-sheet / .bottom-sheet ทั้งบน mobile และ desktop */
 .cosmic-mobile-sheet.cosmic-modal-shell,
 .bottom-sheet,
 .cosmic-bottom-sheet {
   border: 0;
-  background: var(--cosmic-mobile-sheet-bg);
+  background: var(--cosmic-modal-surface-bg);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   box-shadow:
@@ -36,7 +117,7 @@
 /** มือถือ — ปรับเงาขึ้นด้านบนตามตำแหน่ง bottom sheet */
 @media (max-width: 1023px) {
   :is(.cosmic-modal-shell, .cosmic-modal-shell--hub, .cosmic-modal-shell--lobby, .cosmic-mobile-sheet, .bottom-sheet, .cosmic-bottom-sheet) {
-    background: var(--cosmic-mobile-sheet-bg);
+    background: var(--cosmic-modal-surface-bg);
     border: 0;
   }
 
@@ -50,7 +131,7 @@
   .sign-up-picker-sheet {
     border: 0;
     border-top: 0;
-    background: var(--cosmic-mobile-sheet-bg);
+    background: var(--cosmic-modal-surface-bg);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     box-shadow: var(--cosmic-mobile-sheet-shadow);
@@ -73,7 +154,7 @@
 
 .cosmic-modal-shell--hub {
   border: 0;
-  background: var(--cosmic-mobile-sheet-bg);
+  background: var(--cosmic-modal-surface-bg);
 }
 
 .cosmic-sheet-shell {
@@ -270,7 +351,7 @@ button.cosmic-sheet-soft-glass--interactive:active {
 @media (max-width: 1023px) {
   .profile-hub-sheet.cosmic-mobile-sheet.cosmic-modal-shell {
     border: 0;
-    background: var(--cosmic-mobile-sheet-bg);
+    background: var(--cosmic-modal-surface-bg);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     box-shadow: var(--cosmic-mobile-sheet-shadow);
@@ -677,7 +758,7 @@ button.cosmic-sheet-soft-glass--interactive:active {
   line-height: 1.2;
   color: var(--cta-primary-fg);
   background: var(--cta-primary-gradient);
-  box-shadow: none;
+  box-shadow: var(--cta-primary-box-shadow);
   cursor: pointer;
   transition:
     filter var(--motion-fast) ease,
@@ -685,8 +766,8 @@ button.cosmic-sheet-soft-glass--interactive:active {
 }
 
 .cosmic-sheet-submit:hover:not(:disabled) {
-  filter: brightness(1.12);
-  box-shadow: none;
+  filter: brightness(1.04);
+  box-shadow: var(--cta-primary-box-shadow-hover);
 }
 
 .cosmic-sheet-submit:active:not(:disabled) {

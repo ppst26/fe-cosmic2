@@ -262,95 +262,11 @@ a.glass-icon-btn:is(.absolute, .\!absolute) {
 }
 
 /**
- * CTA หลัก gradient — ปุ่ม Deposit / Sign up (pill, ขาว, เงา + highlight บน)
- * ใช้เป็น <button> / <a> หรือ Button variant="ctaPrimary"
+ * CTA หลัก — สไตล์ภาพรวมอยู่ที่ surfaces.css (.cmb-btn--primary / .cosmic-cta-primary)
  */
-.cosmic-cta-primary {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border: 1px solid var(--cta-gold-border);
-  border-radius: var(--radius-pill);
-  padding: 0.55rem 1.35rem;
-  min-height: 2.25rem;
-  font-size: 0.875rem;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0.01em;
-  color: var(--cta-gold-fg);
-  /* ค่าสีเดียวกับ .gold-tab ใน surfaces.css (sample จากภาพอ้างอิง) */
-  background:
-    linear-gradient(
-      90deg,
-      rgba(170, 92, 20, 0.42) 0%,
-      rgba(170, 92, 20, 0.2) 18%,
-      rgba(170, 92, 20, 0) 45%,
-      rgba(170, 92, 20, 0) 70%,
-      rgba(170, 92, 20, 0.14) 100%
-    ),
-    linear-gradient(
-      180deg,
-      #fdf9da 0%,
-      #fef0b6 3%,
-      #f5d98d 10%,
-      #f2d386 18%,
-      #ebc26a 40%,
-      #e9ba58 62%,
-      #eebb52 76%,
-      #f6c552 86%,
-      #fed159 93%,
-      #fde977 100%
-    );
-  box-shadow:
-    inset 0 1px 0 rgba(255, 252, 230, 0.9),
-    inset 0 -1px 0 rgba(255, 236, 130, 0.9),
-    0 1px 2px rgba(60, 28, 8, 0.5),
-    0 0 10px rgba(255, 178, 60, 0.3);
-  cursor: pointer;
-  text-decoration: none;
-  transition:
-    filter var(--motion-fast) ease,
-    transform var(--motion-fast) ease,
-    box-shadow var(--motion-fast) ease;
-}
-
-.cosmic-cta-primary::before {
-  content: "";
-  position: absolute;
-  top: 1px;
-  left: 8px;
-  right: 8px;
-  height: 5px;
-  border-radius: 999px;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.45),
-    rgba(255, 255, 255, 0)
-  );
-  pointer-events: none;
-}
-
 .cosmic-cta-primary > * {
   position: relative;
   z-index: 1;
-}
-
-.cosmic-cta-primary:hover {
-  filter: brightness(1.05);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 252, 230, 0.95),
-    inset 0 -1px 0 rgba(255, 236, 130, 0.95),
-    0 1px 2px rgba(60, 28, 8, 0.5),
-    0 0 16px rgba(255, 186, 60, 0.45);
-}
-
-.cosmic-cta-primary:active {
-  transform: translateY(1px) scale(0.985);
-  box-shadow:
-    inset 0 2px 5px rgba(112, 55, 0, 0.3),
-    0 0 8px rgba(255, 185, 40, 0.25);
 }
 
 .cosmic-cta-primary:focus-visible {

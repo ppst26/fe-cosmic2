@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Zap, Users, Play, Sparkles } from "lucide-react";
 import { MOST_ONLINE_GAMES, MostOnlineItem } from "@/data";
@@ -18,7 +19,7 @@ export function MostOnlineSection({
   return (
     <section className={`w-full ${className}`}>
       {/* 1. Header Bar: Thrill Borderless & Solid Style */}
-      <div className="flex items-center justify-between px-4 sm:px-6 py-3 sm:py-3.5 bg-[#161616] rounded-full border-0 mb-3 sm:mb-4 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]">
+      <div className="mb-3 flex items-center justify-between rounded-xl border-0 bg-[#161616] px-3 py-2 sm:px-4 sm:py-2.5 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]">
         <div className="flex items-center gap-2.5">
           <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#f59e0b] flex items-center justify-center flex-shrink-0 text-white">
             <Zap className="w-4 h-4 sm:w-4.5 sm:h-4.5 fill-white text-white" />
@@ -44,15 +45,21 @@ export function MostOnlineSection({
             key={item.id}
             href={href}
             onClick={() => onSelectGame?.(item)}
-            className="group relative flex flex-col rounded-3xl overflow-hidden bg-[#161616] border-0 cursor-pointer transition-all duration-300 transform hover:-translate-y-1 hover:bg-[#1e1e1e] shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_30px_-4px_rgba(0,0,0,0.65)] select-none no-underline"
+            className="game-media-thumb group relative flex flex-col bg-[#161616] border-0 cursor-pointer transition-all duration-300 transform hover:-translate-y-1 hover:bg-[#1e1e1e] shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_30px_-4px_rgba(0,0,0,0.65)] select-none no-underline"
           >
-            {/* Upper Visual Area (Atmospheric mock artwork with custom branding) */}
-            <div
-              className={`relative w-full aspect-[16/10] overflow-hidden rounded-t-3xl bg-gradient-to-br ${item.bgGradient} p-2.5 sm:p-3.5 flex flex-col justify-between`}
-            >
-              {/* Background ambient lighting accents */}
-              <div className="pointer-events-none absolute -top-8 -left-8 w-28 h-28 rounded-full bg-white/[0.04] blur-xl" />
-              <div className="pointer-events-none absolute -bottom-8 -right-8 w-28 h-28 rounded-full bg-purple-500/10 blur-xl" />
+            {/* Upper Visual — thumbnail ค่ายสล็อต/คาสิโน */}
+            <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#0d0d0d] p-2.5 sm:p-3.5 flex flex-col justify-between">
+              <Image
+                src={item.thumbnail}
+                alt=""
+                fill
+                sizes="(max-width: 767px) 50vw, 33vw"
+                className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
+              />
+              <div
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/55"
+                aria-hidden="true"
+              />
 
               {/* Top Row: Brand Typography & Solid "HOT" Pill Badge */}
               <div className="relative z-10 flex items-start justify-between gap-1.5">
@@ -73,18 +80,7 @@ export function MostOnlineSection({
                 </div>
               </div>
 
-              {/* Center Motif Artwork: 3D Aesthetic Emojis & Graphic Badge */}
-              <div className="relative z-10 my-auto flex items-center justify-center gap-2 sm:gap-3 py-1">
-                <span className="text-2xl sm:text-3xl filter drop-shadow-[0_4px_8px_rgba(0,0,0,0.6)] group-hover:scale-110 transition-transform duration-300">
-                  {item.motifEmojis[0]}
-                </span>
-                <span className="text-3xl sm:text-4xl filter drop-shadow-[0_8px_14px_rgba(0,0,0,0.8)] group-hover:scale-125 transition-transform duration-300">
-                  {item.motifEmojis[1]}
-                </span>
-                <span className="text-xl sm:text-2xl filter drop-shadow-[0_4px_8px_rgba(0,0,0,0.6)] group-hover:scale-110 transition-transform duration-300">
-                  {item.motifEmojis[2]}
-                </span>
-              </div>
+              <div className="relative z-10 flex-1" aria-hidden="true" />
 
               {/* Bottom Feature Pill inside the visual banner */}
               <div className="relative z-10 flex items-center justify-between">
@@ -100,7 +96,7 @@ export function MostOnlineSection({
               <div className="absolute inset-0 bg-black/55 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-20">
                 <button
                   type="button"
-                  className="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-[#f9c93c] hover:bg-[#f9c93c] text-[#26262a] text-xs sm:text-sm font-bold flex items-center gap-1.5 border-0 cursor-pointer shadow-none transition-transform group-hover:scale-105 active:scale-95"
+                  className="flex cursor-pointer items-center gap-1 rounded-lg border-0 bg-[#f9c93c] px-2.5 py-1 text-[#26262a] text-xs font-bold shadow-none transition-transform active:scale-95 group-hover:scale-105 sm:px-3 sm:py-1.5 sm:text-sm"
                 >
                   <Play className="w-3.5 h-3.5 fill-[#26262a]" />
                   <span>เข้าเล่นเลย</span>
