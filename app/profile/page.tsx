@@ -30,6 +30,8 @@ import { LoginModal } from "@/components/LoginModal";
 import { WalletModal } from "@/components/WalletModal";
 import { ThemeCustomizerModal } from "@/components/ThemeCustomizerModal";
 import { useAuth } from "@/context/AuthContext";
+import { ProfileAvatarPicker } from "@/app/components/profile/ProfileAvatarPicker";
+import { AVATAR_PRESETS, avatarPresetImageUrl } from "@/app/data/avatarPresets";
 import { useToast } from "@/context/ToastContext";
 
 interface BankAccount {
@@ -52,7 +54,8 @@ interface WalletAccount {
 }
 
 export default function ProfilePage() {
-  const { user } = useAuth();
+  const { user, updateAvatarPreset } = useAuth();
+  const [isAvatarPickerOpen, setIsAvatarPickerOpen] = useState(false);
   const { showToast } = useToast();
 
   // Tabs: "info" (ข้อมูลส่วนตัว) vs "bank" (บัญชีธนาคาร)
@@ -331,6 +334,31 @@ export default function ProfilePage() {
         {/* ========================================================= */}
         {activeTab === "info" && (
           <div className="space-y-4 animate-fade-in">
+            {/* 0. รูปโปรไฟล์ — แตะเพื่อเลือก preset */}
+            <section className="flex flex-col items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setIsAvatarPickerOpen(true)}
+                aria-label="เปลี่ยนรูปโปรไฟล์"
+                className="rounded-full border-0 bg-transparent p-0 cursor-pointer ring-2 ring-[#f9c93c]/60"
+              >
+                <img
+                  src={avatarPresetImageUrl(user?.avatarPresetId ?? AVATAR_PRESETS[0].id, 160)}
+                  alt=""
+                  width={88}
+                  height={88}
+                  className="h-[88px] w-[88px] rounded-full object-cover"
+                />
+              </button>
+              <p className="text-xs text-zinc-500">แตะรูปเพื่อเปลี่ยนโปรไฟล์</p>
+            </section>
+            <ProfileAvatarPicker
+              open={isAvatarPickerOpen}
+              onOpenChange={setIsAvatarPickerOpen}
+              currentPresetId={user?.avatarPresetId ?? AVATAR_PRESETS[0].id}
+              onSelect={updateAvatarPreset}
+            />
+
             {/* 1. Card ข้อมูลบัญชีสมาชิก */}
             <div className="rounded-[22px] bg-[#151515] p-2.5 sm:p-3 border border-white/[0.04] space-y-2 shadow-sm">
               {/* Row 1: ยูสเซอร์เข้าเกม */}

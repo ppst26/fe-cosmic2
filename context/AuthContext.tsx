@@ -14,6 +14,8 @@ export interface UserProfile {
   points: number;
   unreadNotiCount: number;
   avatar: string;
+  /** preset รูปโปรไฟล์ (avatar-N) — ไม่มี = ยังไม่เลือก */
+  avatarPresetId?: string;
   accountNumber: string;
   referralCount: number;
   commissionEarned: number;
@@ -32,6 +34,7 @@ interface AuthContextType {
   toggleHideBalance: () => void;
   refreshBalance: () => Promise<void>;
   quickLoginDemo: () => Promise<void>;
+  updateAvatarPreset: (presetId: string) => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -119,6 +122,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     await login("pp_legend", "123456");
   };
 
+  const updateAvatarPreset = (presetId: string) => {
+    setUser((prev) => {
+      if (!prev) return null;
+      const updated = { ...prev, avatarPresetId: presetId };
+      localStorage.setItem("cm_legend_mock_user", JSON.stringify(updated));
+      return updated;
+    });
+  };
+
   const toggleHideBalance = () => {
     setIsBalanceHidden((prev) => !prev);
   };
@@ -157,6 +169,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         toggleHideBalance,
         refreshBalance,
         quickLoginDemo,
+        updateAvatarPreset,
       }}
     >
       {children}
