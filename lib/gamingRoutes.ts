@@ -91,8 +91,8 @@ export function resolveCategoryBasePath(categoryLabel: string): string | null {
   if (t.includes("คาสิโน") || t.includes("casino") || t.includes("บาคาร่า") || t.includes("live"))
     return "/casino";
   if (t.includes("กีฬา") || t.includes("sport")) return "/sport";
-  if (t.includes("ยิงปลา") || t.includes("fish")) return "/fish";
-  if (t.includes("ไพ่") || t.includes("card")) return "/card";
+  if (t.includes("ยิงปลา") || t.includes("fish")) return "/fishing";
+  if (t.includes("ไพ่") || t.includes("card")) return "/cards";
   return null;
 }
 

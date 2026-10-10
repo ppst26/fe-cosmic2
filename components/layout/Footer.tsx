@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
+import Link from "@/lib/i18n/navigation";
 import { CosmicLogoLink } from "@/components/brand/CosmicLogo";
 
 export const Footer: React.FC = () => {

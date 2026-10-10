@@ -42,7 +42,7 @@ export const GAMING_CATEGORIES: Record<GamingCategoryId, GamingCategoryMeta> = {
     title: "ยิงปลา",
     subtitle: "เกมยิงปลาและอาร์เคด — ล่าปลาใหญ่รับโบนัส",
     lobbyCategory: "fish",
-    basePath: "/fish",
+    basePath: "/fishing",
     breadcrumb: "ยิงปลา",
   },
   card: {
@@ -50,7 +50,7 @@ export const GAMING_CATEGORIES: Record<GamingCategoryId, GamingCategoryMeta> = {
     title: "ไพ่",
     subtitle: "เกมไพ่และโต๊ะ — เลือกค่ายเกม",
     lobbyCategory: "card",
-    basePath: "/card",
+    basePath: "/cards",
     breadcrumb: "ไพ่",
   },
 };

@@ -3,8 +3,8 @@
 import { usePresence } from "@/lib/usePresence";
 import React, { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import Link from "@/lib/i18n/navigation";
+import { useRouter } from "@/lib/i18n/navigation";
 import { ChevronRight, X } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { CosmicLogoLink } from "@/components/brand/CosmicLogo";
@@ -133,10 +133,10 @@ export function MobileMenuDialog({
       icon: "/menu-icon/diamond.avif",
       emoji: "👑",
       tag: "VIP",
-      href: "/rank",
+      href: "/vip",
       action: () => {
         onClose();
-        router.push("/rank");
+        router.push("/vip");
       },
     },
     {
@@ -184,10 +184,10 @@ export function MobileMenuDialog({
       icon: "/menu-icon/diamond.avif",
       emoji: "💎",
       tag: "HOT",
-      href: "/shop",
+      href: "/gems-store",
       action: () => {
         onClose();
-        router.push("/shop");
+        router.push("/gems-store");
       },
     },
   ];
@@ -217,10 +217,10 @@ export function MobileMenuDialog({
       label: "กิจกรรม",
       icon: "/menu-icon/event.avif",
       emoji: "📦",
-      href: "/activities",
+      href: "/event",
       action: () => {
         onClose();
-        router.push("/activities");
+        router.push("/event");
       },
     },
     {
@@ -246,10 +246,10 @@ export function MobileMenuDialog({
       label: "เช็คอิน",
       icon: "/menu-icon/checkin.avif",
       emoji: "📅",
-      href: "/check-in",
+      href: "/missions/check-in",
       action: () => {
         onClose();
-        router.push("/check-in");
+        router.push("/missions/check-in");
       },
     },
     {

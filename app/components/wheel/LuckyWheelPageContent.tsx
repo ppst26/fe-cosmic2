@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useState } from "react";
-import Link from "next/link";
+import Link from "@/lib/i18n/navigation";
 import { ArrowLeft } from "lucide-react";
 import {
   type WheelPrizeHistoryRow,
@@ -89,7 +89,7 @@ export function LuckyWheelPageContent({ embedded = false }: { embedded?: boolean
 
         <div className="flex items-center gap-2">
           <Link
-            href="/shop"
+            href="/gems-store"
             className="inline-flex h-9 items-center gap-1.5 rounded-full border border-purple-500/30 bg-[#141414]/90 px-3 text-white shadow-[0_0_12px_rgba(249,201,60,0.15)] transition-all hover:border-purple-400/60 hover:bg-[#1b1b1b] active:scale-95"
             aria-label="ยอดเพชรของคุณ"
           >
@@ -201,7 +201,7 @@ export function LuckyWheelPageContent({ embedded = false }: { embedded?: boolean
             </button>
           ) : spinMethod === "gems" && gemsBalance < currentGemsCost ? (
             <Link
-              href="/shop"
+              href="/gems-store"
               className="mt-2.5 text-xs font-bold text-purple-300 underline decoration-purple-400/40 underline-offset-4 transition-colors hover:text-purple-200"
             >
               เพชรไม่เพียงพอ ลองเติมเพชร

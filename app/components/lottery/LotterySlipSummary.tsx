@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
+import Link from "@/lib/i18n/navigation";
 import type { LotterySlipLine, LotterySubmittedSlip } from "@/app/types/lotterySlip";
 import { formatBaht, formatLotteryDigitsDisplay, formatLotterySlipDateTime } from "./lotteryUtils";
 import { Copy } from "lucide-react";

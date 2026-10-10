@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/lib/i18n/navigation";
 import { Zap, Users, Play, Sparkles } from "lucide-react";
 import { MOST_ONLINE_GAMES, MostOnlineItem } from "@/data";
 import { resolveMostOnlineHref } from "@/lib/gamingRoutes";

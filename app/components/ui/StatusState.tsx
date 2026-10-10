@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/lib/i18n/navigation";
 import type { ReactNode } from "react";
 import { COSMIC_BTN_NAV, COSMIC_BTN_PRIMARY } from "@/app/components/ui/cosmicButtonClasses";
 

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Link from "next/link";
+import Link from "@/lib/i18n/navigation";
 import { PROMOTIONS, SIDEBAR_ACTIVITIES as ACTIVITIES } from "@/data";
 
 export const JackpotSidebar: React.FC = () => {
@@ -75,7 +75,7 @@ export const JackpotSidebar: React.FC = () => {
             </h3>
           </div>
           <Link
-            href="/activities"
+            href="/event"
             className="text-xs font-semibold text-purple-300 hover:text-white underline cursor-pointer no-underline"
           >
             ดูทั้งหมด

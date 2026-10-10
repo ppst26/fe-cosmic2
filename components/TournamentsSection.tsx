@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/lib/i18n/navigation";
 import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
 import type { LobbyTournamentSectionItem } from "@/data/lobbyTournaments";
 

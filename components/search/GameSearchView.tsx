@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { usePathname, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+import { usePathname } from "@/lib/i18n/navigation";
 import { Search, X } from "lucide-react";
 import { LOBBY_GAMES } from "@/data/games";
 import { getGamesForProvider, type InnerGame } from "@/data/providerGames";

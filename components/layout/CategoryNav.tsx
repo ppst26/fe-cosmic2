@@ -2,8 +2,8 @@
 
 import React, { useMemo } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import Link from "@/lib/i18n/navigation";
+import { usePathname } from "@/lib/i18n/navigation";
 import "@/app/styles/category-nav.css";
 
 export interface CategoryItem {
@@ -20,8 +20,8 @@ const CATEGORIES: CategoryItem[] = [
   { id: "sport", name: "กีฬา", icon: "/menu-icon/sport.avif", href: "/sport" },
   { id: "lotto", name: "หวย", icon: "/menu-icon/lotto.avif", href: "/lottery" },
   { id: "lotto-bet", name: "แทงหวย", icon: "/menu-icon/ticket.avif", href: "/lottery/thai-government" },
-  { id: "fish", name: "ยิงปลา", icon: "/menu-icon/fish.avif", href: "/fish" },
-  { id: "table", name: "ไพ่", icon: "/menu-icon/card.avif", href: "/card" },
+  { id: "fish", name: "ยิงปลา", icon: "/menu-icon/fish.avif", href: "/fishing" },
+  { id: "table", name: "ไพ่", icon: "/menu-icon/card.avif", href: "/cards" },
   { id: "arcade", name: "อาร์เคด", icon: "/menu-icon/diamond.avif" },
   { id: "muay", name: "ต่อสู้", icon: "/menu-icon/event.avif" },
   { id: "crash", name: "แคช", icon: "/menu-icon/rank.avif" },
@@ -40,8 +40,8 @@ function resolveActiveFromPath(pathname: string): string | null {
     return "lotto-bet";
   }
   if (pathname.startsWith("/lottery")) return "lotto";
-  if (pathname.startsWith("/fish")) return "fish";
-  if (pathname.startsWith("/card")) return "table";
+  if (pathname.startsWith("/fishing")) return "fish";
+  if (pathname.startsWith("/cards")) return "table";
   return null;
 }
 

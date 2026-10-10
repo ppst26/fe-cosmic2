@@ -2,7 +2,7 @@
 
 import { usePresence } from "@/lib/usePresence";
 import React, { useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/lib/i18n/navigation";
 import { Check, Copy, X, Clock } from "lucide-react";
 import type { PendingTransactionPayload } from "@/app/data/pendingTransactionMockData";
 

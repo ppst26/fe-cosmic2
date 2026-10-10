@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
+import Link from "@/lib/i18n/navigation";
 import { ArrowLeft } from "lucide-react";
 import { HeaderBar, Footer, FloatingControls } from "@/components/layout";
 import { Breadcrumb } from "@/components/Breadcrumb";

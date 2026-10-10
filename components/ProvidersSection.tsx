@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
+import Link from "@/lib/i18n/navigation";
 import { Network } from "lucide-react";
 import { HOME_PROVIDER_LOGO_MARQUEE } from "@/data/homeProviderLogosData";
 import { ProviderLogoMarquee } from "@/components/ProviderLogoMarquee";

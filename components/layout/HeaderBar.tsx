@@ -4,8 +4,8 @@ import { Presence } from "@/components/Presence";
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { CosmicLogoLink } from "@/components/brand/CosmicLogo";
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import Link from "@/lib/i18n/navigation";
+import { usePathname, useRouter } from "@/lib/i18n/navigation";
 import {
   Search,
   Bell,
@@ -109,10 +109,10 @@ type QuickNavTab = "search" | "rank" | "promo" | "commission" | "shop" | null;
 function resolveQuickNavTab(pathname: string | null): QuickNavTab {
   if (!pathname) return null;
   if (pathname.startsWith("/search")) return "search";
-  if (pathname.startsWith("/rank")) return "rank";
+  if (pathname.startsWith("/vip")) return "rank";
   if (pathname.startsWith("/promotion")) return "promo";
   if (pathname.startsWith("/commission")) return "commission";
-  if (pathname.startsWith("/shop") || pathname.startsWith("/diamond-shop")) return "shop";
+  if (pathname.startsWith("/gems-store") || pathname.startsWith("/diamond-shop")) return "shop";
   return null;
 }
 
@@ -160,7 +160,7 @@ export function HeaderQuickNav({
       {/* 4 เมนูหลัก */}
       {/* 2. จัดอันดับ */}
       <Link
-        href="/rank"
+        href="/vip"
         className={`group flex-1 min-w-0 flex flex-col items-center justify-center h-[46px] sm:h-[54px] px-0.5 sm:px-2 rounded-xl transition-all cursor-pointer border-0 no-underline ${
           activeTab === "rank"
             ? "quick-nav-item-active"
@@ -211,7 +211,7 @@ export function HeaderQuickNav({
 
       {/* 5. ร้านค้าเพชร */}
       <Link
-        href="/shop"
+        href="/gems-store"
         className={`group flex-1 min-w-0 flex flex-col items-center justify-center h-[46px] sm:h-[54px] px-0.5 sm:px-2 rounded-xl transition-all cursor-pointer border-0 no-underline ${
           activeTab === "shop"
             ? "quick-nav-item-active"
@@ -397,7 +397,7 @@ export function Header({
                   <div className="flex flex-col text-[11px] leading-tight min-w-[64px] sm:min-w-[82px]">
                     {/* แถวเพชร (เพชรคงเหลือ) */}
                     <Link
-                      href="/shop"
+                      href="/gems-store"
                       title="เปิดหน้าร้านค้าเพชร"
                       className="flex items-center justify-between gap-2 pb-0.5 border-b border-[color-mix(in_srgb,var(--brand-violet-500)_35%,transparent)] no-underline cursor-pointer hover:opacity-80"
                     >
@@ -563,7 +563,7 @@ export function Header({
                   <div className="flex items-center h-11 px-4 rounded-full bg-[#161616] border-0 gap-3.5">
                     {/* เพชรคงเหลือ */}
                     <Link
-                      href="/shop"
+                      href="/gems-store"
                       title="เปิดหน้าร้านค้าเพชร"
                       className="flex flex-col text-left no-underline cursor-pointer hover:opacity-80"
                     >
@@ -708,7 +708,7 @@ export function Header({
                             <span>กรอกรหัสคูปอง</span>
                           </button>
                           <Link
-                            href="/check-in"
+                            href="/missions/check-in"
                             onClick={() => setIsDesktopUserMenuOpen(false)}
                             className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 text-left cursor-pointer no-underline"
                           >
@@ -716,7 +716,7 @@ export function Header({
                             <span>เช็คอินรายวัน (รับเพชรฟรี)</span>
                           </Link>
                           <Link
-                            href="/rank"
+                            href="/vip"
                             onClick={() => setIsDesktopUserMenuOpen(false)}
                             className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 text-left cursor-pointer no-underline"
                           >
