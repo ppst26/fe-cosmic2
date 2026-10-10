@@ -1,11 +1,14 @@
 "use client";
 
 import React, { useMemo } from "react";
+import { EmptyState } from "../ui/StatusState";
 import { YikiBetBoard } from "./yiki/YikiBetBoard";
 import { LotteryBetResultDialog } from "./LotteryBetResultDialog";
-import { fetchYikiBoard } from "@/lib/api/lotteryContent";
+import { useYikiBoard } from "@/app/hooks/api/lottery";
+import { LoadingState } from "../ui/StatusState";
 import { lotteryPlayMarketMeta, resolveLotteryPlayRound } from "@/lib/lottery/resolvePlayRound";
 import { useYikiStyleBetSubmit } from "@/app/hooks/useLotteryBetSubmit";
+import { useLotteryI18n } from "./useLotteryI18n";
 
 interface LotteryYikiPlayBoardProps {
   marketSlug: string;
@@ -23,7 +26,9 @@ export function LotteryYikiPlayBoard({
   backHref,
   onStepChange,
 }: LotteryYikiPlayBoardProps) {
-  const yikiBoard = fetchYikiBoard();
+  const { t, roundLabel } = useLotteryI18n();
+  const yikiBoardResource = useYikiBoard();
+  const yikiBoard = yikiBoardResource.data;
   const playRound = useMemo(
     () => resolveLotteryPlayRound(marketSlug, roundId),
     [marketSlug, roundId],
@@ -35,7 +40,7 @@ export function LotteryYikiPlayBoard({
 
   const betMeta = playRound
     ? {
-        drawLabel: playRound.label,
+        drawLabel: roundLabel(playRound.label),
         drawCloseAt: playRound.closeAt,
         continuePlayHref: `${backHref}/${roundId}`,
       }
@@ -48,7 +53,17 @@ export function LotteryYikiPlayBoard({
   );
 
   if (!round) {
-    return <p className="py-10 text-center text-sm text-[var(--text-secondary)]">ไม่พบรอบที่เลือก</p>;
+    return (
+      <EmptyState
+        className="mt-4"
+        title={t("board.roundNotFoundTitle")}
+        description={t("board.roundNotFoundNext")}
+      />
+    );
+  }
+
+  if (!yikiBoard) {
+    return <LoadingState label={t("board.loading")} />;
   }
 
   return (
@@ -59,7 +74,7 @@ export function LotteryYikiPlayBoard({
         betTypes={yikiBoard.betTypes}
         settlementTypes={yikiBoard.settlement}
         backHref={backHref}
-        marketTitle={marketMeta.title}
+        marketTitle={t(marketMeta.titleKey)}
         flagLabel={marketMeta.flagLabel}
         flagTone={marketMeta.flagTone}
         marketSlug={marketSlug}

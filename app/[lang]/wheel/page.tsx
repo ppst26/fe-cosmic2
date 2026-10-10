@@ -6,7 +6,10 @@ import { HeaderBar, Footer } from "@/components/layout";
 import { LuckyWheelPageContent } from "@/app/components/wheel/LuckyWheelPageContent";
 import { useAuthUI } from "@/context/AuthUIContext";
 import { useDeposit } from "@/context/DepositContext";
+import { useT } from "@/lib/i18n/I18nProvider";
+
 export default function LuckyWheelPage() {
+  const t = useT("rewards");
   const { openLogin, openRegister } = useAuthUI();
   const { openDeposit, openWithdraw } = useDeposit();
 
@@ -23,7 +26,7 @@ export default function LuckyWheelPage() {
         <Breadcrumb
           items={[
             { label: "หน้าแรก", href: "/" },
-            { label: "วงล้อพารวย" },
+            { label: t("wheel.title") },
           ]}
           shareTitle="วงล้อพารวย - XGAMBET"
         />

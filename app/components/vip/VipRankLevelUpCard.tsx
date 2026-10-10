@@ -4,13 +4,15 @@ import React from "react";
 import type { VipPlayerState, VipRankId } from "@/app/types/vip";
 import { cn } from "@/lib/utils";
 import {
-  formatVipCompactAmount,
   getVipLevelUpOverallPercent,
+  getVipRankDisplayNumber,
   getVipRankLevelUpAmounts,
   getVipRankTier,
   getVipRankViewStatus,
   getVipRequirementRankForFocus,
 } from "@/app/data/vipMockData";
+import { useFormat } from "@/lib/i18n/useFormat";
+import { useT } from "@/lib/i18n/I18nProvider";
 
 interface VipRankLevelUpCardProps {
   player: VipPlayerState;
@@ -30,6 +32,7 @@ export function VipRankLevelUpCard({
   mode = "carousel",
   layout = "default",
 }: VipRankLevelUpCardProps) {
+  const t = useT("vip");
   const status = getVipRankViewStatus(focusRankId, player.currentRankId);
 
   if (mode === "current") {
@@ -75,15 +78,17 @@ export function VipRankLevelUpCard({
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 text-left">
           <h3 className="vip-panel-card__title">
-            {cleared ? targetTier.label : `เลื่อนขึ้นสู่ ${targetTier.label}`}
+            {cleared
+              ? targetTier.label
+              : t("progress.levelUpTo", { level: getVipRankDisplayNumber(requirementRankId) })}
           </h3>
           <p className="vip-maintain-rank-panel__subtitle mt-1">
-            ต้องครบทั้งสองเงื่อนไข
+            {t("progress.bothRequired")}
           </p>
         </div>
         <span
           className="vip-level-up-card__percent shrink-0 text-[1.625rem] font-semibold tabular-nums sm:text-[1.75rem]"
-          aria-label={`ความคืบหน้ารวม ${Math.round(overallPct)} เปอร์เซ็นต์`}
+          aria-label={t("progress.overallAriaLabel", { percent: Math.round(overallPct) })}
         >
           {Math.round(overallPct)}%
         </span>
@@ -91,7 +96,7 @@ export function VipRankLevelUpCard({
 
       <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4">
         <LevelUpMetric
-          label="ฝาก"
+          label={t("progress.deposit")}
           iconKind="deposit"
           progress={depositProgress}
           target={depositTarget}
@@ -100,7 +105,7 @@ export function VipRankLevelUpCard({
           locked={locked}
         />
         <LevelUpMetric
-          label="เทิร์น"
+          label={t("progress.turnover")}
           iconKind="turnover"
           progress={turnoverProgress}
           target={turnoverTarget}
@@ -130,6 +135,8 @@ function LevelUpMetric({
   complete: boolean;
   locked: boolean;
 }) {
+  const t = useT("vip");
+  const { compactAmount } = useFormat();
   const remaining = Math.max(0, target - progress);
 
   return (
@@ -144,7 +151,7 @@ function LevelUpMetric({
           <span className="vip-level-up-card__label text-sm font-semibold">{label}</span>
         </div>
         <p className="vip-metric-head__amount">
-          {formatVipCompactAmount(progress)} / {formatVipCompactAmount(target)}
+          {compactAmount(progress)} / {compactAmount(target)}
         </p>
       </div>
       <div className={`vip-progress-track mt-1.5 ${locked ? "vip-progress-track--locked" : ""}`}>
@@ -166,10 +173,10 @@ function LevelUpMetric({
         )}
       >
         {locked
-          ? `เป้า ${formatVipCompactAmount(target)}`
+          ? t("progress.target", { amount: compactAmount(target) })
           : complete
-            ? "✓ ครบแล้ว"
-            : `ขาดอีก ${formatVipCompactAmount(remaining)}`}
+            ? `✓ ${t("progress.complete")}`
+            : t("progress.remaining", { amount: compactAmount(remaining) })}
       </p>
     </div>
   );

@@ -1,8 +1,7 @@
 "use client";
 
 import React from "react";
-import type { VipModalTabId, VipPlayerState, VipRankId } from "@/app/types/vip";
-import { fetchVipRanks } from "@/lib/api/vip";
+import type { VipModalTabId, VipPlayerState, VipRankId, VipRankTier } from "@/app/types/vip";
 import { VipBenefitsComparisonTable } from "./VipBenefitsComparisonTable";
 import { getVipRankTier } from "@/app/data/vipMockData";
 import { VipMaintainRankPanel } from "./VipMaintainRankPanel";
@@ -10,10 +9,13 @@ import { VipMyLevelBenefitsCard } from "./VipMyLevelBenefitsCard";
 import { VipRankCarousel } from "./VipRankCarousel";
 import { VipRankEmblem } from "./VipRankEmblem";
 import { VipRankLevelUpCard } from "./VipRankLevelUpCard";
+import { useT } from "@/lib/i18n/I18nProvider";
 
 interface VipModalDesktopLayoutProps {
   tab: VipModalTabId;
   player: VipPlayerState;
+  /** ตารางระดับจาก useVipRanks (VipPageContent) */
+  vipRankTiers: VipRankTier[];
   rankFocusIndex: number;
   onRankFocusChange: (index: number) => void;
 }
@@ -24,12 +26,13 @@ interface VipModalDesktopLayoutProps {
 export function VipModalDesktopLayout({
   tab,
   player,
+  vipRankTiers,
   rankFocusIndex,
   onRankFocusChange,
 }: VipModalDesktopLayoutProps) {
+  const t = useT("vip");
   const currentTier = getVipRankTier(player.currentRankId);
   const nextTier = player.nextRankId ? getVipRankTier(player.nextRankId) : null;
-  const vipRankTiers = fetchVipRanks().tiers;
   const focusRankId = vipRankTiers[rankFocusIndex]?.id ?? player.currentRankId;
 
   if (tab === "benefits") {
@@ -49,6 +52,7 @@ export function VipModalDesktopLayout({
               focusIndex={rankFocusIndex}
               onFocusChange={onRankFocusChange}
               playerRankId={player.currentRankId}
+              vipRankTiers={vipRankTiers}
             />
           </section>
           <section className="vip-modal-desktop__panel vip-modal-desktop__panel--fill min-w-0 flex min-h-0 flex-col py-4 lg:py-0 lg:pl-5">
@@ -68,10 +72,10 @@ export function VipModalDesktopLayout({
       <div className="vip-modal-desktop__split grid min-h-0 grid-cols-1 gap-4 lg:min-h-0 lg:flex-1 lg:gap-0">
         <section
           className="vip-modal-desktop__panel vip-modal-desktop__level min-w-0 flex flex-col items-stretch justify-start py-4 text-center lg:min-h-0 lg:flex-1 lg:py-0 lg:pr-5"
-          aria-label="ระดับ VIP ปัจจุบัน"
+          aria-label={t("level.currentAriaLabel")}
         >
           <div className="flex flex-col items-center">
-            <p className="text-sm font-medium text-[var(--text-secondary)]">ระดับ</p>
+            <p className="text-sm font-medium text-[var(--text-secondary)]">{t("level.label")}</p>
             <div className="my-3 sm:my-4">
               <VipRankEmblem rankId={player.currentRankId} size="xl" />
             </div>
@@ -83,7 +87,7 @@ export function VipModalDesktopLayout({
             </p>
             {nextTier ? (
               <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
-                ระดับถัดไป{" "}
+                {t("level.next")}{" "}
                 <span className="font-medium text-[var(--text-primary)]">{nextTier.label}</span>
               </p>
             ) : null}
@@ -101,7 +105,7 @@ export function VipModalDesktopLayout({
 
         <section
           className="vip-modal-desktop__panel vip-modal-desktop__missions min-w-0 flex min-h-0 flex-col gap-3 py-4 lg:min-h-0 lg:flex-1 lg:py-0 lg:pl-5"
-          aria-label="สิทธิประโยชน์และรักษาระดับ"
+          aria-label={t("level.benefitsAndMaintainAriaLabel")}
         >
           <VipMyLevelBenefitsCard player={player} />
           <VipMaintainRankPanel activeRankId={player.currentRankId} />

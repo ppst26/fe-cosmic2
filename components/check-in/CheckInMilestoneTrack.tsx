@@ -1,4 +1,5 @@
 import { Gift, Lock } from "lucide-react";
+import { useT } from "@/lib/i18n/I18nProvider";
 
 export type CheckInMilestone = {
   days: number;
@@ -8,10 +9,12 @@ export type CheckInMilestone = {
 type CheckInMilestoneTrackProps = {
   milestones: CheckInMilestone[];
   streakDays: number;
+  onSelect?: (days: number) => void;
 };
 
 /** แถบรางวัลสะสม 7 / 14 / 21 / 28 วัน */
-export function CheckInMilestoneTrack({ milestones, streakDays }: CheckInMilestoneTrackProps) {
+export function CheckInMilestoneTrack({ milestones, streakDays, onSelect }: CheckInMilestoneTrackProps) {
+  const t = useT("rewards");
   const maxDays = milestones[milestones.length - 1]?.days ?? 28;
   const fillPercent = Math.min(100, (streakDays / maxDays) * 100);
 
@@ -20,9 +23,9 @@ export function CheckInMilestoneTrack({ milestones, streakDays }: CheckInMilesto
       <div className="text-center">
         <h2 className="flex items-center justify-center gap-2 text-sm font-black text-white sm:text-base">
           <Gift className="h-4 w-4 text-[var(--gold-400)]" aria-hidden="true" />
-          รางวัลเช็คอินสะสม
+          {t("checkIn.cumulativeTitle")}
         </h2>
-        <p className="mt-0.5 text-[11px] text-zinc-400 sm:text-xs">เช็คอินครบตามกำหนด รับเพชรโบนัสใหญ่</p>
+        <p className="mt-0.5 text-[11px] text-zinc-400 sm:text-xs">{t("checkIn.cumulativeDesc")}</p>
       </div>
 
       <div className="relative mt-5 pb-1">
@@ -40,7 +43,13 @@ export function CheckInMilestoneTrack({ milestones, streakDays }: CheckInMilesto
             const isActiveTarget = !reached && m.days === nextMilestoneDays;
 
             return (
-              <div key={m.days} className="flex flex-col items-center text-center">
+              <button
+                key={m.days}
+                type="button"
+                onClick={() => onSelect?.(m.days)}
+                aria-label={t("checkIn.milestoneDialog.title", { days: m.days })}
+                className="flex cursor-pointer flex-col items-center border-0 bg-transparent p-0 text-center outline-none active:scale-95"
+              >
                 <span
                   className={`mb-2 rounded-full px-2 py-0.5 text-[10px] font-extrabold sm:text-[11px] ${
                     isActiveTarget
@@ -50,7 +59,7 @@ export function CheckInMilestoneTrack({ milestones, streakDays }: CheckInMilesto
                         : "bg-[var(--surface-3)] text-zinc-500"
                   }`}
                 >
-                  เพชร {m.reward}
+                  {t("checkIn.milestoneGems", { amount: m.reward })}
                 </span>
 
                 <div
@@ -71,8 +80,8 @@ export function CheckInMilestoneTrack({ milestones, streakDays }: CheckInMilesto
                   )}
                 </div>
 
-                <span className="mt-2 text-[10px] font-bold text-zinc-400 sm:text-[11px]">เช็คอิน {m.days} วัน</span>
-              </div>
+                <span className="mt-2 text-[10px] font-bold text-zinc-400 sm:text-[11px]">{t("checkIn.milestoneDays", { days: m.days })}</span>
+              </button>
             );
           })}
         </div>

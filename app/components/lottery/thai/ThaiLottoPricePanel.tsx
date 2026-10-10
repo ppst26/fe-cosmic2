@@ -5,11 +5,14 @@ import type { ThaiLottoBetEntry, ThaiLottoBetType, ThaiLottoBetTypeId } from "@/
 import {
   LotteryPriceSlipPanel,
   type LotteryPriceSlipGroup,
+  type LotteryPriceSlipHandle,
 } from "../LotteryPriceSlipPanel";
+import { useT } from "@/lib/i18n/I18nProvider";
 
 interface ThaiLottoPricePanelProps {
   entries: ThaiLottoBetEntry[];
   betTypes: ThaiLottoBetType[];
+  handleRef?: React.Ref<LotteryPriceSlipHandle>;
   selectedEntryId: string | null;
   onSelectEntry: (entryId: string) => void;
   onAmountChange: (entryId: string, amount: number) => void;
@@ -23,11 +26,13 @@ interface ThaiLottoPricePanelProps {
 export function ThaiLottoPricePanel({
   entries,
   betTypes,
+  handleRef,
   selectedEntryId,
   onSelectEntry,
   onAmountChange,
   onRemove,
 }: ThaiLottoPricePanelProps) {
+  const t = useT("lottery");
   const typeById = useMemo(
     () => new Map<ThaiLottoBetTypeId, ThaiLottoBetType>(betTypes.map((type) => [type.id, type])),
     [betTypes],
@@ -47,7 +52,7 @@ export function ThaiLottoPricePanel({
       const type = typeById.get(typeId);
       return {
         key: typeId,
-        label: type?.label ?? typeId,
+        label: type ? t(type.labelKey) : typeId,
         entries: map.get(typeId)!.map((entry) => ({
           id: entry.id,
           number: entry.number,
@@ -56,11 +61,12 @@ export function ThaiLottoPricePanel({
         })),
       };
     });
-  }, [entries, typeById]);
+  }, [entries, typeById, t]);
 
   return (
     <LotteryPriceSlipPanel
       groups={groups}
+      handleRef={handleRef}
       selectedEntryId={selectedEntryId}
       onSelectEntry={onSelectEntry}
       onAmountChange={onAmountChange}

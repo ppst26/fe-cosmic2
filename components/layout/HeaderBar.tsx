@@ -26,7 +26,9 @@ import {
   Calendar,
   Crown,
 } from "lucide-react";
-import { useAuth } from "@/context/AuthContext";
+import { useAuth } from "@/app/components/auth/AuthProvider";
+import { useProfile, useWallet } from "@/app/hooks/api/account";
+import { useProfileHubStats } from "@/app/hooks/api/member";
 import { useMenuUIOptional } from "@/context/MenuUIContext";
 import { MobileMenuDialog } from "@/components/MobileMenuDialog";
 import { useCouponUI } from "@/context/CouponUIContext";
@@ -271,15 +273,18 @@ export function Header({
   activeCat = "home",
   onSelectCat,
 }: HeaderProps) {
-  const {
-    user,
-    isLoggedIn,
-    logout,
-    isBalanceHidden,
-    toggleHideBalance,
-    refreshBalance,
-    isRefreshingBalance,
-  } = useAuth();
+  const { isAuthenticated: isLoggedIn, logout } = useAuth();
+  const wallet = useWallet();
+  const profile = useProfile();
+  const hubStats = useProfileHubStats();
+  const [isBalanceHidden, setIsBalanceHidden] = useState(false);
+  const toggleHideBalance = () => setIsBalanceHidden((v) => !v);
+  const refreshBalance = wallet.refresh;
+  const isRefreshingBalance = wallet.isRefreshing;
+  const balanceAmount = wallet.data?.amount ?? 0;
+  const diamonds = hubStats.data?.diamonds ?? 0;
+  /** ยังไม่มี API แจ้งเตือนใน glass logic — ต่อใน step notifications */
+  const unreadNotiCount = 0;
 
   const menuUI = useMenuUIOptional();
   const [searchValue, setSearchValue] = useState("");
@@ -408,7 +413,7 @@ export function Header({
                       <span className="font-semibold font-mono text-display-accent text-[12px]">
                         {isBalanceHidden
                           ? "••••"
-                          : (user?.diamonds ?? 28450).toLocaleString("en-US")}
+                          : diamonds.toLocaleString("en-US")}
                       </span>
                     </Link>
 
@@ -416,7 +421,7 @@ export function Header({
                     <div className="flex items-center justify-between gap-2 pt-0.5">
                       <span className="font-bold text-white/80">เครดิต</span>
                       <span className="font-semibold font-mono text-white text-[12px]">
-                        {(user?.points ?? 1580).toLocaleString("en-US", {
+                        {balanceAmount.toLocaleString("en-US", {
                           minimumFractionDigits: 2,
                           maximumFractionDigits: 2,
                         })}
@@ -443,13 +448,13 @@ export function Header({
                 <button
                   type="button"
                   aria-label="แจ้งเตือน"
-                  onClick={() => alert(`คุณมีการแจ้งเตือน ${user?.unreadNotiCount || 0} รายการ`)}
+                  onClick={() => alert(`คุณมีการแจ้งเตือน ${unreadNotiCount} รายการ`)}
                   className="relative grid h-8 w-8 place-items-center rounded-full border-0 bg-[#161616] text-icon-accent cursor-pointer active:scale-95 transition-transform hover:bg-[#1e1e1e]"
                 >
                   <Bell className="h-4 w-4 fill-[var(--brand-violet-400)] text-icon-accent" />
-                  {user && user.unreadNotiCount > 0 && (
+                  {unreadNotiCount > 0 && (
                     <span className="absolute -top-1 -right-1 h-3.5 w-3.5 rounded-full bg-red-600 text-[9px] font-bold text-white flex items-center justify-center">
-                      {user.unreadNotiCount}
+                      {unreadNotiCount}
                     </span>
                   )}
                 </button>
@@ -573,7 +578,7 @@ export function Header({
                         <span className="text-[15px] font-black font-mono text-display-accent">
                           {isBalanceHidden
                             ? "••••••••"
-                            : (user?.diamonds ?? 28450).toLocaleString("en-US")}
+                            : diamonds.toLocaleString("en-US")}
                         </span>
                       </div>
                     </Link>
@@ -586,7 +591,7 @@ export function Header({
                       <span className="text-[10px] text-zinc-400 leading-none">เครดิตคงเหลือ</span>
                       <div className="flex items-center gap-1.5 mt-0.5">
                         <span className="text-[15px] font-black font-mono text-white">
-                          {(user?.points ?? 1580).toLocaleString("en-US", {
+                          {balanceAmount.toLocaleString("en-US", {
                             minimumFractionDigits: 2,
                             maximumFractionDigits: 2,
                           })}
@@ -635,13 +640,13 @@ export function Header({
 
                   {/* Notification Bell */}
                   <button
-                    onClick={() => alert(`คุณมีการแจ้งเตือนใหม่ ${user?.unreadNotiCount} รายการ`)}
+                    onClick={() => alert(`คุณมีการแจ้งเตือนใหม่ ${unreadNotiCount} รายการ`)}
                     className="relative grid h-11 w-11 place-items-center rounded-xl border-0 bg-[#161616] text-icon-accent cursor-pointer hover:bg-[#1e1e1e] transition-colors"
                   >
                     <Bell className="h-5 w-5" />
-                    {user && user.unreadNotiCount > 0 && (
+                    {unreadNotiCount > 0 && (
                       <span className="absolute top-1.5 right-1.5 h-4 w-4 rounded-full bg-red-600 text-[10px] font-black text-white flex items-center justify-center">
-                        {user.unreadNotiCount}
+                        {unreadNotiCount}
                       </span>
                     )}
                   </button>
@@ -653,14 +658,14 @@ export function Header({
                       className="flex items-center gap-2 h-12 px-3 rounded-2xl border-0 bg-[#161616] hover:bg-[#1e1e1e] cursor-pointer transition-all"
                     >
                       <div className="w-7 h-7 rounded-full bg-[#f9c93c] flex items-center justify-center text-xs text-[#26262a]">
-                        {user?.avatar || "👑"}
+                        {"👑"}
                       </div>
                       <div className="flex flex-col text-left">
                         <span className="text-xs font-bold text-white max-w-[90px] truncate">
-                          {user?.username}
+                          {profile.data?.memberId}
                         </span>
                         <span className="text-[10px] text-meta-gold font-semibold leading-none">
-                          {user?.vipTier}
+                          {hubStats.data?.vipLabel}
                         </span>
                       </div>
                     </button>
@@ -668,21 +673,21 @@ export function Header({
                     <Presence show={isDesktopUserMenuOpen}>
                       <div className="absolute right-0 mt-2 w-60 rounded-2xl bg-[#161616] border-0 shadow-[0_10px_30px_rgba(0,0,0,0.6)] p-2 z-50 m-dropdown text-xs">
                         <div className="p-2.5 border-b border-white/10 mb-1">
-                          <p className="font-bold text-white text-sm">{user?.displayName}</p>
-                          <p className="text-[11px] text-zinc-400 font-mono mt-0.5">{user?.phone}</p>
+                          <p className="font-bold text-white text-sm">{profile.data?.displayName}</p>
+                          <p className="text-[11px] text-zinc-400 font-mono mt-0.5">{profile.data?.phoneMasked}</p>
                           <div className="flex items-center justify-between mt-2 pt-2 border-t border-white/10 text-[11px]">
                             <span className="text-zinc-400">เพชรคงเหลือ:</span>
-                            <span className="font-bold text-display-accent">💎 {(user?.diamonds ?? 28450).toLocaleString("en-US")}</span>
+                            <span className="font-bold text-display-accent">💎 {diamonds.toLocaleString("en-US")}</span>
                           </div>
                           <div className="flex items-center justify-between mt-1 text-[11px]">
                             <span className="text-zinc-400">เครดิตคงเหลือ:</span>
-                            <span className="font-bold text-white">{(user?.points ?? 1580).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                            <span className="font-bold text-white">{balanceAmount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                           </div>
                         </div>
 
                         <div className="space-y-0.5">
                           <Link
-                            href="/profile"
+                            href="/profile/account"
                             onClick={() => setIsDesktopUserMenuOpen(false)}
                             className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 text-left cursor-pointer no-underline"
                           >

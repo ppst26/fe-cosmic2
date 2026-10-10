@@ -2,7 +2,15 @@
 
 import { usePresence } from "@/lib/usePresence";
 import React, { useState } from "react";
-import { useAuth } from "@/context/AuthContext";
+import { useAuth } from "@/app/components/auth/AuthProvider";
+import {
+  isThaiMobilePhone,
+  PASSWORD_MAX_LENGTH,
+  PHONE_DIGIT_LENGTH,
+  sanitizePassword,
+  sanitizePhone,
+} from "@/lib/fieldInput";
+import { useT } from "@/lib/i18n/I18nProvider";
 import { useToast } from "@/context/ToastContext";
 import { CosmicLogo } from "@/components/brand/CosmicLogo";
 
@@ -21,29 +29,38 @@ export const LoginModal: React.FC<LoginModalProps> = ({
   onSwitchToLogin,
   variant = "login",
 }) => {
-  const { login, quickLoginDemo, isLoading } = useAuth();
+  const t = useT("auth");
+  const { login } = useAuth();
   const { showToast } = useToast();
   const [showPassword, setShowPassword] = useState(false);
-  const [username, setUsername] = useState("pp_legend");
-  const [password, setPassword] = useState("123456");
-  const [rememberMe, setRememberMe] = useState(true);
+  const [phone, setPhone] = useState("");
+  const [password, setPassword] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const presence = usePresence(isOpen);
   if (!presence.render) return null;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const result = await login(username, password);
-    if (result.success) {
-      showToast("เข้าสู่ระบบสำเร็จ", "success");
-      onClose();
-    } else {
-      showToast(result.message, "error");
+    const normalizedPhone = sanitizePhone(phone);
+    if (!isThaiMobilePhone(normalizedPhone)) {
+      showToast(t("validation.phone"), "error");
+      return;
     }
-  };
-
-  const handleQuickDemo = async () => {
-    await quickLoginDemo();
+    if (!password) {
+      showToast(t("validation.passwordRequired"), "error");
+      return;
+    }
+    setIsSubmitting(true);
+    const result = await login({ phone: normalizedPhone, password });
+    setIsSubmitting(false);
+    if (!result.ok) {
+      showToast(result.error ?? t("loginSheet.failed"), "error");
+      return;
+    }
+    showToast(t("loginSheet.success"), "success");
+    setPhone("");
+    setPassword("");
     onClose();
   };
 
@@ -61,30 +78,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
         {/* Center Logo */}
         <div className="mb-5 text-center">
           <CosmicLogo size="hero" className="mx-auto max-w-[10rem] object-center" />
-          <p className="mt-3 text-xs text-zinc-400">เข้าสู่ระบบเพื่อเริ่มเล่นเกม</p>
-        </div>
-
-        {/* One-Click Quick Demo Login Button for Testing */}
-        <div className="mb-4 p-3.5 rounded-2xl bg-[#0e0e0e] border-0 text-center">
-          <div className="flex items-center justify-between gap-2 mb-2">
-            <span className="text-[11px] font-bold text-purple-300 flex items-center gap-1">
-              <span>⚡</span> ทดสอบดู UI หลังเข้าสู่ระบบ
-            </span>
-            <span className="text-[10px] text-zinc-400">Mock Member</span>
-          </div>
-          <button
-            type="button"
-            onClick={handleQuickDemo}
-            disabled={isLoading}
-            className="w-full py-2.5 px-3 rounded-xl bg-[#f9c93c] hover:bg-[#f9c93c] text-[#26262a] font-bold text-xs tracking-wide active:scale-98 transition-all cursor-pointer flex items-center justify-center gap-2 border-0"
-          >
-            {isLoading ? (
-              <span className="animate-spin text-sm">🔄</span>
-            ) : (
-              <span>👑</span>
-            )}
-            <span>เข้าสู่ระบบทันที (1-Click Demo)</span>
-          </button>
+          <p className="mt-3 text-xs text-zinc-400">{t("loginSheet.subtitle")}</p>
         </div>
 
         {/* Form Fields */}
@@ -92,14 +86,17 @@ export const LoginModal: React.FC<LoginModalProps> = ({
           {/* Username / Phone Field */}
           <div>
             <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
-              บัญชีผู้ใช้ หรือ เบอร์โทรศัพท์
+              {t("fields.phone")}
             </label>
             <div className="flex items-center h-11 px-3.5 bg-[#0e0e0e] border-0 rounded-xl focus-within:ring-2 focus-within:ring-purple-500/50 transition-all">
               <input
-                type="text"
-                placeholder="กรอกชื่อผู้ใช้ หรือ เบอร์โทรศัพท์"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                placeholder={t("fields.phonePlaceholder")}
+                value={phone}
+                maxLength={PHONE_DIGIT_LENGTH}
+                onChange={(e) => setPhone(sanitizePhone(e.target.value))}
                 className="w-full bg-transparent text-sm text-white placeholder-zinc-500 outline-none"
                 required
               />
@@ -109,14 +106,16 @@ export const LoginModal: React.FC<LoginModalProps> = ({
           {/* Password Field */}
           <div>
             <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
-              รหัสผ่าน
+              {t("fields.password")}
             </label>
             <div className="flex items-center h-11 px-3.5 bg-[#0e0e0e] border-0 rounded-xl focus-within:ring-2 focus-within:ring-purple-500/50 transition-all">
               <input
                 type={showPassword ? "text" : "password"}
-                placeholder="รหัสผ่าน / PIN"
+                placeholder={t("fields.passwordPlaceholder")}
+                autoComplete="current-password"
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                maxLength={PASSWORD_MAX_LENGTH}
+                onChange={(e) => setPassword(sanitizePassword(e.target.value))}
                 className="w-full bg-transparent text-sm text-white placeholder-zinc-500 outline-none"
                 required
               />
@@ -130,65 +129,27 @@ export const LoginModal: React.FC<LoginModalProps> = ({
             </div>
           </div>
 
-          {/* Remember me & Forgot password */}
-          <div className="flex items-center justify-between text-xs pt-1">
-            <label className="flex items-center gap-2 cursor-pointer text-zinc-300 select-none">
-              <input
-                type="checkbox"
-                checked={rememberMe}
-                onChange={(e) => setRememberMe(e.target.checked)}
-                className="w-4 h-4 rounded bg-[#0a0a0a] border border-purple-500/40 text-purple-600 focus:ring-0 cursor-pointer"
-              />
-              <span>จำฉันไว้</span>
-            </label>
-            <a
-              href="#forgot"
-              className="text-purple-300 hover:text-white transition-colors"
-            >
-              ลืมรหัสผ่าน?
-            </a>
-          </div>
-
           {/* Login Submit Button (button-dark-purple primary style) */}
           <button
             type="submit"
-            disabled={isLoading}
+            disabled={isSubmitting}
             className="button-dark-purple w-full h-11 mt-2 text-sm cursor-pointer flex items-center justify-center gap-2"
           >
-            {isLoading && <span className="animate-spin">🔄</span>}
-            <span>เข้าสู่ระบบ</span>
+            {isSubmitting && <span className="animate-spin">🔄</span>}
+            <span>{isSubmitting ? t("loginSheet.submitting") : t("login")}</span>
           </button>
 
-          {/* Divider */}
-          <div className="relative flex items-center justify-center my-3">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-purple-500/20" />
-            </div>
-            <span className="relative z-10 bg-[#141414] px-3 text-xs text-zinc-500">
-              หรือ
-            </span>
-          </div>
-
-          {/* LINE Login Button (Solid Color, No Drop Shadow) */}
-          <button
-            type="button"
-            onClick={handleQuickDemo}
-            className="w-full h-11 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-white font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-98 border-0"
-          >
-            <span className="text-xl font-black">LINE</span>
-            <span>เข้าสู่ระบบด้วย LINE</span>
-          </button>
         </form>
 
         {/* Modal Footer */}
         <div className="mt-5 text-center text-xs text-zinc-400">
-          <span>ยังไม่มีบัญชีผู้ใช้? </span>
+          <span>{t("loginSheet.noAccount")} </span>
           <button
             type="button"
             onClick={() => onSwitchToRegister()}
             className="font-bold text-purple-400 hover:text-purple-300 hover:underline cursor-pointer"
           >
-            สมัครสมาชิกฟรี
+            {t("signUp")}
           </button>
         </div>
 

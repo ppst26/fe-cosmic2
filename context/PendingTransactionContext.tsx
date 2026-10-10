@@ -7,7 +7,7 @@ import React, {
   useMemo,
   useState,
 } from "react";
-import type { PendingTransactionPayload } from "@/app/data/pendingTransactionMockData";
+import type { PendingTransactionPayload } from "@/app/types/transaction";
 import {
   buildPendingDepositPayload,
   buildPendingWithdrawPayload,

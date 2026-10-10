@@ -2,11 +2,9 @@
 
 import React from "react";
 import type { VipPlayerState } from "@/app/types/vip";
-import {
-  formatVipAmount,
-  formatVipMissionStatus,
-  getVipTurnoverTarget,
-} from "@/app/data/vipMockData";
+import { getVipTurnoverTarget } from "@/app/data/vipMockData";
+import { formatVipAmount, formatVipMissionStatus } from "@/lib/format";
+import { useT } from "@/lib/i18n/I18nProvider";
 import { VipCircularProgress } from "./VipCircularProgress";
 
 interface VipProgressAndMissionsProps {
@@ -23,6 +21,7 @@ export function VipProgressAndMissions({
   missionsTitle = "ภารกิจเลื่อนระดับ",
   missionsSubtitle = "ทำภารกิจให้ครบตามเป้าหมาย",
 }: VipProgressAndMissionsProps) {
+  const t = useT("vip");
   const turnoverTarget = getVipTurnoverTarget(player.currentRankId);
   const turnoverPct = Math.min(
     100,
@@ -35,7 +34,7 @@ export function VipProgressAndMissions({
       <div className="w-full space-y-2">
         <div className="flex items-center justify-between text-xs tabular-nums">
           <span className="text-[var(--text-secondary)]">
-            เทิร์น {formatVipAmount(player.turnoverProgress)} / {formatVipAmount(turnoverTarget)}
+            {t("progress.turnover")} {formatVipAmount(player.turnoverProgress)} / {formatVipAmount(turnoverTarget)}
           </span>
           <span className="font-medium text-[#f5c542]">{Math.round(turnoverPct)}%</span>
         </div>
@@ -49,7 +48,7 @@ export function VipProgressAndMissions({
           />
         </div>
         <p className="text-center text-xs sm:text-[13px] text-[var(--text-secondary)]">
-          อีก {formatVipAmount(turnoverRemaining)} เทิร์นเพื่อเลื่อนระดับ
+          {t("progress.remaining", { amount: formatVipAmount(turnoverRemaining) })}
         </p>
       </div>
 
@@ -62,8 +61,8 @@ export function VipProgressAndMissions({
               key={mission.id}
               progress={mission.progress}
               target={mission.target}
-              label={mission.label}
-              statusText={formatVipMissionStatus(mission)}
+              label={t(mission.labelKey)}
+              statusText={formatVipMissionStatus(mission, t(mission.unitKey))}
               iconKind={mission.icon}
             />
           ))}

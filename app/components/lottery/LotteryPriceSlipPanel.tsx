@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useImperativeHandle, useRef } from "react";
 import { formatLotteryDigitsDisplay } from "./lotteryUtils";
+import { useT } from "@/lib/i18n/I18nProvider";
 
 export interface LotteryPriceSlipEntry {
   id: string;
@@ -16,8 +17,18 @@ export interface LotteryPriceSlipGroup {
   entries: LotteryPriceSlipEntry[];
 }
 
+/** คำสั่งจากภายนอก — ใช้หลังกดชิปราคาเพื่อเลื่อนไปช่องราคาถัดไป */
+export interface LotteryPriceSlipHandle {
+  /**
+   * เลือก + โฟกัสช่องราคาของรายการถัดจาก entryId ตามลำดับที่แสดงบนจอ (พร้อมเลือกข้อความเดิมให้พิมพ์ทับได้)
+   * เรียกแบบ synchronous ใน event ของผู้ใช้ — iOS ถึงจะไม่ปิดคีย์บอร์ด · คืน false เมื่อเป็นรายการสุดท้าย
+   */
+  focusNextAfter: (entryId: string) => boolean;
+}
+
 interface LotteryPriceSlipPanelProps {
   groups: LotteryPriceSlipGroup[];
+  handleRef?: React.Ref<LotteryPriceSlipHandle>;
   selectedEntryId: string | null;
   onSelectEntry: (entryId: string) => void;
   onAmountChange: (entryId: string, amount: number) => void;
@@ -36,13 +47,33 @@ function parseAmount(raw: string): number {
  */
 export function LotteryPriceSlipPanel({
   groups,
+  handleRef,
   selectedEntryId,
   onSelectEntry,
   onAmountChange,
   onRemove,
 }: LotteryPriceSlipPanelProps) {
+  const t = useT("lottery");
   const totalCount = groups.reduce((sum, group) => sum + group.entries.length, 0);
   const inputRefs = useRef<Record<string, HTMLInputElement | null>>({});
+
+  useImperativeHandle(
+    handleRef,
+    () => ({
+      focusNextAfter(entryId) {
+        const flat = groups.flatMap((group) => group.entries);
+        const index = flat.findIndex((entry) => entry.id === entryId);
+        const next = index >= 0 ? flat[index + 1] : undefined;
+        if (!next) return false;
+        onSelectEntry(next.id);
+        const input = inputRefs.current[next.id];
+        input?.focus();
+        input?.select();
+        return true;
+      },
+    }),
+    [groups, onSelectEntry],
+  );
 
   const focusAmount = (entryId: string) => {
     onSelectEntry(entryId);
@@ -51,14 +82,14 @@ export function LotteryPriceSlipPanel({
 
   return (
     <div className="lottery-price-slip flex flex-col gap-2 min-w-0">
-      <div className="lottery-price-slip__head m-0">{totalCount} รายการ</div>
+      <div className="lottery-price-slip__head m-0">{t("slip.itemCount", { count: totalCount })}</div>
 
       <div className="lottery-price-slip__list flex flex-col gap-2">
         {groups.map((group) => (
           <section key={group.key} className="lottery-price-slip__group" aria-label={group.label}>
             <div className="lottery-price-slip__group-head flex items-center justify-between px-2 py-[0.35rem]">
               <span>{group.label}</span>
-              <span>{group.entries.length} รายการ</span>
+              <span>{t("slip.itemCount", { count: group.entries.length })}</span>
             </div>
             <ul className="lottery-price-slip__rows flex flex-col gap-1 m-0 p-0">
               {group.entries.map((entry) => {
@@ -81,7 +112,7 @@ export function LotteryPriceSlipPanel({
                         focusAmount(entry.id);
                       }}
                     >
-                      ใส่ราคา
+                      {t("slip.enterPrice")}
                     </button>
                     <span className="lottery-price-row__rate shrink-0">x{entry.payoutRate}</span>
                     <span className="thai-lotto-amount thai-lotto-amount--sm lottery-price-row__amount inline-flex items-center gap-1 min-h-9 flex-[0_0_2.75rem] min-w-0 px-[0.35rem]">
@@ -92,7 +123,7 @@ export function LotteryPriceSlipPanel({
                         id={inputId}
                         inputMode="numeric"
                         value={entry.amount || ""}
-                        aria-label={`ราคา ${group.label} ${entry.number}`}
+                        aria-label={t("slip.priceAria", { label: group.label, number: entry.number })}
                         onFocus={() => onSelectEntry(entry.id)}
                         onClick={(event) => event.stopPropagation()}
                         onChange={(event) => onAmountChange(entry.id, parseAmount(event.target.value))}
@@ -106,7 +137,7 @@ export function LotteryPriceSlipPanel({
                         event.stopPropagation();
                         onRemove(entry.id);
                       }}
-                      aria-label={`ลบ ${group.label} ${entry.number}`}
+                      aria-label={t("slip.removeAria", { label: group.label, number: entry.number })}
                     >
                       <TrashIcon />
                     </button>

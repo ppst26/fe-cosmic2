@@ -6,6 +6,7 @@ import { X } from "lucide-react";
 import type { LotteryBetDialogState } from "@/app/hooks/useLotteryBetSubmit";
 import { COSMIC_BTN_PRIMARY } from "../ui/cosmicButtonClasses";
 import { responsiveSheetCloseButtonClass } from "../ui/responsiveSheetDialog";
+import { useT } from "@/lib/i18n/I18nProvider";
 
 interface LotteryBetResultDialogProps {
   state: LotteryBetDialogState | null;
@@ -16,6 +17,7 @@ interface LotteryBetResultDialogProps {
  * Dialog แจ้งส่งโพยไม่สำเร็จ — สำเร็จไปหน้าสรุปโพยแทน
  */
 export function LotteryBetResultDialog({ state: stateProp, onClose }: LotteryBetResultDialogProps) {
+  const t = useT("lottery");
   const lastState = useRef(stateProp);
   if (stateProp) lastState.current = stateProp;
   const state = stateProp ?? lastState.current;
@@ -52,7 +54,7 @@ export function LotteryBetResultDialog({ state: stateProp, onClose }: LotteryBet
         <button
           type="button"
           className={responsiveSheetCloseButtonClass("absolute right-3 top-3")}
-          aria-label="ปิด"
+          aria-label={t("submit.close")}
           onClick={onClose}
         >
           <X className="h-4 w-4" aria-hidden="true" />
@@ -66,7 +68,7 @@ export function LotteryBetResultDialog({ state: stateProp, onClose }: LotteryBet
             <X className="h-6 w-6" />
           </span>
           <h2 id="lottery-bet-result-title" className="mt-3 text-lg font-medium">
-            ส่งโพยไม่สำเร็จ
+            {t("submit.failedTitle")}
           </h2>
           <p id="lottery-bet-result-desc" className="mt-1 text-sm text-[var(--text-secondary)]">
             {state.message}
@@ -78,7 +80,7 @@ export function LotteryBetResultDialog({ state: stateProp, onClose }: LotteryBet
           className={`${COSMIC_BTN_PRIMARY} mt-6 flex h-12 w-full items-center justify-center text-base`}
           onClick={onClose}
         >
-          เรียบร้อย
+          {t("submit.done")}
         </button>
       </div>
     </div>

@@ -6,45 +6,65 @@ import { LobbyDesktopPageShell } from "@/app/components/layout/LobbyDesktopPageS
 import { LotterySlipSummary } from "@/app/components/lottery/LotterySlipSummary";
 import { fetchLotterySlip } from "@/lib/lottery/fetchLotterySlip";
 import type { LotterySubmittedSlip } from "@/app/types/lotterySlip";
+import { EmptyState, LoadingState } from "@/app/components/ui/StatusState";
+import { useT } from "@/lib/i18n/I18nProvider";
+
+/** รับเฉพาะ path ภายในเว็บ — กัน open redirect เช่น ?continue=https://evil.com หรือ //evil.com */
+function toSafeInternalHref(href: string | null): string | null {
+  if (!href || !href.startsWith("/") || href.startsWith("//") || href.startsWith("/\\")) {
+    return null;
+  }
+  return href;
+}
 
 /**
  * หน้าสรุปโพยหลังส่งแทง — /lottery/slips/[slipId]
  */
 export default function LotterySlipSummaryPage() {
+  const t = useT("lottery");
   const urlParams = useParams();
   const searchParams = useSearchParams();
   const slipId = (urlParams?.slipId as string) || "";
-  const continuePlayHref = searchParams.get("continue");
+  const continuePlayHref = toSafeInternalHref(searchParams.get("continue"));
 
-  const [slip, setSlip] = useState<LotterySubmittedSlip | null>(null);
-  const [loading, setLoading] = useState(true);
+  /** ผลโหลดผูกกับ slipId — loading คำนวณตอน render ไม่ต้อง set ใน effect */
+  const [fetched, setFetched] = useState<{
+    id: string;
+    slip: LotterySubmittedSlip | null;
+  } | null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
-    void fetchLotterySlip(slipId).then((data) => {
-      if (!cancelled) {
-        setSlip(data);
-        setLoading(false);
-      }
-    });
+    void fetchLotterySlip(slipId)
+      .catch(() => null)
+      .then((data) => {
+        if (!cancelled) setFetched({ id: slipId, slip: data });
+      });
     return () => {
       cancelled = true;
     };
   }, [slipId]);
 
+  const loading = fetched?.id !== slipId;
+  const slip = loading ? null : fetched.slip;
+
   return (
     <LobbyDesktopPageShell
       activeCategoryId="lottery"
-      subHeader={{ title: "สรุปโพย", backHref: "/lottery/slips" }}
+      subHeader={{ title: t("slips.summaryTitle"), backHref: "/lottery/slips" }}
       mainClassName="lottery-slips-page mx-auto max-w-[var(--content-max)] pb-8 lg:mx-0 lg:max-w-none"
     >
       {loading ? (
-        <p className="py-12 text-center text-sm text-[var(--text-secondary)]">กำลังโหลดโพย…</p>
+        <LoadingState label={t("slips.loading")} />
       ) : slip ? (
         <LotterySlipSummary slip={slip} continuePlayHref={continuePlayHref ?? undefined} />
       ) : (
-        <p className="py-12 text-center text-sm text-[var(--text-secondary)]">ไม่พบโพยนี้</p>
+        <EmptyState
+          className="mt-4"
+          title={t("slips.notFoundTitle")}
+          description={t("slips.notFoundDescription")}
+          primaryAction={{ label: t("slips.viewAll"), href: "/lottery/slips" }}
+        />
       )}
     </LobbyDesktopPageShell>
   );

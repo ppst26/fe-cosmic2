@@ -20,13 +20,11 @@ import {
   History,
   Sparkles,
 } from "lucide-react";
-import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/context/ToastContext";
 
 type CommissionTab = "turnover" | "cashback";
 
 export default function CommissionPage() {
-  const { user } = useAuth();
   const [activeTab, setActiveTab] = useState<CommissionTab>("turnover");
 
   // State for Claimable Amounts (with simulation support)

@@ -1,34 +1,21 @@
 "use client";
 
-import React, { Suspense, useEffect } from "react";
+import React, { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { useRouter } from "@/lib/i18n/navigation";
-import type { CashbackTabId } from "@/app/data/cashbackMockData";
+import type { CashbackTabId } from "@/app/types/cashback";
 import { CashbackPageContent } from "@/app/components/cashback/CashbackPageContent";
 import { LoggedInStandaloneShell } from "@/components/layout/LoggedInStandaloneShell";
-import { useAuth } from "@/context/AuthContext";
+import { useT } from "@/lib/i18n/I18nProvider";
 
 function CashbackPageInner() {
-  const router = useRouter();
   const searchParams = useSearchParams();
-  const { isLoggedIn, isLoading } = useAuth();
+  const t = useT("cashback");
 
   const tabParam = searchParams.get("tab");
   const initialTab: CashbackTabId = tabParam === "loss" ? "loss" : "play";
 
-  useEffect(() => {
-    if (isLoading) return;
-    if (!isLoggedIn) {
-      router.replace("/");
-    }
-  }, [isLoggedIn, isLoading, router]);
-
-  if (isLoading || !isLoggedIn) {
-    return null;
-  }
-
   return (
-    <LoggedInStandaloneShell title="คืนยอด" breadcrumbLabel="คืนยอด" activeCat="home">
+    <LoggedInStandaloneShell title={t("pageTitle")} breadcrumbLabel={t("pageTitle")} activeCat="home">
       <CashbackPageContent initialTab={initialTab} />
     </LoggedInStandaloneShell>
   );

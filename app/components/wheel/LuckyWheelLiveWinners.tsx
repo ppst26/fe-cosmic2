@@ -2,10 +2,13 @@
 
 import React from "react";
 import { Users } from "lucide-react";
-import { fetchWheel } from "@/lib/api/wheel";
+import { useWheel } from "@/app/hooks/api/member";
+import { useT } from "@/lib/i18n/I18nProvider";
 
 export function LuckyWheelLiveWinners() {
-  const liveWinners = fetchWheel().liveWinners;
+  const t = useT("rewards");
+  /** shares the SWR cache with LuckyWheelPageContent; empty list until data arrives */
+  const liveWinners = useWheel().data?.liveWinners ?? [];
   return (
     <section
       className="flex h-full min-h-0 flex-col rounded-2xl border border-white/[0.06] bg-[#151515] p-4 shadow-sm"
@@ -17,7 +20,7 @@ export function LuckyWheelLiveWinners() {
             <Users className="h-4 w-4" />
           </span>
           <h2 id="wheel-live-title" className="text-sm font-extrabold text-white">
-            ผู้เล่นคนอื่นได้รับรางวัล
+            {t("wheel.liveWinners.title")}
           </h2>
         </div>
         <div className="flex items-center gap-1.5 rounded-full border border-rose-500/40 bg-rose-500/10 px-2.5 py-0.5 text-xs font-bold text-rose-400">
@@ -44,8 +47,10 @@ export function LuckyWheelLiveWinners() {
             <div className="flex flex-1 items-center justify-center gap-1.5 font-bold text-white">
               <GemIcon className="h-3.5 w-3.5" />
               <span>
-                ได้รับ{" "}
-                <span className="text-purple-300">{entry.gemsAmount.toFixed(2)} เพชร</span>
+                {t("wheel.liveWinners.received")}{" "}
+                <span className="text-purple-300">
+                  {t("wheel.liveWinners.gemsAmount", { amount: entry.gemsAmount.toFixed(2) })}
+                </span>
               </span>
             </div>
 

@@ -6,7 +6,8 @@ import Image from "next/image";
 import Link from "@/lib/i18n/navigation";
 import { useRouter } from "@/lib/i18n/navigation";
 import { ChevronRight, X } from "lucide-react";
-import { useAuth } from "@/context/AuthContext";
+import { useAuth } from "@/app/components/auth/AuthProvider";
+import { useProfile, useWallet } from "@/app/hooks/api/account";
 import { CosmicLogoLink } from "@/components/brand/CosmicLogo";
 
 export interface MobileMenuDialogProps {
@@ -119,7 +120,9 @@ export function MobileMenuDialog({
   onOpenCoupon,
 }: MobileMenuDialogProps) {
   const router = useRouter();
-  const { user, isLoggedIn, logout } = useAuth();
+  const { isAuthenticated: isLoggedIn, logout } = useAuth();
+  const profile = useProfile();
+  const wallet = useWallet();
   const [selectedLang, setSelectedLang] = useState<"TH" | "EN">("TH");
 
   const presence = usePresence(isOpen);
@@ -384,7 +387,7 @@ export function MobileMenuDialog({
             <div
               onClick={() => {
                 onClose();
-                router.push("/profile");
+                router.push("/profile/account");
               }}
               className="flex cursor-pointer items-center gap-2.5 transition-opacity hover:opacity-85"
             >
@@ -399,10 +402,10 @@ export function MobileMenuDialog({
               </div>
               <div className="flex flex-col text-left">
                 <span className="text-xs font-bold leading-tight text-white">
-                  {user?.displayName || "Test User"}
+                  {profile.data?.displayName ?? ""}
                 </span>
                 <span className="font-mono text-[10px] text-zinc-400">
-                  ฿{(user?.points ?? 1580).toFixed(2)}
+                  ฿{(wallet.data?.amount ?? 0).toFixed(2)}
                 </span>
               </div>
             </div>

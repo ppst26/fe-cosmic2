@@ -1,18 +1,29 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import type { LossRebateData } from "@/lib/api/cashback";
+import { useLossRebate } from "@/app/hooks/api/member";
+import { ResourceGate } from "../ui/ResourceGate";
+import { ChevronDownIcon } from "../ui/Icons";
+import { COSMIC_PANEL_GLASS } from "../ui/cosmicButtonClasses";
+import { LOSS_REBATE_HISTORY_PAGE_SIZE } from "@/lib/uiConstants";
 import {
-  LOSS_REBATE_HISTORY_PAGE_SIZE,
   formatLossRebateCurrency,
   formatLossRebateDateTime,
   formatLossRebatePercent,
-  formatLossRebateRecordCount,
-  type LossRebateHistoryRow,
-  type LossRebateSummaryMock,
-} from "@/app/data/lossRebateMockData";
-import { fetchLossRebate } from "@/lib/api/cashback";
-import { ChevronDownIcon } from "../ui/Icons";
-import { COSMIC_PANEL_GLASS } from "../ui/cosmicButtonClasses";
+} from "@/lib/format";
+import type { LossRebateHistoryRow, LossRebateSummaryMock } from "@/app/types/cashback";
+import { useT } from "@/lib/i18n/I18nProvider";
+import { useFormat } from "@/lib/i18n/useFormat";
+import { useLocale } from "@/lib/i18n/navigation";
+
+/** ชื่อเดือนจาก id "YYYY-MM" ตามภาษา — th ใช้ label จาก API ตามเดิม */
+function formatMonthOption(id: string, fallback: string, locale: string): string {
+  if (locale === "th") return fallback;
+  const [year, month] = id.split("-").map(Number);
+  if (!year || !month) return fallback;
+  return new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(new Date(year, month - 1, 1));
+}
 
 type CashbackLossRebateExtraSectionsProps = {
   summary?: LossRebateSummaryMock;
@@ -22,11 +33,36 @@ type CashbackLossRebateExtraSectionsProps = {
 /**
  * สูตรคำนวณ + ตารางประวัติ + เงื่อนไขคืนยอดเสีย — ต่อท้าย CashbackPageContent แท็บเสีย
  */
-export function CashbackLossRebateExtraSections({
-  summary = fetchLossRebate().summary,
-  history = fetchLossRebate().history,
-}: CashbackLossRebateExtraSectionsProps) {
-  const lossRebate = fetchLossRebate();
+export function CashbackLossRebateExtraSections({ summary, history }: CashbackLossRebateExtraSectionsProps) {
+  const lossRebate = useLossRebate();
+  const t = useT("cashback");
+  return (
+    <ResourceGate resource={lossRebate} loadingLabel={t("status.lossRebateLoading")} errorTitle={t("status.lossRebateError")}>
+      {(data) => (
+        <LossRebateSections
+          lossRebate={data}
+          summary={summary ?? data.summary}
+          history={history ?? data.history}
+        />
+      )}
+    </ResourceGate>
+  );
+}
+
+/** เนื้อหาหลังโหลดเสร็จ — เดือนเริ่มต้นมาจาก lossRebate.months */
+function LossRebateSections({
+  lossRebate,
+  summary,
+  history,
+}: {
+  lossRebate: LossRebateData;
+  summary: LossRebateSummaryMock;
+  history: LossRebateHistoryRow[];
+}) {
+  const t = useT("cashback");
+  const tc = useT("common");
+  const fmt = useFormat();
+  const locale = useLocale();
   const [monthId, setMonthId] = useState(lossRebate.months[0]?.id ?? "2026-09");
   const [historyPage, setHistoryPage] = useState(1);
   const [termsOpen, setTermsOpen] = useState(false);
@@ -66,17 +102,17 @@ export function CashbackLossRebateExtraSections({
       <section className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-sm font-medium text-[var(--text-primary)] sm:text-base">
-            ประวัติการรับคืนยอดเสีย
+            {t("lossRebate.historyTitle")}
           </h2>
           <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
             <select
-              aria-label="เลือกเดือน"
+              aria-label={t("lossRebate.selectMonth")}
               value={monthId}
               onChange={(e) => handleMonthChange(e.target.value)}
               className="rounded-[var(--radius-panel)] border border-[var(--border-subtle)]/60 bg-[var(--inner-card-fill)] px-2 py-1.5 text-xs text-[var(--text-primary)]"
             >
               {lossRebate.months.map((option) => (
-                <option key={option.id} value={option.id}>{option.label}</option>
+                <option key={option.id} value={option.id}>{formatMonthOption(option.id, option.label, locale)}</option>
               ))}
             </select>
           </div>
@@ -87,17 +123,17 @@ export function CashbackLossRebateExtraSections({
             <table className="tx-history-table">
               <thead>
                 <tr>
-                  <th className="px-3 sm:px-4">รอบคำนวณ</th>
-                  <th className="px-3 text-right sm:px-4">ยอดเสียสุทธิ</th>
-                  <th className="px-3 text-right sm:px-4">โบนัสที่ได้รับ</th>
-                  <th className="hidden px-3 text-right sm:table-cell sm:px-4">วันที่รับ</th>
+                  <th className="px-3 sm:px-4">{t("lossRebate.period")}</th>
+                  <th className="px-3 text-right sm:px-4">{t("lossRebate.netLoss")}</th>
+                  <th className="px-3 text-right sm:px-4">{t("lossRebate.bonusReceived")}</th>
+                  <th className="hidden px-3 text-right sm:table-cell sm:px-4">{t("lossRebate.receivedDate")}</th>
                 </tr>
               </thead>
               <tbody>
                 {pageRows.length === 0 ? (
                   <tr>
                     <td colSpan={4} className="tx-history-empty">
-                      ไม่มีประวัติในเดือนที่เลือก
+                      {t("lossRebate.empty")}
                     </td>
                   </tr>
                 ) : (
@@ -123,11 +159,11 @@ export function CashbackLossRebateExtraSections({
           {totalHistory > 0 && (
             <div className="flex flex-col gap-3 border-t border-[var(--border-subtle)]/40 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-xs text-[var(--text-muted)]">
-                แสดง {rangeStart}–{rangeEnd} จาก {formatLossRebateRecordCount(totalHistory)}
+                {t("pagination.showing", { start: rangeStart, end: rangeEnd, total: fmt.records(totalHistory) })}
               </p>
-              <nav className="flex items-center gap-1.5" aria-label="เปลี่ยนหน้าประวัติคืนยอดเสีย">
+              <nav className="flex items-center gap-1.5" aria-label={t("lossRebate.paginationAriaLabel")}>
                 <PaginationButton
-                  label="หน้าก่อน"
+                  label={tc("pagination.prev")}
                   disabled={currentPage <= 1}
                   onClick={() => setHistoryPage((p) => Math.max(1, p - 1))}
                 >
@@ -136,7 +172,7 @@ export function CashbackLossRebateExtraSections({
                 {pageNumbers.map((num) => (
                   <PaginationButton
                     key={num}
-                    label={`หน้า ${num}`}
+                    label={tc("pagination.page", { page: num })}
                     active={num === currentPage}
                     onClick={() => setHistoryPage(num)}
                   >
@@ -144,7 +180,7 @@ export function CashbackLossRebateExtraSections({
                   </PaginationButton>
                 ))}
                 <PaginationButton
-                  label="หน้าถัดไป"
+                  label={tc("pagination.next")}
                   disabled={currentPage >= totalPages}
                   onClick={() => setHistoryPage((p) => Math.min(totalPages, p + 1))}
                 >
@@ -166,7 +202,7 @@ export function CashbackLossRebateExtraSections({
           <span className="glass-card--soft flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-medium text-[var(--text-muted)]">
             i
           </span>
-          <span className="flex-1 text-sm font-medium text-[var(--text-primary)]">เงื่อนไขการคืนยอดเสีย</span>
+          <span className="flex-1 text-sm font-medium text-[var(--text-primary)]">{t("lossRebate.termsTitle")}</span>
           <ChevronDownIcon
             className={`h-4 w-4 text-[var(--icon-default)] transition-transform ${
               termsOpen ? "rotate-180" : ""
@@ -180,7 +216,7 @@ export function CashbackLossRebateExtraSections({
                 <span className="text-[var(--accent-primary)]" aria-hidden="true">
                   •
                 </span>
-                <span>{line}</span>
+                <span>{t(line)}</span>
               </li>
             ))}
           </ul>
@@ -191,27 +227,28 @@ export function CashbackLossRebateExtraSections({
 }
 
 function LossRebateFormulaSection({ summary }: { summary: LossRebateSummaryMock }) {
+  const t = useT("cashback");
   return (
     <section className={`${COSMIC_PANEL_GLASS} px-4 py-4 sm:px-5`}>
-      <h2 className="text-sm font-medium text-[var(--text-primary)]">รายละเอียดการคำนวณ</h2>
+      <h2 className="text-sm font-medium text-[var(--text-primary)]">{t("lossRebate.formula.title")}</h2>
       <div className="mt-4 flex flex-row items-center gap-1.5 sm:gap-2">
         <FormulaBlock
-          label="ยอดเสียสุทธิที่เข้าเงื่อนไข"
+          label={t("lossRebate.formula.eligibleNetLoss")}
           value={formatLossRebateCurrency(summary.eligibleNetLossThb)}
         />
         <FormulaOperator symbol="×" />
         <FormulaBlock
-          label="อัตราคืนยอดเสีย"
+          label={t("lossRebate.formula.rate")}
           value={formatLossRebatePercent(summary.rebateRatePercent)}
         />
         <FormulaOperator symbol="=" />
         <FormulaBlock
-          label="โบนัสคืนยอดเสีย"
+          label={t("lossRebate.formula.bonus")}
           value={formatLossRebateCurrency(summary.rebateBonusThb)}
           valueClassName="text-[var(--text-primary)]"
         />
       </div>
-      <p className="mt-3 text-xs text-[var(--text-secondary)]">ข้อมูลและอัตราในภาพเป็นตัวอย่าง</p>
+      <p className="mt-3 text-xs text-[var(--text-secondary)]">{t("lossRebate.formula.sampleNote")}</p>
     </section>
   );
 }

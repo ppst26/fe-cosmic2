@@ -1,17 +1,19 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import type { TransactionKind } from "@/app/types/transaction";
+import { TRANSACTION_KIND_TABS } from "@/app/data/transactionsMockData";
+import { usePrefetchTransactionKinds, useTransactions } from "@/app/hooks/api/transactions";
+import { ResourceGate } from "@/app/components/ui/ResourceGate";
 import {
   countPromotionClaims,
-  filterTransactionsByDateRange,
   sumBetStakeTotal,
   sumBetWinLossTotal,
   sumCompletedDepositAmount,
   sumCompletedWithdrawAmount,
-  TRANSACTION_BET_PAGE_SIZE,
-} from "@/app/data/transactionsMockData";
-import { fetchTransactions } from "@/lib/api/transactions";
+} from "@/lib/domain/transactions";
+import { TRANSACTION_BET_PAGE_SIZE } from "@/lib/uiConstants";
+import { useT } from "@/lib/i18n/I18nProvider";
 import { getDefaultTransactionDateRange } from "@/app/lib/transactionDateUtils";
 import { TransactionKindTabs } from "./TransactionKindTabs";
 import { TransactionDateFilter } from "./TransactionDateFilter";
@@ -23,7 +25,8 @@ import { cn } from "@/lib/utils";
 interface TransactionsPageContentProps {
   activeKind: TransactionKind;
   onSelectKind: (kind: TransactionKind) => void;
-  isAuthenticated: boolean;
+  /** ไม่ใช้แล้ว — ResourceGate แสดง LoginPrompt เองเมื่อ idle (คงไว้ให้ผู้เรียกเดิมไม่พัง) */
+  isAuthenticated?: boolean;
   embedded?: boolean;
   /** ใน Wallet modal — ฟิลเตอร์แถบเดียว ตัวอักษรเล็กลง */
   compact?: boolean;
@@ -35,11 +38,10 @@ interface TransactionsPageContentProps {
 export function TransactionsPageContent({
   activeKind,
   onSelectKind,
-  isAuthenticated,
   embedded = false,
   compact = false,
 }: TransactionsPageContentProps) {
-  const transactionData = fetchTransactions();
+  const t = useT("transactions");
   const defaultRange = useMemo(() => getDefaultTransactionDateRange(), []);
 
   const [draftFrom, setDraftFrom] = useState(defaultRange.from);
@@ -48,30 +50,18 @@ export function TransactionsPageContent({
   const [appliedTo, setAppliedTo] = useState(defaultRange.to);
   const [betPage, setBetPage] = useState(1);
 
-  const allItems = isAuthenticated
-    ? (() => {
-        switch (activeKind) {
-          case "deposit":
-            return transactionData.deposit;
-          case "withdraw":
-            return transactionData.withdraw;
-          case "promotion":
-            return transactionData.promotion;
-          case "bet":
-            return transactionData.bet;
-          default:
-            return [];
-        }
-      })()
-    : [];
-  const items = useMemo(
-    () => filterTransactionsByDateRange(allItems, appliedFrom, appliedTo),
-    [allItems, appliedFrom, appliedTo],
-  );
+  /** server กรองตามประเภท + ช่วงวันที่ (mock กรองใน lib/api) */
+  const transactions = useTransactions(activeKind, appliedFrom, appliedTo);
+  usePrefetchTransactionKinds(activeKind, appliedFrom, appliedTo);
+  const items = useMemo(() => transactions.data ?? [], [transactions.data]);
 
-  useEffect(() => {
+  /** เปลี่ยนแท็บหรือช่วงวันที่ → กลับหน้า 1 (ปรับ state ระหว่าง render แทน effect) */
+  const pageResetKey = `${activeKind}|${appliedFrom.getTime()}|${appliedTo.getTime()}`;
+  const [prevPageResetKey, setPrevPageResetKey] = useState(pageResetKey);
+  if (prevPageResetKey !== pageResetKey) {
+    setPrevPageResetKey(pageResetKey);
     setBetPage(1);
-  }, [activeKind, appliedFrom, appliedTo]);
+  }
 
   const betTotalPages = Math.max(1, Math.ceil(items.length / TRANSACTION_BET_PAGE_SIZE));
   const betPageSafe = Math.min(Math.max(1, betPage), betTotalPages);
@@ -112,7 +102,7 @@ export function TransactionsPageContent({
     <div className="flex min-h-0 flex-col gap-4">
       <section className={shellClass}>
         <TransactionKindTabs
-          tabs={transactionData.tabs}
+          tabs={TRANSACTION_KIND_TABS}
           activeKind={activeKind}
           onSelect={onSelectKind}
         />
@@ -129,11 +119,8 @@ export function TransactionsPageContent({
           onClear={handleClear}
         />
 
-        {!isAuthenticated ? (
-          <p className="py-10 text-center text-sm text-[var(--text-muted)]">
-            กรุณาเข้าสู่ระบบเพื่อดูรายการธุรกรรม
-          </p>
-        ) : (
+        <ResourceGate resource={transactions} loadingLabel={t("loading")} errorTitle={t("loadError")}>
+          {() => (
           <>
             <TransactionHistoryTable kind={activeKind} items={tableItems} />
 
@@ -147,7 +134,7 @@ export function TransactionsPageContent({
 
             {activeKind === "deposit" ? (
               <div className="tx-history-summary">
-                <span>ยอดฝากทั้งหมด :</span>
+                <span>{t("summary.depositTotal")}</span>
                 <span className="font-medium tabular-nums text-[var(--success)]">
                   {formatMoney(sumCompletedDepositAmount(items))} ฿
                 </span>
@@ -156,7 +143,7 @@ export function TransactionsPageContent({
 
             {activeKind === "withdraw" ? (
               <div className="tx-history-summary">
-                <span>ยอดถอนทั้งหมด :</span>
+                <span>{t("summary.withdrawTotal")}</span>
                 <span className="font-medium tabular-nums text-[var(--success)]">
                   {formatMoney(sumCompletedWithdrawAmount(items))} ฿
                 </span>
@@ -165,7 +152,7 @@ export function TransactionsPageContent({
 
             {activeKind === "promotion" ? (
               <div className="tx-history-summary">
-                <span>จำนวนการรับโปรโมชั่น :</span>
+                <span>{t("summary.promotionClaims")}</span>
                 <span className="font-medium tabular-nums text-[var(--success)]">
                   {countPromotionClaims(items)}
                 </span>
@@ -175,7 +162,7 @@ export function TransactionsPageContent({
             {activeKind === "bet" ? (
               <div className="flex flex-col gap-2 pt-1">
                 <div className="tx-history-summary">
-                  <span>ยอดวิน/ลอสรวม :</span>
+                  <span>{t("summary.winLossTotal")}</span>
                   <span
                     className={cn(
                       "font-medium tabular-nums",
@@ -188,7 +175,7 @@ export function TransactionsPageContent({
                   </span>
                 </div>
                 <div className="tx-history-summary">
-                  <span>ยอดเดิมพันรวม :</span>
+                  <span>{t("summary.stakeTotal")}</span>
                   <span className="font-medium tabular-nums text-[var(--success)]">
                     {formatMoney(sumBetStakeTotal(items))} ฿
                   </span>
@@ -196,7 +183,8 @@ export function TransactionsPageContent({
               </div>
             ) : null}
           </>
-        )}
+          )}
+        </ResourceGate>
       </section>
     </div>
   );

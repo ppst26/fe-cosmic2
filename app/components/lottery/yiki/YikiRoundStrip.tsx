@@ -3,7 +3,7 @@ import type { LotteryFlagTone } from "@/app/types/lottery";
 import type { YikiRound } from "@/app/types/yiki";
 import { LotteryCountdown } from "../LotteryFlagOrb";
 import { LotteryMarketIcon } from "../LotteryMarketIcon";
-import { formatCountdown } from "../lotteryUtils";
+import { useLotteryI18n } from "../useLotteryI18n";
 
 interface YikiRoundStripProps {
   round: YikiRound;
@@ -25,10 +25,11 @@ export function YikiRoundStrip({
   flagTone = "gold",
   marketSlug,
 }: YikiRoundStripProps) {
+  const { t, roundLabel, countdown } = useLotteryI18n();
   return (
     <section
       className="yiki-round-strip flex flex-wrap items-center gap-3 px-4 py-3"
-      aria-label="ข้อมูลงวด"
+      aria-label={t("draw.aria")}
     >
       <LotteryMarketIcon
         marketSlug={marketSlug}
@@ -36,10 +37,10 @@ export function YikiRoundStrip({
         fallbackLabel={flagLabel}
         fallbackTone={flagTone}
       />
-      <span className="yiki-round-strip__label flex-1 min-w-0">{round.label}</span>
+      <span className="yiki-round-strip__label flex-1 min-w-0">{roundLabel(round.label)}</span>
       <span className="yiki-round-strip__close flex flex-col items-end gap-[0.2rem]">
-        <span className="yiki-round-strip__close-label">ปิดรับใน</span>
-        <LotteryCountdown label={remainingMs === null ? "--:--" : formatCountdown(remainingMs)} />
+        <span className="yiki-round-strip__close-label">{t("status.closesIn")}</span>
+        <LotteryCountdown label={remainingMs === null ? "--:--" : countdown(remainingMs)} />
       </span>
     </section>
   );

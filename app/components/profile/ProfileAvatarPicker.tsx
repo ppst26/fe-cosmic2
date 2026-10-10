@@ -9,11 +9,11 @@ interface ProfileAvatarPickerProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   currentPresetId: string;
-  onSelect: (presetId: string) => void;
+  onSelect: (presetId: string) => void | Promise<void>;
 }
 
 /**
- * เลือก avatar preset — บันทึกทันทีเมื่อแตะ (mock: เก็บใน localStorage ผ่าน AuthContext)
+ * เลือก avatar preset — บันทึกทันทีเมื่อแตะ (onSelect เรียก PATCH /api/auth/profile ที่หน้า account)
  * เปิดจากหน้าโปรไฟล์ · bottom sheet บนมือถือ / กล่องกลางจอบน desktop
  */
 export function ProfileAvatarPicker({

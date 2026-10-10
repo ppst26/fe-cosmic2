@@ -1,52 +1,38 @@
 "use client";
 
-import React, { Suspense, useEffect } from "react";
-import { useSearchParams } from "next/navigation";
-import { useRouter } from "@/lib/i18n/navigation";
+import React, { Suspense } from "react";
 import type { TransactionKind } from "@/app/types/transaction";
 import { TransactionsPageContent } from "@/app/components/transactions/TransactionsPageContent";
 import { LoggedInStandaloneShell } from "@/components/layout/LoggedInStandaloneShell";
-import { useAuth } from "@/context/AuthContext";
-import { parseTransactionKind, transactionsHref } from "@/lib/transactionRoutes";
+import { useAuth } from "@/app/components/auth/AuthProvider";
+import { useUrlTab } from "@/app/hooks/useUrlTab";
+import { useT } from "@/lib/i18n/I18nProvider";
+import { parseTransactionKind } from "@/lib/transactionRoutes";
 
 function TransactionsPageInner() {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const { isLoggedIn, isLoading } = useAuth();
+  const { isAuthenticated } = useAuth();
+  const t = useT("transactions");
 
-  const activeKind = parseTransactionKind(searchParams.get("kind"));
-
-  useEffect(() => {
-    if (isLoading) return;
-    if (!isLoggedIn) {
-      router.replace("/");
-    }
-  }, [isLoggedIn, isLoading, router]);
-
-  const handleSelectKind = (kind: TransactionKind) => {
-    router.replace(transactionsHref(kind), { scroll: false });
-  };
-
-  if (isLoading || !isLoggedIn) {
-    return null;
-  }
+  /** สลับประเภททันที (state) แล้วค่อยสะท้อนลง URL ด้วย history.replaceState — ไม่รอ navigation */
+  const [activeKind, handleSelectKind] = useUrlTab<TransactionKind>("kind", parseTransactionKind, "deposit");
 
   return (
-    <LoggedInStandaloneShell title="ประวัติการทำรายการ" breadcrumbLabel="ประวัติธุรกรรม">
+    <LoggedInStandaloneShell title={t("title")} breadcrumbLabel={t("title")}>
       <TransactionsPageContent
         activeKind={activeKind}
         onSelectKind={handleSelectKind}
-        isAuthenticated={isLoggedIn}
+        isAuthenticated={isAuthenticated}
       />
     </LoggedInStandaloneShell>
   );
 }
 
 export default function TransactionsPage() {
+  const t = useT("transactions");
   return (
     <Suspense
       fallback={
-        <div className="py-16 text-center text-sm text-zinc-500">กำลังโหลด...</div>
+        <div className="py-16 text-center text-sm text-zinc-500">{t("pageLoading")}</div>
       }
     >
       <TransactionsPageInner />

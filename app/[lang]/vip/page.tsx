@@ -1,38 +1,26 @@
 "use client";
 
-import React, { Suspense, useEffect, useState } from "react";
+import React, { Suspense, useState } from "react";
 import Link from "@/lib/i18n/navigation";
-import { useSearchParams } from "next/navigation";
 import { useRouter } from "@/lib/i18n/navigation";
 import { ArrowLeft } from "lucide-react";
 import type { VipModalTabId } from "@/app/types/vip";
-import { useAuth } from "@/context/AuthContext";
 import { HeaderBar, Footer, FloatingControls } from "@/components/layout";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { VipPageContent } from "@/app/components/vip/VipPageContent";
-import { parseVipPageTab, vipPageHref, VIP_PAGE_TAB_QUERY_KEY } from "@/lib/vipRoutes";
+import { parseVipPageTab, VIP_PAGE_TAB_QUERY_KEY } from "@/lib/vipRoutes";
+import { useT } from "@/lib/i18n/I18nProvider";
+import { useUrlTab } from "@/app/hooks/useUrlTab";
 
-function RankPageInner() {
+function VipPageInner() {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const { isLoggedIn, isLoading } = useAuth();
   const [activeCat, setActiveCat] = useState("vip");
-  const activeTab = parseVipPageTab(searchParams.get(VIP_PAGE_TAB_QUERY_KEY));
-
-  useEffect(() => {
-    if (isLoading) return;
-    if (!isLoggedIn) {
-      router.replace("/");
-    }
-  }, [isLoggedIn, isLoading, router]);
-
-  const handleSelectTab = (tab: VipModalTabId) => {
-    router.replace(vipPageHref(tab), { scroll: false });
-  };
-
-  if (isLoading || !isLoggedIn) {
-    return null;
-  }
+  /** สลับแท็บทันที (state) แล้วค่อยสะท้อนลง URL ด้วย history.replaceState — ไม่รอ navigation */
+  const [activeTab, handleSelectTab] = useUrlTab<VipModalTabId>(
+    VIP_PAGE_TAB_QUERY_KEY,
+    parseVipPageTab,
+    "my-level",
+  );
 
   return (
     <div className="min-h-screen flex flex-col bg-[#0b0b0b] text-white selection:bg-purple-600 selection:text-[#26262a]">
@@ -78,18 +66,19 @@ function RankPageInner() {
 }
 
 /**
- * หน้า VIP / แร็งค์ — /rank (พอร์ตจาก glass /vip)
+ * หน้า VIP / แร็งค์ — /vip
  */
-export default function RankPage() {
+export default function VipPage() {
+  const t = useT("vip");
   return (
     <Suspense
       fallback={
         <div className="min-h-screen flex items-center justify-center bg-[#0b0b0b] text-sm text-[var(--text-muted)]">
-          กำลังโหลด...
+          {t("status.loading")}
         </div>
       }
     >
-      <RankPageInner />
+      <VipPageInner />
     </Suspense>
   );
 }

@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { useAuth } from "@/context/AuthContext";
+import { useAuth } from "@/app/components/auth/AuthProvider";
+import { useAuthUI } from "@/context/AuthUIContext";
 
 interface FloatingControlsProps {
   onOpenTheme: () => void;
@@ -12,7 +13,8 @@ export const FloatingControls: React.FC<FloatingControlsProps> = ({
   onOpenTheme,
   onOpenChat,
 }) => {
-  const { isLoggedIn, quickLoginDemo, logout } = useAuth();
+  const { isAuthenticated: isLoggedIn, logout } = useAuth();
+  const { openLogin } = useAuthUI();
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   useEffect(() => {
@@ -48,7 +50,7 @@ export const FloatingControls: React.FC<FloatingControlsProps> = ({
           if (isLoggedIn) {
             logout();
           } else {
-            quickLoginDemo();
+            openLogin();
           }
         }}
         title={isLoggedIn ? "คลิกเพื่อสลับเป็น: ยังไม่เข้าสู่ระบบ (Guest)" : "คลิกเพื่อสลับเป็น: เข้าสู่ระบบแล้ว (Member)"}

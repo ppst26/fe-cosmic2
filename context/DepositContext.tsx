@@ -1,7 +1,10 @@
 "use client";
 
-import React, { createContext, useContext, useState, useMemo, useCallback } from "react";
+import React, { createContext, useContext, useState, useMemo, useCallback, useEffect } from "react";
 import { WalletModal } from "@/components/WalletModal";
+import { useAuth } from "@/app/components/auth/AuthProvider";
+import { useOverlayLayer } from "@/app/hooks/useOverlayLayer";
+import { useAuthUI } from "@/context/AuthUIContext";
 
 type WalletMainTab = "deposit-withdraw" | "promo" | "history";
 type WalletActionSubTab = "deposit" | "withdraw";
@@ -11,6 +14,7 @@ interface DepositContextValue {
   openDeposit: () => void;
   closeDeposit: () => void;
   openWithdraw: () => void;
+  closeWithdraw: () => void;
   openWalletPromo: () => void;
   openWalletHistory: (subTab?: WalletHistorySubTab) => void;
   isOpen: boolean;
@@ -20,57 +24,102 @@ const DepositContext = createContext<DepositContextValue | null>(null);
 
 /**
  * กระเป๋าเงิน (ฝาก / ถอน / โปร / ประวัติใน modal) — ใช้ WalletModal ของธีม
+ * ฝาก/ถอน sync ?layer=deposit|withdraw กับ URL (เหมือน glass) · โปร/ประวัติเป็น state ภายใน
+ * ยังไม่ล็อกอิน → พาไปหน้า login
  */
 export function DepositProvider({ children }: { children: React.ReactNode }) {
-  const [isOpen, setIsOpen] = useState(false);
-  const [mainTab, setMainTab] = useState<WalletMainTab>("deposit-withdraw");
-  const [actionSubTab, setActionSubTab] = useState<WalletActionSubTab>("deposit");
+  const { isAuthenticated, isLoading } = useAuth();
+  const { openLogin } = useAuthUI();
+  const deposit = useOverlayLayer("deposit");
+  const withdraw = useOverlayLayer("withdraw");
+  const [localOpen, setLocalOpen] = useState(false);
+  const [localTab, setLocalTab] = useState<Exclude<WalletMainTab, "deposit-withdraw">>("promo");
   const [historySubTab, setHistorySubTab] = useState<WalletHistorySubTab>("deposit-history");
 
+  const layerOpen = deposit.isOpen || withdraw.isOpen;
+  const anyRequested = layerOpen || localOpen;
+
+  const { close: closeDepositLayer } = deposit;
+  const { close: closeWithdrawLayer } = withdraw;
+
+  /** ?layer=deposit|withdraw โดยไม่ล็อกอิน → ปิดแล้วเปิด login */
+  useEffect(() => {
+    if (!anyRequested || isLoading || isAuthenticated) return;
+    if (deposit.isOpen) closeDepositLayer();
+    else if (withdraw.isOpen) closeWithdrawLayer();
+    setLocalOpen(false);
+    openLogin();
+  }, [anyRequested, isLoading, isAuthenticated, deposit.isOpen, withdraw.isOpen, closeDepositLayer, closeWithdrawLayer, openLogin]);
+
+  const guard = useCallback(() => {
+    if (isLoading) return false;
+    if (!isAuthenticated) {
+      openLogin();
+      return false;
+    }
+    return true;
+  }, [isAuthenticated, isLoading, openLogin]);
+
   const openDeposit = useCallback(() => {
-    setMainTab("deposit-withdraw");
-    setActionSubTab("deposit");
-    setIsOpen(true);
-  }, []);
+    if (!guard()) return;
+    setLocalOpen(false);
+    deposit.open();
+  }, [guard, deposit]);
 
   const openWithdraw = useCallback(() => {
-    setMainTab("deposit-withdraw");
-    setActionSubTab("withdraw");
-    setIsOpen(true);
-  }, []);
+    if (!guard()) return;
+    setLocalOpen(false);
+    withdraw.open();
+  }, [guard, withdraw]);
 
   const openWalletPromo = useCallback(() => {
-    setMainTab("promo");
-    setIsOpen(true);
-  }, []);
+    if (!guard()) return;
+    if (deposit.isOpen) closeDepositLayer();
+    else if (withdraw.isOpen) closeWithdrawLayer();
+    setLocalTab("promo");
+    setLocalOpen(true);
+  }, [guard, deposit.isOpen, withdraw.isOpen, closeDepositLayer, closeWithdrawLayer]);
 
-  const openWalletHistory = useCallback((subTab: WalletHistorySubTab = "deposit-history") => {
-    setMainTab("history");
-    setHistorySubTab(subTab);
-    setIsOpen(true);
-  }, []);
+  const openWalletHistory = useCallback(
+    (subTab: WalletHistorySubTab = "deposit-history") => {
+      if (!guard()) return;
+      if (deposit.isOpen) closeDepositLayer();
+      else if (withdraw.isOpen) closeWithdrawLayer();
+      setLocalTab("history");
+      setHistorySubTab(subTab);
+      setLocalOpen(true);
+    },
+    [guard, deposit.isOpen, withdraw.isOpen, closeDepositLayer, closeWithdrawLayer],
+  );
 
   const closeDeposit = useCallback(() => {
-    setIsOpen(false);
-  }, []);
+    if (deposit.isOpen) closeDepositLayer();
+    else if (withdraw.isOpen) closeWithdrawLayer();
+    setLocalOpen(false);
+  }, [deposit.isOpen, withdraw.isOpen, closeDepositLayer, closeWithdrawLayer]);
+
+  const modalOpen = anyRequested && isAuthenticated;
+  const mainTab: WalletMainTab = layerOpen ? "deposit-withdraw" : localTab;
+  const actionSubTab: WalletActionSubTab = withdraw.isOpen ? "withdraw" : "deposit";
 
   const value = useMemo(
     () => ({
       openDeposit,
       closeDeposit,
       openWithdraw,
+      closeWithdraw: closeDeposit,
       openWalletPromo,
       openWalletHistory,
-      isOpen,
+      isOpen: modalOpen,
     }),
-    [isOpen, openDeposit, closeDeposit, openWithdraw, openWalletPromo, openWalletHistory],
+    [modalOpen, openDeposit, closeDeposit, openWithdraw, openWalletPromo, openWalletHistory],
   );
 
   return (
     <DepositContext.Provider value={value}>
       {children}
       <WalletModal
-        isOpen={isOpen}
+        isOpen={modalOpen}
         onClose={closeDeposit}
         initialTab={mainTab}
         initialSubTab={actionSubTab}

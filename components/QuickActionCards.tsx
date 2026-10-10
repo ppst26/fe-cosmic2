@@ -3,16 +3,17 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "@/lib/i18n/navigation";
-import { useAuth } from "@/context/AuthContext";
+import { useAuth } from "@/app/components/auth/AuthProvider";
+import { useReferralOverview } from "@/app/hooks/api/member";
+import { buildReferralLink } from "@/lib/domain/referral";
 
 export const QuickActionCards: React.FC = () => {
-  const { user, isLoggedIn } = useAuth();
+  const { isAuthenticated: isLoggedIn } = useAuth();
+  const overview = useReferralOverview();
   const [copied, setCopied] = useState(false);
 
   // Dynamic referral link based on login status
-  const referralLink = isLoggedIn && user
-    ? `https://cm-legend.pro/ref/${user.username}`
-    : "https://cm-legend.pro/ref/vip888";
+  const referralLink = overview.data ? buildReferralLink(overview.data.refCode) : "";
 
   const handleCopy = () => {
     navigator.clipboard.writeText(referralLink);
@@ -115,9 +116,9 @@ export const QuickActionCards: React.FC = () => {
           </div>
 
           <p className="text-xs text-zinc-400 font-medium mt-1 mb-2.5">
-            {isLoggedIn && user ? (
+            {isLoggedIn && overview.data ? (
               <span className="text-purple-300 font-semibold">
-                ชวนเพื่อนแล้ว {user.referralCount} คน • ค่าคอมสะสม ฿{user.commissionEarned.toLocaleString("en-US", { minimumFractionDigits: 2 })}
+                ชวนเพื่อนแล้ว {overview.data.stats.friendsCount} คน • ค่าคอมสะสม ฿{overview.data.stats.totalEarningsThb.toLocaleString("en-US", { minimumFractionDigits: 2 })}
               </span>
             ) : (
               "ยิ่งแชร์มาก ยิ่งได้มาก เพียงชวนเพื่อนผ่านลิงก์"
