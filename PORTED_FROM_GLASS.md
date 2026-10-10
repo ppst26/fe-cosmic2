@@ -36,3 +36,9 @@
 | 3 | `app/data/signupMockData.ts` | 132f1b4 | a5f48ee |  |
 
 เลื่อนจากขั้น 3 (ต้องรอ i18n ขั้น 4 เพราะ type ใช้ `MessageKey`): `lib/domain/checkIn.ts`, `lib/domain/referral.ts`, `app/types/checkIn.ts`, `app/types/referral.ts`
+
+## Avatar picker (พอร์ตแบบ Thai-only, ยังไม่มี i18n/backend)
+
+- `app/components/profile/ProfileAvatarPicker.tsx` — จาก glass `ProfileAvatarPicker.tsx` (132f1b4) · UI ใช้ token ของ black-purple: tile พื้นเทาเกือบดำ `#141414`, grid 4 คอลัมน์ให้พอดี sheet, เลือกแล้วใช้ ring ทอง
+- `context/AuthContext.tsx` — เพิ่ม `avatarPresetId` + `updateAvatarPreset` (mock เก็บ localStorage) แทน `PATCH /api/auth/profile` ของ glass (รอ backend จริง)
+- `app/profile/page.tsx` — เพิ่มส่วนรูปโปรไฟล์บนสุดของแท็บข้อมูลส่วนตัว
