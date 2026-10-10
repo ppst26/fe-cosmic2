@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { useAuth } from "@/app/components/auth/AuthProvider";
+import { useLogoutConfirm } from "@/app/hooks/useLogoutConfirm";
 import { useAuthUI } from "@/context/AuthUIContext";
 
 interface FloatingControlsProps {
@@ -13,7 +14,8 @@ export const FloatingControls: React.FC<FloatingControlsProps> = ({
   onOpenTheme,
   onOpenChat,
 }) => {
-  const { isAuthenticated: isLoggedIn, logout } = useAuth();
+  const { isAuthenticated: isLoggedIn } = useAuth();
+  const { openLogoutConfirm, LogoutConfirmDialog } = useLogoutConfirm();
   const { openLogin } = useAuthUI();
   const [showScrollTop, setShowScrollTop] = useState(false);
 
@@ -48,7 +50,7 @@ export const FloatingControls: React.FC<FloatingControlsProps> = ({
       <button
         onClick={() => {
           if (isLoggedIn) {
-            logout();
+            openLogoutConfirm();
           } else {
             openLogin();
           }
@@ -85,6 +87,7 @@ export const FloatingControls: React.FC<FloatingControlsProps> = ({
         <span className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-[#0b0b0b] animate-ping" />
         <span className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-[#0b0b0b]" />
       </button>
+      <LogoutConfirmDialog />
     </div>
   );
 };

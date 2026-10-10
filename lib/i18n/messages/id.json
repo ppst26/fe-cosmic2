@@ -14,7 +14,7 @@
     },
     "signUpSheet": {
       "close": "Tutup halaman pendaftaran",
-      "welcome": "Selamat datang di cosmicbet",
+      "welcome": "Selamat datang di CMB Neptune",
       "tagline": "Mulai keseruan dengan gayamu",
       "haveAccount": "Sudah punya akun?",
       "submitting": "Sedang mendaftar...",
@@ -214,7 +214,7 @@
     "notFoundTitle": "Halaman tidak ditemukan",
     "backHome": "Kembali ke beranda",
     "notFound": {
-      "metaTitle": "Halaman Tidak Ditemukan — Cosmicbet",
+      "metaTitle": "Halaman Tidak Ditemukan — CMB Neptune",
       "title": "Halaman tidak ditemukan",
       "description": "Tautan mungkin salah atau halaman sudah dipindahkan",
       "viewPromotions": "Lihat Promo"
@@ -225,7 +225,7 @@
     },
     "offline": {
       "title": "Tidak ada koneksi internet",
-      "description": "Aktifkan koneksi Anda lalu buka kembali Cosmicbet"
+      "description": "Aktifkan koneksi Anda lalu buka kembali CMB Neptune"
     },
     "api": {
       "network": "Tidak dapat terhubung ke server. Periksa koneksi internet Anda lalu coba lagi.",
@@ -733,8 +733,8 @@
     }
   },
   "meta": {
-    "title": "Cosmicbet — Kerajaan Keseruan",
-    "description": "Lobi game Cosmicbet (Front-end)"
+    "title": "CMB Neptune — Kerajaan Keseruan",
+    "description": "Lobi game CMB Neptune (Front-end)"
   },
   "nav": {
     "bottomNav": {
@@ -749,7 +749,7 @@
       "openMenu": "Buka menu",
       "promotions": "Promo",
       "profile": "Profil",
-      "home": "Beranda Cosmicbet",
+      "home": "Beranda CMB Neptune",
       "showSidebar": "Tampilkan menu kiri",
       "hideSidebar": "Sembunyikan menu kiri",
       "mainCategories": "Kategori utama",
@@ -826,8 +826,8 @@
       "vip": "VIP"
     },
     "footer": {
-      "label": "Footer situs cosmicbet",
-      "home": "Beranda cosmicbet",
+      "label": "Footer situs CMB Neptune",
+      "home": "Beranda CMB Neptune",
       "certifications": "Sertifikasi",
       "auditedBy": "Diaudit oleh",
       "approvedBy": "Disetujui oleh",
@@ -838,7 +838,7 @@
       "liveChat": "Live Chat",
       "social": "Media Sosial",
       "links": "Tautan footer",
-      "disclaimer": "cosmicbet menyediakan hiburan online bagi pemain yang telah cukup umur menurut hukum di wilayah Anda. Bermainlah dengan bijak dan bertanggung jawablah atas keputusan Anda sendiri. Detail perusahaan dan lisensi hanyalah data contoh untuk tampilan (mock) yang digunakan untuk pengujian UI.",
+      "disclaimer": "CMB Neptune menyediakan hiburan online bagi pemain yang telah cukup umur menurut hukum di wilayah Anda. Bermainlah dengan bijak dan bertanggung jawablah atas keputusan Anda sendiri. Detail perusahaan dan lisensi hanyalah data contoh untuk tampilan (mock) yang digunakan untuk pengujian UI.",
       "tagline": "Semua game dan event dalam satu tempat",
       "columns": {
         "platform": "Platform",

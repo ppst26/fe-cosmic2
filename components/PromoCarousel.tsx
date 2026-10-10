@@ -3,15 +3,8 @@
 import React, { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "@/lib/i18n/navigation";
-
-export interface PromoItem {
-  id: string;
-  title: string;
-  subtitle?: string;
-  href: string;
-  bannerSrc?: string;
-  bannerAlt?: string;
-}
+import { useT } from "@/lib/i18n/I18nProvider";
+import type { PromoItem } from "@/app/types/lobby";
 
 interface PromoCarouselProps {
   items: PromoItem[];
@@ -22,6 +15,7 @@ interface PromoCarouselProps {
  * Responsive: มือถือ 85% width, Desktop 78%
  */
 export function PromoCarousel({ items }: PromoCarouselProps) {
+  const t = useT("home");
   const [activeIndex, setActiveIndex] = useState(0);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
@@ -66,7 +60,7 @@ export function PromoCarousel({ items }: PromoCarouselProps) {
   return (
     <section
       className="relative my-2 w-full min-w-0 overflow-hidden sm:my-4"
-      aria-label="แบนเนอร์โปรโมชันและสิทธิพิเศษ"
+      aria-label={t("promoCarousel.ariaLabel")}
     >
       <div className="relative min-w-0">
         {/* Carousel track */}
@@ -80,7 +74,7 @@ export function PromoCarousel({ items }: PromoCarouselProps) {
             WebkitOverflowScrolling: "touch",
           }}
           tabIndex={0}
-          aria-label="รายการโปรโมชัน"
+          aria-label={t("promoCarousel.listAriaLabel")}
         >
           {items.map((item) => (
             <Link
@@ -100,7 +94,7 @@ export function PromoCarousel({ items }: PromoCarouselProps) {
               {item.bannerSrc ? (
                 <Image
                   src={item.bannerSrc}
-                  alt={item.bannerAlt || item.title}
+                  alt={item.title}
                   fill
                   className="object-cover"
                   sizes="(max-width: 640px) 85vw, 420px"
@@ -129,7 +123,7 @@ export function PromoCarousel({ items }: PromoCarouselProps) {
               backdropFilter: "blur(8px)",
             }}
             role="tablist"
-            aria-label="ตัวบ่งชี้สไลด์"
+            aria-label={t("carousel.pickSlide")}
           >
             {items.map((_, index) => (
               <button
@@ -143,7 +137,7 @@ export function PromoCarousel({ items }: PromoCarouselProps) {
                 }`}
                 role="tab"
                 aria-selected={index === activeIndex}
-                aria-label={`สไลด์ ${index + 1} จาก ${items.length}`}
+                aria-label={t("carousel.goToSlide", { index: index + 1 })}
               />
             ))}
           </div>

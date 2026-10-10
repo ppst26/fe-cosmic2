@@ -4,23 +4,38 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { HERO_SLIDES as slides } from "@/data";
+import { useT } from "@/lib/i18n/I18nProvider";
+import type { PromoItem } from "@/app/types/lobby";
 
-export function HeroSection() {
+interface HeroSectionProps {
+  /** แบนเนอร์จาก lobby API (HomeBannersData.peek / promoCarousel) */
+  items: PromoItem[];
+}
+
+export function HeroSection({ items }: HeroSectionProps) {
+  const t = useT("home");
+  const slides = items
+    .filter((item) => item.bannerSrc)
+    .map((item) => ({ src: item.bannerSrc as string, alt: item.title, href: item.href }));
   const [active, setActive] = useState(0);
 
   const goTo = (index: number) => {
+    if (slides.length === 0) return;
     const next = (index + slides.length) % slides.length;
     setActive(next);
   };
 
+  const slideCount = slides.length;
   useEffect(() => {
+    if (slideCount <= 1) return;
     const timer = window.setInterval(() => {
-      setActive((current) => (current + 1) % slides.length);
+      setActive((current) => (current + 1) % slideCount);
     }, 5000);
 
     return () => window.clearInterval(timer);
-  }, []);
+  }, [slideCount]);
+
+  if (slideCount === 0) return null;
 
   return (
     <section className="w-full overflow-hidden bg-[#0b0b0b]">
@@ -56,7 +71,7 @@ export function HeroSection() {
             {slides.map((_, index) => (
               <button
                 key={index}
-                aria-label={`ไปสไลด์ ${index + 1}`}
+                aria-label={t("carousel.goToSlide", { index: index + 1 })}
                 onClick={() => goTo(index)}
                 className={[
                   "h-1 rounded-full transition-all cursor-pointer border-0",
@@ -103,7 +118,7 @@ export function HeroSection() {
           {/* Prev / next */}
           <button
             type="button"
-            aria-label="สไลด์ก่อนหน้า"
+            aria-label={t("carousel.prev")}
             onClick={() => goTo(active - 1)}
             className="absolute left-5 top-1/2 z-20 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border-0 bg-[#161616] text-purple-300 hover:bg-[#1e1e1e] hover:text-white cursor-pointer transition-all"
           >
@@ -112,7 +127,7 @@ export function HeroSection() {
 
           <button
             type="button"
-            aria-label="สไลด์ถัดไป"
+            aria-label={t("carousel.next")}
             onClick={() => goTo(active + 1)}
             className="absolute right-5 top-1/2 z-20 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border-0 bg-[#161616] text-purple-300 hover:bg-[#1e1e1e] hover:text-white cursor-pointer transition-all"
           >
@@ -124,7 +139,7 @@ export function HeroSection() {
             {slides.map((_, index) => (
               <button
                 key={index}
-                aria-label={`ไปสไลด์ ${index + 1}`}
+                aria-label={t("carousel.goToSlide", { index: index + 1 })}
                 onClick={() => goTo(index)}
                 className={[
                   "h-2 rounded-full transition-all duration-300 cursor-pointer border-0",

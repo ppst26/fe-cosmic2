@@ -14,6 +14,10 @@ import { BottomNavUIProvider } from "@/context/BottomNavUIContext";
 import { CouponUIProvider } from "@/context/CouponUIContext";
 import { ToastProvider } from "@/context/ToastContext";
 import { PendingTransactionProvider } from "@/context/PendingTransactionContext";
+import { PwaInstallProvider } from "@/app/components/pwa/PwaInstallProvider";
+import { LanguagePickerProvider } from "@/app/components/i18n/LanguagePickerProvider";
+import { DesktopHubModalProvider } from "@/app/components/hub/DesktopHubModalProvider";
+import { NotificationProvider } from "@/app/components/notifications/NotificationProvider";
 import { GlobalBottomNav } from "@/components/layout/GlobalBottomNav";
 
 /**
@@ -40,6 +44,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
     <UrlSearchParamsProvider>
       <SWRConfig value={SWR_DEFAULTS}>
         <ToastProvider>
+          <PwaInstallProvider>
           <AuthProvider>
             <AuthUIProvider>
               <CouponUIProvider>
@@ -47,10 +52,16 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
                   <BottomNavUIProvider>
                     <PendingTransactionProvider>
                       <DepositProvider>
+                        <LanguagePickerProvider>
+                        <DesktopHubModalProvider>
+                        <NotificationProvider>
                         {children}
                         <GlobalBottomNav />
                         <GlobalAuthOverlays />
                         <GlobalCouponOverlay />
+                        </NotificationProvider>
+                        </DesktopHubModalProvider>
+                        </LanguagePickerProvider>
                       </DepositProvider>
                     </PendingTransactionProvider>
                   </BottomNavUIProvider>
@@ -58,6 +69,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
               </CouponUIProvider>
             </AuthUIProvider>
           </AuthProvider>
+          </PwaInstallProvider>
         </ToastProvider>
       </SWRConfig>
     </UrlSearchParamsProvider>

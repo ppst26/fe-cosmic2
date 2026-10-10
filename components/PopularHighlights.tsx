@@ -5,13 +5,8 @@ import Link from "@/lib/i18n/navigation";
 import Image from "next/image";
 import { Sparkles, ChevronRight } from "lucide-react";
 
-export interface HighlightItem {
-  id: string;
-  title: string;
-  href: string;
-  imageSrc?: string;
-  type?: "swipe_bet" | "dexy_race" | "image";
-}
+import { useT } from "@/lib/i18n/I18nProvider";
+import type { HighlightItem } from "@/app/types/lobby";
 
 interface PopularHighlightsProps {
   items: HighlightItem[];
@@ -23,19 +18,20 @@ interface PopularHighlightsProps {
  * การ์ดคู่ grid 2 คอลัมน์ (black-purple style)
  */
 export function PopularHighlights({ items, viewAllHref }: PopularHighlightsProps) {
+  const t = useT("home");
   if (!items || items.length === 0) {
     return null;
   }
 
   return (
-    <section className="mt-6 w-full sm:mt-8" aria-label="ยอดนิยม">
+    <section className="mt-6 w-full sm:mt-8" aria-label={t("popular.title")}>
       {/* Section Header */}
       <div className="mb-3 flex items-center justify-between sm:mb-4">
         <div className="flex items-center gap-2">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-yellow-500/20 to-orange-500/20">
             <Sparkles className="h-5 w-5 text-yellow-500" />
           </div>
-          <h2 className="text-lg font-bold text-white sm:text-xl">ยอดนิยม</h2>
+          <h2 className="text-lg font-bold text-white sm:text-xl">{t("popular.title")}</h2>
         </div>
         {viewAllHref && (
           <Link

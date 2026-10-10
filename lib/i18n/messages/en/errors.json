@@ -2,7 +2,7 @@
   "notFoundTitle": "Page not found",
   "backHome": "Back to home",
   "notFound": {
-    "metaTitle": "Page Not Found — Cosmicbet",
+    "metaTitle": "Page Not Found — CMB Neptune",
     "title": "We couldn't find that page",
     "description": "The link may be wrong or the page may have moved",
     "viewPromotions": "View Promotions"
@@ -13,7 +13,7 @@
   },
   "offline": {
     "title": "No internet connection",
-    "description": "Turn on your connection and reopen Cosmicbet"
+    "description": "Turn on your connection and reopen CMB Neptune"
   },
   "api": {
     "network": "Can't reach the server. Check your internet connection and try again.",

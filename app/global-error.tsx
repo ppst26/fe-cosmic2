@@ -23,7 +23,7 @@ export default function GlobalError({
   return (
     <html lang="th" className="h-full antialiased">
       <body className="flex min-h-dvh items-center justify-center bg-[#000000] px-4 text-white">
-        <title>เกิดข้อผิดพลาด — XGAMBET</title>
+        <title>เกิดข้อผิดพลาด — CMB Neptune</title>
         <StatusState
           title="ระบบขัดข้องชั่วคราว"
           description="ขออภัย เว็บไซต์โหลดไม่สำเร็จ ลองใหม่อีกครั้งในอีกสักครู่"

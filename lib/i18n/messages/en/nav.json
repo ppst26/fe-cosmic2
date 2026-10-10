@@ -11,7 +11,7 @@
     "openMenu": "Open menu",
     "promotions": "Promotions",
     "profile": "Profile",
-    "home": "Cosmicbet home",
+    "home": "CMB Neptune home",
     "showSidebar": "Show left menu",
     "hideSidebar": "Hide left menu",
     "mainCategories": "Main categories",
@@ -88,8 +88,8 @@
     "vip": "VIP"
   },
   "footer": {
-    "label": "cosmicbet site footer",
-    "home": "cosmicbet home",
+    "label": "CMB Neptune site footer",
+    "home": "CMB Neptune home",
     "certifications": "Certifications",
     "auditedBy": "Audited by",
     "approvedBy": "Approved by",
@@ -100,7 +100,7 @@
     "liveChat": "Live Chat",
     "social": "Social",
     "links": "Footer links",
-    "disclaimer": "cosmicbet provides online entertainment for players of legal age in your jurisdiction. Please play responsibly and take responsibility for your own decisions. Company and license details are sample data for display only (mock), used for UI testing.",
+    "disclaimer": "CMB Neptune provides online entertainment for players of legal age in your jurisdiction. Please play responsibly and take responsibility for your own decisions. Company and license details are sample data for display only (mock), used for UI testing.",
     "tagline": "All your games and events in one place",
     "columns": {
       "platform": "Platform",

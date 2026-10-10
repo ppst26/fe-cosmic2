@@ -34,6 +34,15 @@ import { MobileMenuDialog } from "@/components/MobileMenuDialog";
 import { useCouponUI } from "@/context/CouponUIContext";
 import { useAuthUI } from "@/context/AuthUIContext";
 import { useDeposit } from "@/context/DepositContext";
+import { useNotifications } from "@/app/components/notifications/NotificationProvider";
+import { NotificationBellButton } from "@/app/components/notifications/NotificationBellButton";
+import { NotificationDesktopPopover } from "@/app/components/notifications/NotificationDesktopPopover";
+import { useDesktopHubModal } from "@/app/components/hub/DesktopHubModalProvider";
+import { useLanguagePicker } from "@/app/components/i18n/LanguagePickerProvider";
+import { LocaleFlag } from "@/app/components/i18n/LocaleFlag";
+import { useLogoutConfirm } from "@/app/hooks/useLogoutConfirm";
+import { useLocale } from "@/lib/i18n/navigation";
+import { LOCALE_LABELS } from "@/lib/i18n/config";
 
 /* ========================================================================= */
 /* Custom SVG Icons Matching the Exact Visual in User's Screenshot           */
@@ -113,7 +122,7 @@ function resolveQuickNavTab(pathname: string | null): QuickNavTab {
   if (pathname.startsWith("/search")) return "search";
   if (pathname.startsWith("/vip")) return "rank";
   if (pathname.startsWith("/promotion")) return "promo";
-  if (pathname.startsWith("/commission")) return "commission";
+  if (pathname.startsWith("/cashback")) return "commission";
   if (pathname.startsWith("/gems-store") || pathname.startsWith("/diamond-shop")) return "shop";
   return null;
 }
@@ -196,7 +205,7 @@ export function HeaderQuickNav({
 
       {/* 4. คอมมิชชั่น */}
       <Link
-        href="/commission"
+        href="/cashback"
         className={`group flex-1 min-w-0 flex flex-col items-center justify-center h-[46px] sm:h-[54px] px-0.5 sm:px-2 rounded-xl transition-all cursor-pointer border-0 no-underline ${
           activeTab === "commission"
             ? "quick-nav-item-active"
@@ -273,7 +282,13 @@ export function Header({
   activeCat = "home",
   onSelectCat,
 }: HeaderProps) {
-  const { isAuthenticated: isLoggedIn, logout } = useAuth();
+  const { isAuthenticated: isLoggedIn } = useAuth();
+  const router = useRouter();
+  const { openLogoutConfirm, LogoutConfirmDialog } = useLogoutConfirm();
+  const { openNotifications } = useNotifications();
+  const { openHub } = useDesktopHubModal();
+  const { openLanguagePicker } = useLanguagePicker();
+  const locale = useLocale();
   const wallet = useWallet();
   const profile = useProfile();
   const hubStats = useProfileHubStats();
@@ -283,7 +298,7 @@ export function Header({
   const isRefreshingBalance = wallet.isRefreshing;
   const balanceAmount = wallet.data?.amount ?? 0;
   const diamonds = hubStats.data?.diamonds ?? 0;
-  /** ยังไม่มี API แจ้งเตือนใน glass logic — ต่อใน step notifications */
+  /** glass ไม่มี source จำนวนแจ้งเตือนที่ยังไม่อ่าน — 0 = ซ่อน badge */
   const unreadNotiCount = 0;
 
   const menuUI = useMenuUIOptional();
@@ -444,20 +459,8 @@ export function Header({
                   </button>
                 </div>
 
-                {/* กระดิ่งแจ้งเตือนวงกลมสีม่วง */}
-                <button
-                  type="button"
-                  aria-label="แจ้งเตือน"
-                  onClick={() => alert(`คุณมีการแจ้งเตือน ${unreadNotiCount} รายการ`)}
-                  className="relative grid h-8 w-8 place-items-center rounded-full border-0 bg-[#161616] text-icon-accent cursor-pointer active:scale-95 transition-transform hover:bg-[#1e1e1e]"
-                >
-                  <Bell className="h-4 w-4 fill-[var(--brand-violet-400)] text-icon-accent" />
-                  {unreadNotiCount > 0 && (
-                    <span className="absolute -top-1 -right-1 h-3.5 w-3.5 rounded-full bg-red-600 text-[9px] font-bold text-white flex items-center justify-center">
-                      {unreadNotiCount}
-                    </span>
-                  )}
-                </button>
+                {/* กระดิ่งแจ้งเตือน */}
+                <NotificationBellButton size="sm" unreadCount={unreadNotiCount} onClick={openNotifications} />
 
                 {/* เมนู 3 ขีดสีขาว */}
                 <button
@@ -639,17 +642,7 @@ export function Header({
                   </button>
 
                   {/* Notification Bell */}
-                  <button
-                    onClick={() => alert(`คุณมีการแจ้งเตือนใหม่ ${unreadNotiCount} รายการ`)}
-                    className="relative grid h-11 w-11 place-items-center rounded-xl border-0 bg-[#161616] text-icon-accent cursor-pointer hover:bg-[#1e1e1e] transition-colors"
-                  >
-                    <Bell className="h-5 w-5" />
-                    {unreadNotiCount > 0 && (
-                      <span className="absolute top-1.5 right-1.5 h-4 w-4 rounded-full bg-red-600 text-[10px] font-black text-white flex items-center justify-center">
-                        {unreadNotiCount}
-                      </span>
-                    )}
-                  </button>
+                  <NotificationDesktopPopover unreadCount={unreadNotiCount} />
 
                   {/* User Profile Avatar Dropdown */}
                   <div className="relative">
@@ -720,18 +713,20 @@ export function Header({
                             <Calendar className="w-4 h-4 text-purple-400" />
                             <span>เช็คอินรายวัน (รับเพชรฟรี)</span>
                           </Link>
-                          <Link
-                            href="/vip"
-                            onClick={() => setIsDesktopUserMenuOpen(false)}
-                            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 text-left cursor-pointer no-underline"
-                          >
-                            <Crown className="w-4 h-4 text-amber-400" />
-                            <span>ระดับสมาชิก VIP & สิทธิประโยชน์</span>
-                          </Link>
                           <button
                             onClick={() => {
                               setIsDesktopUserMenuOpen(false);
-                              alert("เปิดหน้าประวัติการเงิน");
+                              openHub("vip");
+                            }}
+                            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 text-left cursor-pointer"
+                          >
+                            <Crown className="w-4 h-4 text-amber-400" />
+                            <span>ระดับสมาชิก VIP & สิทธิประโยชน์</span>
+                          </button>
+                          <button
+                            onClick={() => {
+                              setIsDesktopUserMenuOpen(false);
+                              openHub("transactions");
                             }}
                             className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 text-left cursor-pointer"
                           >
@@ -741,7 +736,7 @@ export function Header({
                           <button
                             onClick={() => {
                               setIsDesktopUserMenuOpen(false);
-                              alert("เปิดหน้ารับโบนัสและแต้มสะสม");
+                              router.push("/reward");
                             }}
                             className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 text-left cursor-pointer"
                           >
@@ -762,9 +757,9 @@ export function Header({
 
                         <div className="pt-1 mt-1 border-t border-white/10">
                           <button
-                            onClick={async () => {
+                            onClick={() => {
                               setIsDesktopUserMenuOpen(false);
-                              await logout();
+                              openLogoutConfirm();
                             }}
                             className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-red-400 hover:bg-red-500/10 font-bold cursor-pointer text-left"
                           >
@@ -779,13 +774,20 @@ export function Header({
               )}
 
               {/* Language Flag */}
-              <div className="ml-1 cursor-pointer hover:opacity-90 transition-opacity">
-                <ThaiFlag />
-              </div>
+              <button
+                type="button"
+                onClick={openLanguagePicker}
+                aria-label={LOCALE_LABELS[locale].native}
+                aria-haspopup="dialog"
+                className="ml-1 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 hover:opacity-90 transition-opacity"
+              >
+                <LocaleFlag locale={locale} className="h-7 w-7" />
+              </button>
             </div>
           </div>
         </div>
       </div>
+      <LogoutConfirmDialog />
     </header>
   );
 }

@@ -1,4 +1,13 @@
-import { ProviderItem } from "@/components/ProviderCard";
+/** ข้อมูลค่ายแบบเดิมของ black-purple (ไม่ใช้แล้ว — หน้า lobby ใช้ ProviderItem จาก app/types/lobby ผ่าน lib/api/lobby) */
+export interface ProviderItem {
+  id: string;
+  name: string;
+  shortName: string;
+  emoji?: string;
+  image?: string;
+  accentGradient?: string;
+  characterEmoji?: string;
+}
 
 // Mock Data: Leading Game Providers (12 ค่ายเกมชั้นนำ)
 export const PROVIDERS: ProviderItem[] = [

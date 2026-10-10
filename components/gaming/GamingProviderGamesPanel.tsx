@@ -1,11 +1,12 @@
 "use client";
 
 import React from "react";
-import type { InnerGame } from "@/data/providerGames";
+import { useT } from "@/lib/i18n/I18nProvider";
+import type { ProviderGameItem } from "@/app/types/providers";
 import { GamingGameCard } from "@/components/gaming/GamingGameCard";
 
 export interface GamingProviderGamesPanelProps {
-  games: InnerGame[];
+  games: ProviderGameItem[];
   providerLabel: string;
   favorites: Set<string>;
   onToggleFavorite: (gameId: string) => void;
@@ -20,13 +21,12 @@ export function GamingProviderGamesPanel({
   onToggleFavorite,
   favoritesFilterActive = false,
 }: GamingProviderGamesPanelProps) {
+  const t = useT("games");
   return (
     <div className="gaming-lobby-panel min-w-0 flex-1 p-2 sm:p-3">
       <p className="mb-2 px-0.5 text-[11px] text-zinc-500 sm:text-xs">
-        {games.length} เกม
-        {favoritesFilterActive && games.length === 0
-          ? " — กดหัวใจที่การ์ดเกมเพื่อบันทึกโปรด"
-          : ""}
+        {t("providerGames.gameCount", { count: games.length })}
+        {favoritesFilterActive && games.length === 0 ? ` — ${t("providerGames.favoriteAdd")}` : ""}
       </p>
 
       <div className="grid grid-cols-3 gap-2 sm:grid-cols-3 sm:gap-2.5 lg:grid-cols-4 xl:grid-cols-5">
@@ -35,7 +35,7 @@ export function GamingProviderGamesPanel({
             key={game.id}
             game={game}
             providerLabel={providerLabel}
-            favorite={favorites.has(game.id) || Boolean(game.favorite)}
+            favorite={favorites.has(game.id) || Boolean(game.isFavorite)}
             onToggleFavorite={() => onToggleFavorite(game.id)}
             index={idx}
           />

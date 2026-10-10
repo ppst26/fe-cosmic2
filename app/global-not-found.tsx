@@ -11,7 +11,7 @@ const notoSansThai = Noto_Sans_Thai({
 });
 
 export const metadata: Metadata = {
-  title: "ไม่พบหน้านี้ · Page not found — XGAMBET",
+  title: "ไม่พบหน้านี้ · Page not found — CMB Neptune",
 };
 
 /**

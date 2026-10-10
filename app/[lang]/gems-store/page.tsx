@@ -63,7 +63,7 @@ export default function ShopPage() {
             { label: "หน้าแรก", href: "/" },
             { label: t("gemsStore.title") },
           ]}
-          shareTitle={`${t("gemsStore.title")} - XGAMBET PRO`}
+          shareTitle={`${t("gemsStore.title")} - CMB Neptune`}
         />
         <ResourceGate resource={gemsStore} loadingLabel={t("gemsStore.loading")} errorTitle={t("gemsStore.loadError")}>
           {(data) => <GemsStoreView store={data} />}

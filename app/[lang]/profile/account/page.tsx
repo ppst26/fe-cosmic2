@@ -117,7 +117,7 @@ export default function ProfileAccountPage() {
             { label: "หน้าหลัก", href: "/" },
             { label: activeTab === "info" ? t("account.tabs.personal") : t("account.tabs.bank") },
           ]}
-          shareTitle="โปรไฟล์สมาชิก XGAMBET CTMX Legend Pro"
+          shareTitle="โปรไฟล์สมาชิก CMB Neptune"
         />
 
         {/* Top Segmented Tabs: [ข้อมูลส่วนตัว]  [บัญชีธนาคาร] */}

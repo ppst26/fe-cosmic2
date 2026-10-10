@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Cosmicbet — Vương quốc giải trí",
-    "description": "Sảnh game giải trí Cosmicbet"
+    "title": "CMB Neptune — Vương quốc giải trí",
+    "description": "Sảnh game giải trí CMB Neptune"
   },
   "common": {
     "language": "Ngôn ngữ",
@@ -83,7 +83,7 @@
       "openMenu": "Mở menu",
       "promotions": "Khuyến mãi",
       "profile": "Hồ sơ",
-      "home": "Trang chủ Cosmicbet",
+      "home": "Trang chủ CMB Neptune",
       "showSidebar": "Hiện menu bên trái",
       "hideSidebar": "Ẩn menu bên trái",
       "mainCategories": "Danh mục chính",
@@ -160,8 +160,8 @@
       "vip": "VIP"
     },
     "footer": {
-      "label": "Chân trang cosmicbet",
-      "home": "Trang chủ cosmicbet",
+      "label": "Chân trang CMB Neptune",
+      "home": "Trang chủ CMB Neptune",
       "certifications": "Chứng nhận",
       "auditedBy": "Kiểm toán bởi",
       "approvedBy": "Được phê duyệt bởi",
@@ -172,7 +172,7 @@
       "liveChat": "Chat trực tuyến",
       "social": "Mạng xã hội",
       "links": "Liên kết chân trang",
-      "disclaimer": "cosmicbet cung cấp dịch vụ giải trí trực tuyến cho người chơi đủ tuổi theo quy định pháp luật tại nơi bạn sinh sống. Vui lòng chơi có trách nhiệm và tự chịu trách nhiệm về quyết định của mình. Thông tin công ty và giấy phép chỉ là dữ liệu mẫu để hiển thị (mock), dùng để thử nghiệm giao diện.",
+      "disclaimer": "CMB Neptune cung cấp dịch vụ giải trí trực tuyến cho người chơi đủ tuổi theo quy định pháp luật tại nơi bạn sinh sống. Vui lòng chơi có trách nhiệm và tự chịu trách nhiệm về quyết định của mình. Thông tin công ty và giấy phép chỉ là dữ liệu mẫu để hiển thị (mock), dùng để thử nghiệm giao diện.",
       "tagline": "Mọi trò chơi và sự kiện trong một nơi",
       "columns": {
         "platform": "Nền tảng",
@@ -253,7 +253,7 @@
     },
     "signUpSheet": {
       "close": "Đóng đăng ký",
-      "welcome": "Chào mừng đến với cosmicbet",
+      "welcome": "Chào mừng đến với CMB Neptune",
       "tagline": "Bắt đầu cuộc vui theo cách của bạn",
       "haveAccount": "Đã có tài khoản?",
       "submitting": "Đang đăng ký...",
@@ -318,7 +318,7 @@
     "notFoundTitle": "Không tìm thấy trang",
     "backHome": "Về trang chủ",
     "notFound": {
-      "metaTitle": "Không tìm thấy trang — Cosmicbet",
+      "metaTitle": "Không tìm thấy trang — CMB Neptune",
       "title": "Chúng tôi không tìm thấy trang này",
       "description": "Liên kết có thể bị sai hoặc trang đã được chuyển đi",
       "viewPromotions": "Xem khuyến mãi"
@@ -329,7 +329,7 @@
     },
     "offline": {
       "title": "Không có kết nối internet",
-      "description": "Hãy bật kết nối rồi mở lại Cosmicbet"
+      "description": "Hãy bật kết nối rồi mở lại CMB Neptune"
     },
     "api": {
       "network": "Không thể kết nối đến máy chủ. Hãy kiểm tra internet và thử lại.",

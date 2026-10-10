@@ -6,6 +6,8 @@ import { HeaderBar, Footer, CategoryNav, JackpotSidebar } from "@/components/lay
 import { GameSearchBar } from "@/components/GameSearchBar";
 import { useAuthUI } from "@/context/AuthUIContext";
 import { useDeposit } from "@/context/DepositContext";
+import { useT } from "@/lib/i18n/I18nProvider";
+import type { LobbyContent } from "@/lib/api/lobby";
 import { getGamingCategory, type GamingCategoryId } from "@/lib/gamingCategories";
 import { isGamingProviderDetailPath } from "@/lib/gamingLayout";
 import "@/app/styles/gaming-lobby.css";
@@ -29,11 +31,15 @@ function navCatFromCategory(categoryId: GamingCategoryId): string {
 
 export function GamingCategoryLayout({
   categoryId,
+  content,
   children,
 }: {
   categoryId: GamingCategoryId;
+  /** เนื้อหา lobby ที่ layout (server) โหลดผ่าน loadLobbyContent() */
+  content: LobbyContent;
   children: React.ReactNode;
 }) {
+  const t = useT("home");
   const meta = getGamingCategory(categoryId);
   const pathname = usePathname();
   const { openLogin, openRegister } = useAuthUI();
@@ -55,10 +61,10 @@ export function GamingCategoryLayout({
         onOpenWithdraw={openWithdraw}
       />
 
-      <CategoryNav activeCat={activeCat} onSelectCat={() => {}} />
+      <CategoryNav />
 
       <div className="w-full max-w-[1440px] mx-auto flex-1 px-2 sm:px-4 lg:px-6 py-3 sm:py-4">
-        <GameSearchBar className="my-2 sm:my-2.5" placeholder={`ค้นหาใน${meta.title}`} />
+        <GameSearchBar className="my-2 sm:my-2.5" placeholder={t("categoryProviders.searchPlaceholder.default")} />
 
         <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
           <div
@@ -71,7 +77,7 @@ export function GamingCategoryLayout({
           {!isProviderGamesPage ? (
             <div className="hidden lg:block lg:col-span-4 xl:col-span-3">
               <div className="sticky top-24">
-                <JackpotSidebar />
+                <JackpotSidebar tournaments={content.tournaments} promotions={content.banners.promoCarousel} />
               </div>
             </div>
           ) : null}

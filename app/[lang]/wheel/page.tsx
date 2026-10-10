@@ -28,7 +28,7 @@ export default function LuckyWheelPage() {
             { label: "หน้าแรก", href: "/" },
             { label: t("wheel.title") },
           ]}
-          shareTitle="วงล้อพารวย - XGAMBET"
+          shareTitle="วงล้อพารวย - CMB Neptune"
         />
         <LuckyWheelPageContent />
       </main>

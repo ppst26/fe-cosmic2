@@ -2,16 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-
-export interface ProviderItem {
-  id: string;
-  name: string;
-  shortName: string;
-  emoji?: string;
-  image?: string;
-  accentGradient?: string;
-  characterEmoji?: string;
-}
+import type { ProviderItem } from "@/app/types/lobby";
 
 interface ProviderCardProps {
   provider: ProviderItem;
@@ -29,13 +20,11 @@ export const ProviderCard: React.FC<ProviderCardProps> = ({
     >
       {/* Dynamic Ambient Background Art */}
       <div
-        className={`relative w-full h-full ${
-          provider.accentGradient ? `bg-gradient-to-b ${provider.accentGradient}` : "bg-[#161616]"
-        } game-media-thumb flex flex-col items-center justify-center p-3`}
+        className="relative w-full h-full bg-gradient-to-b from-purple-900/60 to-purple-950/80 game-media-thumb flex flex-col items-center justify-center p-3"
       >
-        {provider.image ? (
+        {provider.logoSrc ? (
           <Image
-            src={provider.image}
+            src={provider.logoSrc}
             alt={provider.name}
             fill
             sizes="(max-width: 767px) 50vw, 200px"
@@ -48,7 +37,7 @@ export const ProviderCard: React.FC<ProviderCardProps> = ({
 
             {/* 3D Character Illustration */}
             <div className="text-5xl sm:text-6xl filter drop-shadow-[0_10px_20px_rgba(0,0,0,0.7)] group-hover:scale-110 transition-transform duration-300">
-              {provider.characterEmoji}
+              {provider.name.charAt(0).toUpperCase()}
             </div>
           </>
         )}

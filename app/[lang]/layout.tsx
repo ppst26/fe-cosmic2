@@ -8,6 +8,7 @@ import { LOCALES, hasLocale } from "@/lib/i18n/config";
 import { localeFontClass } from "@/lib/i18n/fonts";
 import { MessagesBoundary } from "@/lib/i18n/MessagesBoundary";
 import { NAMESPACES } from "@/lib/i18n/messages";
+import { getT } from "@/lib/i18n/server";
 
 /** variable weight — ลด @font-face หลายไฟล์ (แก้ Turbopack build บน Vercel) */
 const notoSansThai = Noto_Sans_Thai({
@@ -31,10 +32,22 @@ export function generateStaticParams() {
   return LOCALES.map((code) => ({ lang: code }));
 }
 
-export const metadata: Metadata = {
-  title: "XGAMBET | คาสิโนออนไลน์ สล็อต เว็บตรง CTMX Legend Pro",
-  description: "XGAMBET CTMX Legend Pro Theme Black-Purple Edition",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT("meta");
+  return {
+    applicationName: "CMB Neptune",
+    title: t("title"),
+    description: t("description"),
+    appleWebApp: {
+      capable: true,
+      title: "CMB Neptune",
+      statusBarStyle: "black-translucent",
+    },
+    icons: {
+      apple: "/pwa/apple-touch-icon.png",
+    },
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: "#0a0a0b",

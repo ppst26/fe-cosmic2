@@ -1,6 +1,6 @@
-import { localizedRedirect } from "@/lib/i18n/server";
+import { GamingProvidersView } from "@/components/gaming/GamingProvidersView";
 
-/** เข้าหมวดสล็อตแล้วเปิด layout ค่าย+เกมทันที (ค่ายเริ่มต้น PG) */
-export default async function SlotsPage() {
-  await localizedRedirect("/slots/pg");
+/** หมวดสล็อต — รายการค่ายทั้งหมด (ข้อมูลชุดเดียวกับ glass) */
+export default function SlotsPage() {
+  return <GamingProvidersView categoryId="slot" />;
 }

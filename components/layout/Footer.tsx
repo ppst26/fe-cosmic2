@@ -98,7 +98,7 @@ export const Footer: React.FC = () => {
 
         {/* Copyright */}
         <div className="pt-6 text-center text-zinc-500 text-[11px]">
-          <p>© 2026 XGAMBET / LEGEND PRO. All rights reserved. Powered by CTMX Platform.</p>
+          <p>© 2026 CMB Neptune. All rights reserved. Powered by CTMX Platform.</p>
         </div>
       </div>
     </footer>

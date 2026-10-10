@@ -6,7 +6,9 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { GamingProviderSidebar } from "@/components/gaming/GamingProviderSidebar";
 import { GamingProviderGamesHeader } from "@/components/gaming/GamingProviderGamesHeader";
 import { GamingProviderGamesPanel } from "@/components/gaming/GamingProviderGamesPanel";
-import { getGamesForProvider } from "@/data/providerGames";
+import { getGamesByProvider } from "@/app/data/providerGamesData";
+import { resolveCategoryProviderId } from "@/lib/categoryProviderPaths";
+import { useT } from "@/lib/i18n/I18nProvider";
 import { getGamingCategory, type GamingCategoryId } from "@/lib/gamingCategories";
 import {
   listProvidersForCategory,
@@ -20,7 +22,16 @@ interface GamingGamesViewProps {
   providerKey: string;
 }
 
+/** สล็อตใช้ slug ตรง · ยิงปลา/เกมไพ่ แปลงผ่าน resolveCategoryProviderId (เหมือน LobbyProviderGamesView ของ glass) */
+function resolveProviderId(categoryId: GamingCategoryId, slug: string): string {
+  if (categoryId === "fish") return resolveCategoryProviderId("fishing", slug);
+  if (categoryId === "card") return resolveCategoryProviderId("cards", slug);
+  if (categoryId === "casino") return resolveCategoryProviderId("casino", slug);
+  return slug;
+}
+
 export function GamingGamesView({ categoryId, providerKey }: GamingGamesViewProps) {
+  const t = useT("home");
   const meta = getGamingCategory(categoryId);
   if (!meta) notFound();
 
@@ -32,13 +43,13 @@ export function GamingGamesView({ categoryId, providerKey }: GamingGamesViewProp
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
 
   const games = useMemo(
-    () => getGamesForProvider(provider.title, meta.lobbyCategory),
-    [provider.title, meta.lobbyCategory],
+    () => getGamesByProvider(resolveProviderId(meta.id, providerKey)),
+    [meta.id, providerKey],
   );
 
   const visibleGames = useMemo(() => {
     if (tab === "favorite") {
-      return games.filter((g) => favorites.has(g.id) || g.favorite);
+      return games.filter((g) => favorites.has(g.id) || g.isFavorite);
     }
     return games;
   }, [games, tab, favorites]);
@@ -60,8 +71,8 @@ export function GamingGamesView({ categoryId, providerKey }: GamingGamesViewProp
         <Breadcrumb
           className="hidden px-0.5 sm:flex"
           items={[
-            { label: "หน้าหลัก", href: "/" },
-            { label: meta.breadcrumb, href: meta.basePath },
+            { label: t("categories.home"), href: "/" },
+            { label: t(meta.labelKey), href: meta.basePath },
             { label: provider.title },
           ]}
           shareTitle={provider.title}
@@ -70,7 +81,7 @@ export function GamingGamesView({ categoryId, providerKey }: GamingGamesViewProp
         <GamingProviderGamesHeader
           providerTitle={provider.title}
           favoritesOnly={tab === "favorite"}
-          onToggleFavoritesOnly={() => setTab((t) => (t === "favorite" ? "all" : "favorite"))}
+          onToggleFavoritesOnly={() => setTab((prev) => (prev === "favorite" ? "all" : "favorite"))}
         />
 
         <GamingProviderGamesPanel

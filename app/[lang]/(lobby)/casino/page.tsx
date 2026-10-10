@@ -1,6 +1,6 @@
-import { localizedRedirect } from "@/lib/i18n/server";
+import { GamingProvidersView } from "@/components/gaming/GamingProvidersView";
 
-/** เข้าหมวดคาสิโนแล้วเปิด layout ค่าย+เกม (SA Gaming) */
-export default async function CasinoPage() {
-  await localizedRedirect("/casino/67");
+/** หมวดคาสิโนสด — รายการค่าย (กดแล้วเข้าหน้าเล่นเลย เหมือน glass) */
+export default function CasinoPage() {
+  return <GamingProvidersView categoryId="casino" />;
 }

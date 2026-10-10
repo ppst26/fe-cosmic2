@@ -4,34 +4,48 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { usePathname } from "@/lib/i18n/navigation";
 import { Search, X } from "lucide-react";
-import { LOBBY_GAMES } from "@/data/games";
-import { getGamesForProvider, type InnerGame } from "@/data/providerGames";
+import { useT } from "@/lib/i18n/I18nProvider";
+import { getGamesByProvider } from "@/app/data/providerGamesData";
+import { GAMING_CATEGORIES } from "@/lib/gamingCategories";
+import { listProvidersForCategory } from "@/lib/gamingProviders";
+import { resolveCategoryProviderId } from "@/lib/categoryProviderPaths";
+import type { ProviderGameItem } from "@/app/types/providers";
 import { SearchGameCard } from "./SearchGameCard";
 
 const MIN_QUERY_LENGTH = 3;
 const DEFAULT_COUNT = 12;
 
 interface IndexedGame {
-  game: InnerGame;
+  game: ProviderGameItem;
   provider: string;
 }
 
-/** รวมเกมจากทุกค่าย/หมวด แล้วตัดซ้ำตามชื่อเกม */
+/** รวมเกมจากค่ายสล็อต/ยิงปลา/เกมไพ่ (ข้อมูลชุดเดียวกับ glass) แล้วตัดซ้ำตามชื่อเกม */
 function buildGameIndex(): IndexedGame[] {
   const seen = new Set<string>();
   const out: IndexedGame[] = [];
-  for (const provider of LOBBY_GAMES) {
-    for (const game of getGamesForProvider(provider.title, provider.category)) {
-      const key = game.title.toLowerCase();
-      if (seen.has(key)) continue;
-      seen.add(key);
-      out.push({ game, provider: provider.title });
+  const categories = [GAMING_CATEGORIES.slot, GAMING_CATEGORIES.fish, GAMING_CATEGORIES.card];
+  for (const meta of categories) {
+    for (const provider of listProvidersForCategory(meta)) {
+      const providerId =
+        meta.id === "fish"
+          ? resolveCategoryProviderId("fishing", provider.key)
+          : meta.id === "card"
+            ? resolveCategoryProviderId("cards", provider.key)
+            : provider.key;
+      for (const game of getGamesByProvider(providerId)) {
+        const key = game.title.toLowerCase();
+        if (seen.has(key)) continue;
+        seen.add(key);
+        out.push({ game, provider: provider.title });
+      }
     }
   }
   return out;
 }
 
 export function GameSearchView() {
+  const t = useT("home");
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [query, setQuery] = useState(searchParams.get("q") ?? "");
@@ -54,25 +68,21 @@ export function GameSearchView() {
 
   const results = useMemo(() => {
     if (!isSearching) {
-      return index
-        .filter(({ game }) => game.badge === "ฮิต")
-        .slice(0, DEFAULT_COUNT)
-        .map((x) => x.game);
+      return index.filter(({ game }) => Boolean(game.badge)).slice(0, DEFAULT_COUNT);
     }
     const q = trimmed.toLowerCase();
     return index
       .filter(
         ({ game, provider }) =>
           game.title.toLowerCase().includes(q) || provider.toLowerCase().includes(q),
-      )
-      .map((x) => x.game);
+      );
   }, [index, isSearching, trimmed]);
 
   return (
     <div className="mx-auto w-full max-w-[720px]">
-      <form role="search" aria-label="ค้นหาเกม" onSubmit={(e) => e.preventDefault()}>
+      <form role="search" aria-label={t("search.formAriaLabel")} onSubmit={(e) => e.preventDefault()}>
         <label htmlFor="game-search-page-input" className="sr-only">
-          ค้นหาเกม
+          {t("search.label")}
         </label>
         <div className="control-outline control-outline--field flex h-14 items-center gap-3 rounded-2xl px-4 transition-[border-color,box-shadow,transform] duration-150">
           <Search className="h-6 w-6 shrink-0 text-zinc-400" strokeWidth={2} aria-hidden="true" />
@@ -83,7 +93,7 @@ export function GameSearchView() {
             enterKeyHint="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="ค้นหาเกม"
+            placeholder={t("categoryProviders.searchPlaceholder.default")}
             autoComplete="off"
             spellCheck={false}
             className="h-full w-full bg-transparent text-base text-white outline-none placeholder:text-zinc-400 [&::-webkit-search-cancel-button]:hidden"
@@ -95,7 +105,7 @@ export function GameSearchView() {
                 setQuery("");
                 inputRef.current?.focus();
               }}
-              aria-label="ล้างคำค้นหา"
+              aria-label={t("search.clear")}
               className="m-press grid h-7 w-7 shrink-0 cursor-pointer place-items-center rounded-full border-0 bg-white/10 text-zinc-300 transition-colors hover:bg-white/20 hover:text-white"
             >
               <X className="h-4 w-4" />
@@ -111,8 +121,8 @@ export function GameSearchView() {
 
       {results.length > 0 ? (
         <div className="mt-5 grid grid-cols-3 gap-x-2.5 gap-y-4 sm:gap-x-3">
-          {results.map((game, i) => (
-            <SearchGameCard key={game.id} game={game} index={i} />
+          {results.map(({ game, provider }, i) => (
+            <SearchGameCard key={game.id} game={game} providerLabel={provider} index={i} />
           ))}
         </div>
       ) : (
