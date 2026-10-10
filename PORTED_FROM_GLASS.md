@@ -282,3 +282,32 @@
 | 5b-7,11 | `lib/promotions/promotionFilters.ts` | 132f1b4 | 9319187 | ลอกตามเดิม (ข้อมูล/โค้ดบางไฟล์เขียนทับของเดิมใน bp) |
 | 5b-7,11 | `lib/uiConstants.ts` | 132f1b4 | 9319187 | ลอกตามเดิม (ข้อมูล/โค้ดบางไฟล์เขียนทับของเดิมใน bp) |
 | 5b-7,11 | `scripts/export-promotions-catalog.mjs` | 132f1b4 | 9319187 | ลอกตามเดิม (ข้อมูล/โค้ดบางไฟล์เขียนทับของเดิมใน bp) |
+| 13-14 | `app/data/notificationsMockData.ts` | 132f1b4 | cd5bfe8 | ลอกตามเดิม |
+| 13-14 | `app/components/notifications/NotificationProvider.tsx` | 132f1b4 | cd5bfe8 | ลอกตามเดิม |
+| 13-14 | `app/components/i18n/LanguagePickerProvider.tsx` | 132f1b4 | cd5bfe8 | ลอกตามเดิม |
+| 13-14 | `app/components/i18n/LocaleFlag.tsx` | 132f1b4 | cd5bfe8 | ลอกตามเดิม |
+| 13-14 | `app/components/pwa/PwaInstallProvider.tsx` | 132f1b4 | cd5bfe8 | ลอกตามเดิม |
+| 13-14 | `app/components/hub/DesktopHubModalProvider.tsx` | 132f1b4 | cd5bfe8 | ลอกตามเดิม |
+| 13-14 | `app/components/hub/DesktopHubTransactionsBody.tsx` | 132f1b4 | cd5bfe8 | ลอกตามเดิม |
+| 13-14 | `app/components/hub/hubModalRegistry.ts` | 132f1b4 | cd5bfe8 | ลอกตามเดิม |
+| 13-14 | `app/components/hub/HubNavLink.tsx` | 132f1b4 | cd5bfe8 | ลอกตามเดิม |
+| 13-14 | `app/components/hub/useIsDesktop.ts` | 132f1b4 | cd5bfe8 | ลอกตามเดิม |
+| 13-14 | `public/cmb-rounded.avif` | 132f1b4 | cd5bfe8 | ลอกตามเดิม |
+| 13-14 | `app/data/cardsProvidersData.ts` | 132f1b4 | cd5bfe8 | ลอกตามเดิม |
+| 13-14 | `app/data/hallOfFameGenerator.ts` | 132f1b4 | cd5bfe8 | ลอกตามเดิม |
+| 13-14 | `app/data/homeProviderLogosData.ts` | 132f1b4 | cd5bfe8 | ลอกตามเดิม |
+| 13-14 | `app/data/providerGamesData.ts` | 132f1b4 | cd5bfe8 | ลอกตามเดิม |
+| 13-14 | `app/data/tournamentImagePaths.ts` | 132f1b4 | cd5bfe8 | ลอกตามเดิม |
+| 13-14 | `app/lib/categoryProviderFromPath.ts` | 132f1b4 | cd5bfe8 | ลอกตามเดิม |
+| 13-14 | `app/lib/lobbyCategoryFromPath.ts` | 132f1b4 | cd5bfe8 | ลอกตามเดิม |
+| 13-14 | `app/lib/gameCardEnterMotion.ts` | 132f1b4 | cd5bfe8 | ลอกตามเดิม |
+| 13-14 | `app/sw.ts` | 132f1b4 | cd5bfe8 | ลอกตามเดิม |
+| 13-14 | `app/serwist/[path]/route.ts` | 132f1b4 | cd5bfe8 | ลอกตามเดิม |
+| 13-14 | `next.config.ts` | 132f1b4 | cd5bfe8 | เขียนทับของเดิมใน bp |
+| 13-14 | `eslint.config.mjs` | 132f1b4 | cd5bfe8 | ลอกแล้วเพิ่ม ignore lottery-kit/** |
+| 13-14 | `public/pwa/apple-touch-icon.png` | 132f1b4 | cd5bfe8 | ลอกตามเดิม |
+| 13-14 | `public/pwa/icon-192.png` | 132f1b4 | cd5bfe8 | ลอกตามเดิม |
+| 13-14 | `public/pwa/icon-512.png` | 132f1b4 | cd5bfe8 | ลอกตามเดิม |
+| 13-14 | `app/manifest.ts` | 132f1b4 | cd5bfe8 | ลอกแล้วแก้ชื่อแบรนด์/สี |
+
+หมายเหตุ: `lib/i18n/messages/**` (ก๊อปในขั้น 4a, commit 71b9b39) ถูกแก้ภายหลังตามคำสั่งผู้ใช้: แทนที่ชื่อแบรนด์ "Cosmicbet" เป็น "CMB Neptune" ทุกไฟล์ และตั้ง `meta.title`/`meta.description` (th, en) เป็น "CMB Neptune Theme เดิมพันออนไลน์"
