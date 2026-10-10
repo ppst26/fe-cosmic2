@@ -7,32 +7,32 @@
 
 | ขั้น | path (เหมือนใน glass) | glass commit | commit ใน black-purple | หมายเหตุ |
 |---|---|---|---|---|
-| 3 | `lib/server/request.ts` | 132f1b4 | (ขั้น 3) |  |
-| 3 | `lib/server/request.test.ts` | 132f1b4 | (ขั้น 3) |  |
-| 3 | `lib/server/rateLimit.ts` | 132f1b4 | (ขั้น 3) |  |
-| 3 | `lib/server/rateLimit.test.ts` | 132f1b4 | (ขั้น 3) |  |
-| 3 | `lib/auth/password.ts` | 132f1b4 | (ขั้น 3) |  |
-| 3 | `lib/auth/session.ts` | 132f1b4 | (ขั้น 3) |  |
-| 3 | `lib/auth/session.test.ts` | 132f1b4 | (ขั้น 3) |  |
-| 3 | `lib/auth/userStore.ts` | 132f1b4 | (ขั้น 3) |  |
-| 3 | `lib/auth/protectedPaths.ts` | 132f1b4 | (ขั้น 3) |  |
-| 3 | `lib/auth/demoUser.ts` | 132f1b4 | (ขั้น 3) |  |
-| 3 | `lib/auth/demoCredentials.ts` | 132f1b4 | (ขั้น 3) |  |
-| 3 | `lib/auth/profileFormat.ts` | 132f1b4 | (ขั้น 3) |  |
-| 3 | `lib/fieldInput.ts` | 132f1b4 | (ขั้น 3) | เขียนทับของเดิมใน bp (glass เป็น superset) |
-| 3 | `lib/format.ts` | 132f1b4 | (ขั้น 3) |  |
-| 3 | `lib/format.test.ts` | 132f1b4 | (ขั้น 3) |  |
-| 3 | `lib/semanticValue.ts` | 132f1b4 | (ขั้น 3) |  |
-| 3 | `lib/semanticValue.test.ts` | 132f1b4 | (ขั้น 3) |  |
-| 3 | `lib/uiConstants.ts` | 132f1b4 | (ขั้น 3) |  |
-| 3 | `lib/domain/transactions.ts` | 132f1b4 | (ขั้น 3) |  |
-| 3 | `lib/domain/wheelTheme.ts` | 132f1b4 | (ขั้น 3) |  |
-| 3 | `lib/domain/wheelTheme.test.ts` | 132f1b4 | (ขั้น 3) |  |
-| 3 | `app/types/auth.ts` | 132f1b4 | (ขั้น 3) |  |
-| 3 | `app/types/avatar.ts` | 132f1b4 | (ขั้น 3) |  |
-| 3 | `app/types/signup.ts` | 132f1b4 | (ขั้น 3) |  |
-| 3 | `app/types/wheelTheme.ts` | 132f1b4 | (ขั้น 3) |  |
-| 3 | `app/data/avatarPresets.ts` | 132f1b4 | (ขั้น 3) |  |
-| 3 | `app/data/signupMockData.ts` | 132f1b4 | (ขั้น 3) |  |
+| 3 | `lib/server/request.ts` | 132f1b4 | a5f48ee |  |
+| 3 | `lib/server/request.test.ts` | 132f1b4 | a5f48ee |  |
+| 3 | `lib/server/rateLimit.ts` | 132f1b4 | a5f48ee |  |
+| 3 | `lib/server/rateLimit.test.ts` | 132f1b4 | a5f48ee |  |
+| 3 | `lib/auth/password.ts` | 132f1b4 | a5f48ee |  |
+| 3 | `lib/auth/session.ts` | 132f1b4 | a5f48ee |  |
+| 3 | `lib/auth/session.test.ts` | 132f1b4 | a5f48ee |  |
+| 3 | `lib/auth/userStore.ts` | 132f1b4 | a5f48ee |  |
+| 3 | `lib/auth/protectedPaths.ts` | 132f1b4 | a5f48ee |  |
+| 3 | `lib/auth/demoUser.ts` | 132f1b4 | a5f48ee |  |
+| 3 | `lib/auth/demoCredentials.ts` | 132f1b4 | a5f48ee |  |
+| 3 | `lib/auth/profileFormat.ts` | 132f1b4 | a5f48ee |  |
+| 3 | `lib/fieldInput.ts` | 132f1b4 | a5f48ee | เขียนทับของเดิมใน bp (glass เป็น superset) |
+| 3 | `lib/format.ts` | 132f1b4 | a5f48ee |  |
+| 3 | `lib/format.test.ts` | 132f1b4 | a5f48ee |  |
+| 3 | `lib/semanticValue.ts` | 132f1b4 | a5f48ee |  |
+| 3 | `lib/semanticValue.test.ts` | 132f1b4 | a5f48ee |  |
+| 3 | `lib/uiConstants.ts` | 132f1b4 | a5f48ee |  |
+| 3 | `lib/domain/transactions.ts` | 132f1b4 | a5f48ee |  |
+| 3 | `lib/domain/wheelTheme.ts` | 132f1b4 | a5f48ee |  |
+| 3 | `lib/domain/wheelTheme.test.ts` | 132f1b4 | a5f48ee |  |
+| 3 | `app/types/auth.ts` | 132f1b4 | a5f48ee |  |
+| 3 | `app/types/avatar.ts` | 132f1b4 | a5f48ee |  |
+| 3 | `app/types/signup.ts` | 132f1b4 | a5f48ee |  |
+| 3 | `app/types/wheelTheme.ts` | 132f1b4 | a5f48ee |  |
+| 3 | `app/data/avatarPresets.ts` | 132f1b4 | a5f48ee |  |
+| 3 | `app/data/signupMockData.ts` | 132f1b4 | a5f48ee |  |
 
 เลื่อนจากขั้น 3 (ต้องรอ i18n ขั้น 4 เพราะ type ใช้ `MessageKey`): `lib/domain/checkIn.ts`, `lib/domain/referral.ts`, `app/types/checkIn.ts`, `app/types/referral.ts`
