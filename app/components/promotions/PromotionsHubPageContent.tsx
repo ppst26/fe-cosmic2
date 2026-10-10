@@ -3,20 +3,26 @@
 import React, { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "@/lib/i18n/navigation";
-import { ChevronRight } from "lucide-react";
-import { matchesPromoHubMobileCategory } from "@/lib/promotions/promotionFilters";
-import type {
-  PromoHubHero,
-  PromoHubMobileCategoryFilterId,
-  PromoHubMobileListItem,
-  PromotionsCategoryTab,
-} from "@/app/types/promotions";
+import { BellOff, ChevronRight } from "lucide-react";
+import type { PromoHubHero, PromoHubMobileListItem } from "@/app/types/promotions";
 import { ErrorState, LoadingState } from "@/app/components/ui/StatusState";
 import { PromotionsCatalogProvider, usePromotionsCatalog } from "./PromotionsCatalogProvider";
 import { promotionDetailHref } from "./promotionDetailHref";
 import { useT } from "@/lib/i18n/I18nProvider";
 
-/** เนื้อหาหน้า /promotions — catalog จาก /api/promotions · กดการ์ดเปิด /promotions/[id] */
+type PromoHubPrimaryTab = "promotions" | "special";
+
+/** โปรทั่วไป vs โปรพิเศษ (มีหมวด privilege) */
+function matchesPromoHubPrimaryTab(
+  item: PromoHubMobileListItem,
+  tab: PromoHubPrimaryTab,
+): boolean {
+  const isPrivilege = item.mobileCategories.includes("privilege");
+  if (tab === "special") return isPrivilege;
+  return item.mobileCategories.some((c) => c === "daily" || c === "new-member") || !isPrivilege;
+}
+
+/** เนื้อหาหน้า /promotions — layout ตาม hub มือถือ (แท็บคู่ · การ์ดแนวนอน) */
 export function PromotionsHubPageContent() {
   return (
     <PromotionsCatalogProvider>
@@ -28,12 +34,13 @@ export function PromotionsHubPageContent() {
 function PromotionsHubInner() {
   const t = useT("promotions");
   const { catalog, loading, error, reload } = usePromotionsCatalog();
-  const [categoryFilter, setCategoryFilter] = useState<PromoHubMobileCategoryFilterId>("all");
+  const [primaryTab, setPrimaryTab] = useState<PromoHubPrimaryTab>("promotions");
+  const [promoOptOut, setPromoOptOut] = useState(true);
 
   const mobileList = catalog?.mobileList;
   const items = useMemo(
-    () => (mobileList ?? []).filter((item) => matchesPromoHubMobileCategory(item.mobileCategories, categoryFilter)),
-    [mobileList, categoryFilter],
+    () => (mobileList ?? []).filter((item) => matchesPromoHubPrimaryTab(item, primaryTab)),
+    [mobileList, primaryTab],
   );
 
   if (loading) return <LoadingState label={t("loading")} />;
@@ -47,56 +54,58 @@ function PromotionsHubInner() {
     );
   }
 
-  const categoryLabel = (tab: PromotionsCategoryTab) => {
-    switch (tab.id) {
-      case "all":
-        return t("categories.all");
-      case "new-member":
-        return t("categories.newMember");
-      case "daily":
-        return t("categories.daily");
-      case "privilege":
-        return t("categories.privilege");
-      default:
-        return tab.label;
-    }
-  };
-
   return (
-    <div className="mx-auto w-full max-w-[760px] space-y-3.5 sm:space-y-4">
+    <div className="promo-hub mx-auto w-full max-w-[760px] space-y-3 sm:space-y-3.5">
       <HeroBanner hero={catalog.hero} />
 
-      <div
-        className="flex gap-1.5 overflow-x-auto p-1 rounded-2xl bg-[#161616] border border-white/[0.04] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        role="tablist"
-        aria-label={t("filterAria")}
-      >
-        {catalog.mobileCategoryTabs.map((tab) => {
-          const selected = categoryFilter === tab.id;
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              role="tab"
-              aria-selected={selected}
-              onClick={() => setCategoryFilter(tab.id)}
-              className={`flex-1 shrink-0 whitespace-nowrap py-2.5 sm:py-3 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer border-0 active:scale-98 ${
-                selected ? "button-dark-purple shadow-none" : "bg-transparent text-zinc-400 hover:text-white"
-              }`}
-            >
-              {categoryLabel(tab)}
-            </button>
-          );
-        })}
+      <div className="promo-hub-tabs" role="tablist" aria-label={t("hub.tabsAria")}>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={primaryTab === "promotions"}
+          onClick={() => setPrimaryTab("promotions")}
+          className={`promo-hub-tabs__btn ${
+            primaryTab === "promotions" ? "promo-hub-tabs__btn--active" : "promo-hub-tabs__btn--inactive"
+          }`}
+        >
+          {t("hub.tabPromotions")}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={primaryTab === "special"}
+          onClick={() => setPrimaryTab("special")}
+          className={`promo-hub-tabs__btn ${
+            primaryTab === "special" ? "promo-hub-tabs__btn--active" : "promo-hub-tabs__btn--inactive"
+          }`}
+        >
+          {t("hub.tabSpecial")}
+        </button>
+      </div>
+
+      <div className="promo-hub-optout">
+        <span className="promo-hub-optout__label">
+          <BellOff className="promo-hub-optout__icon h-4 w-4 shrink-0" aria-hidden="true" />
+          <span className="truncate">
+            {promoOptOut ? t("hub.optOutOn") : t("hub.optOutOff")}
+          </span>
+        </span>
+        <button
+          type="button"
+          className="promo-hub-optout__change"
+          onClick={() => setPromoOptOut((v) => !v)}
+        >
+          {t("hub.optOutChange")}
+        </button>
       </div>
 
       {items.length === 0 ? (
         <p className="py-10 text-center text-sm text-zinc-400">{t("empty.category")}</p>
       ) : (
-        <ul className="m-0 list-none space-y-3 p-0 pt-1" aria-label={t("hub.promotionsListAria")}>
+        <ul className="m-0 list-none space-y-2.5 p-0" aria-label={t("hub.promotionsListAria")}>
           {items.map((item) => (
             <li key={item.id}>
-              <PromoCard item={item} />
+              <PromoHubRowCard item={item} />
             </li>
           ))}
         </ul>
@@ -110,60 +119,51 @@ function HeroBanner({ hero }: { hero: PromoHubHero }) {
     <Link
       href={promotionDetailHref(hero.detailId)}
       aria-label={`${hero.title} — ${hero.ctaLabel}`}
-      className="relative block w-full rounded-[22px] sm:rounded-[26px] overflow-hidden border border-white/[0.06] bg-[#121212] shadow-[0_8px_30px_rgba(0,0,0,0.6)]"
+      className="promo-hub-hero"
     >
-      <div className="relative w-full aspect-[21/9] sm:aspect-[2.4/1] overflow-hidden">
+      <div className="promo-hub-hero__media">
         <Image
           src="/assets/promo-hero-banner.jpg"
           alt=""
           fill
           priority
-          className="object-cover object-center transform hover:scale-102 transition-transform duration-500"
+          className="object-cover object-center transition-transform duration-500 hover:scale-[1.02]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d0d] via-transparent to-transparent opacity-80" />
-        <div className="absolute inset-0 bg-gradient-to-r from-purple-950/40 via-transparent to-purple-950/30 pointer-events-none" />
-        <div className="absolute bottom-2.5 left-3.5 right-3.5 sm:bottom-4 sm:left-5 sm:right-5">
-          <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-black bg-[#f9c93c] text-[#26262a] shadow-sm">
-            {hero.title}
-          </span>
-          <p className="text-xs sm:text-sm text-zinc-200 font-bold mt-1 drop-shadow-md">{hero.subtitle}</p>
-        </div>
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0d0d0d]/75 via-transparent to-transparent"
+          aria-hidden="true"
+        />
       </div>
     </Link>
   );
 }
 
-function PromoCard({ item }: { item: PromoHubMobileListItem }) {
+function PromoHubRowCard({ item }: { item: PromoHubMobileListItem }) {
   const t = useT("promotions");
+  const subtitle = item.subtitle ?? item.title;
+
   return (
     <Link
       href={promotionDetailHref(item.detailId)}
       aria-label={t("mobile.readTermsAria", { title: item.title })}
-      className="group relative rounded-[20px] sm:rounded-[22px] bg-[#161616] hover:bg-[#1b1b1b] overflow-hidden flex flex-col border border-white/[0.04] hover:border-purple-500/30 transition-all cursor-pointer shadow-sm active:scale-99"
+      className="promo-hub-card group"
     >
-      <div className="relative w-full aspect-[16/9] overflow-hidden bg-[#0d0d0d]">
+      <div className="promo-hub-card__thumb">
         <Image
           src={item.bannerSrc}
           alt=""
           fill
-          sizes="(max-width: 760px) 100vw, 760px"
+          sizes="80px"
           className="object-cover object-center"
         />
       </div>
-      <div className="flex items-center gap-3 p-3 sm:p-3.5">
-        <div className="flex-1 min-w-0">
-          <h3 className="text-sm sm:text-base font-extrabold text-white group-hover:text-purple-300 transition-colors truncate">
-            {item.title}
-          </h3>
-          <p className="text-xs sm:text-[13px] text-zinc-400 font-medium mt-1">
-            {t("mobile.expires", { date: item.expiresLabel })}
-          </p>
-        </div>
-        <span className="shrink-0 inline-flex items-center gap-1 text-xs sm:text-[13px] font-bold text-purple-300">
-          {t("mobile.readTerms")}
-          <ChevronRight className="w-4 h-4" />
-        </span>
+      <div className="promo-hub-card__body">
+        <h3 className="promo-hub-card__title line-clamp-2">{item.title}</h3>
+        <p className="promo-hub-card__subtitle line-clamp-2">{subtitle}</p>
       </div>
+      <span className="promo-hub-card__chevron" aria-hidden="true">
+        <ChevronRight className="h-4 w-4" strokeWidth={2.25} />
+      </span>
     </Link>
   );
 }

@@ -245,32 +245,6 @@ export function ProfileAccountPageContent({ embedded = false }: { embedded?: boo
                     {t("referralInvite.title")}
                   </h3>
 
-                  {/* รหัสชวนเพื่อน */}
-                  <div className="rounded-xl bg-[#1b1b1b] p-3 flex items-center justify-between">
-                    <span className="text-xs sm:text-[13px] font-bold text-zinc-300">
-                      รหัสชวนเพื่อน
-                    </span>
-                    <div className="flex items-center gap-2.5">
-                      <span className="text-xs sm:text-[13px] font-bold text-white font-mono">
-                        {refCode ?? "—"}
-                      </span>
-                      {refCode && (
-                        <button
-                          type="button"
-                          onClick={() => void handleCopy(refCode, "ref-code", t("referralInvite.linkCopied"))}
-                          className="text-zinc-400 hover:text-purple-300 transition-colors p-1 rounded-md bg-transparent border-0 cursor-pointer"
-                          title={t("field.copy")}
-                        >
-                          {copiedKey === "ref-code" ? (
-                            <Check className="w-4 h-4 text-emerald-400" />
-                          ) : (
-                            <Copy className="w-4 h-4" />
-                          )}
-                        </button>
-                      )}
-                    </div>
-                  </div>
-
                   {/* ลิงก์ชวนเพื่อน */}
                   <div className="rounded-xl bg-[#1b1b1b] p-3 flex items-center justify-between">
                     <span className="text-xs sm:text-[13px] font-bold text-zinc-300">

@@ -71,6 +71,8 @@ export interface PromoHubActivityItem {
 export interface PromoHubMobileListItem {
   id: string;
   title: string;
+  /** บรรทัดรองในการ์ดรายการ (มือถือ) — ไม่ใส่จะใช้ title */
+  subtitle?: string;
   detailId: PromotionDetailId;
   bannerSrc: string;
   expiresLabel: string;

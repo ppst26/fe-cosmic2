@@ -1,5 +1,7 @@
 {
   "title": "Promotions",
+  "breadcrumbHome": "Home",
+  "shareTitle": "Promotions — cosmicbet",
   "loading": "Loading promotions…",
   "loadError": "Couldn't load promotions",
   "loadErrorDesc": "Check your internet connection and try again",
@@ -23,7 +25,13 @@
   "hub": {
     "promotionsListAria": "Promotions list",
     "activitiesListAria": "Events list",
-    "selectedDetailAria": "Selected details"
+    "selectedDetailAria": "Selected details",
+    "tabsAria": "Choose promotion type",
+    "tabPromotions": "Promotions",
+    "tabSpecial": "Special promotions",
+    "optOutOn": "Promotions disabled",
+    "optOutOff": "Promotions enabled",
+    "optOutChange": "Change"
   },
   "detail": {
     "title": "Promotion Details",

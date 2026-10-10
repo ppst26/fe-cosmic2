@@ -71,7 +71,7 @@ export function Breadcrumb({
               {isLast ? (
                 <span
                   aria-current="page"
-                  className="text-white font-extrabold truncate"
+                  className="text-white font-semibold truncate"
                 >
                   {item.label}
                 </span>

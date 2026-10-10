@@ -1,5 +1,7 @@
 {
   "title": "โปรโมชั่น",
+  "breadcrumbHome": "หน้าหลัก",
+  "shareTitle": "โปรโมชั่น — cosmicbet",
   "loading": "กำลังโหลดโปรโมชั่น…",
   "loadError": "โหลดโปรโมชั่นไม่สำเร็จ",
   "loadErrorDesc": "ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่อีกครั้ง",
@@ -23,7 +25,13 @@
   "hub": {
     "promotionsListAria": "รายการโปรโมชั่น",
     "activitiesListAria": "รายการกิจกรรม",
-    "selectedDetailAria": "รายละเอียดที่เลือก"
+    "selectedDetailAria": "รายละเอียดที่เลือก",
+    "tabsAria": "เลือกประเภทโปรโมชั่น",
+    "tabPromotions": "โปรโมชั่น",
+    "tabSpecial": "โปรโมชั่นพิเศษ",
+    "optOutOn": "ปิดรับโปรโมชั่น",
+    "optOutOff": "เปิดรับโปรโมชั่น",
+    "optOutChange": "เปลี่ยน"
   },
   "detail": {
     "title": "รายละเอียดโปรโมชั่น",
