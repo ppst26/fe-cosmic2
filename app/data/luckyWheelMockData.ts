@@ -1,56 +1,30 @@
-/** ข้อมูล mock หน้าวงล้อพารวย (/wheel) — parity กับ glass */
+import type { WheelTheme } from "@/app/types/wheelTheme";
+/** ข้อมูล mock หน้าวงล้อพารวย (/wheel) */
 
-export type WheelPrizeKind = "credit" | "gems";
-
-export type WheelSpinMethod = "gems" | "ticket";
-
-export interface WheelSegment {
-  id: string;
-  label: string;
-  kind: WheelPrizeKind;
-}
-
-export interface WheelHistoryEntry {
-  id: string;
-  label: string;
-  kind: WheelPrizeKind;
-  timeLabel: string;
-}
-
-export interface WheelBenefitCard {
-  id: string;
-  titleLines: readonly [string, string];
-  iconId: "prize" | "check-in" | "crown";
-}
+import type {
+  WheelSegment,
+  WheelHistoryEntry,
+  WheelBenefitCard,
+  WheelLiveWinnerEntry,
+  WheelPrizeHistoryRow,
+} from "@/app/types/reward";
 
 export const LUCKY_WHEEL_INTRO_LEAD: readonly [string, string] = [
   "ของรางวัลสุดพิเศษ รอคุณอยู่",
   "หมุนเลย.. โชคดีอาจเป็นของคุณ!",
 ];
 
-export interface WheelLiveWinnerEntry {
-  id: string;
-  avatarLetter: string;
-  maskedName: string;
-  gemsAmount: number;
-  timeLabel: string;
-}
-
-export interface WheelPrizeHistoryRow {
-  id: string;
-  atLabel: string;
-  prizeKind: WheelPrizeKind;
-  prizeName: string;
-  amount: string;
-  method: WheelSpinMethod;
-}
-
 export const LUCKY_WHEEL_GEMS_PER_SPIN = 10;
 export const LUCKY_WHEEL_TICKETS_PER_SPIN = 1;
 export const LUCKY_WHEEL_INITIAL_GEMS = 48_931;
 export const LUCKY_WHEEL_INITIAL_TICKETS = 0;
-export const LUCKY_WHEEL_HISTORY_PAGE_SIZE = 5;
 export const LUCKY_WHEEL_HISTORY_TOTAL_PAGES = 15;
+
+/**
+ * ธีมวงล้อ mock — ว่าง = ดีไซน์เริ่มต้น · backend ส่งค่าตาม WheelTheme เพื่อเปลี่ยนหน้าตาทั้งชุด
+ * ตัวอย่างเต็ม: docs/api/wheel-theme.md
+ */
+export const LUCKY_WHEEL_THEME: WheelTheme = {};
 
 export const LUCKY_WHEEL_SEGMENTS: WheelSegment[] = [
   { id: "w1", label: "เพชร 3", kind: "gems" },
@@ -64,12 +38,25 @@ export const LUCKY_WHEEL_SEGMENTS: WheelSegment[] = [
 ];
 
 export const LUCKY_WHEEL_BENEFITS: WheelBenefitCard[] = [
-  { id: "b1", titleLines: ["รางวัล", "จัดเต็ม"], iconId: "prize" },
-  { id: "b2", titleLines: ["เช็คอิน", "หมุนฟรีทุกวัน"], iconId: "check-in" },
-  { id: "b3", titleLines: ["โชคดีมีสิทธิ์", "ทุกคน"], iconId: "crown" },
+  {
+    id: "b1",
+    titleLines: ["รางวัล", "จัดเต็ม"],
+    iconId: "prize",
+  },
+  {
+    id: "b2",
+    titleLines: ["เช็คอิน", "หมุนฟรีทุกวัน"],
+    iconId: "check-in",
+  },
+  {
+    id: "b3",
+    titleLines: ["โชคดีมีสิทธิ์", "ทุกคน"],
+    iconId: "crown",
+  },
 ];
 
-export const LUCKY_WHEEL_TAGLINE = "ทุกการหมุน คือ โอกาสใหม่ ให้คุณได้มากกว่าเดิม";
+export const LUCKY_WHEEL_TAGLINE =
+  "ทุกการหมุน คือ โอกาสใหม่ ให้คุณได้มากกว่าเดิม";
 
 export const LUCKY_WHEEL_LIVE_WINNERS: WheelLiveWinnerEntry[] = [
   { id: "lw1", avatarLetter: "M", maskedName: "m*****l", gemsAmount: 10, timeLabel: "เมื่อสักครู่" },

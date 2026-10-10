@@ -2,8 +2,8 @@
 
 import { useCallback, useState } from "react";
 import { useRouter } from "@/lib/i18n/navigation";
+import { useT } from "@/lib/i18n/I18nProvider";
 import { submitLotteryBetSlip } from "@/lib/lottery/submitBetSlip";
-import { fetchThaiLottoBoard, fetchYikiBoard } from "@/lib/api/lotteryContent";
 import type { SubmitLotteryBetRequest } from "@/app/types/lotteryBetApi";
 
 export type LotteryBetDialogState = { kind: "error"; message: string };
@@ -19,6 +19,7 @@ export interface LotteryBetRoundMeta {
  */
 export function useLotteryBetSubmit(continuePlayHref?: string) {
   const router = useRouter();
+  const t = useT("lottery");
   const [dialog, setDialog] = useState<LotteryBetDialogState | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -42,13 +43,13 @@ export function useLotteryBetSubmit(continuePlayHref?: string) {
         setDialog({ kind: "error", message: result.error });
         return false;
       } catch {
-        setDialog({ kind: "error", message: "ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์" });
+        setDialog({ kind: "error", message: t("submit.networkError") });
         return false;
       } finally {
         setIsSubmitting(false);
       }
     },
-    [continuePlayHref, router],
+    [continuePlayHref, router, t],
   );
 
   return { submit, dialog, closeDialog, isSubmitting };
@@ -60,23 +61,18 @@ export function useThaiGovernmentBetSubmit(roundId: string, meta: LotteryBetRoun
 
   const onSubmit = useCallback(
     async (entries: { typeId: string; number: string; amount: number }[]) => {
-      const board = fetchThaiLottoBoard();
       return submit({
         market: "thai-government",
         roundId,
         drawLabel: meta.drawLabel,
         drawCloseAt: meta.drawCloseAt,
         continuePlayHref: meta.continuePlayHref,
-        lines: entries.map((entry) => {
-          const type = board.betTypes.find((item) => item.id === entry.typeId);
-          return {
-            typeKey: entry.typeId,
-            typeLabel: type?.label,
-            number: entry.number,
-            amount: entry.amount,
-            payoutRate: type?.payoutRate,
-          };
-        }),
+        /** ส่งแค่ประเภท · เลข · ยอด — ป้ายชื่อและอัตราจ่าย server เป็นคนกำหนด */
+        lines: entries.map((entry) => ({
+          typeKey: entry.typeId,
+          number: entry.number,
+          amount: entry.amount,
+        })),
       });
     },
     [meta.continuePlayHref, meta.drawCloseAt, meta.drawLabel, roundId, submit],
@@ -91,24 +87,17 @@ export function useYikiStyleBetSubmit(market: string, roundId: string, meta: Lot
 
   const onSubmit = useCallback(
     async (entries: { settlementTypeId: string; number: string; amount: number | null }[]) => {
-      const board = fetchYikiBoard();
       return submit({
         market,
         roundId,
         drawLabel: meta.drawLabel,
         drawCloseAt: meta.drawCloseAt,
         continuePlayHref: meta.continuePlayHref,
-        lines: entries.map((entry) => {
-          const settlement =
-            board.settlement[entry.settlementTypeId as keyof typeof board.settlement];
-          return {
-            typeKey: entry.settlementTypeId,
-            typeLabel: settlement?.label,
-            number: entry.number,
-            amount: entry.amount ?? 0,
-            payoutRate: settlement?.payoutRate,
-          };
-        }),
+        lines: entries.map((entry) => ({
+          typeKey: entry.settlementTypeId,
+          number: entry.number,
+          amount: entry.amount ?? 0,
+        })),
       });
     },
     [market, meta.continuePlayHref, meta.drawCloseAt, meta.drawLabel, roundId, submit],

@@ -1,10 +1,6 @@
 /** ข้อมูล mock ถอนเงิน — step 1 */
 
-export interface WithdrawUserBankMock {
-  bankShortName: string;
-  accountNumberDisplay: string;
-  holderLabel: string;
-}
+import type { WithdrawUserBankMock } from "@/app/types/wallet";
 
 export const WITHDRAW_USER_BANK_MOCK: WithdrawUserBankMock = {
   bankShortName: "กสิกรไทย",
@@ -18,13 +14,3 @@ export const WITHDRAW_DEFAULT_AMOUNT = 500;
 
 export const WITHDRAW_QUICK_AMOUNTS: number[] = [100, 300, 500, 1000, 5000];
 
-export function formatWithdrawAmount(value: number): string {
-  return new Intl.NumberFormat("th-TH").format(value);
-}
-
-export function formatWithdrawMoney(value: number): string {
-  return new Intl.NumberFormat("th-TH", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  }).format(value);
-}

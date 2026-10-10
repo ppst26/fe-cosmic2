@@ -1,10 +1,12 @@
 import { NextResponse } from "next/server";
+import { clearSessionCookie } from "@/lib/auth/session";
+import type { AuthActionResponse } from "@/app/types/auth";
 
+/**
+ * POST /api/auth/logout — ล้าง session cookie
+ */
 export async function POST() {
-  await new Promise((resolve) => setTimeout(resolve, 200));
-
-  return NextResponse.json({
-    success: true,
-    message: "ออกจากระบบเรียบร้อยแล้วค่ะ",
-  });
+  const response = NextResponse.json<AuthActionResponse>({ ok: true });
+  clearSessionCookie(response);
+  return response;
 }
