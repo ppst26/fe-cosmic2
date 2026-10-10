@@ -3,11 +3,18 @@
 import { usePresence } from "@/lib/usePresence";
 import React, { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import Link from "@/lib/i18n/navigation";
+import { useRouter } from "@/lib/i18n/navigation";
 import { ChevronRight, X } from "lucide-react";
-import { useAuth } from "@/context/AuthContext";
+import { useAuth } from "@/app/components/auth/AuthProvider";
+import { useProfile, useWallet } from "@/app/hooks/api/account";
 import { CosmicLogoLink } from "@/components/brand/CosmicLogo";
+import { useLogoutConfirm } from "@/app/hooks/useLogoutConfirm";
+import { useNotifications } from "@/app/components/notifications/NotificationProvider";
+import { useLanguagePicker } from "@/app/components/i18n/LanguagePickerProvider";
+import { LocaleFlag } from "@/app/components/i18n/LocaleFlag";
+import { useLocale } from "@/lib/i18n/navigation";
+import type { Locale } from "@/lib/i18n/config";
 
 export interface MobileMenuDialogProps {
   isOpen: boolean;
@@ -25,6 +32,8 @@ type MobileMenuListItem = {
   label?: string;
   icon?: string;
   emoji?: string;
+  /** ธงภาษา (แทน emoji) */
+  locale?: Locale;
   tag?: string;
   href?: string;
   action?: () => void;
@@ -119,8 +128,13 @@ export function MobileMenuDialog({
   onOpenCoupon,
 }: MobileMenuDialogProps) {
   const router = useRouter();
-  const { user, isLoggedIn, logout } = useAuth();
-  const [selectedLang, setSelectedLang] = useState<"TH" | "EN">("TH");
+  const { isAuthenticated: isLoggedIn } = useAuth();
+  const { openLogoutConfirm, LogoutConfirmDialog } = useLogoutConfirm(onClose);
+  const { openNotifications } = useNotifications();
+  const { openLanguagePicker } = useLanguagePicker();
+  const locale = useLocale();
+  const profile = useProfile();
+  const wallet = useWallet();
 
   const presence = usePresence(isOpen);
   if (!presence.render) return null;
@@ -133,10 +147,10 @@ export function MobileMenuDialog({
       icon: "/menu-icon/diamond.avif",
       emoji: "👑",
       tag: "VIP",
-      href: "/rank",
+      href: "/vip",
       action: () => {
         onClose();
-        router.push("/rank");
+        router.push("/vip");
       },
     },
     {
@@ -145,10 +159,10 @@ export function MobileMenuDialog({
       icon: "/menu-icon/cashback.avif",
       emoji: "🪙",
       tag: "0.8%",
-      href: "/commission",
+      href: "/cashback",
       action: () => {
         onClose();
-        router.push("/commission");
+        router.push("/cashback");
       },
     },
     {
@@ -184,10 +198,10 @@ export function MobileMenuDialog({
       icon: "/menu-icon/diamond.avif",
       emoji: "💎",
       tag: "HOT",
-      href: "/shop",
+      href: "/gems-store",
       action: () => {
         onClose();
-        router.push("/shop");
+        router.push("/gems-store");
       },
     },
   ];
@@ -217,10 +231,10 @@ export function MobileMenuDialog({
       label: "กิจกรรม",
       icon: "/menu-icon/event.avif",
       emoji: "📦",
-      href: "/activities",
+      href: "/event",
       action: () => {
         onClose();
-        router.push("/activities");
+        router.push("/event");
       },
     },
     {
@@ -239,17 +253,20 @@ export function MobileMenuDialog({
       label: "แจ้งเตือน",
       emoji: "🔔",
       icon: "/assets/3d/menuicon/bell.avif",
-      action: () => alert("คุณไม่มีการแจ้งเตือนใหม่ในขณะนี้"),
+      action: () => {
+        onClose();
+        openNotifications();
+      },
     },
     {
       id: "checkin",
       label: "เช็คอิน",
       icon: "/menu-icon/checkin.avif",
       emoji: "📅",
-      href: "/check-in",
+      href: "/missions/check-in",
       action: () => {
         onClose();
-        router.push("/check-in");
+        router.push("/missions/check-in");
       },
     },
     {
@@ -273,11 +290,10 @@ export function MobileMenuDialog({
     {
       id: "lang",
       label: "เปลี่ยนภาษา",
-      emoji: selectedLang === "TH" ? "🇹🇭" : "🇬🇧",
+      locale,
       action: () => {
-        const next = selectedLang === "TH" ? "EN" : "TH";
-        setSelectedLang(next);
-        alert(`เปลี่ยนภาษาเป็น ${next === "TH" ? "ภาษาไทย" : "English"}`);
+        onClose();
+        setTimeout(() => openLanguagePicker(), 0);
       },
     },
   ];
@@ -292,6 +308,14 @@ export function MobileMenuDialog({
       size === "sm"
         ? "relative h-8 w-8 shrink-0 sm:h-9 sm:w-9"
         : "relative h-9 w-9 shrink-0 sm:h-10 sm:w-10";
+    if (item.locale) {
+      return (
+        <LocaleFlag
+          locale={item.locale}
+          className={`${size === "sm" ? "h-7 w-7 sm:h-8 sm:w-8" : "h-8 w-8 sm:h-9 sm:w-9"} transition-transform duration-200 group-hover:scale-110`}
+        />
+      );
+    }
     if (item.icon) {
       return (
         <div className={`${box} transition-transform duration-200 group-hover:scale-110`}>
@@ -384,7 +408,7 @@ export function MobileMenuDialog({
             <div
               onClick={() => {
                 onClose();
-                router.push("/profile");
+                router.push("/profile/account");
               }}
               className="flex cursor-pointer items-center gap-2.5 transition-opacity hover:opacity-85"
             >
@@ -399,19 +423,16 @@ export function MobileMenuDialog({
               </div>
               <div className="flex flex-col text-left">
                 <span className="text-xs font-bold leading-tight text-white">
-                  {user?.displayName || "Test User"}
+                  {profile.data?.displayName ?? ""}
                 </span>
                 <span className="font-mono text-[10px] text-zinc-400">
-                  ฿{(user?.points ?? 1580).toFixed(2)}
+                  ฿{(wallet.data?.amount ?? 0).toFixed(2)}
                 </span>
               </div>
             </div>
             <button
               type="button"
-              onClick={async () => {
-                onClose();
-                await logout();
-              }}
+              onClick={openLogoutConfirm}
               className="cursor-pointer rounded-lg border-0 bg-rose-500/10 px-2.5 py-1 text-[11px] font-bold text-rose-400 hover:text-rose-300"
             >
               ออกจากระบบ
@@ -468,6 +489,7 @@ export function MobileMenuDialog({
           </button>
         </div>
       </div>
+      <LogoutConfirmDialog />
     </div>
   );
 }

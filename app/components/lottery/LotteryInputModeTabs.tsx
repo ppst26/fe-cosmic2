@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
+import { useT } from "@/lib/i18n/I18nProvider";
 
 export type LotteryInputMode = "manual" | "grid";
 
@@ -20,6 +21,7 @@ export function LotteryInputModeTabs({
   onChange: (mode: LotteryInputMode) => void;
   panelId: string;
 }) {
+  const t = useT("lottery");
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const focusTab = (index: number) => {
@@ -46,7 +48,7 @@ export function LotteryInputModeTabs({
         ["--line-ratio" as string]: 0.2,
       }}
       role="tablist"
-      aria-label="วิธีใส่เลข"
+      aria-label={t("inputMode.aria")}
     >
       <span
         aria-hidden="true"

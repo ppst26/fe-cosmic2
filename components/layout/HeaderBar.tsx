@@ -4,8 +4,8 @@ import { Presence } from "@/components/Presence";
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { CosmicLogoLink } from "@/components/brand/CosmicLogo";
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import Link from "@/lib/i18n/navigation";
+import { usePathname, useRouter } from "@/lib/i18n/navigation";
 import {
   Search,
   Bell,
@@ -26,12 +26,23 @@ import {
   Calendar,
   Crown,
 } from "lucide-react";
-import { useAuth } from "@/context/AuthContext";
+import { useAuth } from "@/app/components/auth/AuthProvider";
+import { useProfile, useWallet } from "@/app/hooks/api/account";
+import { useProfileHubStats } from "@/app/hooks/api/member";
 import { useMenuUIOptional } from "@/context/MenuUIContext";
 import { MobileMenuDialog } from "@/components/MobileMenuDialog";
 import { useCouponUI } from "@/context/CouponUIContext";
 import { useAuthUI } from "@/context/AuthUIContext";
 import { useDeposit } from "@/context/DepositContext";
+import { useNotifications } from "@/app/components/notifications/NotificationProvider";
+import { NotificationBellButton } from "@/app/components/notifications/NotificationBellButton";
+import { NotificationDesktopPopover } from "@/app/components/notifications/NotificationDesktopPopover";
+import { useDesktopHubModal } from "@/app/components/hub/DesktopHubModalProvider";
+import { useLanguagePicker } from "@/app/components/i18n/LanguagePickerProvider";
+import { LocaleFlag } from "@/app/components/i18n/LocaleFlag";
+import { useLogoutConfirm } from "@/app/hooks/useLogoutConfirm";
+import { useLocale } from "@/lib/i18n/navigation";
+import { LOCALE_LABELS } from "@/lib/i18n/config";
 
 /* ========================================================================= */
 /* Custom SVG Icons Matching the Exact Visual in User's Screenshot           */
@@ -109,10 +120,10 @@ type QuickNavTab = "search" | "rank" | "promo" | "commission" | "shop" | null;
 function resolveQuickNavTab(pathname: string | null): QuickNavTab {
   if (!pathname) return null;
   if (pathname.startsWith("/search")) return "search";
-  if (pathname.startsWith("/rank")) return "rank";
+  if (pathname.startsWith("/vip")) return "rank";
   if (pathname.startsWith("/promotion")) return "promo";
-  if (pathname.startsWith("/commission")) return "commission";
-  if (pathname.startsWith("/shop") || pathname.startsWith("/diamond-shop")) return "shop";
+  if (pathname.startsWith("/cashback")) return "commission";
+  if (pathname.startsWith("/gems-store") || pathname.startsWith("/diamond-shop")) return "shop";
   return null;
 }
 
@@ -160,7 +171,7 @@ export function HeaderQuickNav({
       {/* 4 เมนูหลัก */}
       {/* 2. จัดอันดับ */}
       <Link
-        href="/rank"
+        href="/vip"
         className={`group flex-1 min-w-0 flex flex-col items-center justify-center h-[46px] sm:h-[54px] px-0.5 sm:px-2 rounded-xl transition-all cursor-pointer border-0 no-underline ${
           activeTab === "rank"
             ? "quick-nav-item-active"
@@ -194,7 +205,7 @@ export function HeaderQuickNav({
 
       {/* 4. คอมมิชชั่น */}
       <Link
-        href="/commission"
+        href="/cashback"
         className={`group flex-1 min-w-0 flex flex-col items-center justify-center h-[46px] sm:h-[54px] px-0.5 sm:px-2 rounded-xl transition-all cursor-pointer border-0 no-underline ${
           activeTab === "commission"
             ? "quick-nav-item-active"
@@ -211,7 +222,7 @@ export function HeaderQuickNav({
 
       {/* 5. ร้านค้าเพชร */}
       <Link
-        href="/shop"
+        href="/gems-store"
         className={`group flex-1 min-w-0 flex flex-col items-center justify-center h-[46px] sm:h-[54px] px-0.5 sm:px-2 rounded-xl transition-all cursor-pointer border-0 no-underline ${
           activeTab === "shop"
             ? "quick-nav-item-active"
@@ -271,15 +282,24 @@ export function Header({
   activeCat = "home",
   onSelectCat,
 }: HeaderProps) {
-  const {
-    user,
-    isLoggedIn,
-    logout,
-    isBalanceHidden,
-    toggleHideBalance,
-    refreshBalance,
-    isRefreshingBalance,
-  } = useAuth();
+  const { isAuthenticated: isLoggedIn } = useAuth();
+  const router = useRouter();
+  const { openLogoutConfirm, LogoutConfirmDialog } = useLogoutConfirm();
+  const { openNotifications } = useNotifications();
+  const { openHub } = useDesktopHubModal();
+  const { openLanguagePicker } = useLanguagePicker();
+  const locale = useLocale();
+  const wallet = useWallet();
+  const profile = useProfile();
+  const hubStats = useProfileHubStats();
+  const [isBalanceHidden, setIsBalanceHidden] = useState(false);
+  const toggleHideBalance = () => setIsBalanceHidden((v) => !v);
+  const refreshBalance = wallet.refresh;
+  const isRefreshingBalance = wallet.isRefreshing;
+  const balanceAmount = wallet.data?.amount ?? 0;
+  const diamonds = hubStats.data?.diamonds ?? 0;
+  /** glass ไม่มี source จำนวนแจ้งเตือนที่ยังไม่อ่าน — 0 = ซ่อน badge */
+  const unreadNotiCount = 0;
 
   const menuUI = useMenuUIOptional();
   const [searchValue, setSearchValue] = useState("");
@@ -397,7 +417,7 @@ export function Header({
                   <div className="flex flex-col text-[11px] leading-tight min-w-[64px] sm:min-w-[82px]">
                     {/* แถวเพชร (เพชรคงเหลือ) */}
                     <Link
-                      href="/shop"
+                      href="/gems-store"
                       title="เปิดหน้าร้านค้าเพชร"
                       className="flex items-center justify-between gap-2 pb-0.5 border-b border-[color-mix(in_srgb,var(--brand-violet-500)_35%,transparent)] no-underline cursor-pointer hover:opacity-80"
                     >
@@ -408,7 +428,7 @@ export function Header({
                       <span className="font-semibold font-mono text-display-accent text-[12px]">
                         {isBalanceHidden
                           ? "••••"
-                          : (user?.diamonds ?? 28450).toLocaleString("en-US")}
+                          : diamonds.toLocaleString("en-US")}
                       </span>
                     </Link>
 
@@ -416,7 +436,7 @@ export function Header({
                     <div className="flex items-center justify-between gap-2 pt-0.5">
                       <span className="font-bold text-white/80">เครดิต</span>
                       <span className="font-semibold font-mono text-white text-[12px]">
-                        {(user?.points ?? 1580).toLocaleString("en-US", {
+                        {balanceAmount.toLocaleString("en-US", {
                           minimumFractionDigits: 2,
                           maximumFractionDigits: 2,
                         })}
@@ -439,20 +459,8 @@ export function Header({
                   </button>
                 </div>
 
-                {/* กระดิ่งแจ้งเตือนวงกลมสีม่วง */}
-                <button
-                  type="button"
-                  aria-label="แจ้งเตือน"
-                  onClick={() => alert(`คุณมีการแจ้งเตือน ${user?.unreadNotiCount || 0} รายการ`)}
-                  className="relative grid h-8 w-8 place-items-center rounded-full border-0 bg-[#161616] text-icon-accent cursor-pointer active:scale-95 transition-transform hover:bg-[#1e1e1e]"
-                >
-                  <Bell className="h-4 w-4 fill-[var(--brand-violet-400)] text-icon-accent" />
-                  {user && user.unreadNotiCount > 0 && (
-                    <span className="absolute -top-1 -right-1 h-3.5 w-3.5 rounded-full bg-red-600 text-[9px] font-bold text-white flex items-center justify-center">
-                      {user.unreadNotiCount}
-                    </span>
-                  )}
-                </button>
+                {/* กระดิ่งแจ้งเตือน */}
+                <NotificationBellButton size="sm" unreadCount={unreadNotiCount} onClick={openNotifications} />
 
                 {/* เมนู 3 ขีดสีขาว */}
                 <button
@@ -563,7 +571,7 @@ export function Header({
                   <div className="flex items-center h-11 px-4 rounded-full bg-[#161616] border-0 gap-3.5">
                     {/* เพชรคงเหลือ */}
                     <Link
-                      href="/shop"
+                      href="/gems-store"
                       title="เปิดหน้าร้านค้าเพชร"
                       className="flex flex-col text-left no-underline cursor-pointer hover:opacity-80"
                     >
@@ -573,7 +581,7 @@ export function Header({
                         <span className="text-[15px] font-black font-mono text-display-accent">
                           {isBalanceHidden
                             ? "••••••••"
-                            : (user?.diamonds ?? 28450).toLocaleString("en-US")}
+                            : diamonds.toLocaleString("en-US")}
                         </span>
                       </div>
                     </Link>
@@ -586,7 +594,7 @@ export function Header({
                       <span className="text-[10px] text-zinc-400 leading-none">เครดิตคงเหลือ</span>
                       <div className="flex items-center gap-1.5 mt-0.5">
                         <span className="text-[15px] font-black font-mono text-white">
-                          {(user?.points ?? 1580).toLocaleString("en-US", {
+                          {balanceAmount.toLocaleString("en-US", {
                             minimumFractionDigits: 2,
                             maximumFractionDigits: 2,
                           })}
@@ -634,17 +642,7 @@ export function Header({
                   </button>
 
                   {/* Notification Bell */}
-                  <button
-                    onClick={() => alert(`คุณมีการแจ้งเตือนใหม่ ${user?.unreadNotiCount} รายการ`)}
-                    className="relative grid h-11 w-11 place-items-center rounded-xl border-0 bg-[#161616] text-icon-accent cursor-pointer hover:bg-[#1e1e1e] transition-colors"
-                  >
-                    <Bell className="h-5 w-5" />
-                    {user && user.unreadNotiCount > 0 && (
-                      <span className="absolute top-1.5 right-1.5 h-4 w-4 rounded-full bg-red-600 text-[10px] font-black text-white flex items-center justify-center">
-                        {user.unreadNotiCount}
-                      </span>
-                    )}
-                  </button>
+                  <NotificationDesktopPopover unreadCount={unreadNotiCount} />
 
                   {/* User Profile Avatar Dropdown */}
                   <div className="relative">
@@ -653,14 +651,14 @@ export function Header({
                       className="flex items-center gap-2 h-12 px-3 rounded-2xl border-0 bg-[#161616] hover:bg-[#1e1e1e] cursor-pointer transition-all"
                     >
                       <div className="w-7 h-7 rounded-full bg-[#f9c93c] flex items-center justify-center text-xs text-[#26262a]">
-                        {user?.avatar || "👑"}
+                        {"👑"}
                       </div>
                       <div className="flex flex-col text-left">
                         <span className="text-xs font-bold text-white max-w-[90px] truncate">
-                          {user?.username}
+                          {profile.data?.memberId}
                         </span>
                         <span className="text-[10px] text-meta-gold font-semibold leading-none">
-                          {user?.vipTier}
+                          {hubStats.data?.vipLabel}
                         </span>
                       </div>
                     </button>
@@ -668,21 +666,21 @@ export function Header({
                     <Presence show={isDesktopUserMenuOpen}>
                       <div className="absolute right-0 mt-2 w-60 rounded-2xl bg-[#161616] border-0 shadow-[0_10px_30px_rgba(0,0,0,0.6)] p-2 z-50 m-dropdown text-xs">
                         <div className="p-2.5 border-b border-white/10 mb-1">
-                          <p className="font-bold text-white text-sm">{user?.displayName}</p>
-                          <p className="text-[11px] text-zinc-400 font-mono mt-0.5">{user?.phone}</p>
+                          <p className="font-bold text-white text-sm">{profile.data?.displayName}</p>
+                          <p className="text-[11px] text-zinc-400 font-mono mt-0.5">{profile.data?.phoneMasked}</p>
                           <div className="flex items-center justify-between mt-2 pt-2 border-t border-white/10 text-[11px]">
                             <span className="text-zinc-400">เพชรคงเหลือ:</span>
-                            <span className="font-bold text-display-accent">💎 {(user?.diamonds ?? 28450).toLocaleString("en-US")}</span>
+                            <span className="font-bold text-display-accent">💎 {diamonds.toLocaleString("en-US")}</span>
                           </div>
                           <div className="flex items-center justify-between mt-1 text-[11px]">
                             <span className="text-zinc-400">เครดิตคงเหลือ:</span>
-                            <span className="font-bold text-white">{(user?.points ?? 1580).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                            <span className="font-bold text-white">{balanceAmount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                           </div>
                         </div>
 
                         <div className="space-y-0.5">
                           <Link
-                            href="/profile"
+                            href="/profile/account"
                             onClick={() => setIsDesktopUserMenuOpen(false)}
                             className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 text-left cursor-pointer no-underline"
                           >
@@ -708,25 +706,27 @@ export function Header({
                             <span>กรอกรหัสคูปอง</span>
                           </button>
                           <Link
-                            href="/check-in"
+                            href="/missions/check-in"
                             onClick={() => setIsDesktopUserMenuOpen(false)}
                             className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 text-left cursor-pointer no-underline"
                           >
                             <Calendar className="w-4 h-4 text-purple-400" />
                             <span>เช็คอินรายวัน (รับเพชรฟรี)</span>
                           </Link>
-                          <Link
-                            href="/rank"
-                            onClick={() => setIsDesktopUserMenuOpen(false)}
-                            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 text-left cursor-pointer no-underline"
-                          >
-                            <Crown className="w-4 h-4 text-amber-400" />
-                            <span>ระดับสมาชิก VIP & สิทธิประโยชน์</span>
-                          </Link>
                           <button
                             onClick={() => {
                               setIsDesktopUserMenuOpen(false);
-                              alert("เปิดหน้าประวัติการเงิน");
+                              openHub("vip");
+                            }}
+                            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 text-left cursor-pointer"
+                          >
+                            <Crown className="w-4 h-4 text-amber-400" />
+                            <span>ระดับสมาชิก VIP & สิทธิประโยชน์</span>
+                          </button>
+                          <button
+                            onClick={() => {
+                              setIsDesktopUserMenuOpen(false);
+                              openHub("transactions");
                             }}
                             className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 text-left cursor-pointer"
                           >
@@ -736,7 +736,7 @@ export function Header({
                           <button
                             onClick={() => {
                               setIsDesktopUserMenuOpen(false);
-                              alert("เปิดหน้ารับโบนัสและแต้มสะสม");
+                              router.push("/reward");
                             }}
                             className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 text-left cursor-pointer"
                           >
@@ -757,9 +757,9 @@ export function Header({
 
                         <div className="pt-1 mt-1 border-t border-white/10">
                           <button
-                            onClick={async () => {
+                            onClick={() => {
                               setIsDesktopUserMenuOpen(false);
-                              await logout();
+                              openLogoutConfirm();
                             }}
                             className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-red-400 hover:bg-red-500/10 font-bold cursor-pointer text-left"
                           >
@@ -774,13 +774,20 @@ export function Header({
               )}
 
               {/* Language Flag */}
-              <div className="ml-1 cursor-pointer hover:opacity-90 transition-opacity">
-                <ThaiFlag />
-              </div>
+              <button
+                type="button"
+                onClick={openLanguagePicker}
+                aria-label={LOCALE_LABELS[locale].native}
+                aria-haspopup="dialog"
+                className="ml-1 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 hover:opacity-90 transition-opacity"
+              >
+                <LocaleFlag locale={locale} className="h-7 w-7" />
+              </button>
             </div>
           </div>
         </div>
       </div>
+      <LogoutConfirmDialog />
     </header>
   );
 }

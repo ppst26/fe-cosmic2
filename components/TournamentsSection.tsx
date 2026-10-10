@@ -2,16 +2,19 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/lib/i18n/navigation";
 import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
-import type { LobbyTournamentSectionItem } from "@/data/lobbyTournaments";
+import { useT } from "@/lib/i18n/I18nProvider";
+import type { LobbyTournamentSectionItem } from "@/app/types/lobby";
 
 interface TournamentsSectionProps {
   items: LobbyTournamentSectionItem[];
   title?: string;
 }
 
-export function TournamentsSection({ items, title = "กิจกรรม" }: TournamentsSectionProps) {
+export function TournamentsSection({ items, title: titleProp }: TournamentsSectionProps) {
+  const t = useT("home");
+  const title = titleProp ?? t("events.title");
   const trackRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [canPrev, setCanPrev] = useState(false);
@@ -88,7 +91,7 @@ export function TournamentsSection({ items, title = "กิจกรรม" }: T
             disabled={!canPrev}
             onClick={() => scrollByStep(-1)}
             className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-white disabled:opacity-30"
-            aria-label="ก่อนหน้า"
+            aria-label={t("carousel.prev")}
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -97,7 +100,7 @@ export function TournamentsSection({ items, title = "กิจกรรม" }: T
             disabled={!canNext}
             onClick={() => scrollByStep(1)}
             className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-white disabled:opacity-30"
-            aria-label="ถัดไป"
+            aria-label={t("carousel.next")}
           >
             <ChevronRight className="h-4 w-4" />
           </button>
@@ -143,14 +146,14 @@ export function TournamentsSection({ items, title = "กิจกรรม" }: T
         })}
       </div>
 
-      <div className="mt-3 flex items-center justify-center gap-1.5" role="tablist" aria-label={`สไลด์${title}`}>
+      <div className="mt-3 flex items-center justify-center gap-1.5" role="tablist" aria-label={t("events.slidesAriaLabel", { title })}>
         {items.map((item, idx) => (
           <button
             key={item.id}
             type="button"
             role="tab"
             aria-selected={idx === activeIndex}
-            aria-label={`ไปยัง${item.brandLabel}`}
+            aria-label={t("events.goTo", { name: item.brandLabel })}
             onClick={() => scrollToIndex(idx)}
             className={`h-2 w-2 rounded-full transition-all ${
               idx === activeIndex ? "bg-white" : "bg-white/25 hover:bg-white/40"

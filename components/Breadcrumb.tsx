@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
+import Link from "@/lib/i18n/navigation";
 import { Share2, Check, ChevronRight } from "lucide-react";
 
 export interface BreadcrumbItem {
@@ -28,7 +28,7 @@ export function Breadcrumb({
 
   const handleShare = async () => {
     const url = typeof window !== "undefined" ? window.location.href : "";
-    const title = shareTitle || (items[items.length - 1]?.label ?? "XGAMBET");
+    const title = shareTitle || (items[items.length - 1]?.label ?? "CMB Neptune");
 
     if (typeof navigator !== "undefined" && navigator.share) {
       try {
@@ -71,7 +71,7 @@ export function Breadcrumb({
               {isLast ? (
                 <span
                   aria-current="page"
-                  className="text-white font-extrabold truncate"
+                  className="text-white font-semibold truncate"
                 >
                   {item.label}
                 </span>

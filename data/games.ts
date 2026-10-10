@@ -1,4 +1,14 @@
-import { GameItem } from "@/components/GameCard";
+/** ข้อมูลเกมแบบเดิมของ black-purple (ไม่ใช้แล้ว — หน้า lobby ใช้ GameItem จาก app/types/lobby ผ่าน lib/api/lobby) */
+export interface GameItem {
+  id: string;
+  name: string;
+  provider: string;
+  players: string;
+  tag?: "HOT" | "NEW";
+  emoji?: string;
+  image?: string;
+  bgGradient?: string;
+}
 
 export type TabKey = "hot" | "recent" | "favorite";
 

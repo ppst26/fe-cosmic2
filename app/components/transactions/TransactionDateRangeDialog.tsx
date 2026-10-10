@@ -3,8 +3,8 @@
 import { usePresence } from "@/lib/usePresence";
 import React, { useEffect, useMemo, useState } from "react";
 import {
-  THAI_MONTH_OPTIONS,
-  THAI_WEEKDAY_SHORT,
+  getMonthOptionLabels,
+  getWeekdayShortLabels,
   getCalendarMonthCells,
   isSameDay,
   startOfDay,
@@ -12,6 +12,8 @@ import {
 import { CloseIcon } from "../ui/Icons";
 import { COSMIC_BTN_GLASS_PILL, COSMIC_BTN_PRIMARY } from "../ui/cosmicButtonClasses";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n/I18nProvider";
+import { useLocale } from "@/lib/i18n/navigation";
 
 interface TransactionDateRangeDialogProps {
   open: boolean;
@@ -31,6 +33,10 @@ export function TransactionDateRangeDialog({
   const [viewMonth, setViewMonth] = useState(() => startOfDay(from));
   const [rangeStart, setRangeStart] = useState<Date | null>(from);
   const [rangeEnd, setRangeEnd] = useState<Date | null>(to);
+  const t = useT("transactions");
+  const locale = useLocale();
+  const monthLabels = useMemo(() => getMonthOptionLabels(locale), [locale]);
+  const weekdayLabels = useMemo(() => getWeekdayShortLabels(locale), [locale]);
 
   useEffect(() => {
     if (!open) return;
@@ -76,16 +82,16 @@ export function TransactionDateRangeDialog({
       <button
         type="button"
         className="cosmic-dialog-overlay animate-fade-in absolute inset-0"
-        aria-label="ปิด"
+        aria-label={t("calendar.close")}
         onClick={() => onOpenChange(false)}
       />
       <div className="tx-calendar-dialog m-dialog-panel relative z-[81] w-[min(92vw,360px)] p-4">
         <div className="mb-3 flex items-center justify-between gap-2">
-          <h2 className="text-sm font-medium text-[var(--text-primary)]">เลือกช่วงวันที่</h2>
+          <h2 className="text-sm font-medium text-[var(--text-primary)]">{t("calendar.title")}</h2>
           <button
             type="button"
             className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[var(--icon-default)] hover:bg-white/[0.06]"
-            aria-label="ปิด"
+            aria-label={t("calendar.close")}
             onClick={() => onOpenChange(false)}
           >
             <CloseIcon className="h-4 w-4" />
@@ -101,7 +107,7 @@ export function TransactionDateRangeDialog({
               setViewMonth(new Date(viewMonth.getFullYear(), month, 1));
             }}
           >
-            {THAI_MONTH_OPTIONS.map((label, index) => (
+            {monthLabels.map((label, index) => (
               <option key={label} value={index}>{label}</option>
             ))}
           </select>
@@ -120,7 +126,7 @@ export function TransactionDateRangeDialog({
         </div>
 
         <div className="tx-calendar-grid mb-1">
-          {THAI_WEEKDAY_SHORT.map((day) => (
+          {weekdayLabels.map((day) => (
             <span key={day} className="py-1 text-center text-xs font-medium text-[var(--text-muted)]">
               {day}
             </span>
@@ -162,7 +168,7 @@ export function TransactionDateRangeDialog({
             onClick={() => onOpenChange(false)}
             className={`${COSMIC_BTN_GLASS_PILL} !min-h-11 w-full text-sm`}
           >
-            ยกเลิก
+            {t("calendar.cancel")}
           </button>
           <button
             type="button"
@@ -170,7 +176,7 @@ export function TransactionDateRangeDialog({
             disabled={!rangeStart}
             className={`${COSMIC_BTN_PRIMARY} cosmic-cta-primary--sm !min-h-11 w-full text-sm disabled:opacity-45`}
           >
-            ยืนยัน
+            {t("calendar.confirm")}
           </button>
         </div>
       </div>

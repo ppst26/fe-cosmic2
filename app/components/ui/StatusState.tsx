@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/lib/i18n/navigation";
 import type { ReactNode } from "react";
 import { COSMIC_BTN_NAV, COSMIC_BTN_PRIMARY } from "@/app/components/ui/cosmicButtonClasses";
 
@@ -36,6 +36,7 @@ export function StatusState({
   primaryAction,
   secondaryAction,
   code,
+  className,
 }: {
   icon?: ReactNode;
   title: string;
@@ -44,11 +45,12 @@ export function StatusState({
   secondaryAction?: StatusAction;
   /** รหัสอ้างอิง (เช่น error digest) */
   code?: string;
+  className?: string;
 }) {
   return (
     <section
       role="status"
-      className="flex w-full max-w-sm flex-col items-center gap-3 rounded-[var(--radius-panel)] border border-[var(--border-default)] bg-[var(--surface-1)] px-6 py-8 text-center"
+      className={`flex w-full max-w-sm flex-col items-center gap-3 rounded-[var(--radius-panel)] border border-[var(--border-default)] bg-[var(--surface-1)] px-6 py-8 text-center ${className ?? ""}`}
     >
       {icon ? (
         <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[var(--border-gold-soft)] bg-[var(--surface-2)] text-[var(--brand-violet-300)]">
@@ -68,9 +70,17 @@ export function StatusState({
   );
 }
 
-export function LoadingState({ label }: { label: string }) {
+export function ErrorState(props: Parameters<typeof StatusState>[0]) {
+  return <StatusState {...props} />;
+}
+
+export function EmptyState(props: Parameters<typeof StatusState>[0]) {
+  return <StatusState {...props} />;
+}
+
+export function LoadingState({ label, className }: { label: string; className?: string }) {
   return (
-    <div role="status" aria-live="polite" className="flex flex-col items-center gap-3 text-[var(--text-tertiary)]">
+    <div role="status" aria-live="polite" className={`flex flex-col items-center gap-3 py-6 text-[var(--text-tertiary)] ${className ?? ""}`}>
       <span
         aria-hidden
         className="h-8 w-8 animate-spin rounded-full border-2 border-[var(--border-default)] border-t-[var(--brand-violet-400)]"

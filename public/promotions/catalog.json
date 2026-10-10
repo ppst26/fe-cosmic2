@@ -136,6 +136,7 @@
     {
       "id": "mobile-hero-welcome",
       "title": "สิทธิพิเศษ ต้อนรับคุณ",
+      "subtitle": "ค้นพบโปรโมชั่นที่เหมาะกับคุณ",
       "detailId": "welcome",
       "bannerSrc": "/promotions/mock-pro1.avif",
       "expiresLabel": "31/12/2568",
@@ -147,6 +148,7 @@
     {
       "id": "mobile-cashback",
       "title": "คืนยอดเสีย สูงสุด 8% · 30,000 บาท",
+      "subtitle": "ตรวจสอบยอดคืนและรับโบนัสของคุณ",
       "detailId": "promo-cashback",
       "bannerSrc": "/promotions/mock-pro2.avif",
       "expiresLabel": "31/12/2568",
@@ -158,6 +160,7 @@
     {
       "id": "mobile-refer",
       "title": "ชวนเพื่อน รับรายได้ 2 ต่อ",
+      "subtitle": "แชร์ลิงก์และติดตามรายได้จากเพื่อน",
       "detailId": "promo-refer-friends",
       "bannerSrc": "/promotions/mock-pro3.avif",
       "expiresLabel": "30/06/2569",

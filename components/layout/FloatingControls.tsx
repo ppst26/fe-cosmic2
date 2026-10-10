@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { useAuth } from "@/context/AuthContext";
+import { useAuth } from "@/app/components/auth/AuthProvider";
+import { useLogoutConfirm } from "@/app/hooks/useLogoutConfirm";
+import { useAuthUI } from "@/context/AuthUIContext";
 
 interface FloatingControlsProps {
   onOpenTheme: () => void;
@@ -12,7 +14,9 @@ export const FloatingControls: React.FC<FloatingControlsProps> = ({
   onOpenTheme,
   onOpenChat,
 }) => {
-  const { isLoggedIn, quickLoginDemo, logout } = useAuth();
+  const { isAuthenticated: isLoggedIn } = useAuth();
+  const { openLogoutConfirm, LogoutConfirmDialog } = useLogoutConfirm();
+  const { openLogin } = useAuthUI();
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   useEffect(() => {
@@ -46,9 +50,9 @@ export const FloatingControls: React.FC<FloatingControlsProps> = ({
       <button
         onClick={() => {
           if (isLoggedIn) {
-            logout();
+            openLogoutConfirm();
           } else {
-            quickLoginDemo();
+            openLogin();
           }
         }}
         title={isLoggedIn ? "คลิกเพื่อสลับเป็น: ยังไม่เข้าสู่ระบบ (Guest)" : "คลิกเพื่อสลับเป็น: เข้าสู่ระบบแล้ว (Member)"}
@@ -83,6 +87,7 @@ export const FloatingControls: React.FC<FloatingControlsProps> = ({
         <span className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-[#0b0b0b] animate-ping" />
         <span className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-[#0b0b0b]" />
       </button>
+      <LogoutConfirmDialog />
     </div>
   );
 };

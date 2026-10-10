@@ -1,39 +1,24 @@
 /** ช่องทางฝากเงิน — step 1 ของ flow ฝาก (mock) */
 
-export type DepositMethodId = "bank" | "gateway" | "truemoney";
-
-export interface DepositMethodOption {
-  id: DepositMethodId;
-  title: string;
-  subtitle: string;
-}
+import type { DepositMethodOption, DepositBankAccountMock } from "@/app/types/wallet";
 
 export const DEPOSIT_METHOD_OPTIONS: DepositMethodOption[] = [
   {
     id: "bank",
-    title: "บัญชีธนาคาร",
-    subtitle: "โอนเงินผ่านบัญชีธนาคาร",
+    titleKey: "deposit.methods.bank.title",
+    subtitleKey: "deposit.methods.bank.subtitle",
   },
   {
     id: "gateway",
-    title: "Payment Gateway",
-    subtitle: "ฝากเงินผ่านระบบชำระเงิน",
+    titleKey: "deposit.methods.gateway.title",
+    subtitleKey: "deposit.methods.gateway.subtitle",
   },
   {
     id: "truemoney",
-    title: "ทรูวอลเล็ท",
-    subtitle: "ฝากเงินผ่าน TrueMoney Wallet",
+    titleKey: "deposit.methods.truemoney.title",
+    subtitleKey: "deposit.methods.truemoney.subtitle",
   },
 ];
-
-/** บัญชีรับโอน mock — step 2 ฝากธนาคาร */
-export interface DepositBankAccountMock {
-  bankName: string;
-  accountNumberDisplay: string;
-  accountNumberCopy: string;
-  accountName: string;
-  sampleBadgeLabel: string;
-}
 
 export const DEPOSIT_BANK_ACCOUNT_MOCK: DepositBankAccountMock = {
   bankName: "ธนาคารกสิกรไทย",
@@ -47,14 +32,3 @@ export const DEPOSIT_QUICK_AMOUNTS: number[] = [100, 300, 500, 1000, 3000, 5000]
 
 export const DEPOSIT_DEFAULT_AMOUNT = 500;
 
-export function formatDepositAmount(value: number): string {
-  return new Intl.NumberFormat("th-TH").format(value);
-}
-
-/** แสดงยอดโอนแบบทศนิยม 2 ตำแหน่ง — step 3 */
-export function formatDepositTransferAmount(value: number): string {
-  return new Intl.NumberFormat("th-TH", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  }).format(value);
-}

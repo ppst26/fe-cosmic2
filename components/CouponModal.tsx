@@ -3,7 +3,10 @@
 import { usePresence } from "@/lib/usePresence";
 import React, { useState } from "react";
 import { X, Ticket, Sparkles, CheckCircle2, AlertCircle, Copy } from "lucide-react";
-import { useAuth } from "@/context/AuthContext";
+import { useT } from "@/lib/i18n/I18nProvider";
+import { useWallet } from "@/app/hooks/api/account";
+import { submitCoupon } from "@/lib/api/coupon";
+import { COUPON_CODE_MAX_LENGTH, sanitizeCouponCode } from "@/lib/fieldInput";
 
 export interface CouponModalProps {
   isOpen: boolean;
@@ -11,56 +14,42 @@ export interface CouponModalProps {
 }
 
 export function CouponModal({ isOpen, onClose }: CouponModalProps) {
-  const { user } = useAuth();
+  const t = useT("common");
+  const wallet = useWallet();
   const [code, setCode] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
-  const [rewardAmount, setRewardAmount] = useState<number | null>(null);
 
   const presence = usePresence(isOpen);
   if (!presence.render) return null;
 
-  // Mock valid coupon codes
-  const validCoupons: Record<string, number> = {
-    FREE100: 100,
-    VIP888: 888,
-    LUCKY50: 50,
-    BONUS20: 20,
-    XGAMBET: 200,
-  };
-
-  const handleRedeem = (e?: React.FormEvent) => {
+  const handleRedeem = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
-    const cleanCode = code.trim().toUpperCase();
-    if (!cleanCode) return;
+    if (status === "loading") return;
+    const cleanCode = sanitizeCouponCode(code);
+    if (!cleanCode) {
+      setStatus("error");
+      setMessage(t("coupon.codeRequired"));
+      return;
+    }
 
     setStatus("loading");
     setMessage("");
-
-    setTimeout(() => {
-      if (validCoupons[cleanCode]) {
-        const reward = validCoupons[cleanCode];
-        setRewardAmount(reward);
-        setStatus("success");
-        setMessage(`ยินดีด้วย! คุณได้รับเครดิตฟรี ฿${reward} เข้าสู่กระเป๋าเรียบร้อยแล้ว`);
-      } else {
-        setStatus("error");
-        setMessage("รหัสคูปองไม่ถูกต้อง หรือหมดอายุการใช้งานแล้ว");
-      }
-    }, 700);
-  };
-
-  const handleQuickPaste = (sampleCode: string) => {
-    setCode(sampleCode);
-    setStatus("idle");
-    setMessage("");
+    const result = await submitCoupon(cleanCode);
+    if (result.ok) {
+      wallet.refresh();
+      setStatus("success");
+      setMessage(result.message);
+      return;
+    }
+    setStatus("error");
+    setMessage(result.error);
   };
 
   const handleReset = () => {
     setCode("");
     setStatus("idle");
     setMessage("");
-    setRewardAmount(null);
   };
 
   return (
@@ -83,7 +72,7 @@ export function CouponModal({ isOpen, onClose }: CouponModalProps) {
             <div className="icon-chip-accent w-8 h-8 rounded-xl">
               <Ticket className="w-4 h-4" />
             </div>
-            <h2 className="text-lg font-black text-white tracking-wide">คูปอง</h2>
+            <h2 className="text-lg font-black text-white tracking-wide">{t("coupon.title")}</h2>
           </div>
 
           <button
@@ -92,7 +81,7 @@ export function CouponModal({ isOpen, onClose }: CouponModalProps) {
               handleReset();
               onClose();
             }}
-            aria-label="ปิด"
+            aria-label={t("coupon.close")}
             className="w-8 h-8 rounded-full bg-[#1e1e1e] hover:bg-[#282828] text-zinc-400 hover:text-white flex items-center justify-center transition-colors border-0 cursor-pointer active:scale-95"
           >
             <X className="w-4 h-4" />
@@ -107,14 +96,10 @@ export function CouponModal({ isOpen, onClose }: CouponModalProps) {
             </div>
 
             <div>
-              <p className="text-base font-extrabold text-white">รับรางวัลสำเร็จ!</p>
+              <p className="text-base font-extrabold text-white">{t("coupon.title")}</p>
               <div className="my-2 p-3 rounded-2xl bg-emerald-950/40 border border-emerald-500/30">
-                <span className="text-xs text-zinc-400">ยอดที่ได้รับ:</span>
-                <p className="text-2xl font-black font-mono text-emerald-400 mt-0.5">
-                  +฿{rewardAmount}
-                </p>
+              <p className="text-xs text-emerald-300 font-medium px-2">{message}</p>
               </div>
-              <p className="text-xs text-zinc-300 font-medium px-2">{message}</p>
             </div>
 
             <button
@@ -125,7 +110,7 @@ export function CouponModal({ isOpen, onClose }: CouponModalProps) {
               }}
               className="w-full h-11 rounded-xl button-dark-purple font-extrabold text-sm cursor-pointer border-0 active:scale-95 transition-transform mt-2"
             >
-              เสร็จสิ้น
+              {t("confirm")}
             </button>
           </div>
         ) : (
@@ -134,7 +119,7 @@ export function CouponModal({ isOpen, onClose }: CouponModalProps) {
             {/* Input Box */}
             <div className="space-y-1.5">
               <label htmlFor="coupon-input" className="text-xs font-bold text-zinc-300">
-                รหัสคูปอง
+                {t("coupon.codeLabel")}
               </label>
               <div className="relative">
                 <input
@@ -142,10 +127,12 @@ export function CouponModal({ isOpen, onClose }: CouponModalProps) {
                   type="text"
                   value={code}
                   onChange={(e) => {
-                    setCode(e.target.value.toUpperCase());
+                    setCode(sanitizeCouponCode(e.target.value));
                     if (status !== "idle") setStatus("idle");
                   }}
-                  placeholder="กรอกรหัสคูปองที่นี่"
+                  placeholder={t("coupon.codePlaceholder")}
+                  maxLength={COUPON_CODE_MAX_LENGTH}
+                  autoComplete="off"
                   autoFocus
                   className="w-full h-12 rounded-xl bg-[#0d0d0d] border-0 px-4 text-[15px] font-bold text-white placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-purple-500/50 uppercase font-mono tracking-wider transition-all"
                 />
@@ -169,23 +156,6 @@ export function CouponModal({ isOpen, onClose }: CouponModalProps) {
               </div>
             )}
 
-            {/* Sample Recommended Codes */}
-            <div className="space-y-1.5 pt-0.5">
-              <span className="text-[11px] font-bold text-zinc-400">โค้ดแนะนำ:</span>
-              <div className="flex flex-wrap gap-1.5">
-                {["FREE100", "VIP888", "LUCKY50"].map((sample) => (
-                  <button
-                    key={sample}
-                    type="button"
-                    onClick={() => handleQuickPaste(sample)}
-                    className="px-2.5 py-1 rounded-lg bg-[#1e1e1e] hover:bg-[#282828] text-purple-300 font-mono text-[11px] font-bold border-0 cursor-pointer transition-all active:scale-95"
-                  >
-                    {sample}
-                  </button>
-                ))}
-              </div>
-            </div>
-
             {/* Submit Button */}
             <div className="pt-2">
               <button
@@ -197,7 +167,7 @@ export function CouponModal({ isOpen, onClose }: CouponModalProps) {
                     : "button-dark-purple active:scale-98"
                 }`}
               >
-                {status === "loading" ? "กำลังตรวจสอบ..." : "ยืนยัน"}
+                {status === "loading" ? t("coupon.submitting") : t("coupon.submit")}
               </button>
             </div>
           </form>

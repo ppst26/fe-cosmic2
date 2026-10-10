@@ -1,4 +1,5 @@
 import type {
+  VipBenefitCellValue,
   VipBenefitComparisonRow,
   VipMaintainState,
   VipMission,
@@ -6,6 +7,8 @@ import type {
   VipRankId,
   VipRankTier,
 } from "@/app/types/vip";
+import { formatVipAmount } from "@/lib/format";
+import type { VipRankRequirements, VipRankViewStatus } from "@/app/types/vip";
 
 /**
  * ลำดับแรงค์ VIP (ต่ำ → สูง)
@@ -19,8 +22,8 @@ export const VIP_RANK_TIERS: VipRankTier[] = [
   { id: "gold", label: "GOLD", expRequired: 15_000, accent: "#f5c542" },
   { id: "platinum", label: "PLATINUM", expRequired: 75_000, accent: "#9fd4ff" },
   { id: "emerald", label: "EMERALD", expRequired: 250_000, accent: "#5ee4a0" },
-  { id: "diamond", label: "DIAMOND", expRequired: 1_000_000, accent: "#f9c93c" },
-  { id: "obsidian", label: "OBSIDIAN", expRequired: 5_000_000, accent: "#f0b92b" },
+  { id: "diamond", label: "DIAMOND", expRequired: 1_000_000, accent: "#b794ff" },
+  { id: "obsidian", label: "OBSIDIAN", expRequired: 5_000_000, accent: "#8b7fa8" },
 ];
 
 /** วิดีโอตราแรงค์ VIP — ไฟล์ใน public/rank */
@@ -47,7 +50,7 @@ export const VIP_RANK_LEVEL_UP_TARGETS: Record<
   bronze: { depositTarget: 500, turnoverTarget: 2_000 },
   silver: { depositTarget: 5_000, turnoverTarget: 25_000 },
   gold: { depositTarget: 50_000, turnoverTarget: 250_000 },
-  platinum: { depositTarget: 3_000_000, turnoverTarget: 30_000_000 },
+  platinum: { depositTarget: 30_000_000, turnoverTarget: 30_000_000 },
   emerald: { depositTarget: 10_000_000, turnoverTarget: 100_000_000 },
   diamond: { depositTarget: 30_000_000, turnoverTarget: 300_000_000 },
   obsidian: { depositTarget: 100_000_000, turnoverTarget: 1_000_000_000 },
@@ -70,6 +73,15 @@ export function getVipRankVideoSrc(rankId: VipRankId): string | null {
   return VIP_RANK_VIDEO[rankId] ?? null;
 }
 
+/**
+ * MP4 แบบ stacked-alpha (สี+mask) สำหรับ Safari/iOS — ชื่อไฟล์ = webm ตัด hash เป็น .stacked.mp4
+ * ไฟล์ปัจจุบันเป็น 60 fps — ต่อ ?v=60fps เพื่อทิ้งแคชของไฟล์ 24 fps เดิม (เปลี่ยนค่าเมื่อเข้ารหัสใหม่)
+ */
+export function getVipRankStackedSrc(rankId: VipRankId): string | null {
+  const webm = VIP_RANK_VIDEO[rankId];
+  return webm ? webm.replace(/.[A-Za-z0-9_-]{8}.webm$/, ".stacked.mp4?v=60fps") : null;
+}
+
 /** เป้าเทิร์นอ้างอิงตาราง (fallback) */
 export const VIP_TURNOVER_BASE = 500;
 
@@ -82,42 +94,42 @@ export const VIP_MISSION_BASE = {
 export const VIP_PLAYER_MOCK: VipPlayerState = {
   currentRankId: "gold",
   nextRankId: "platinum",
-  depositProgress: 25_000_000,
-  turnoverProgress: 22_000_000,
+  depositProgress: 24_500_000,
+  turnoverProgress: 21_800_000,
   missions: [
-    { id: "login", label: "ล็อกอิน", progress: 5, target: 28, unit: "วัน", icon: "login" },
-    { id: "deposit", label: "ฝากเงิน", progress: 3, target: 20, unit: "ครั้ง", icon: "deposit" },
-    { id: "play", label: "เข้าเล่น", progress: 8, target: 40, unit: "ครั้ง", icon: "play" },
+    { id: "login", labelKey: "missions.login", progress: 5, target: 28, unitKey: "missions.unitDays", icon: "login" },
+    { id: "deposit", labelKey: "missions.deposit", progress: 3, target: 20, unitKey: "missions.unitTimes", icon: "deposit" },
+    { id: "play", labelKey: "missions.play", progress: 8, target: 40, unitKey: "missions.unitTimes", icon: "play" },
   ],
 };
 
 /** mock รักษาระดับ — แสดงเฉพาะแรงค์ที่ผู้เล่นถืออยู่ */
 export const VIP_MAINTAIN_BY_RANK: Partial<Record<VipRankId, VipMaintainState>> = {
   gold: {
-    daysRemaining: 7,
-    depositProgress: 6_400,
+    daysRemaining: 0,
+    depositProgress: 7_000,
     depositTarget: 10_000,
-    turnoverProgress: 12_898,
+    turnoverProgress: 14_647,
     turnoverTarget: 10_000,
   },
 };
 
 /** แถวชื่อสิทธิ — คอลัมน์แรกของตารางสิทธิประโยชน์ */
 export const VIP_BENEFIT_COMPARISON_ROWS: VipBenefitComparisonRow[] = [
-  { id: "cashback", label: "Cashback พิเศษ" },
-  { id: "rolling", label: "Rolling พิเศษ" },
-  { id: "diamond-deposit", label: "Diamond จากฝาก" },
-  { id: "fast-withdraw", label: "ถอนด่วน" },
-  { id: "vip-manager", label: "VIP Manager" },
-  { id: "upgrade-bonus", label: "โบนัสอัปเกรด" },
-  { id: "deposit-condition", label: "เงื่อนไขฝาก" },
-  { id: "turnover-condition", label: "เงื่อนไขเทิร์น" },
+  { id: "cashback", labelKey: "benefitRows.cashback" },
+  { id: "rolling", labelKey: "benefitRows.rolling" },
+  { id: "diamond-deposit", labelKey: "benefitRows.diamondDeposit" },
+  { id: "fast-withdraw", labelKey: "benefitRows.fastWithdraw" },
+  { id: "vip-manager", labelKey: "benefitRows.vipManager" },
+  { id: "upgrade-bonus", labelKey: "benefitRows.upgradeBonus" },
+  { id: "deposit-condition", labelKey: "benefitRows.depositCondition" },
+  { id: "turnover-condition", labelKey: "benefitRows.turnoverCondition" },
 ];
 
 /** ค่า mock ต่อช่อง [rowId][rankId] */
 export const VIP_BENEFIT_COMPARISON_VALUES: Record<
   string,
-  Partial<Record<VipRankId, string>>
+  Partial<Record<VipRankId, VipBenefitCellValue>>
 > = {
   cashback: {
     base: "0.1%",
@@ -155,9 +167,9 @@ export const VIP_BENEFIT_COMPARISON_VALUES: Record<
     silver: "—",
     gold: "✓",
     platinum: "✓",
-    emerald: "✓ เร็วขึ้น",
-    diamond: "✓ สูงสุด",
-    obsidian: "✓ สูงสุด",
+    emerald: { labelKey: "benefitValues.faster" },
+    diamond: { labelKey: "benefitValues.max" },
+    obsidian: { labelKey: "benefitValues.max" },
   },
   "vip-manager": {
     base: "—",
@@ -180,7 +192,7 @@ export const VIP_BENEFIT_COMPARISON_VALUES: Record<
     obsidian: "2,500",
   },
   "deposit-condition": {
-    base: "ไม่กำหนด",
+    base: { labelKey: "benefitValues.notRequired" },
     bronze: "300+",
     silver: "500+",
     gold: "1,000+",
@@ -194,19 +206,12 @@ export const VIP_BENEFIT_COMPARISON_VALUES: Record<
 export function getVipBenefitCellValue(
   rowId: string,
   rankId: VipRankId,
-  values: Record<string, Partial<Record<VipRankId, string>>>,
-): string {
+  values: Record<string, Partial<Record<VipRankId, VipBenefitCellValue>>>,
+): VipBenefitCellValue {
   if (rowId === "turnover-condition") {
     return formatVipAmount(getVipTurnoverTarget(rankId));
   }
   return values[rowId]?.[rankId] ?? "—";
-}
-
-export interface VipRankRequirements {
-  turnoverTarget: number;
-  loginDays: number;
-  depositCount: number;
-  playCount: number;
 }
 
 export function getVipRankIndex(rankId: VipRankId): number {
@@ -224,25 +229,19 @@ export function getVipNextRankId(rankId: VipRankId): VipRankId | null {
   return next?.id ?? null;
 }
 
+export function getVipPreviousRankId(rankId: VipRankId): VipRankId | null {
+  const index = getVipRankIndex(rankId);
+  if (index <= 0) return null;
+  return VIP_RANK_TIERS[index - 1]?.id ?? null;
+}
+
+/** เลข VIP ใน UI (BASE=6 … PLATINUM=10 … OBSIDIAN=13) — mock ให้ตรง reference */
+export function getVipRankDisplayNumber(rankId: VipRankId): number {
+  return getVipRankIndex(rankId) + 6;
+}
+
 export function getVipRankTier(id: VipRankId): VipRankTier {
   return VIP_RANK_TIERS.find((t) => t.id === id) ?? VIP_RANK_TIERS[0];
-}
-
-export function formatVipAmount(value: number): string {
-  return new Intl.NumberFormat("th-TH").format(value);
-}
-
-/** ยอดใหญ่ในการ์ดเลื่อนระดับ — แสดงหน่วยล้านเมื่อ ≥ 1M */
-export function formatVipCompactAmount(value: number): string {
-  if (value >= 1_000_000) {
-    const millions = value / 1_000_000;
-    const text =
-      millions >= 10
-        ? new Intl.NumberFormat("th-TH", { maximumFractionDigits: 0 }).format(millions)
-        : new Intl.NumberFormat("th-TH", { maximumFractionDigits: 1 }).format(millions);
-    return `${text} ล้าน`;
-  }
-  return formatVipAmount(value);
 }
 
 /** เป้าฝากและเทิร์นเพื่อถึงแรงค์ที่ระบุ */
@@ -267,8 +266,6 @@ export function getVipLevelUpOverallPercent(
   return Math.min(depositPct, turnoverPct);
 }
 
-export const formatVipExp = formatVipAmount;
-
 /** เป้าเทิร์นตามแรงค์ */
 export function getVipTurnoverTarget(rankId: VipRankId): number {
   const fromLevelUp = VIP_RANK_LEVEL_UP_TARGETS[rankId]?.turnoverTarget;
@@ -286,8 +283,6 @@ export function getVipRequirementsForRank(rankId: VipRankId): VipRankRequirement
     playCount: VIP_MISSION_BASE.playCount * mult,
   };
 }
-
-export type VipRankViewStatus = "active" | "cleared" | "locked";
 
 export function getVipRankViewStatus(
   focusedRankId: VipRankId,
@@ -322,33 +317,29 @@ export function getVipScaledMissions(
   return [
     {
       id: "login",
-      label: "ล็อกอิน",
+      labelKey: "missions.login",
       progress: byId.login?.progress ?? 0,
       target: req.loginDays,
-      unit: "วัน",
+      unitKey: "missions.unitDays",
       icon: "login",
     },
     {
       id: "deposit",
-      label: "ฝากเงิน",
+      labelKey: "missions.deposit",
       progress: byId.deposit?.progress ?? 0,
       target: req.depositCount,
-      unit: "ครั้ง",
+      unitKey: "missions.unitTimes",
       icon: "deposit",
     },
     {
       id: "play",
-      label: "เข้าเล่น",
+      labelKey: "missions.play",
       progress: byId.play?.progress ?? 0,
       target: req.playCount,
-      unit: "ครั้ง",
+      unitKey: "missions.unitTimes",
       icon: "play",
     },
   ];
-}
-
-export function formatVipMissionStatus(mission: VipMission): string {
-  return `${formatVipAmount(mission.progress)} / ${formatVipAmount(mission.target)} ${mission.unit}`;
 }
 
 /** ข้อมูลรักษาระดับของแรงค์ปัจจุบัน (ถ้ามี) */

@@ -1,37 +1,17 @@
 /** ข้อมูล mock ส่วนคืนยอดเสียใน /cashback (ตาราง + สูตร + เงื่อนไข) */
 
-export interface LossRebateSummaryMock {
-  rebateReadyThb: number;
-  exampleRatePercent: number;
-  calculationPeriodLabel: string;
-  statusLabel: string;
-  eligibleNetLossThb: number;
-  rebateRatePercent: number;
-  rebateBonusThb: number;
-  isReadyToClaim: boolean;
-}
-
-export interface LossRebateMonthOption {
-  id: string;
-  label: string;
-}
-
-export interface LossRebateHistoryRow {
-  id: string;
-  monthId: string;
-  periodLabel: string;
-  netLossThb: number;
-  bonusThb: number;
-  receivedAt: string;
-}
-
-export const LOSS_REBATE_HISTORY_PAGE_SIZE = 5;
+import type {
+  LossRebateSummaryMock,
+  LossRebateMonthOption,
+  LossRebateHistoryRow,
+  CashbackMessageKey,
+} from "@/app/types/cashback";
 
 export const LOSS_REBATE_SUMMARY_MOCK: LossRebateSummaryMock = {
   rebateReadyThb: 640,
   exampleRatePercent: 8,
   calculationPeriodLabel: "14 ก.ย. 2569",
-  statusLabel: "คำนวณแล้ว",
+  statusLabelKey: "lossRebate.statusCalculated",
   eligibleNetLossThb: 8000,
   rebateRatePercent: 8,
   rebateBonusThb: 640,
@@ -43,11 +23,11 @@ export const LOSS_REBATE_MONTH_OPTIONS: LossRebateMonthOption[] = [
   { id: "2026-08", label: "สิงหาคม 2569" },
 ];
 
-export const LOSS_REBATE_TERMS: string[] = [
-  "คืนยอดเสียคำนวณจากยอดเสียสุทธิที่เข้าเงื่อนไขในรอบที่กำหนด",
-  "ต้องกดรับโบนัสภายในระยะเวลาที่ระบบเปิดรับ มิฉะนั้นโบนัสจะหมดอายุ",
-  "อัตราคืนและเงื่อนไขอาจเปลี่ยนแปลงตามประกาศของเว็บไซต์",
-  "ข้อมูลในหน้านี้เป็นตัวอย่างสำหรับการแสดงผล UI",
+export const LOSS_REBATE_TERMS: CashbackMessageKey[] = [
+  "lossRebate.terms.basis",
+  "lossRebate.terms.claimWindow",
+  "lossRebate.terms.subjectToChange",
+  "lossRebate.terms.sampleData",
 ];
 
 function buildLossRebateHistoryMock(): LossRebateHistoryRow[] {
@@ -80,34 +60,3 @@ function buildLossRebateHistoryMock(): LossRebateHistoryRow[] {
 
 export const LOSS_REBATE_HISTORY_MOCK: LossRebateHistoryRow[] = buildLossRebateHistoryMock();
 
-export function formatLossRebateCurrency(value: number): string {
-  return new Intl.NumberFormat("th-TH", {
-    style: "currency",
-    currency: "THB",
-    minimumFractionDigits: 2,
-  }).format(value);
-}
-
-export function formatLossRebatePercent(value: number): string {
-  return `${new Intl.NumberFormat("th-TH", { maximumFractionDigits: 2 }).format(value)}%`;
-}
-
-export function formatLossRebateRecordCount(value: number): string {
-  return `${new Intl.NumberFormat("th-TH").format(value)} รายการ`;
-}
-
-/** dd/mm/yyyy • HH:mm */
-export function formatLossRebateDateTime(iso: string): string {
-  const date = new Date(iso);
-  const datePart = new Intl.DateTimeFormat("en-GB", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-  }).format(date);
-  const timePart = new Intl.DateTimeFormat("en-GB", {
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  }).format(date);
-  return `${datePart} • ${timePart}`;
-}

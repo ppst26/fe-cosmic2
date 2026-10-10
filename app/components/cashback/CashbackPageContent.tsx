@@ -1,13 +1,13 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import {
-  formatCashbackCurrency,
-  formatCashbackPercent,
-  type CashbackPanelMock,
-  type CashbackTabId,
-} from "@/app/data/cashbackMockData";
-import { fetchCashbackPanels } from "@/lib/api/cashback";
+import type { CashbackPanelsData } from "@/lib/api/cashback";
+import { useCashbackPanels, usePrefetchCashbackTabs } from "@/app/hooks/api/member";
+import { useWallet } from "@/app/hooks/api/account";
+import { formatCashbackCurrency, formatCashbackPercent } from "@/lib/format";
+import type { CashbackPanelMock, CashbackTabId } from "@/app/types/cashback";
+import { useT } from "@/lib/i18n/I18nProvider";
+import { ResourceGate } from "../ui/ResourceGate";
 import { RefundIcon } from "../ui/Icons";
 import { CosmicLineTabs } from "../ui/CosmicLineTabs";
 import { CashbackLossRebateExtraSections } from "./CashbackLossRebateExtraSections";
@@ -26,7 +26,30 @@ export function CashbackPageContent({
   initialTab = "play",
   embedded = false,
 }: CashbackPageContentProps) {
-  const cashbackPanels = fetchCashbackPanels();
+  const cashbackPanels = useCashbackPanels();
+  usePrefetchCashbackTabs();
+  const t = useT("cashback");
+  return (
+    <ResourceGate resource={cashbackPanels} loadingLabel={t("status.panelsLoading")} errorTitle={t("status.panelsError")}>
+      {(data) => (
+        <CashbackPanelsView cashbackPanels={data} initialTab={initialTab} embedded={embedded} />
+      )}
+    </ResourceGate>
+  );
+}
+
+/** เนื้อหาหลังโหลดเสร็จ — panel เริ่มต้นมาจาก API แล้วอัปเดตในเครื่องหลังกดรับ */
+function CashbackPanelsView({
+  cashbackPanels,
+  initialTab,
+  embedded,
+}: {
+  cashbackPanels: CashbackPanelsData;
+  initialTab: CashbackTabId;
+  embedded: boolean;
+}) {
+  const wallet = useWallet();
+  const t = useT("cashback");
   const [tab, setTab] = useState<CashbackTabId>(initialTab);
   const [playPanel, setPlayPanel] = useState(cashbackPanels.play);
   const [lossPanel, setLossPanel] = useState(cashbackPanels.loss);
@@ -35,16 +58,16 @@ export function CashbackPageContent({
 
   const detailRows = useMemo(
     () => [
-      { icon: "percent" as const, label: "อัตราคืน", value: formatCashbackPercent(panel.ratePercent) },
-      { icon: "wallet" as const, label: "ขั้นต่ำ", value: formatCashbackCurrency(panel.minThb) },
+      { icon: "percent" as const, label: t("rules.rate"), value: formatCashbackPercent(panel.ratePercent) },
+      { icon: "wallet" as const, label: t("rules.min"), value: formatCashbackCurrency(panel.minThb) },
       {
         icon: "wallet" as const,
-        label: "สูงสุดต่อครั้ง",
+        label: t("rules.maxPerClaim"),
         value: formatCashbackCurrency(panel.maxPerClaimThb),
       },
-      { icon: "cycle" as const, label: "รอบคำนวณ", value: panel.cycleLabel },
+      { icon: "cycle" as const, label: t("rules.cycle"), value: t(panel.cycleLabelKey) },
     ],
-    [panel],
+    [panel, t],
   );
 
   const handleClaim = () => {
@@ -53,20 +76,22 @@ export function CashbackPageContent({
       ...prev,
       claimableThb: 0,
       canClaim: false,
-      statusHint: "รับแล้ว",
-      claimButtonLabel: "รับแล้ว",
+      statusHintKey: "panel.claimed" as const,
+      claimButtonLabelKey: "panel.claimed" as const,
     });
     if (tab === "play") setPlayPanel(reset);
     else setLossPanel(reset);
+    // TODO(api): POST claim cashback แล้วใช้ panels จาก response · ยอดที่รับเข้ากระเป๋าหลัก
+    wallet.refresh();
   };
 
   return (
     <div className="flex flex-col gap-5 pb-6">
       <CosmicLineTabs
-        tabs={cashbackPanels.tabs}
+        tabs={cashbackPanels.tabs.map((item) => ({ id: item.id, label: t(item.labelKey) }))}
         activeId={tab}
         onSelect={setTab}
-        ariaLabel="ประเภทคืนยอด"
+        ariaLabel={t("tabs.ariaLabel")}
         columns={2}
       />
 
@@ -81,11 +106,11 @@ export function CashbackPageContent({
             ฿
           </span>
         </div>
-        <p className="mt-3 text-xs font-medium text-[var(--text-secondary)]">ยอดคืนที่รับได้</p>
+        <p className="mt-3 text-xs font-medium text-[var(--text-secondary)]">{t("panel.claimableAmount")}</p>
         <p className="mt-1 text-3xl font-medium tabular-nums text-[var(--icon-active)] sm:text-4xl">
           {formatCashbackCurrency(panel.claimableThb)}
         </p>
-        <p className="mt-1 text-xs text-[var(--text-muted)]">{panel.statusHint}</p>
+        <p className="mt-1 text-xs text-[var(--text-muted)]">{t(panel.statusHintKey)}</p>
       </section>
 
       <section
@@ -97,9 +122,9 @@ export function CashbackPageContent({
         aria-labelledby="cashback-detail-heading"
       >
         <h2 id="cashback-detail-heading" className="text-base font-medium text-[var(--text-primary)]">
-          {panel.title}
+          {t(panel.titleKey)}
         </h2>
-        <p className="mt-0.5 text-xs text-[var(--text-muted)]">{panel.subtitle}</p>
+        <p className="mt-0.5 text-xs text-[var(--text-muted)]">{t(panel.subtitleKey)}</p>
 
         <ul className="mt-4 flex flex-col gap-3">
           {detailRows.map((row) => (
@@ -129,7 +154,7 @@ export function CashbackPageContent({
             : "rounded-[var(--radius-panel)] bg-[color-mix(in_srgb,var(--icon-active)_28%,var(--surface-mid))] font-medium text-[color-mix(in_srgb,var(--icon-active)_75%,var(--text-muted))] disabled:cursor-not-allowed"
         } disabled:opacity-45`}
       >
-        {panel.claimButtonLabel}
+        {t(panel.claimButtonLabelKey)}
       </button>
 
       {tab === "loss" ? <CashbackLossRebateExtraSections /> : null}

@@ -2,25 +2,30 @@
 
 import React, { useMemo, useState } from "react";
 import { Clock } from "lucide-react";
-import type { WheelPrizeHistoryRow } from "@/app/data/luckyWheelMockData";
-import { fetchWheel } from "@/lib/api/wheel";
+import { useWheel } from "@/app/hooks/api/member";
+import type { WheelPrizeHistoryRow } from "@/app/types/reward";
+import { useT } from "@/lib/i18n/I18nProvider";
 
 interface LuckyWheelPrizeHistoryProps {
   extraRows?: WheelPrizeHistoryRow[];
 }
 
 export function LuckyWheelPrizeHistory({ extraRows = [] }: LuckyWheelPrizeHistoryProps) {
-  const wheel = fetchWheel();
+  const t = useT("rewards");
+  /** shares the SWR cache with LuckyWheelPageContent */
+  const wheel = useWheel().data;
   const [page, setPage] = useState(1);
 
-  const allRows = useMemo(() => [...extraRows, ...wheel.prizeHistory], [extraRows, wheel.prizeHistory]);
+  const prizeHistory = wheel?.prizeHistory;
+  const historyPageSize = wheel?.historyPageSize ?? 1;
+  const allRows = useMemo(() => [...extraRows, ...(prizeHistory ?? [])], [extraRows, prizeHistory]);
   const totalPages = Math.max(
     1,
-    Math.min(wheel.historyTotalPages, Math.ceil(allRows.length / wheel.historyPageSize)),
+    Math.min(wheel?.historyTotalPages ?? 1, Math.ceil(allRows.length / historyPageSize)),
   );
   const safePage = Math.min(page, totalPages);
-  const sliceStart = (safePage - 1) * wheel.historyPageSize;
-  const pageRows = allRows.slice(sliceStart, sliceStart + wheel.historyPageSize);
+  const sliceStart = (safePage - 1) * historyPageSize;
+  const pageRows = allRows.slice(sliceStart, sliceStart + historyPageSize);
 
   return (
     <section
@@ -33,15 +38,9 @@ export function LuckyWheelPrizeHistory({ extraRows = [] }: LuckyWheelPrizeHistor
             <Clock className="h-4 w-4" />
           </span>
           <h2 id="wheel-history-title" className="text-sm font-extrabold text-white">
-            ประวัติการหมุนของฉัน
+            {t("wheel.history.title")}
           </h2>
         </div>
-        <button
-          type="button"
-          className="text-xs font-bold text-purple-300 transition-colors hover:text-white hover:underline cursor-pointer border-0 bg-transparent"
-        >
-          ดูทั้งหมด &rsaquo;
-        </button>
       </header>
 
       <div className="flex flex-1 flex-col gap-2 min-h-0">
@@ -57,7 +56,7 @@ export function LuckyWheelPrizeHistory({ extraRows = [] }: LuckyWheelPrizeHistor
             </div>
             <div className="flex w-20 shrink-0 items-center justify-end gap-1 text-zinc-400 text-xs">
               <GemIcon className="h-3 w-3 opacity-70" />
-              <span>{row.method === "gems" ? "ใช้เพชร" : "ใช้ตั๋ว"}</span>
+              <span>{row.method === "gems" ? t("wheel.history.usedGems") : t("wheel.history.usedTicket")}</span>
             </div>
           </div>
         ))}
@@ -67,7 +66,7 @@ export function LuckyWheelPrizeHistory({ extraRows = [] }: LuckyWheelPrizeHistor
         <button
           type="button"
           className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-sm text-white/80 transition-all hover:bg-white/20 disabled:opacity-30 cursor-pointer border-0"
-          aria-label="หน้าก่อน"
+          aria-label={t("wheel.history.prevPage")}
           disabled={safePage <= 1}
           onClick={() => setPage((p) => Math.max(1, p - 1))}
         >
@@ -79,7 +78,7 @@ export function LuckyWheelPrizeHistory({ extraRows = [] }: LuckyWheelPrizeHistor
         <button
           type="button"
           className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-sm text-white/80 transition-all hover:bg-white/20 disabled:opacity-30 cursor-pointer border-0"
-          aria-label="หน้าถัดไป"
+          aria-label={t("wheel.history.nextPage")}
           disabled={safePage >= totalPages}
           onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
         >

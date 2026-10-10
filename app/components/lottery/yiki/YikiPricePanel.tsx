@@ -5,11 +5,14 @@ import type { YikiBetEntry, YikiSettlementTypeId, YikiSettlementType } from "@/a
 import {
   LotteryPriceSlipPanel,
   type LotteryPriceSlipGroup,
+  type LotteryPriceSlipHandle,
 } from "../LotteryPriceSlipPanel";
+import { useT } from "@/lib/i18n/I18nProvider";
 
 interface YikiPricePanelProps {
   entries: YikiBetEntry[];
   settlementTypes: Record<YikiSettlementTypeId, YikiSettlementType>;
+  handleRef?: React.Ref<LotteryPriceSlipHandle>;
   selectedEntryId: string | null;
   onSelectEntry: (entryId: string) => void;
   onAmountChange: (entryId: string, amount: number) => void;
@@ -23,11 +26,13 @@ interface YikiPricePanelProps {
 export function YikiPricePanel({
   entries,
   settlementTypes,
+  handleRef,
   selectedEntryId,
   onSelectEntry,
   onAmountChange,
   onRemove,
 }: YikiPricePanelProps) {
+  const t = useT("lottery");
   const groups = useMemo((): LotteryPriceSlipGroup[] => {
     const order: YikiSettlementTypeId[] = [];
     const map = new Map<YikiSettlementTypeId, YikiBetEntry[]>();
@@ -42,7 +47,7 @@ export function YikiPricePanel({
       const settlementType = settlementTypes[settlementTypeId];
       return {
         key: settlementTypeId,
-        label: settlementType.label,
+        label: t(settlementType.labelKey),
         entries: map.get(settlementTypeId)!.map((entry) => ({
           id: entry.id,
           number: entry.number,
@@ -51,11 +56,12 @@ export function YikiPricePanel({
         })),
       };
     });
-  }, [entries, settlementTypes]);
+  }, [entries, settlementTypes, t]);
 
   return (
     <LotteryPriceSlipPanel
       groups={groups}
+      handleRef={handleRef}
       selectedEntryId={selectedEntryId}
       onSelectEntry={onSelectEntry}
       onAmountChange={onAmountChange}

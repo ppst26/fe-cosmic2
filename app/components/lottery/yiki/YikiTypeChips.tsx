@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useT } from "@/lib/i18n/I18nProvider";
 import type { YikiBetType, YikiSettlementTypeId, YikiSettlementType } from "@/app/types/yiki";
 
 interface YikiTypeChipsProps {
@@ -20,11 +21,12 @@ function formatRate(betType: YikiBetType, settlementTypes: Record<YikiSettlement
  * ใช้ใน YikiBetBoard
  */
 export function YikiTypeChips({ betTypes, settlementTypes, activeTypeId, onSelect }: YikiTypeChipsProps) {
+  const t = useT("lottery");
   return (
     <div
       className="yiki-type-grid grid grid-cols-2 gap-2"
       role="radiogroup"
-      aria-label="ประเภทการแทง"
+      aria-label={t("board.betTypeAria")}
     >
       {betTypes.map((betType) => {
         const isActive = betType.id === activeTypeId;
@@ -37,7 +39,7 @@ export function YikiTypeChips({ betTypes, settlementTypes, activeTypeId, onSelec
             onClick={() => onSelect(betType.id)}
             className={`yiki-type-chip flex flex-row flex-nowrap items-center gap-[0.35rem] min-w-0 min-h-8 px-2 py-1 text-left${isActive ? " is-active" : ""}`}
           >
-            <span className="yiki-type-chip__label flex-1 min-w-0 truncate">{betType.label}</span>
+            <span className="yiki-type-chip__label flex-1 min-w-0 truncate">{t(betType.labelKey)}</span>
             <span className="yiki-type-chip__rate shrink-0 whitespace-nowrap">
               x{formatRate(betType, settlementTypes)}
             </span>

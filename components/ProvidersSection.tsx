@@ -1,12 +1,14 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
+import Link from "@/lib/i18n/navigation";
 import { Network } from "lucide-react";
-import { HOME_PROVIDER_LOGO_MARQUEE } from "@/data/homeProviderLogosData";
+import { useT } from "@/lib/i18n/I18nProvider";
+import { HOME_PROVIDER_LOGO_MARQUEE } from "@/app/data/homeProviderLogosData";
 import { ProviderLogoMarquee } from "@/components/ProviderLogoMarquee";
 
 export function ProvidersSection() {
+  const t = useT("home");
   const logos = HOME_PROVIDER_LOGO_MARQUEE;
 
   return (
@@ -27,7 +29,7 @@ export function ProvidersSection() {
       </div>
 
       {logos.length === 0 ? (
-        <p className="py-6 text-center text-sm text-zinc-500">ยังไม่มีผู้ให้บริการ</p>
+        <p className="py-6 text-center text-sm text-zinc-500">{t("providers.empty")}</p>
       ) : (
         <ProviderLogoMarquee items={logos} />
       )}

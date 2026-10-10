@@ -3,12 +3,13 @@
 import React from "react";
 import type { VipRankId } from "@/app/types/vip";
 import {
-  formatVipAmount,
   getVipMaintainState,
-  getVipRankTier,
-  VIP_RANK_TIERS,
+  getVipPreviousRankId,
+  getVipRankDisplayNumber,
 } from "@/app/data/vipMockData";
 import { cn } from "@/lib/utils";
+import { formatVipAmount } from "@/lib/format";
+import { useT } from "@/lib/i18n/I18nProvider";
 
 interface VipMaintainRankPanelProps {
   /** ต้องเป็นแรงค์ปัจจุบันของผู้เล่นเท่านั้น */
@@ -19,36 +20,35 @@ interface VipMaintainRankPanelProps {
  * กล่องรักษาระดับ VIP — แสดงใน VipModal แท็บระดับของฉัน (แรงค์ปัจจุบัน)
  */
 export function VipMaintainRankPanel({ activeRankId }: VipMaintainRankPanelProps) {
+  const t = useT("vip");
   const maintain = getVipMaintainState(activeRankId);
   if (!maintain) return null;
 
-  const tier = getVipRankTier(activeRankId);
-  const tierIndex = VIP_RANK_TIERS.findIndex((t) => t.id === activeRankId);
-  const dropTier = tierIndex > 0 ? VIP_RANK_TIERS[tierIndex - 1] : null;
+  const previousRankId = getVipPreviousRankId(activeRankId);
 
   return (
     <section className="vip-panel-card vip-maintain-rank-panel vip-maintain-rank-panel--flat vip-maintain-rank-panel--desktop-stretch">
       <div className="flex items-start justify-between gap-2">
-        <h3 className="vip-panel-card__title">รักษาระดับ VIP</h3>
+        <h3 className="vip-panel-card__title">{t("maintain.title")}</h3>
         <span className="vip-maintain-rank-panel__days shrink-0 text-xs sm:text-sm tabular-nums">
-          {maintain.daysRemaining} วันคงเหลือ
+          {maintain.daysRemaining} {t("maintain.daysRemaining")}
         </span>
       </div>
       <p className="vip-maintain-rank-panel__subtitle mt-1">
-        {dropTier
-          ? `ต้องครบทั้งคู่ ไม่เช่นนั้นลดเป็น ${dropTier.label}`
-          : `ทำครบทั้งสองเงื่อนไขเพื่อรักษาระดับ ${tier.label}`}
+        {previousRankId != null
+          ? t("maintain.subtitleWithDowngrade", { level: getVipRankDisplayNumber(previousRankId) })
+          : t("progress.bothRequired")}
       </p>
 
       <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4">
         <MaintainMetric
-          label="ฝาก"
+          label={t("progress.deposit")}
           iconKind="deposit"
           progress={maintain.depositProgress}
           target={maintain.depositTarget}
         />
         <MaintainMetric
-          label="เทิร์น"
+          label={t("progress.turnover")}
           iconKind="turnover"
           progress={maintain.turnoverProgress}
           target={maintain.turnoverTarget}
@@ -69,6 +69,7 @@ function MaintainMetric({
   progress: number;
   target: number;
 }) {
+  const t = useT("vip");
   const pct = target > 0 ? Math.min(100, (progress / target) * 100) : 0;
   const complete = progress >= target;
   const remaining = Math.max(0, target - progress);
@@ -101,7 +102,7 @@ function MaintainMetric({
         />
       </div>
       <p className={cn("vip-metric-footnote", complete && "is-complete")}>
-        {complete ? "✓ ครบแล้ว" : `ขาดอีก ${formatVipAmount(remaining)}`}
+        {complete ? `✓ ${t("progress.complete")}` : t("progress.remaining", { amount: formatVipAmount(remaining) })}
       </p>
     </div>
   );

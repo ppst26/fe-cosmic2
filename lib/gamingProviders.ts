@@ -1,33 +1,50 @@
-import { LOBBY_GAMES } from "@/data/games";
-import { PROVIDERS } from "@/data/providers";
+import { CARDS_ITEMS } from "@/app/data/cardsProvidersData";
+import { CASINO_ITEMS } from "@/app/data/casinoProvidersData";
+import { FISHING_ITEMS } from "@/app/data/fishingProvidersData";
+import { FEATURED_SLOT_PROVIDERS, GRID_SLOT_PROVIDERS } from "@/app/data/slotProvidersData";
+import { SPORT_ITEMS } from "@/app/data/sportProvidersData";
 import { slotProviderNavLogoSrc } from "@/data/slotProviderNavLogos";
 import type { GamingCategoryMeta } from "@/lib/gamingCategories";
 
 export type GamingProviderEntry = {
+  /** slug ใน URL: /slots/[key] · /fishing/[key] · /cards/[key] · /sport/[key] */
   key: string;
   title: string;
   image?: string;
   shortName?: string;
+  /** ปลายทางเมื่อกดการ์ด — คาสิโนเข้าหน้าเล่นตรง (เหมือน glass) */
+  href: string;
   /** โลโก้แนวนอนในแถบซ้าย */
   navLogo?: boolean;
 };
 
-export function listProvidersForCategory(meta: GamingCategoryMeta): GamingProviderEntry[] {
-  if (meta.id === "slot") {
-    return PROVIDERS.map((p) => ({
-      key: p.id,
-      title: p.name,
-      image: slotProviderNavLogoSrc(p.id) ?? p.image,
-      shortName: p.shortName,
-      navLogo: Boolean(slotProviderNavLogoSrc(p.id)),
-    }));
-  }
+function lastSegment(href: string): string {
+  return href.split("/").filter(Boolean).pop() ?? href;
+}
 
-  return LOBBY_GAMES.filter((g) => g.category === meta.lobbyCategory).map((g) => ({
-    key: String(g.id),
-    title: g.title,
-    image: g.image,
-  }));
+/** รายการค่ายต่อหมวด — ข้อมูลชุดเดียวกับ glass (app/data/*ProvidersData) */
+export function listProvidersForCategory(meta: GamingCategoryMeta): GamingProviderEntry[] {
+  switch (meta.id) {
+    case "slot":
+      return [...FEATURED_SLOT_PROVIDERS, ...GRID_SLOT_PROVIDERS].map((p) => {
+        const navLogo = slotProviderNavLogoSrc(p.id);
+        return {
+          key: p.id,
+          title: p.name,
+          image: navLogo ?? p.coverSrc,
+          navLogo: Boolean(navLogo),
+          href: p.href || `/slots/${p.id}`,
+        };
+      });
+    case "casino":
+      return CASINO_ITEMS.map((p) => ({ key: p.id, title: p.title, image: p.coverSrc, href: p.href }));
+    case "sport":
+      return SPORT_ITEMS.map((p) => ({ key: lastSegment(p.href), title: p.title, image: p.coverSrc, href: p.href }));
+    case "fish":
+      return FISHING_ITEMS.map((p) => ({ key: lastSegment(p.href), title: p.title, image: p.coverSrc, href: p.href }));
+    case "card":
+      return CARDS_ITEMS.map((p) => ({ key: lastSegment(p.href), title: p.title, image: p.coverSrc, href: p.href }));
+  }
 }
 
 export function resolveProviderForCategory(

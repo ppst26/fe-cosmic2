@@ -3,6 +3,7 @@
 import { Check } from "lucide-react";
 import { COSMIC_BTN_GLASS_PILL_SM } from "@/app/components/ui/cosmicButtonClasses";
 import { CheckInGemIcon } from "@/components/check-in/CheckInGemArt";
+import { useT } from "@/lib/i18n/I18nProvider";
 
 export type CheckInDayState = {
   day: string;
@@ -19,6 +20,7 @@ type CheckInDayCardProps = {
 
 /** การ์ดรางวัลรายวัน — ใช้ในกริด 3+4 บนหน้า /check-in */
 export function CheckInDayCard({ item, onClaim }: CheckInDayCardProps) {
+  const t = useT("rewards");
   const isDone = item.isClaimed;
   const canClaim = item.isToday && !isDone;
 
@@ -71,7 +73,7 @@ export function CheckInDayCard({ item, onClaim }: CheckInDayCardProps) {
 
       <div className="mt-1 w-full">
         {isDone ? (
-          <span className={`${COSMIC_BTN_GLASS_PILL_SM} block w-full text-center text-zinc-500`}>รับแล้ว</span>
+          <span className={`${COSMIC_BTN_GLASS_PILL_SM} block w-full text-center text-zinc-500`}>{t("checkIn.dayStatus.claimed")}</span>
         ) : canClaim ? (
           <button
             type="button"
@@ -81,10 +83,10 @@ export function CheckInDayCard({ item, onClaim }: CheckInDayCardProps) {
             }}
             className="gold-tab gold-tab--compact w-full !min-h-8 !h-8 !rounded-full !px-2 !text-[10px] sm:!text-[11px] cursor-pointer border-0"
           >
-            กดรับ
+            {t("checkIn.dayStatus.today")}
           </button>
         ) : (
-          <span className={`${COSMIC_BTN_GLASS_PILL_SM} block w-full text-center text-zinc-600`}>รอรับ</span>
+          <span className={`${COSMIC_BTN_GLASS_PILL_SM} block w-full text-center text-zinc-600`}>{t("checkIn.dayStatus.locked")}</span>
         )}
       </div>
     </div>

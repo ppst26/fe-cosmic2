@@ -3,8 +3,6 @@
 import React from "react";
 import type { VipPlayerState, VipRankId } from "@/app/types/vip";
 import {
-  formatVipAmount,
-  formatVipMissionStatus,
   getVipRankMultiplier,
   getVipRankViewStatus,
   getVipRequirementRankForFocus,
@@ -12,6 +10,8 @@ import {
   getVipScaledMissions,
   getVipRankTier,
 } from "@/app/data/vipMockData";
+import { formatVipAmount, formatVipMissionStatus } from "@/lib/format";
+import { useT } from "@/lib/i18n/I18nProvider";
 import { LockIcon } from "../ui/Icons";
 import { VipCircularProgress } from "./VipCircularProgress";
 
@@ -38,6 +38,7 @@ export function VipRankRequirementsPanel({
   sections = "all",
   turnoverBarProminent = false,
 }: VipRankRequirementsPanelProps) {
+  const t = useT("vip");
   const showTurnover = sections === "all" || sections === "turnover";
   const showMissions = sections === "all" || sections === "missions";
   const status = getVipRankViewStatus(focusRankId, player.currentRankId);
@@ -160,8 +161,8 @@ export function VipRankRequirementsPanel({
                 key={mission.id}
                 progress={mission.progress}
                 target={mission.target}
-                label={mission.label}
-                statusText={formatVipMissionStatus(mission)}
+                label={t(mission.labelKey)}
+                statusText={formatVipMissionStatus(mission, t(mission.unitKey))}
                 iconKind={mission.icon}
               />
             ))}
@@ -181,11 +182,11 @@ export function VipRankRequirementsPanel({
                         : "text-[var(--text-primary)]"
                   }`}
                 >
-                  <span className="text-xs font-medium">{mission.label}</span>
+                  <span className="text-xs font-medium">{t(mission.labelKey)}</span>
                   <span className="shrink-0 text-xs tabular-nums text-[var(--text-secondary)]">
                     {isLocked
-                      ? `0 / ${formatVipAmount(mission.target)} ${mission.unit}`
-                      : formatVipMissionStatus(mission)}
+                      ? `0 / ${formatVipAmount(mission.target)} ${t(mission.unitKey)}`
+                      : formatVipMissionStatus(mission, t(mission.unitKey))}
                   </span>
                 </li>
               );

@@ -2,17 +2,18 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { useAuth } from "@/context/AuthContext";
+import Link from "@/lib/i18n/navigation";
+import { useAuth } from "@/app/components/auth/AuthProvider";
+import { useReferralOverview } from "@/app/hooks/api/member";
+import { buildReferralLink } from "@/lib/domain/referral";
 
 export const QuickActionCards: React.FC = () => {
-  const { user, isLoggedIn } = useAuth();
+  const { isAuthenticated: isLoggedIn } = useAuth();
+  const overview = useReferralOverview();
   const [copied, setCopied] = useState(false);
 
   // Dynamic referral link based on login status
-  const referralLink = isLoggedIn && user
-    ? `https://cm-legend.pro/ref/${user.username}`
-    : "https://cm-legend.pro/ref/vip888";
+  const referralLink = overview.data ? buildReferralLink(overview.data.refCode) : "";
 
   const handleCopy = () => {
     navigator.clipboard.writeText(referralLink);
@@ -56,7 +57,7 @@ export const QuickActionCards: React.FC = () => {
 
       {/* Card 2: Events / Activities Shortcut (Thrill Borderless + Solid Style) */}
       <Link
-        href="/activities"
+        href="/event"
         className="md:col-span-3 group relative rounded-3xl border-0 bg-[#161616] p-4 sm:p-5 overflow-hidden cursor-pointer transition-all duration-300 transform hover:-translate-y-1 hover:scale-[1.01] shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_30px_-4px_rgba(0,0,0,0.65)] hover:bg-[#1e1e1e] flex flex-col justify-between min-h-[140px] no-underline"
       >
         <div className="absolute top-0 right-0 w-32 h-32 bg-purple-500/10 rounded-full filter blur-xl group-hover:bg-purple-500/20 transition-all pointer-events-none" />
@@ -115,9 +116,9 @@ export const QuickActionCards: React.FC = () => {
           </div>
 
           <p className="text-xs text-zinc-400 font-medium mt-1 mb-2.5">
-            {isLoggedIn && user ? (
+            {isLoggedIn && overview.data ? (
               <span className="text-purple-300 font-semibold">
-                ชวนเพื่อนแล้ว {user.referralCount} คน • ค่าคอมสะสม ฿{user.commissionEarned.toLocaleString("en-US", { minimumFractionDigits: 2 })}
+                ชวนเพื่อนแล้ว {overview.data.stats.friendsCount} คน • ค่าคอมสะสม ฿{overview.data.stats.totalEarningsThb.toLocaleString("en-US", { minimumFractionDigits: 2 })}
               </span>
             ) : (
               "ยิ่งแชร์มาก ยิ่งได้มาก เพียงชวนเพื่อนผ่านลิงก์"

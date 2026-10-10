@@ -6,8 +6,10 @@ import {
   getVipBenefitCellValue,
   getVipRankIndex,
 } from "@/app/data/vipMockData";
-import { fetchVipBenefits, fetchVipRanks } from "@/lib/api/vip";
+import { useVipBenefits, useVipRanks } from "@/app/hooks/api/member";
+import { ErrorState, LoadingState } from "../ui/StatusState";
 import { ChevronRightIcon } from "../ui/Icons";
+import { useT } from "@/lib/i18n/I18nProvider";
 import { VipRankEmblem } from "./VipRankEmblem";
 
 interface VipBenefitsComparisonTableProps {
@@ -25,8 +27,11 @@ export function VipBenefitsComparisonTable({
   currentRankId,
   variant = "default",
 }: VipBenefitsComparisonTableProps) {
-  const { rows: benefitRows, values: benefitValues } = fetchVipBenefits();
-  const vipRankTiers = fetchVipRanks().tiers;
+  const t = useT("vip");
+  const benefits = useVipBenefits();
+  const ranks = useVipRanks();
+  /** ตารางโผล่หลังโหลดเสร็จ — ใช้เป็น dependency ให้เลื่อนไปคอลัมน์ระดับปัจจุบันอีกครั้ง */
+  const tableReady = Boolean(benefits.data && ranks.data);
   const isDesktopFull = variant === "desktop-full";
   const scrollRef = useRef<HTMLDivElement>(null);
   const currentColRef = useRef<HTMLTableCellElement>(null);
@@ -38,7 +43,23 @@ export function VipBenefitsComparisonTable({
 
     const colLeft = col.offsetLeft - scroller.clientWidth / 2 + col.offsetWidth / 2;
     scroller.scrollTo({ left: Math.max(0, colLeft - 120), behavior: "smooth" });
-  }, [currentRankId]);
+  }, [currentRankId, tableReady]);
+
+  if (!benefits.data || !ranks.data) {
+    const failed = benefits.status === "error" ? benefits : ranks.status === "error" ? ranks : null;
+    return failed ? (
+      <ErrorState
+        title={t("status.benefitsError")}
+        description={failed.error?.message}
+        primaryAction={{ label: t("status.retry"), onClick: failed.refresh }}
+      />
+    ) : (
+      <LoadingState label={t("status.benefitsLoading")} />
+    );
+  }
+
+  const { rows: benefitRows, values: benefitValues } = benefits.data;
+  const vipRankTiers = ranks.data.tiers;
 
   return (
     <div
@@ -46,10 +67,10 @@ export function VipBenefitsComparisonTable({
     >
       <div className="flex items-start justify-between gap-2">
         <h3 className="text-sm font-medium text-[var(--text-primary)] sm:text-[0.9375rem]">
-          สิทธิประโยชน์แต่ละระดับ
+          {t("benefitsTable.title")}
         </h3>
         <p className="max-w-[9rem] text-right text-xs leading-snug text-[var(--text-muted)]">
-          เลื่อนเพื่อดูระดับเพิ่มเติม
+          {t("benefitsTable.scrollHint")}
         </p>
       </div>
 
@@ -73,7 +94,7 @@ export function VipBenefitsComparisonTable({
                 <th
                   className="vip-benefits-table__label-head min-w-[8.25rem] px-3 py-3 text-left sm:min-w-[9rem] sm:px-4"
                 >
-                  สิทธิประโยชน์
+                  {t("tabs.benefits")}
                 </th>
                 {vipRankTiers.map((tier) => {
                   const isCurrent = tier.id === currentRankId;
@@ -95,7 +116,7 @@ export function VipBenefitsComparisonTable({
                         </span>
                         {isCurrent && (
                           <span className="rounded-full bg-[var(--cta-white-bg)] px-2 py-0.5 text-xs font-medium text-[var(--cta-white-fg)]">
-                            ระดับของฉัน
+                            {t("tabs.myLevel")}
                           </span>
                         )}
                       </div>
@@ -115,11 +136,13 @@ export function VipBenefitsComparisonTable({
                   <td
                     className="vip-benefits-table__label min-w-[8.25rem] px-3 py-3 sm:min-w-[9rem] sm:px-4"
                   >
-                    {row.label}
+                    {t(row.labelKey)}
                   </td>
                   {vipRankTiers.map((tier) => {
                     const isCurrent = tier.id === currentRankId;
                     const locked = getVipRankIndex(tier.id) > getVipRankIndex(currentRankId);
+                    const cell = getVipBenefitCellValue(row.id, tier.id, benefitValues);
+                    const display = typeof cell === "string" ? cell : t(cell.labelKey);
                     return (
                       <td
                         key={tier.id}
@@ -131,7 +154,7 @@ export function VipBenefitsComparisonTable({
                               : "text-[var(--text-secondary)]"
                         }`}
                       >
-                        {getVipBenefitCellValue(row.id, tier.id, benefitValues)}
+                        {display}
                       </td>
                     );
                   })}

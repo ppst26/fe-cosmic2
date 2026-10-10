@@ -1,58 +1,23 @@
-import type { CategoryKey } from "@/data/games";
+import type { MessageKey } from "@/lib/i18n/messages";
+import type { CategoryId } from "@/app/types/lobby";
 
 export type GamingCategoryId = "slot" | "casino" | "sport" | "fish" | "card";
 
 export interface GamingCategoryMeta {
   id: GamingCategoryId;
-  title: string;
-  subtitle: string;
-  /** คีย์ใน LOBBY_GAMES */
-  lobbyCategory: CategoryKey;
+  /** key แปลชื่อหมวด — render ด้วย useT("home")(labelKey) */
+  labelKey: MessageKey<"home">;
+  /** id หมวดแบบ glass (CategoryId ใน app/types/lobby) */
+  lobbyCategoryId: CategoryId;
   basePath: string;
-  breadcrumb: string;
 }
 
 export const GAMING_CATEGORIES: Record<GamingCategoryId, GamingCategoryMeta> = {
-  slot: {
-    id: "slot",
-    title: "สล็อต",
-    subtitle: "เลือกค่ายเกมสล็อตชั้นนำ ทุกค่ายในที่เดียว",
-    lobbyCategory: "slot",
-    basePath: "/slots",
-    breadcrumb: "สล็อต",
-  },
-  casino: {
-    id: "casino",
-    title: "คาสิโน",
-    subtitle: "คาสิโนสดและเกมโต๊ะ — เลือกค่ายที่ชอบ",
-    lobbyCategory: "casino",
-    basePath: "/casino",
-    breadcrumb: "คาสิโน",
-  },
-  sport: {
-    id: "sport",
-    title: "กีฬา",
-    subtitle: "เดิมพันกีฬาออนไลน์ ราคาต่อรองแบบเรียลไทม์",
-    lobbyCategory: "sport",
-    basePath: "/sport",
-    breadcrumb: "กีฬา",
-  },
-  fish: {
-    id: "fish",
-    title: "ยิงปลา",
-    subtitle: "เกมยิงปลาและอาร์เคด — ล่าปลาใหญ่รับโบนัส",
-    lobbyCategory: "fish",
-    basePath: "/fish",
-    breadcrumb: "ยิงปลา",
-  },
-  card: {
-    id: "card",
-    title: "ไพ่",
-    subtitle: "เกมไพ่และโต๊ะ — เลือกค่ายเกม",
-    lobbyCategory: "card",
-    basePath: "/card",
-    breadcrumb: "ไพ่",
-  },
+  slot: { id: "slot", labelKey: "categories.slots", lobbyCategoryId: "slots", basePath: "/slots" },
+  casino: { id: "casino", labelKey: "categories.casino", lobbyCategoryId: "casino", basePath: "/casino" },
+  sport: { id: "sport", labelKey: "categories.sports", lobbyCategoryId: "sports", basePath: "/sport" },
+  fish: { id: "fish", labelKey: "categories.fishing", lobbyCategoryId: "fishing", basePath: "/fishing" },
+  card: { id: "card", labelKey: "categories.cards", lobbyCategoryId: "cards", basePath: "/cards" },
 };
 
 export function getGamingCategory(id: string): GamingCategoryMeta | null {

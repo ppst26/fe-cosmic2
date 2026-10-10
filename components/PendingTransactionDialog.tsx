@@ -2,9 +2,11 @@
 
 import { usePresence } from "@/lib/usePresence";
 import React, { useRef, useState } from "react";
-import Link from "next/link";
+import Link, { useLocale } from "@/lib/i18n/navigation";
 import { Check, Copy, X, Clock } from "lucide-react";
-import type { PendingTransactionPayload } from "@/app/data/pendingTransactionMockData";
+import type { PendingTransactionPayload } from "@/app/types/transaction";
+import { useT } from "@/lib/i18n/I18nProvider";
+import { formatTransactionDateTimeMedium } from "@/app/lib/transactionDateUtils";
 
 interface PendingTransactionDialogProps {
   payload: PendingTransactionPayload | null;
@@ -13,6 +15,9 @@ interface PendingTransactionDialogProps {
 
 export function PendingTransactionDialog({ payload, onClose }: PendingTransactionDialogProps) {
   const [copiedRef, setCopiedRef] = useState(false);
+  const t = useT("wallet");
+  const tTx = useT("transactions");
+  const locale = useLocale();
 
   const lastPayload = useRef(payload);
   if (payload) lastPayload.current = payload;
@@ -48,7 +53,7 @@ export function PendingTransactionDialog({ payload, onClose }: PendingTransactio
           type="button"
           onClick={onClose}
           className="absolute right-3 top-3 w-8 h-8 rounded-full bg-[#1e1e1e] hover:bg-[#282828] text-zinc-400 hover:text-white flex items-center justify-center border-0 cursor-pointer transition-colors"
-          aria-label="ปิด"
+          aria-label={t("pending.close")}
         >
           <X className="w-4 h-4" />
         </button>
@@ -62,14 +67,14 @@ export function PendingTransactionDialog({ payload, onClose }: PendingTransactio
 
           <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-[11px] font-extrabold text-amber-300 mb-2">
             <Clock className="w-3.5 h-3.5" />
-            รอดำเนินการ
+            {tTx("status.pending")}
           </div>
 
           <h2 id="pending-tx-title" className="text-lg sm:text-xl font-black text-white">
-            {data.title}
+            {t(data.titleKey)}
           </h2>
           <p id="pending-tx-desc" className="mt-1 text-sm text-zinc-400 font-medium">
-            {data.subtitle}
+            {t(data.subtitleKey)}
           </p>
         </div>
 
@@ -81,18 +86,23 @@ export function PendingTransactionDialog({ payload, onClose }: PendingTransactio
 
         <dl className="space-y-3 text-sm">
           {data.rows.map((row) => {
-            const isRef = row.label === "เลขอ้างอิง";
+            const isRef = row.labelKey === "pending.rows.reference";
+            const value = row.valueKey
+              ? t(row.valueKey)
+              : row.dateTime
+                ? formatTransactionDateTimeMedium(row.dateTime, locale)
+                : row.value;
             return (
-              <div key={row.label} className="flex items-start justify-between gap-3">
-                <dt className="shrink-0 text-zinc-500 font-medium">{row.label}</dt>
+              <div key={row.labelKey} className="flex items-start justify-between gap-3">
+                <dt className="shrink-0 text-zinc-500 font-medium">{t(row.labelKey)}</dt>
                 <dd className="flex min-w-0 items-center justify-end gap-1.5 text-right font-bold text-zinc-200">
-                  <span className="truncate">{row.value}</span>
+                  <span className="truncate">{value}</span>
                   {isRef && (
                     <button
                       type="button"
                       onClick={handleCopyRef}
                       className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1e1e1e] text-purple-300 hover:bg-[#282828] hover:text-white border-0 cursor-pointer"
-                      aria-label="คัดลอกเลขอ้างอิง"
+                      aria-label={t("pending.copyReference")}
                     >
                       {copiedRef ? (
                         <Check className="h-3.5 w-3.5 text-emerald-400" />
@@ -108,7 +118,7 @@ export function PendingTransactionDialog({ payload, onClose }: PendingTransactio
         </dl>
         {copiedRef && (
           <p className="mt-2 text-right text-xs text-emerald-400 font-semibold" role="status">
-            คัดลอกเลขอ้างอิงแล้ว
+            {t("pending.referenceCopied")}
           </p>
         )}
 
@@ -117,7 +127,7 @@ export function PendingTransactionDialog({ payload, onClose }: PendingTransactio
           onClick={onClose}
           className="mt-6 flex h-12 w-full items-center justify-center rounded-xl button-dark-purple text-[15px] font-extrabold border-0 cursor-pointer active:scale-[0.98]"
         >
-          เรียบร้อย
+          {t("pending.done")}
         </button>
 
         <Link
@@ -125,7 +135,7 @@ export function PendingTransactionDialog({ payload, onClose }: PendingTransactio
           onClick={onClose}
           className="mt-4 block text-center text-sm font-bold text-purple-300 hover:text-white underline underline-offset-4 transition-colors"
         >
-          ดูประวัติรายการ
+          {t("pending.viewHistory")}
         </Link>
       </div>
     </div>

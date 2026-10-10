@@ -7,31 +7,35 @@ import {
   VIP_BENEFIT_COMPARISON_VALUES,
 } from "@/app/data/vipMockData";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n/I18nProvider";
+import type { MessageKey } from "@/lib/i18n/messages";
 
 /** สิทธิ์ในแท็บระดับของฉัน — ตรงตารางสิทธิประโยชน์ */
-const MY_LEVEL_BENEFIT_ROWS: { id: string; label: string }[] = [
-  { id: "cashback", label: "Cashback" },
-  { id: "rolling", label: "Rolling" },
-  { id: "diamond-deposit", label: "เพชรจากฝาก" },
-  { id: "fast-withdraw", label: "ถอนด่วน" },
-  { id: "vip-manager", label: "VIP Manager" },
+const MY_LEVEL_BENEFIT_ROWS: { id: string; labelKey: MessageKey<"vip"> }[] = [
+  { id: "cashback", labelKey: "myLevelBenefits.cashback" },
+  { id: "rolling", labelKey: "myLevelBenefits.rolling" },
+  { id: "diamond-deposit", labelKey: "myLevelBenefits.diamondDeposit" },
+  { id: "fast-withdraw", labelKey: "benefitRows.fastWithdraw" },
+  { id: "vip-manager", labelKey: "benefitRows.vipManager" },
 ];
 
 /**
  * บล็อกสิทธิประโยชน์ — การ์ดกลุ่ม + inner chip สลับสีในกริด
  */
 export function VipMyLevelBenefitsCard({ player }: { player: VipPlayerState }) {
+  const t = useT("vip");
   return (
     <section className="vip-my-level-benefits w-full">
       <div className="vip-panel-card vip-my-level-benefits__group">
-        <h3 className="vip-panel-card__title mb-2 text-left sm:mb-2.5">สิทธิประโยชน์</h3>
+        <h3 className="vip-panel-card__title mb-2 text-left sm:mb-2.5">{t("tabs.benefits")}</h3>
         <ul className="grid grid-cols-2 gap-x-3 gap-y-1 sm:gap-x-4 sm:gap-y-1.5">
           {MY_LEVEL_BENEFIT_ROWS.map((row, index) => {
-            const value = getVipBenefitCellValue(
+            const cell = getVipBenefitCellValue(
               row.id,
               player.currentRankId,
               VIP_BENEFIT_COMPARISON_VALUES,
             );
+            const value = typeof cell === "string" ? cell : t(cell.labelKey);
             return (
               <li
                 key={row.id}
@@ -42,7 +46,7 @@ export function VipMyLevelBenefitsCard({ player }: { player: VipPlayerState }) {
               >
                 <BenefitRowIcon rowId={row.id} />
                 <span className="vip-my-level-benefits__label min-w-0 flex-1 truncate">
-                  {row.label}
+                  {t(row.labelKey)}
                 </span>
                 <p
                   className={cn(

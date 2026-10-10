@@ -1,31 +1,42 @@
 "use client";
 
 import React, { useCallback, useState } from "react";
-import Link from "next/link";
+import Link from "@/lib/i18n/navigation";
 import { ArrowLeft } from "lucide-react";
-import {
-  type WheelPrizeHistoryRow,
-  type WheelSegment,
-  type WheelSpinMethod,
-} from "@/app/data/luckyWheelMockData";
-import { fetchWheel } from "@/lib/api/wheel";
-import { formatGemsBalance } from "@/lib/formatGemsBalance";
+import { useWheel } from "@/app/hooks/api/member";
+import type { WheelData } from "@/lib/api/wheel";
+import type { WheelPrizeHistoryRow, WheelSegment, WheelSpinMethod } from "@/app/types/reward";
+import { resolveWheelTheme } from "@/lib/domain/wheelTheme";
+import { formatGemsBalance } from "@/lib/format";
+import { useT } from "@/lib/i18n/I18nProvider";
+import { ResourceGate } from "../ui/ResourceGate";
 import { CosmicFortuneWheel } from "./CosmicFortuneWheel";
 import { LuckyWheelLiveWinners } from "./LuckyWheelLiveWinners";
 import { LuckyWheelPrizeHistory } from "./LuckyWheelPrizeHistory";
 
 /**
- * หน้าเล่นวงล้อพารวย — state & logic parity กับ glass `LuckyWheelPageContent`
+ * หน้าเล่นวงล้อพารวย — โหลดข้อมูลวงล้อแล้วส่งให้ LuckyWheelPlay (state เริ่มต้นมาจากข้อมูลที่โหลดแล้ว)
  */
 export function LuckyWheelPageContent({ embedded = false }: { embedded?: boolean }) {
-  const wheel = fetchWheel();
+  const t = useT("rewards");
+  const wheel = useWheel();
+  return (
+    <ResourceGate resource={wheel} loadingLabel={t("wheel.loading")} errorTitle={t("wheel.loadError")}>
+      {(data) => <LuckyWheelPlay wheel={data} embedded={embedded} />}
+    </ResourceGate>
+  );
+}
+
+function LuckyWheelPlay({ wheel, embedded }: { wheel: WheelData; embedded: boolean }) {
+  const t = useT("rewards");
   const segmentDeg = 360 / wheel.segments.length;
+  /** เวลาหมุนจากธีม — ใช้ทั้ง transition ของวงและจังหวะประกาศผล */
+  const spinDurationMs = resolveWheelTheme(wheel.theme).spinDurationMs;
   const [gemsBalance, setGemsBalance] = useState(wheel.initialGems);
   const [ticketCount, setTicketCount] = useState(wheel.initialTickets);
   const [spinMethod, setSpinMethod] = useState<WheelSpinMethod>("ticket");
   const [rotation, setRotation] = useState(0);
   const [spinning, setSpinning] = useState(false);
-  const [termsOpen, setTermsOpen] = useState(false);
   const [lastWin, setLastWin] = useState<string | null>(null);
   const [recentHistoryRows, setRecentHistoryRows] = useState<WheelPrizeHistoryRow[]>([]);
 
@@ -51,7 +62,7 @@ export function LuckyWheelPageContent({ embedded = false }: { embedded?: boolean
     if (spinMethod === "gems") {
       setGemsBalance((b) => Math.max(0, b - currentGemsCost));
     } else {
-      setTicketCount((t) => Math.max(0, t - currentTicketCost));
+      setTicketCount((tc) => Math.max(0, tc - currentTicketCost));
     }
 
     setSpinning(true);
@@ -59,18 +70,18 @@ export function LuckyWheelPageContent({ embedded = false }: { embedded?: boolean
 
     window.setTimeout(() => {
       setSpinning(false);
-      setLastWin(`ยินดีด้วย! คุณได้รับ ${segment.label}`);
+      setLastWin(t("wheel.winMessage", { prize: segment.label }));
       const row: WheelPrizeHistoryRow = {
         id: `ph-${Date.now()}`,
-        atLabel: "เมื่อสักครู่",
+        atLabel: t("wheel.justNow"),
         prizeKind: segment.kind,
-        prizeName: segment.kind === "gems" ? "เพชร" : "เครดิต",
+        prizeName: t(`wheel.prizeKind.${segment.kind}`),
         amount: segment.label.replace(/[^\d.]/g, "") || "—",
         method: spinMethod,
       };
       setRecentHistoryRows((prev) => [row, ...prev].slice(0, 5));
-    }, 4200);
-  }, [canAfford, currentGemsCost, currentTicketCost, rotation, segmentDeg, spinMethod, spinning, wheel.segments]);
+    }, spinDurationMs);
+  }, [t, spinDurationMs, canAfford, currentGemsCost, currentTicketCost, rotation, segmentDeg, spinMethod, spinning, wheel.segments]);
 
   return (
     <div className={`lucky-wheel-page ${embedded ? "lucky-wheel-page--embedded" : ""}`}>
@@ -78,20 +89,20 @@ export function LuckyWheelPageContent({ embedded = false }: { embedded?: boolean
         <Link
           href="/"
           className="flex h-10 w-10 shrink-0 items-center justify-start text-white hover:text-white/80 active:scale-90 transition-transform"
-          aria-label="ย้อนกลับไปหน้าแรก"
+          aria-label={t("wheel.backHome")}
         >
           <ArrowLeft className="h-6 w-6" />
         </Link>
         <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center text-center pointer-events-none">
-          <h1 className="text-base font-black text-white sm:text-lg leading-tight">วงล้อพารวย</h1>
-          <p className="hidden text-xs sm:text-[13px] text-zinc-400 sm:block">หมุนลุ้นรับรางวัลใหญ่ทุกวัน</p>
+          <h1 className="text-base font-black text-white sm:text-lg leading-tight">{t("wheel.title")}</h1>
+          <p className="hidden text-xs sm:text-[13px] text-zinc-400 sm:block">{t("wheel.subtitle")}</p>
         </div>
 
         <div className="flex items-center gap-2">
           <Link
-            href="/shop"
+            href="/gems-store"
             className="inline-flex h-9 items-center gap-1.5 rounded-full border border-purple-500/30 bg-[#141414]/90 px-3 text-white shadow-[0_0_12px_rgba(249,201,60,0.15)] transition-all hover:border-purple-400/60 hover:bg-[#1b1b1b] active:scale-95"
-            aria-label="ยอดเพชรของคุณ"
+            aria-label={t("wheel.gemsBalanceAria")}
           >
             <GoldGemIcon className="h-3.5 w-3.5 shrink-0 text-sky-400" />
             <span className="text-xs font-bold text-white tabular-nums tracking-tight">
@@ -101,7 +112,7 @@ export function LuckyWheelPageContent({ embedded = false }: { embedded?: boolean
 
           <div
             className="inline-flex h-9 items-center gap-1.5 rounded-full border border-purple-500/30 bg-[#141414]/90 px-3 text-white shadow-[0_0_12px_rgba(249,201,60,0.15)]"
-            aria-label="จำนวนตั๋วของคุณ"
+            aria-label={t("wheel.ticketsAria")}
           >
             <GoldTicketIcon className="h-3.5 w-3.5 shrink-0 text-purple-400" />
             <span className="text-xs font-bold text-white tabular-nums tracking-tight">{ticketCount}</span>
@@ -111,22 +122,13 @@ export function LuckyWheelPageContent({ embedded = false }: { embedded?: boolean
 
       <div className="flex w-full flex-col items-center">
         <div className="relative flex w-full max-w-[380px] sm:max-w-[420px] flex-col items-center justify-center pt-2">
-          <button
-            type="button"
-            onClick={() => setTermsOpen((prev) => !prev)}
-            className="absolute right-1 top-2 z-10 flex h-7 w-7 items-center justify-center rounded-full border border-purple-500/30 bg-[#141414]/80 text-purple-300 backdrop-blur-md transition-colors hover:border-purple-400 hover:text-white active:scale-95 cursor-pointer"
-            aria-label="กติกาและเงื่อนไข"
-            title="กติกาและเงื่อนไข"
-          >
-            <span className="text-xs font-serif font-medium italic">i</span>
-          </button>
-
           <CosmicFortuneWheel
             segments={wheel.segments}
             rotationDeg={rotation}
             spinning={spinning}
             onCenterClick={handleSpin}
             centerDisabled={!canAfford}
+            theme={wheel.theme}
           />
 
           <div className="mt-2 flex items-center justify-center gap-1.5" aria-hidden="true">
@@ -137,7 +139,7 @@ export function LuckyWheelPageContent({ embedded = false }: { embedded?: boolean
 
         <div
           role="tablist"
-          aria-label="เลือกวิธีหมุนวงล้อ"
+          aria-label={t("wheel.methodTabsAria")}
           className="my-3.5 flex items-center rounded-2xl border border-purple-500/20 bg-[#111111]/90 p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
         >
           <button
@@ -151,7 +153,7 @@ export function LuckyWheelPageContent({ embedded = false }: { embedded?: boolean
                 : "text-white/60 hover:text-white bg-transparent"
             }`}
           >
-            เพชร ×{wheel.gemsPerSpin.toFixed(2)}
+            {t("wheel.methodGems", { cost: wheel.gemsPerSpin.toFixed(2) })}
           </button>
           <button
             type="button"
@@ -164,7 +166,7 @@ export function LuckyWheelPageContent({ embedded = false }: { embedded?: boolean
                 : "text-white/60 hover:text-white bg-transparent"
             }`}
           >
-            ตั๋ว ×{wheel.ticketsPerSpin}
+            {t("wheel.methodTicket", { cost: wheel.ticketsPerSpin })}
           </button>
         </div>
 
@@ -183,11 +185,11 @@ export function LuckyWheelPageContent({ embedded = false }: { embedded?: boolean
               !canAfford && !spinning ? "opacity-60" : ""
             }`}
           >
-            <span>{spinning ? "กำลังหมุน…" : "หมุนเลย"}</span>
+            <span>{spinning ? t("wheel.spinning") : t("wheel.spinNow")}</span>
             <span className="text-[11px] font-bold text-white/80">
               {spinMethod === "ticket"
-                ? `ใช้ตั๋ว ${wheel.ticketsPerSpin} ใบ`
-                : `ใช้ ${wheel.gemsPerSpin.toFixed(2)} เพชร`}
+                ? t("wheel.useTickets", { count: wheel.ticketsPerSpin })
+                : t("wheel.useGems", { amount: wheel.gemsPerSpin.toFixed(2) })}
             </span>
           </button>
 
@@ -197,17 +199,17 @@ export function LuckyWheelPageContent({ embedded = false }: { embedded?: boolean
               onClick={() => setSpinMethod("gems")}
               className="mt-2.5 text-xs font-bold text-purple-300 underline decoration-purple-400/40 underline-offset-4 transition-colors hover:text-purple-200 cursor-pointer border-0 bg-transparent"
             >
-              ไม่มีตั๋ว ลองหมุนด้วยเพชร
+              {t("wheel.noTickets")}
             </button>
           ) : spinMethod === "gems" && gemsBalance < currentGemsCost ? (
             <Link
-              href="/shop"
+              href="/gems-store"
               className="mt-2.5 text-xs font-bold text-purple-300 underline decoration-purple-400/40 underline-offset-4 transition-colors hover:text-purple-200"
             >
-              เพชรไม่เพียงพอ ลองเติมเพชร
+              {t("wheel.notEnoughGems")}
             </Link>
           ) : (
-            <span className="mt-2.5 text-xs text-zinc-400">หมุนสนุก ลุ้นรับของรางวัลได้ทุกวัน</span>
+            <span className="mt-2.5 text-xs text-zinc-400">{t("wheel.hint")}</span>
           )}
 
           {lastWin ? (
@@ -218,35 +220,12 @@ export function LuckyWheelPageContent({ embedded = false }: { embedded?: boolean
         </div>
       </div>
 
-      {termsOpen ? (
-        <section className="mx-auto w-full max-w-[640px] overflow-hidden rounded-2xl border border-white/[0.06] bg-[#151515] p-4 shadow-sm">
-          <div className="flex items-center justify-between border-b border-white/[0.06] pb-2.5">
-            <h2 className="text-sm font-extrabold text-white">กติกาและเงื่อนไขการหมุนวงล้อ</h2>
-            <button
-              type="button"
-              onClick={() => setTermsOpen(false)}
-              className="text-xs text-zinc-400 hover:text-white cursor-pointer border-0 bg-transparent"
-            >
-              ปิด
-            </button>
-          </div>
-          <ul className="mt-3 space-y-2 text-xs leading-relaxed text-zinc-400">
-            {wheel.terms.map((line) => (
-              <li key={line} className="flex gap-2">
-                <span className="text-amber-400" aria-hidden="true">•</span>
-                <span>{line}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
       <div className="mx-auto flex w-full max-w-[640px] flex-col gap-4 pt-4 lg:max-w-none lg:grid lg:grid-cols-2 lg:gap-5">
         <LuckyWheelPrizeHistory extraRows={recentHistoryRows} />
         <LuckyWheelLiveWinners />
       </div>
 
-      <p className="pt-2 text-center text-xs text-zinc-500">ตัวอย่างรางวัลและยอดกระเป๋า</p>
+      <p className="pt-2 text-center text-xs text-zinc-500">{t("wheel.sampleNote")}</p>
     </div>
   );
 }

@@ -3,8 +3,10 @@
 import { usePresence } from "@/lib/usePresence";
 import React, { useEffect, useId, useState } from "react";
 import { ChevronRight, Eye, EyeOff, Lock, Phone } from "lucide-react";
-import { useAuth } from "@/context/AuthContext";
-import { fetchSignUpOptions } from "@/data/signupMockData";
+import { useAuth } from "@/app/components/auth/AuthProvider";
+import { useSignUpOptions } from "@/app/hooks/api/member";
+import { ResourceGate } from "@/app/components/ui/ResourceGate";
+import { useT } from "@/lib/i18n/I18nProvider";
 import {
   isBankAccountNumber,
   isPasswordLengthOk,
@@ -15,7 +17,7 @@ import {
   sanitizePassword,
   sanitizePhone,
 } from "@/lib/fieldInput";
-import type { SignUpStep, SignUpStepOneData, SignUpStepTwoData } from "@/types/signup";
+import type { SignUpStep, SignUpStepOneData, SignUpStepTwoData } from "@/app/types/signup";
 import { SignUpPickerGridItem, SignUpPickerSheet } from "@/components/auth/SignUpPickerSheet";
 import { SignUpStepTwo } from "@/components/auth/SignUpStepTwo";
 import { CosmicLogo } from "@/components/brand/CosmicLogo";
@@ -96,7 +98,9 @@ interface SignUpModalProps {
 
 export function SignUpModal({ isOpen, onClose, onLoginClick }: SignUpModalProps) {
   const formId = useId();
-  const { register, isLoading } = useAuth();
+  const t = useT("auth");
+  const { register } = useAuth();
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const { showToast } = useToast();
   const [step, setStep] = useState<SignUpStep>(1);
   const [stepOne, setStepOne] = useState<SignUpStepOneData>(EMPTY_STEP_ONE);
@@ -104,7 +108,7 @@ export function SignUpModal({ isOpen, onClose, onLoginClick }: SignUpModalProps)
   const [signUpPicker, setSignUpPicker] = useState<null | "bank" | "channel">(null);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
-  const signUpOptions = fetchSignUpOptions();
+  const signUpOptions = useSignUpOptions();
 
   const resetForm = () => {
     setStep(1);
@@ -126,15 +130,15 @@ export function SignUpModal({ isOpen, onClose, onLoginClick }: SignUpModalProps)
     e.preventDefault();
     const phone = sanitizePhone(stepOne.phone);
     if (!isThaiMobilePhone(phone)) {
-      showToast("เบอร์โทรศัพท์ต้องเป็นตัวเลข 10 หลัก ขึ้นต้นด้วย 0", "error");
+      showToast(t("validation.phone"), "error");
       return;
     }
     if (!isPasswordLengthOk(stepOne.password)) {
-      showToast("รหัสผ่านต้องมี 6–32 ตัวอักษร", "error");
+      showToast(t("validation.passwordLength"), "error");
       return;
     }
     if (stepOne.password !== stepOne.confirmPassword) {
-      showToast("รหัสผ่านไม่ตรงกัน", "error");
+      showToast(t("validation.passwordMismatch"), "error");
       return;
     }
     setStep(2);
@@ -142,26 +146,27 @@ export function SignUpModal({ isOpen, onClose, onLoginClick }: SignUpModalProps)
 
   const handleStepTwoSubmit = async () => {
     if (!isPersonName(stepTwo.firstName)) {
-      showToast("กรุณากรอกชื่อจริงเป็นตัวอักษร", "error");
+      showToast(t("validation.firstName"), "error");
       return;
     }
     if (!isPersonName(stepTwo.lastName)) {
-      showToast("กรุณากรอกนามสกุลเป็นตัวอักษร", "error");
+      showToast(t("validation.lastName"), "error");
       return;
     }
     if (!isBankAccountNumber(stepTwo.bankAccountNumber)) {
-      showToast("เลขบัญชีต้องเป็นตัวเลข 10–12 หลัก", "error");
+      showToast(t("validation.bankAccount"), "error");
       return;
     }
     if (!stepTwo.bankId) {
-      showToast("กรุณาเลือกธนาคาร", "error");
+      showToast(t("validation.bankRequired"), "error");
       return;
     }
     if (!stepTwo.channelId) {
-      showToast("กรุณาเลือกช่องทาง", "error");
+      showToast(t("validation.channelRequired"), "error");
       return;
     }
 
+    setIsSubmitting(true);
     const result = await register({
       phone: sanitizePhone(stepOne.phone),
       password: stepOne.password,
@@ -172,12 +177,14 @@ export function SignUpModal({ isOpen, onClose, onLoginClick }: SignUpModalProps)
       channelId: stepTwo.channelId,
     });
 
-    if (!result.success) {
-      showToast(result.message, "error");
+    setIsSubmitting(false);
+
+    if (!result.ok) {
+      showToast(result.error ?? t("signUpSheet.failed"), "error");
       return;
     }
 
-    showToast("สมัครสมาชิกสำเร็จ ยินดีต้อนรับ!", "success");
+    showToast(t("signUpSheet.success"), "success");
     resetForm();
     onClose();
   };
@@ -311,7 +318,7 @@ export function SignUpModal({ isOpen, onClose, onLoginClick }: SignUpModalProps)
               onSubmit={handleStepTwoSubmit}
               onOpenBankPicker={() => setSignUpPicker("bank")}
               onOpenChannelPicker={() => setSignUpPicker("channel")}
-              isSubmitting={isLoading}
+              isSubmitting={isSubmitting}
             />
           )}
         </div>
@@ -321,8 +328,10 @@ export function SignUpModal({ isOpen, onClose, onLoginClick }: SignUpModalProps)
           onClose={() => setSignUpPicker(null)}
           ariaLabel="เลือกธนาคาร"
         >
+          <ResourceGate resource={signUpOptions} loadingLabel={t("signUpSheet.loadingBanks")} errorTitle={t("signUpSheet.banksFailed")}>
+            {(options) => (
           <div className="grid grid-cols-4 gap-2 px-1 pt-2">
-            {signUpOptions.banks.map((bank) => (
+            {options.banks.map((bank) => (
               <SignUpPickerGridItem
                 key={bank.id}
                 label={bank.label}
@@ -335,6 +344,8 @@ export function SignUpModal({ isOpen, onClose, onLoginClick }: SignUpModalProps)
               />
             ))}
           </div>
+            )}
+          </ResourceGate>
         </SignUpPickerSheet>
 
         <SignUpPickerSheet
@@ -342,8 +353,10 @@ export function SignUpModal({ isOpen, onClose, onLoginClick }: SignUpModalProps)
           onClose={() => setSignUpPicker(null)}
           ariaLabel="เลือกช่องทาง"
         >
+          <ResourceGate resource={signUpOptions} loadingLabel={t("signUpSheet.loadingChannels")} errorTitle={t("signUpSheet.channelsFailed")}>
+            {(options) => (
           <div className="grid grid-cols-4 gap-2 px-1 pt-2">
-            {signUpOptions.channels.map((channel) => (
+            {options.channels.map((channel) => (
               <SignUpPickerGridItem
                 key={channel.id}
                 label={channel.label}
@@ -356,6 +369,8 @@ export function SignUpModal({ isOpen, onClose, onLoginClick }: SignUpModalProps)
               />
             ))}
           </div>
+            )}
+          </ResourceGate>
         </SignUpPickerSheet>
       </div>
     </div>

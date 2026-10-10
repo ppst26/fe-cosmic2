@@ -1,0 +1,97 @@
+"use client";
+
+import React, { useEffect, useId } from "react";
+import { X } from "lucide-react";
+import { usePresence } from "@/lib/usePresence";
+import { useT } from "@/lib/i18n/I18nProvider";
+import { cn } from "@/lib/utils";
+
+interface OverlayPanelProps {
+  open: boolean;
+  onClose: () => void;
+  title: React.ReactNode;
+  description?: React.ReactNode;
+  /** class ความกว้าง/สูงของ panel บน desktop (md+) */
+  panelClassName?: string;
+  /** z-index ของ backdrop */
+  zClassName?: string;
+  closeAriaLabel?: string;
+  children: React.ReactNode;
+}
+
+/**
+ * Shell กลางสำหรับ sheet / modal ธีม black-purple — มือถือเป็น bottom sheet · md+ เป็น modal กลางจอ
+ * ใช้ m-dialog-panel + usePresence เหมือน WalletConfirmDialog / LoginModal
+ */
+export function OverlayPanel({
+  open,
+  onClose,
+  title,
+  description,
+  panelClassName,
+  zClassName = "z-[90]",
+  closeAriaLabel,
+  children,
+}: OverlayPanelProps) {
+  const tc = useT("common");
+  const titleId = useId();
+  const descId = useId();
+  const presence = usePresence(open);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
+
+  if (!presence.render) return null;
+
+  return (
+    <div
+      data-presence={presence.state}
+      className={cn(
+        "fixed inset-0 flex items-end justify-center bg-black/75 backdrop-blur-[3px] animate-fade-in select-none md:items-center md:p-4",
+        zClassName,
+      )}
+      role="presentation"
+      onClick={onClose}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        aria-describedby={description ? descId : undefined}
+        className={cn(
+          "m-dialog-panel relative flex max-h-[88dvh] min-h-0 w-full flex-col rounded-t-[24px] px-4 pb-5 pt-4 text-white md:max-h-[min(90dvh,800px)] md:max-w-[440px] md:rounded-[24px] md:px-6 md:pb-6",
+          panelClassName,
+        )}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="mb-3 flex shrink-0 items-start justify-between gap-3">
+          <div className="min-w-0">
+            <h2 id={titleId} className="text-lg font-black text-white md:text-xl">
+              {title}
+            </h2>
+            {description ? (
+              <p id={descId} className="mt-0.5 text-xs text-zinc-400">
+                {description}
+              </p>
+            ) : null}
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={closeAriaLabel ?? tc("close")}
+            className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-[#1e1e1e] text-zinc-400 transition-colors hover:bg-[#282828] hover:text-white"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+        <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain">{children}</div>
+      </div>
+    </div>
+  );
+}

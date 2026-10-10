@@ -3,6 +3,8 @@
 import { usePresence } from "@/lib/usePresence";
 import React from "react";
 import { ArrowDownLeft, ArrowUpRight, Landmark, X } from "lucide-react";
+import { useT } from "@/lib/i18n/I18nProvider";
+import { formatDepositTransferAmount } from "@/lib/format";
 
 export type WalletConfirmKind = "deposit" | "withdraw";
 
@@ -12,15 +14,10 @@ export interface WalletConfirmDialogProps {
   open: boolean;
   loading?: boolean;
   channelLabel?: string;
+  /** บัญชีปลายทางของการถอน */
+  destination?: { bank: string; account: string };
   onClose: () => void;
   onConfirm: () => void;
-}
-
-function formatBaht(amount: number) {
-  return amount.toLocaleString("en-US", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
 }
 
 /**
@@ -31,18 +28,23 @@ export function WalletConfirmDialog({
   amount,
   open,
   loading = false,
-  channelLabel = "โอนธนาคาร",
+  channelLabel,
+  destination,
   onClose,
   onConfirm,
 }: WalletConfirmDialogProps) {
+  const t = useT("wallet");
+  const tc = useT("common");
   const presence = usePresence(open);
   if (!presence.render) return null;
 
   const isDeposit = kind === "deposit";
-  const title = isDeposit ? "ยืนยันส่งคำขอฝากเงิน" : "ยืนยันส่งคำขอถอนเงิน";
+  const title = isDeposit ? t("deposit.finalConfirm.title") : t("withdraw.confirm.title");
   const subtitle = isDeposit
-    ? "ตรวจสอบยอดและช่องทางก่อนส่งคำขอ"
-    : "ตรวจสอบยอดและบัญชีปลายทางก่อนส่งคำขอ";
+    ? t("deposit.finalConfirm.description")
+    : destination
+      ? t("withdraw.confirm.description", destination)
+      : "";
 
   return (
     <div
@@ -65,7 +67,7 @@ export function WalletConfirmDialog({
           disabled={loading}
           onClick={onClose}
           className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#1e1e1e] hover:bg-[#282828] text-zinc-400 hover:text-white flex items-center justify-center border-0 cursor-pointer transition-colors disabled:opacity-50"
-          aria-label="ปิด"
+          aria-label={tc("cancel")}
         >
           <X className="w-4 h-4" />
         </button>
@@ -91,13 +93,13 @@ export function WalletConfirmDialog({
             <span>{isDeposit ? "ช่องทางฝาก" : "โอนเข้าบัญชี"}</span>
             <span className="font-bold text-white flex items-center gap-1">
               <Landmark className="w-3.5 h-3.5 text-emerald-400" />
-              {isDeposit ? channelLabel : "กสิกรไทย · 090-0-00000-1"}
+              {isDeposit ? channelLabel : destination ? `${destination.bank} · ${destination.account}` : ""}
             </span>
           </div>
           <div className="h-px bg-white/[0.06]" />
           <div className="flex items-center justify-between text-zinc-400">
-            <span>{isDeposit ? "ยอดที่แจ้งฝาก" : "ยอดที่ต้องการถอน"}</span>
-            <span className="font-black text-display-accent font-mono text-base">฿{formatBaht(amount)}</span>
+            <span>{isDeposit ? t("deposit.finalConfirm.amountLabel") : t("withdraw.confirm.amountLabel")}</span>
+            <span className="font-black text-display-accent font-mono text-base">฿{formatDepositTransferAmount(amount)}</span>
           </div>
         </div>
 
@@ -114,7 +116,7 @@ export function WalletConfirmDialog({
             onClick={onClose}
             className="btn-gold-outline cursor-pointer transition-[transform,filter] active:scale-[0.98] disabled:opacity-50"
           >
-            ยกเลิก
+            {tc("cancel")}
           </button>
           <button
             type="button"
@@ -122,7 +124,7 @@ export function WalletConfirmDialog({
             onClick={onConfirm}
             className="button-dark-purple cursor-pointer transition-[transform,filter] active:scale-[0.98] disabled:opacity-60"
           >
-            {loading ? "กำลังส่ง..." : "ยืนยัน"}
+            {loading ? t("shared.submitting") : isDeposit ? t("deposit.finalConfirm.confirm") : t("withdraw.confirm.confirm")}
           </button>
         </div>
       </div>
