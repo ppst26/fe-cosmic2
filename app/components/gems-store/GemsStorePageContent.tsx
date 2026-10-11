@@ -227,7 +227,7 @@ function GemsStoreView({ store, embedded }: { store: GemsStoreData; embedded: bo
             className="w-full flex items-center justify-between p-4 text-left cursor-pointer hover:bg-white/[0.02] transition-colors border-0 bg-transparent"
           >
             <div className="flex items-center gap-2.5">
-              <Info className="w-5 h-5 text-[var(--purple-300)]" aria-hidden="true" />
+              <Info className="w-5 h-5 text-zinc-400" aria-hidden="true" />
               <span className="text-sm font-bold text-zinc-200">
                 {t("gemsStore.termsTitle")}
               </span>

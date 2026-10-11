@@ -33,8 +33,7 @@ import { LocaleFlag } from "@/app/components/i18n/LocaleFlag";
 import { useLocale } from "@/lib/i18n/navigation";
 import type { Locale } from "@/lib/i18n/config";
 
-/** ไอคอน 3D โทนทอง — public/assets/3d/menu-icon-gold */
-const MENU_ICON_GOLD = "/assets/3d/menu-icon-gold";
+import { menuIconGold } from "@/lib/menuIconGold";
 
 export interface MobileMenuDialogProps {
   isOpen: boolean;
@@ -80,7 +79,7 @@ function MobileMenuVerticalRow({
         </div>
       )
     : (
-        <span className="text-[var(--purple-300)] transition-transform duration-200 group-hover:scale-110">
+        <span className="text-zinc-400 transition-transform duration-200 group-hover:scale-110">
           {item.Icon ? <item.Icon className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" /> : null}
         </span>
       );
@@ -164,7 +163,7 @@ export function MobileMenuDialog({
     {
       id: "vip",
       title: "ระดับสมาชิก VIP",
-      icon: `${MENU_ICON_GOLD}/rank.avif`,
+      icon: menuIconGold("rank.avif"),
       Icon: Crown,
       tag: "VIP",
       href: "/vip",
@@ -176,7 +175,7 @@ export function MobileMenuDialog({
     {
       id: "commission",
       title: "รายได้คอมมิชชั่น",
-      icon: `${MENU_ICON_GOLD}/commision.avif`,
+      icon: menuIconGold("casino.avif"),
       Icon: Coins,
       tag: "0.8%",
       href: "/cashback",
@@ -188,7 +187,7 @@ export function MobileMenuDialog({
     {
       id: "referral",
       title: "แนะนำเพื่อน",
-      icon: `${MENU_ICON_GOLD}/referral.avif`,
+      icon: menuIconGold("refferal.avif"),
       Icon: Users,
       tag: "รับ 10%",
       href: "/referral",
@@ -200,7 +199,7 @@ export function MobileMenuDialog({
     {
       id: "coupon",
       title: "คูปอง",
-      icon: `${MENU_ICON_GOLD}/coupon.avif`,
+      icon: menuIconGold("coupon.avif"),
       Icon: Ticket,
       tag: "โค้ดฟรี",
       action: () => {
@@ -215,7 +214,7 @@ export function MobileMenuDialog({
     {
       id: "shop",
       title: "ร้านค้าเพชร",
-      icon: `${MENU_ICON_GOLD}/diamond%20shop.avif`,
+      icon: menuIconGold("diamond store.avif"),
       Icon: Gem,
       tag: "HOT",
       href: "/gems-store",
@@ -231,7 +230,7 @@ export function MobileMenuDialog({
     {
       id: "promo",
       label: "โปรโมชั่น",
-      icon: `${MENU_ICON_GOLD}/promotion.avif`,
+      icon: menuIconGold("promotion.avif"),
       Icon: Gift,
       href: "/promotions",
       action: () => {
@@ -260,7 +259,7 @@ export function MobileMenuDialog({
     {
       id: "history",
       label: "ประวัติ",
-      icon: `${MENU_ICON_GOLD}/history.avif`,
+      icon: menuIconGold("card.avif"),
       Icon: ClipboardList,
       href: "/transactions",
       action: () => {
@@ -272,7 +271,7 @@ export function MobileMenuDialog({
       id: "notifications",
       label: "แจ้งเตือน",
       Icon: Bell,
-      icon: `${MENU_ICON_GOLD}/notification.avif`,
+      icon: menuIconGold("notification.avif"),
       action: () => {
         onClose();
         openNotifications();
@@ -281,7 +280,7 @@ export function MobileMenuDialog({
     {
       id: "checkin",
       label: "เช็คอิน",
-      icon: `${MENU_ICON_GOLD}/checkin.avif`,
+      icon: menuIconGold("checkin.avif"),
       Icon: CalendarDays,
       href: "/missions/check-in",
       action: () => {
@@ -300,7 +299,7 @@ export function MobileMenuDialog({
       id: "wheel",
       label: "วงล้อ",
       Icon: FerrisWheel,
-      icon: `${MENU_ICON_GOLD}/wheel.avif`,
+      icon: menuIconGold("wheels.avif"),
       href: "/wheel",
       action: () => {
         onClose();
@@ -345,7 +344,7 @@ export function MobileMenuDialog({
     }
     return (
       <span
-        className="text-[var(--purple-300)] transition-transform duration-200 group-hover:scale-110"
+        className="text-zinc-400 transition-transform duration-200 group-hover:scale-110"
       >
         {item.Icon ? (
           <item.Icon
@@ -362,7 +361,7 @@ export function MobileMenuDialog({
     const inner = (
       <>
         {renderMenuIcon(item, "sm")}
-        <span className="line-clamp-2 text-[11px] font-bold leading-tight text-zinc-300 transition-colors group-hover:text-purple-300 sm:text-[11.5px]">
+        <span className="line-clamp-2 text-[11px] font-bold leading-tight text-zinc-300 transition-colors group-hover:text-zinc-200 sm:text-[11.5px]">
           {text}
         </span>
         {item.tag ? (
@@ -410,7 +409,7 @@ export function MobileMenuDialog({
       />
 
       {/* 2. Slideover Panel (Dark Purple & Black Theme) */}
-      <div className="m-slide-in-right bg-[var(--bg-app)] bg-[image:var(--surface-ambient)] relative z-[101] flex h-full w-full max-w-[340px] flex-col overflow-y-auto border-0 border-l border-white/[0.04] p-4 text-white shadow-[-12px_0_35px_rgba(0,0,0,0.85)] sm:max-w-[380px] sm:p-5">
+      <div className="m-slide-in-right bg-[var(--bg-app)] bg-[image:var(--page-ambient)] relative z-[101] flex h-full w-full max-w-[340px] flex-col overflow-y-auto border-0 border-l border-white/[0.04] p-4 text-white shadow-[-12px_0_35px_rgba(0,0,0,0.85)] sm:max-w-[380px] sm:p-5">
         {/* Top Header: Brand Logo & Close Button */}
         <div className="flex items-center justify-between pb-3.5 mb-2 border-b border-white/[0.04]">
           <CosmicLogoLink size="lg" onClick={onClose} />
@@ -437,7 +436,7 @@ export function MobileMenuDialog({
             >
               <div className="relative h-8 w-8 shrink-0">
                 <Image
-                  src={`${MENU_ICON_GOLD}/profile.avif`}
+                  src={menuIconGold("profile.avif")}
                   alt=""
                   fill
                   sizes="32px"
@@ -506,7 +505,7 @@ export function MobileMenuDialog({
                 onOpenLogin?.();
               }
             }}
-            className="w-full h-12 rounded-full bg-[#121a24] hover:bg-[#18212c] text-purple-200 hover:text-white border border-purple-500/25 flex items-center justify-center text-sm sm:text-[15px] font-extrabold cursor-pointer active:scale-98 transition-all px-2 whitespace-nowrap shadow-[0_4px_16px_rgba(0,0,0,0.3)]"
+            className="w-full h-12 rounded-full bg-[#121a24] hover:bg-[#18212c] text-zinc-400 hover:text-zinc-200 border border-white/10 flex items-center justify-center text-sm sm:text-[15px] font-extrabold cursor-pointer active:scale-98 transition-all px-2 whitespace-nowrap shadow-[0_4px_16px_rgba(0,0,0,0.3)]"
           >
             <span>{isLoggedIn ? "ถอนเงิน" : "เข้าสู่ระบบ"}</span>
           </button>

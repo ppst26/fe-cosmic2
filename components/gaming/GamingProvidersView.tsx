@@ -28,12 +28,11 @@ export function GamingProvidersView({ categoryId }: GamingProvidersViewProps) {
           { label: t("categories.home"), href: "/" },
           { label: title },
         ]}
-        shareTitle={title}
       />
 
       <header className="mt-3 mb-4 flex flex-wrap items-end justify-between gap-2 border-b border-white/[0.06] pb-3">
         <h1 className="text-xl font-black text-white sm:text-2xl">{title}</h1>
-        <p className="text-sm font-bold text-purple-300">
+        <p className="text-sm font-bold text-zinc-400">
           {t("categoryProviders.providerCount", { count: providers.length })}
         </p>
       </header>

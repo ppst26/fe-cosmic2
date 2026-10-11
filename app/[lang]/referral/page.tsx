@@ -32,7 +32,6 @@ export default function ReferralPage() {
             { label: "แชร์รับรายได้", href: "/referral" },
             { label: t("pageTitle") },
           ]}
-          shareTitle={t("promo.title")}
         />
 
         <ReferralPageContent />

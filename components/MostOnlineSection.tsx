@@ -92,7 +92,7 @@ export function MostOnlineSection({ items, className = "" }: MostOnlineSectionPr
               {/* Hover Quick Play Overlay */}
               <div className="absolute inset-0 bg-black/55 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-20">
                 <span
-                  className="flex h-9 w-9 items-center justify-center rounded-lg border-0 bg-[#ab4cff] pl-0.5 text-white shadow-none transition-transform group-hover:scale-105"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border-0 bg-[#18212c] pl-0.5 text-zinc-300 shadow-none transition-transform group-hover:scale-105"
                   aria-hidden="true"
                 >
                   <Play className="w-3.5 h-3.5 fill-[#0d141d]" />

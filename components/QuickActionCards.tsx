@@ -64,7 +64,7 @@ export const QuickActionCards: React.FC = () => {
         <div className="absolute top-0 right-0 w-32 h-32 bg-purple-500/10 rounded-full filter blur-xl group-hover:bg-purple-500/20 transition-all pointer-events-none" />
 
         <div className="relative z-10 flex items-center justify-between">
-          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#18212c] text-purple-300">
+          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#18212c] text-zinc-400">
             QUEST & REWARD
           </span>
           <div className="relative w-9 h-9 sm:w-10 sm:h-10 shrink-0 group-hover:scale-110 transition-transform">
@@ -104,13 +104,13 @@ export const QuickActionCards: React.FC = () => {
             </div>
             <Link
               href="/referral"
-              className="text-base sm:text-lg font-extrabold text-white hover:text-purple-300 transition-colors no-underline flex items-center gap-1.5"
+              className="text-base sm:text-lg font-extrabold text-white hover:text-zinc-400 transition-colors no-underline flex items-center gap-1.5"
             >
               <span>ชวนเพื่อนรับรายได้</span>
-              <span className="text-xs text-purple-400 font-bold">➔</span>
+              <span className="text-xs text-zinc-500 font-bold">➔</span>
             </Link>
             {isLoggedIn && (
-              <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#18212c] text-purple-300">
+              <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#18212c] text-zinc-400">
                 สมาชิก VIP
               </span>
             )}
@@ -118,7 +118,7 @@ export const QuickActionCards: React.FC = () => {
 
           <p className="text-xs text-zinc-400 font-medium mt-1 mb-2.5">
             {isLoggedIn && overview.data ? (
-              <span className="text-purple-300 font-semibold">
+              <span className="text-zinc-400 font-semibold">
                 ชวนเพื่อนแล้ว {overview.data.stats.friendsCount} คน • ค่าคอมสะสม ฿{overview.data.stats.totalEarningsThb.toLocaleString("en-US", { minimumFractionDigits: 2 })}
               </span>
             ) : (
@@ -136,7 +136,7 @@ export const QuickActionCards: React.FC = () => {
             />
             <button
               onClick={handleCopy}
-              className="ml-2 text-xs font-bold text-purple-400 hover:text-purple-300 transition-colors flex items-center gap-1 cursor-pointer flex-shrink-0"
+              className="ml-2 text-xs font-bold text-zinc-500 hover:text-zinc-400 transition-colors flex items-center gap-1 cursor-pointer flex-shrink-0"
             >
               {copied ? "คัดลอกแล้ว!" : "คัดลอก"}
               <svg
@@ -158,7 +158,7 @@ export const QuickActionCards: React.FC = () => {
 
         {/* 3D Gold Mascot Graphic */}
         <div className="relative z-10 flex-shrink-0 text-5xl sm:text-6xl filter drop-shadow-[0_8px_16px_rgba(0,0,0,0.7)] animate-float">
-          <Coins className="h-14 w-14 sm:h-16 sm:w-16 text-[var(--purple-300)]" strokeWidth={1.5} aria-hidden="true" />
+          <Coins className="h-14 w-14 sm:h-16 sm:w-16 text-zinc-400" strokeWidth={1.5} aria-hidden="true" />
         </div>
       </div>
     </div>

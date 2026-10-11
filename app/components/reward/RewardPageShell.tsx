@@ -26,7 +26,7 @@ export function RewardPageShell({
     <div className="min-h-screen page text-white flex flex-col selection:bg-purple-500 selection:text-[#0d141d]">
       <HeaderBar />
       <main className="flex-1 w-full max-w-2xl mx-auto px-3.5 sm:px-5 py-3 sm:py-5">
-        <Breadcrumb items={items} shareTitle={`${title} - CMB Neptune`} />
+        <Breadcrumb items={items} />
         {children}
       </main>
       <Footer />

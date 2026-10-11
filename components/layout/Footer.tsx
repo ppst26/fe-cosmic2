@@ -1,19 +1,32 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { Lock } from "lucide-react";
 import Link from "@/lib/i18n/navigation";
 import { CosmicLogoLink } from "@/components/brand/CosmicLogo";
 
+/** โลโก้ทุกไฟล์ใน public/assets/bank-logo (ไม่ใช้รายการซ้ำ CIMBT (1)) */
+const BANK_LOGO_FILES = [
+  "BAAC.webp",
+  "BAY.webp",
+  "BBL.webp",
+  "CIMBT.webp",
+  "GHB.webp",
+  "GSB.webp",
+  "KBANK.webp",
+  "KKP.webp",
+  "KTB.webp",
+  "LHFG.webp",
+  "SCB.webp",
+  "TCD.webp",
+  "TISCO.webp",
+  "TMN.webp",
+  "TTB.webp",
+  "UOBT.webp",
+] as const;
+
 export const Footer: React.FC = () => {
-  const banks = [
-    { name: "KBANK", color: "bg-emerald-600" },
-    { name: "SCB", color: "bg-purple-700" },
-    { name: "BBL", color: "bg-blue-800" },
-    { name: "KTB", color: "bg-sky-500" },
-    { name: "TTB", color: "bg-blue-600" },
-    { name: "TrueMoney", color: "bg-orange-500" },
-  ];
 
   const licenses = [
     "PAGCOR LICENSE",
@@ -43,41 +56,38 @@ export const Footer: React.FC = () => {
               หมวดหมู่เกม
             </h4>
             <ul className="space-y-1.5">
-              <li><a href="#slot" className="hover:text-purple-300">สล็อตออนไลน์</a></li>
-              <li><a href="#casino" className="hover:text-purple-300">คาสิโนสด</a></li>
-              <li><a href="#sport" className="hover:text-purple-300">เดิมพันกีฬา</a></li>
-              <li><Link href="/lottery" className="hover:text-purple-300">หวยออนไลน์</Link></li>
-              <li><a href="#fish" className="hover:text-purple-300">เกมยิงปลา</a></li>
-            </ul>
-          </div>
-
-          <div className="md:col-span-2 space-y-2">
-            <h4 className="text-sm font-bold text-white tracking-wide">
-              บริการช่วยเหลือ
-            </h4>
-            <ul className="space-y-1.5">
-              <li><a href="#rules" className="hover:text-purple-300">กฎและกติกา</a></li>
-              <li><a href="#privacy" className="hover:text-purple-300">นโยบายความเป็นส่วนตัว</a></li>
-              <li><a href="#faq" className="hover:text-purple-300">คำถามที่พบบ่อย</a></li>
-              <li><a href="#contact" className="hover:text-purple-300">ติดต่อแอดมิน 24 ชม.</a></li>
+              <li><a href="#slot" className="hover:text-zinc-300">สล็อตออนไลน์</a></li>
+              <li><a href="#casino" className="hover:text-zinc-300">คาสิโนสด</a></li>
+              <li><a href="#sport" className="hover:text-zinc-300">เดิมพันกีฬา</a></li>
+              <li><Link href="/lottery" className="hover:text-zinc-300">หวยออนไลน์</Link></li>
+              <li><a href="#fish" className="hover:text-zinc-300">เกมยิงปลา</a></li>
             </ul>
           </div>
 
           {/* Supported Banks */}
-          <div className="md:col-span-3 space-y-3">
+          <div className="md:col-span-5 space-y-3">
             <h4 className="text-sm font-bold text-white tracking-wide">
               ระบบธนาคารที่รองรับ
             </h4>
-            <div className="flex flex-wrap gap-2">
-              {banks.map((b) => (
-                <div
-                  key={b.name}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#121a24] border-0 text-[11px] font-semibold text-zinc-300"
-                >
-                  <span className={`w-2 h-2 rounded-full ${b.color}`} />
-                  <span>{b.name}</span>
-                </div>
-              ))}
+            <div className="flex flex-wrap gap-2.5 sm:gap-3">
+              {BANK_LOGO_FILES.map((file) => {
+                const code = file.replace(/\.webp$/i, "");
+                return (
+                  <div
+                    key={file}
+                    className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full sm:h-10 sm:w-10"
+                    title={code}
+                  >
+                    <Image
+                      src={`/assets/bank-logo/${encodeURI(file)}`}
+                      alt={code}
+                      fill
+                      sizes="40px"
+                      className="object-cover"
+                    />
+                  </div>
+                );
+              })}
             </div>
             <p className="text-[11px] text-zinc-500">
               รองรับระบบ Auto Banking และ TrueMoney Wallet รวดเร็วใน 3 วินาที

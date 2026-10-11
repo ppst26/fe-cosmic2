@@ -17,7 +17,6 @@ export default function CheckInPage() {
       <main className="mx-auto w-full max-w-lg flex-1 px-3.5 py-3 sm:px-5 sm:py-5">
         <Breadcrumb
           items={[{ label: "หน้าแรก", href: "/" }, { label: t("checkIn.title") }]}
-          shareTitle={`${t("checkIn.title")} - CMB Neptune`}
         />
         <DailyCheckInPageContent />
       </main>

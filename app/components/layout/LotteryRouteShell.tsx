@@ -92,7 +92,7 @@ export function LotteryRouteShell({
               </Link>
             )}
 
-            <Breadcrumb items={breadcrumbItems} showShare={true} className="py-0" />
+            <Breadcrumb items={breadcrumbItems} className="py-0" />
           </div>
 
           <div className="flex items-center gap-2">

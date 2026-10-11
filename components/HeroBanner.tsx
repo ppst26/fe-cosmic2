@@ -120,7 +120,7 @@ export function HeroSection({ items }: HeroSectionProps) {
             type="button"
             aria-label={t("carousel.prev")}
             onClick={() => goTo(active - 1)}
-            className="absolute left-5 top-1/2 z-20 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border-0 bg-[#121a24] text-purple-300 hover:bg-[#18212c] hover:text-white cursor-pointer transition-all"
+            className="absolute left-5 top-1/2 z-20 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border-0 bg-[#121a24] text-zinc-400 hover:bg-[#18212c] hover:text-zinc-200 cursor-pointer transition-all"
           >
             <ChevronLeft className="h-6 w-6" />
           </button>
@@ -129,7 +129,7 @@ export function HeroSection({ items }: HeroSectionProps) {
             type="button"
             aria-label={t("carousel.next")}
             onClick={() => goTo(active + 1)}
-            className="absolute right-5 top-1/2 z-20 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border-0 bg-[#121a24] text-purple-300 hover:bg-[#18212c] hover:text-white cursor-pointer transition-all"
+            className="absolute right-5 top-1/2 z-20 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border-0 bg-[#121a24] text-zinc-400 hover:bg-[#18212c] hover:text-zinc-200 cursor-pointer transition-all"
           >
             <ChevronRight className="h-6 w-6" />
           </button>

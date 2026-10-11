@@ -66,7 +66,7 @@ export function HallOfFame({ datasets, className = "" }: HallOfFameProps) {
       {/* Header + tabs */}
       <div className="flex flex-wrap items-center justify-between gap-2 px-1">
         <div className="flex items-center gap-2">
-          <Crown className="h-5 w-5 text-[var(--purple-300)]" aria-hidden="true" />
+          <Crown className="h-5 w-5 text-zinc-400" aria-hidden="true" />
           <h4 className="text-base sm:text-lg font-black text-white tracking-wide">
             Top Performance
           </h4>
@@ -141,12 +141,12 @@ export function HallOfFame({ datasets, className = "" }: HallOfFameProps) {
                         className="object-cover object-center"
                       />
                     ) : (
-                      <span className="flex h-full w-full items-center justify-center text-sm font-black text-purple-300">
+                      <span className="flex h-full w-full items-center justify-center text-sm font-black text-zinc-400">
                         {row.gameName.charAt(0).toUpperCase()}
                       </span>
                     )}
                   </span>
-                  <span className="text-xs sm:text-[13px] font-extrabold text-white truncate group-hover:text-purple-300 transition-colors">
+                  <span className="text-xs sm:text-[13px] font-extrabold text-white truncate group-hover:text-zinc-400 transition-colors">
                     {row.gameName}
                   </span>
                 </div>
@@ -177,7 +177,7 @@ export function HallOfFame({ datasets, className = "" }: HallOfFameProps) {
                       className={`inline-block px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-black shadow-none ${
                         row.winMultiple >= 100
                           ? "bg-amber-500/20 text-amber-300"
-                          : "bg-[#18212c] text-purple-300"
+                          : "bg-[#18212c] text-zinc-400"
                       }`}
                     >
                       x{row.winMultiple}

@@ -21,7 +21,7 @@ export function NotificationMobileSheet({ isOpen, onClose }: NotificationMobileS
       onClose={onClose}
       title={t("notifications.title")}
       closeAriaLabel={t("notifications.close")}
-      zClassName="z-[75]"
+      zClassName="z-[100]"
     >
       <NotificationCenterPanel />
     </OverlayPanel>

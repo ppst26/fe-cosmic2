@@ -49,7 +49,6 @@ function VipPageInner() {
               { label: "หน้าหลัก", href: "/" },
               { label: "VIP / แร็งค์" },
             ]}
-            showShare={true}
             className="py-0"
           />
         </div>

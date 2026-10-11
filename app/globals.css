@@ -103,7 +103,7 @@ html {
 }
 
 body {
-  background: var(--surface-ambient);
+  background: var(--page-ambient);
   background-color: var(--bg-page);
   background-attachment: fixed;
   color: var(--text-primary);
@@ -250,3 +250,11 @@ body {
   transform: translateY(1px);
 }
 
+/* กัน Safari/Chrome มือถือซูมเองตอน focus ช่อง input (ซูมเมื่อ font-size < 16px) — อยู่นอก @layer เพื่อชนะ utility ของ Tailwind */
+@media (hover: none) and (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="button"]):not([type="submit"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}

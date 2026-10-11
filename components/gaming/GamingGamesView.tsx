@@ -75,7 +75,6 @@ export function GamingGamesView({ categoryId, providerKey }: GamingGamesViewProp
             { label: t(meta.labelKey), href: meta.basePath },
             { label: provider.title },
           ]}
-          shareTitle={provider.title}
         />
 
         <GamingProviderGamesHeader

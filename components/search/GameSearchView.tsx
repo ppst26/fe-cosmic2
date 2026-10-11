@@ -84,8 +84,8 @@ export function GameSearchView() {
         <label htmlFor="game-search-page-input" className="sr-only">
           {t("search.label")}
         </label>
-        <div className="control-outline control-outline--field flex h-14 items-center gap-3 rounded-2xl px-4 transition-[border-color,box-shadow,transform] duration-150">
-          <Search className="h-6 w-6 shrink-0 text-zinc-400" strokeWidth={2} aria-hidden="true" />
+        <div className="control-outline control-outline--field flex h-10 items-center gap-2.5 rounded-xl px-3 transition-[border-color,box-shadow,transform] duration-150">
+          <Search className="h-5 w-5 shrink-0 text-zinc-400" strokeWidth={2} aria-hidden="true" />
           <input
             ref={inputRef}
             id="game-search-page-input"
@@ -96,7 +96,7 @@ export function GameSearchView() {
             placeholder={t("categoryProviders.searchPlaceholder.default")}
             autoComplete="off"
             spellCheck={false}
-            className="h-full w-full bg-transparent text-base text-white outline-none placeholder:text-zinc-400 [&::-webkit-search-cancel-button]:hidden"
+            className="h-full w-full bg-transparent text-sm text-white outline-none placeholder:text-zinc-400 [&::-webkit-search-cancel-button]:hidden"
           />
           {query.length > 0 && (
             <button

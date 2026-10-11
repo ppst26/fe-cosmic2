@@ -72,14 +72,14 @@ export function LobbyProviderDrilldown({
             type="button"
             onClick={() => onSelectProvider(null)}
             aria-label={`กลับไปรายการค่าย ${title}`}
-            className="grid h-7 w-7 shrink-0 cursor-pointer place-items-center rounded-lg border-0 bg-[#18212c] text-purple-300 transition active:scale-95 hover:text-white"
+            className="grid h-7 w-7 shrink-0 cursor-pointer place-items-center rounded-lg border-0 bg-[#18212c] text-zinc-400 transition active:scale-95 hover:text-white"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           </button>
           <h2 className="min-w-0 flex-1 truncate text-[13px] font-semibold text-white sm:text-[16px]">
             {provider.title}
           </h2>
-          <span className="shrink-0 pr-1 text-[10px] font-semibold text-purple-300 sm:text-xs">
+          <span className="shrink-0 pr-1 text-[10px] font-semibold text-zinc-400 sm:text-xs">
             {games.length}
           </span>
         </div>
@@ -104,7 +104,7 @@ export function LobbyProviderDrilldown({
     <div key={`providers-${categoryId}`} className="m-fade-up">
       <div className="mb-2 flex h-9 items-center justify-between rounded-xl border-0 bg-[#121a24] px-2.5 sm:mb-2.5 sm:h-11 sm:px-4">
         <h2 className="truncate text-[13px] font-semibold text-white sm:text-[16px]">{title}</h2>
-        <span className="shrink-0 text-[10px] font-semibold text-purple-300 sm:text-xs">
+        <span className="shrink-0 text-[10px] font-semibold text-zinc-400 sm:text-xs">
           {t("categoryProviders.providerCount", { count: providers.length })}
         </span>
       </div>

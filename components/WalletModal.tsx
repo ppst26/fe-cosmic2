@@ -831,7 +831,7 @@ export function WalletModal({
           <div key="tab-promo" className="wallet-modal-stack m-fade-up flex-1">
             <div className="flex items-center justify-between p-3 rounded-2xl surface border-0">
               <div className="flex items-center gap-2.5">
-                <Bell className="w-4 h-4 text-purple-300" />
+                <Bell className="w-4 h-4 text-zinc-400" />
                 <span className="text-xs sm:text-[13px] font-semibold text-white">
                   รับโปรโมชั่นด้วยตนเอง
                 </span>

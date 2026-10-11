@@ -97,7 +97,6 @@ export function ProfileAccountPageContent({ embedded = false }: { embedded?: boo
             { label: "หน้าหลัก", href: "/" },
             { label: activeTab === "info" ? t("account.tabs.personal") : t("account.tabs.bank") },
           ]}
-          shareTitle="โปรไฟล์สมาชิก CMB Neptune"
         />
       )}
 

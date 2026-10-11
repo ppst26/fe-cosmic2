@@ -105,7 +105,7 @@ export const ThemeCustomizerModal: React.FC<ThemeCustomizerModalProps> = ({
         {/* Modal Header */}
         <div className="flex items-center justify-between pb-4 border-b border-white/10">
           <div className="flex items-center gap-2">
-            <Crown className="h-5 w-5 text-[var(--purple-300)]" aria-hidden="true" />
+            <Crown className="h-5 w-5 text-zinc-400" aria-hidden="true" />
             <h2 className="text-xl font-extrabold text-white tracking-wide">
               Legend Pro Themes
             </h2>

@@ -15,12 +15,10 @@ export default function ShopPage() {
       <HeaderBar />
       <main className="flex-1 w-full max-w-2xl mx-auto px-3.5 sm:px-5 py-3 sm:py-5">
         <Breadcrumb
-          showShare={false}
           items={[
             { label: "หน้าแรก", href: "/" },
             { label: t("gemsStore.title") },
           ]}
-          shareTitle={`${t("gemsStore.title")} - CMB Neptune`}
         />
         <GemsStorePageContent />
       </main>

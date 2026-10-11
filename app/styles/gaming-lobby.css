@@ -75,7 +75,7 @@
 }
 
 .gaming-tab--active {
-  color: #ab4cff;
+  color: #e4e4e7;
 }
 
 .gaming-tab--active::after {
@@ -86,7 +86,7 @@
   bottom: -0.35rem;
   height: 2px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #ab4cff, #ab4cff);
+  background: rgba(255, 255, 255, 0.35);
 }
 
 .gaming-game-card,

@@ -20,12 +20,10 @@ import { GameCard } from "@/components/GameCard";
 import { ProviderCard } from "@/components/ProviderCard";
 import { ThemeCustomizerModal } from "@/components/ThemeCustomizerModal";
 import { HallOfFame } from "@/components/HallOfFame";
-import { TournamentsSection } from "@/components/TournamentsSection";
 import { ProvidersSection } from "@/components/ProvidersSection";
 import { useAuthUI } from "@/context/AuthUIContext";
 import { useDeposit } from "@/context/DepositContext";
 import { useT } from "@/lib/i18n/I18nProvider";
-import { LOBBY_TOURNAMENTS_SECTION_ITEMS } from "@/app/data/lobbyMockData";
 import type { LobbyContent } from "@/lib/api/lobby";
 
 /** viewAllHref ของ glass บางส่วนชี้ /games ซึ่งยังไม่มีหน้าใน black-purple — ไม่แสดงลิงก์ในกรณีนี้ */
@@ -99,7 +97,7 @@ export function HomePageClient({ content }: { content: LobbyContent }) {
                     {viewAll ? (
                       <Link
                         href={viewAll}
-                        className="text-xs sm:text-sm font-semibold text-purple-300 hover:text-white underline cursor-pointer"
+                        className="text-xs sm:text-sm font-semibold text-zinc-400 hover:text-zinc-200 underline cursor-pointer"
                       >
                         ดูทั้งหมด
                       </Link>
@@ -135,7 +133,7 @@ export function HomePageClient({ content }: { content: LobbyContent }) {
 
           {/* Right Sidebar Widgets Column (25%) */}
           <div className="lg:col-span-4 xl:col-span-3">
-            <div className="sticky top-20 space-y-4">
+            <div className="space-y-4">
               <JackpotSidebar tournaments={content.tournaments} promotions={banners.promoCarousel} />
             </div>
           </div>
@@ -145,7 +143,6 @@ export function HomePageClient({ content }: { content: LobbyContent }) {
       {/* Hall of Fame Section (ต่อด้านล่าง ก่อน Footer) */}
       <section className="w-full max-w-[1440px] mx-auto px-2 sm:px-4 lg:px-6 py-4 space-y-2">
         <HallOfFame datasets={content.hallOfFame} />
-        <TournamentsSection items={LOBBY_TOURNAMENTS_SECTION_ITEMS} />
         <ProvidersSection />
       </section>
 

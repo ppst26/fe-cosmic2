@@ -76,7 +76,7 @@ export function GamingCategoryLayout({
           </div>
           {!isProviderGamesPage ? (
             <div className="hidden lg:block lg:col-span-4 xl:col-span-3">
-              <div className="sticky top-24">
+              <div>
                 <JackpotSidebar tournaments={content.tournaments} promotions={content.banners.promoCarousel} />
               </div>
             </div>

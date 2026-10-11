@@ -15,7 +15,6 @@ export default function PromotionsPage() {
       breadcrumbItems={[{ label: t("breadcrumbHome"), href: "/" }, { label: t("title") }]}
       hidePageTitle
       showBackButton={false}
-      shareTitle={t("shareTitle")}
       activeCat="home"
     >
       <PromotionsHubPageContent />

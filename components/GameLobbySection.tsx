@@ -11,17 +11,7 @@ import type { LobbyContent } from "@/lib/api/lobby";
 import { MostOnlineSection } from "./MostOnlineSection";
 import { LobbyProviderDrilldown } from "./LobbyProviderDrilldown";
 import type { GamingCategoryId } from "@/lib/gamingCategories";
-
-/** ไอคอน sidebar ของ black-purple ต่อ id หมวด (หมวดและลิงก์มาจาก CATEGORIES_DATA ของ glass) */
-const SIDEBAR_ICON: Record<CategoryId, string> = {
-  home: "/sidebar-icon/home.webp",
-  slots: "/sidebar-icon/slot.webp",
-  casino: "/sidebar-icon/casino.webp",
-  sports: "/sidebar-icon/sport.webp",
-  lottery: "/sidebar-icon/lotto.webp",
-  fishing: "/sidebar-icon/fishing.webp",
-  cards: "/sidebar-icon/table.webp",
-};
+import { LOBBY_CATEGORY_ICON } from "@/lib/menuIconGold";
 
 const COVER_TONE_GRADIENT: Record<CoverTone, string> = {
   indigo: "from-indigo-900 to-indigo-950",
@@ -152,7 +142,7 @@ export function GameLobbySection({ content }: GameLobbySectionProps) {
                 <>
                     <div className="icon relative h-6 w-6 sm:h-8 sm:w-8 shrink-0 transition-transform">
                       <Image
-                        src={SIDEBAR_ICON[cat.id]}
+                        src={LOBBY_CATEGORY_ICON[cat.id]}
                         alt=""
                         fill
                         className={[
@@ -248,7 +238,7 @@ export function GameLobbySection({ content }: GameLobbySectionProps) {
                       type="button"
                       onClick={() => toggleExpanded(section.id)}
                       aria-expanded={isExpanded}
-                      className="mt-3 sm:mt-4 h-9 sm:h-11 w-full rounded-full border-0 bg-[#121a24] text-[13px] sm:text-[15px] font-semibold text-purple-300 transition hover:bg-[#18212c] hover:text-white active:scale-98 cursor-pointer"
+                      className="mt-3 sm:mt-4 h-9 sm:h-11 w-full rounded-full border-0 bg-[#121a24] text-[13px] sm:text-[15px] font-semibold text-zinc-400 transition hover:bg-[#18212c] hover:text-zinc-200 active:scale-98 cursor-pointer"
                     >
                       {isExpanded ? "แสดงน้อยลง" : "แสดงทั้งหมด"}
                     </button>

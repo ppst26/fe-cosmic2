@@ -33,6 +33,7 @@ import { useMenuUIOptional } from "@/context/MenuUIContext";
 import { MobileMenuDialog } from "@/components/MobileMenuDialog";
 import { useCouponUI } from "@/context/CouponUIContext";
 import { useAuthUI } from "@/context/AuthUIContext";
+import { HEADER_QUICK_NAV_ICON } from "@/lib/menuIconGold";
 import { useDeposit } from "@/context/DepositContext";
 import { useNotifications } from "@/app/components/notifications/NotificationProvider";
 import { NotificationBellButton } from "@/app/components/notifications/NotificationBellButton";
@@ -179,7 +180,7 @@ export function HeaderQuickNav({
         }`}
       >
         <div className="relative h-5 w-5 sm:h-6 sm:w-6 shrink-0 transition-transform group-hover:scale-110">
-          <Image src="/menu-icon/rank.avif" alt="จัดอันดับ" fill className="object-contain" />
+          <Image src={HEADER_QUICK_NAV_ICON.rank} alt="จัดอันดับ" fill className="object-contain" sizes="24px" />
         </div>
         <span className="mt-0.5 text-[clamp(9px,2.6vw,10.5px)] sm:text-[12px] font-bold text-white group-hover:text-[var(--text-gold)] whitespace-nowrap text-center leading-tight">
           จัดอันดับ
@@ -196,7 +197,7 @@ export function HeaderQuickNav({
         }`}
       >
         <div className="relative h-5 w-5 sm:h-6 sm:w-6 shrink-0 transition-transform group-hover:scale-110">
-          <Image src="/menu-icon/promotion.avif" alt="โปรโมชั่น" fill className="object-contain" />
+          <Image src={HEADER_QUICK_NAV_ICON.promotions} alt="โปรโมชั่น" fill className="object-contain" sizes="24px" />
         </div>
         <span className="mt-0.5 text-[clamp(9px,2.6vw,10.5px)] sm:text-[12px] font-bold text-white group-hover:text-[var(--text-gold)] whitespace-nowrap text-center leading-tight">
           โปรโมชั่น
@@ -213,7 +214,7 @@ export function HeaderQuickNav({
         }`}
       >
         <div className="relative h-5 w-5 sm:h-6 sm:w-6 shrink-0 transition-transform group-hover:scale-110">
-          <Image src="/menu-icon/referral.avif" alt="คอมมิชชั่น" fill className="object-contain" />
+          <Image src={HEADER_QUICK_NAV_ICON.commission} alt="คอมมิชชั่น" fill className="object-contain" sizes="24px" />
         </div>
         <span className="mt-0.5 text-[clamp(9px,2.6vw,10.5px)] sm:text-[12px] font-bold text-white group-hover:text-[var(--text-gold)] whitespace-nowrap text-center leading-tight">
           คอมมิชชั่น
@@ -230,7 +231,7 @@ export function HeaderQuickNav({
         }`}
       >
         <div className="relative h-5 w-5 sm:h-6 sm:w-6 shrink-0 transition-transform group-hover:scale-110">
-          <Image src="/menu-icon/diamond.avif" alt="ร้านค้าเพชร" fill className="object-contain" />
+          <Image src={HEADER_QUICK_NAV_ICON.gemsStore} alt="ร้านค้าเพชร" fill className="object-contain" sizes="24px" />
         </div>
         <span className="mt-0.5 text-[clamp(9px,2.6vw,10.5px)] sm:text-[12px] font-bold text-white group-hover:text-[var(--text-gold)] whitespace-nowrap text-center leading-tight">
           ร้านค้าเพชร
@@ -640,7 +641,7 @@ export function Header({
                             onClick={() => setIsDesktopUserMenuOpen(false)}
                             className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 text-left cursor-pointer no-underline"
                           >
-                            <UserIcon className="w-4 h-4 text-purple-400" />
+                            <UserIcon className="w-4 h-4 text-zinc-400" />
                             <span>ข้อมูลส่วนตัว</span>
                           </Link>
                           <Link
@@ -648,7 +649,7 @@ export function Header({
                             onClick={() => setIsDesktopUserMenuOpen(false)}
                             className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 text-left cursor-pointer no-underline"
                           >
-                            <Users className="w-4 h-4 text-purple-400" />
+                            <Users className="w-4 h-4 text-zinc-400" />
                             <span>แนะนำเพื่อน (สร้างรายได้)</span>
                           </Link>
                           <button
@@ -658,7 +659,7 @@ export function Header({
                             }}
                             className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 text-left cursor-pointer"
                           >
-                            <Ticket className="w-4 h-4 text-purple-400" />
+                            <Ticket className="w-4 h-4 text-zinc-400" />
                             <span>กรอกรหัสคูปอง</span>
                           </button>
                           <Link
@@ -666,7 +667,7 @@ export function Header({
                             onClick={() => setIsDesktopUserMenuOpen(false)}
                             className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 text-left cursor-pointer no-underline"
                           >
-                            <Calendar className="w-4 h-4 text-purple-400" />
+                            <Calendar className="w-4 h-4 text-zinc-400" />
                             <span>เช็คอินรายวัน (รับเพชรฟรี)</span>
                           </Link>
                           <button
@@ -686,7 +687,7 @@ export function Header({
                             }}
                             className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 text-left cursor-pointer"
                           >
-                            <Clock className="w-4 h-4 text-purple-400" />
+                            <Clock className="w-4 h-4 text-zinc-400" />
                             <span>ประวัติการเงิน</span>
                           </button>
                           <button
@@ -706,7 +707,7 @@ export function Header({
                             }}
                             className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 text-left cursor-pointer"
                           >
-                            <Settings2 className="w-4 h-4 text-purple-400" />
+                            <Settings2 className="w-4 h-4 text-zinc-400" />
                             <span>เปลี่ยนธีมหน้าเว็บ</span>
                           </button>
                         </div>

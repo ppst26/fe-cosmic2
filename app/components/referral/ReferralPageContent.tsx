@@ -374,7 +374,7 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
           <div className="m-dialog-panel relative z-10 w-full max-w-[440px] max-h-[90vh] overflow-y-auto rounded-[26px] border-0 p-5 space-y-4">
             <div className="flex items-center justify-between pb-2 border-b border-white/[0.06]">
               <h3 className="text-base font-extrabold text-white flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-purple-400" />
+                <Sparkles className="w-4 h-4 text-zinc-400" />
                 <span>{t("steps.title")}</span>
               </h3>
               <button

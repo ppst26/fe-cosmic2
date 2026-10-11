@@ -21,14 +21,14 @@ export const JackpotSidebar: React.FC<JackpotSidebarProps> = ({ tournaments, pro
       <div className="rounded-2xl border-0 surface p-3 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]">
         <div className="mb-2 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Target className="h-4 w-4 text-[var(--purple-300)]" aria-hidden="true" />
+            <Target className="h-4 w-4 text-zinc-400" aria-hidden="true" />
             <h3 className="text-sm font-bold tracking-wide text-white">
               กิจกรรมที่น่าสนใจ
             </h3>
           </div>
           <Link
             href="/event"
-            className="text-xs font-semibold text-purple-300 hover:text-white underline cursor-pointer no-underline"
+            className="text-xs font-semibold text-zinc-400 hover:text-zinc-200 underline cursor-pointer no-underline"
           >
             ดูทั้งหมด
           </Link>
@@ -72,14 +72,14 @@ export const JackpotSidebar: React.FC<JackpotSidebarProps> = ({ tournaments, pro
       <div className="rounded-2xl border-0 surface p-3 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]">
         <div className="mb-2 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Megaphone className="h-4 w-4 text-[var(--purple-300)]" aria-hidden="true" />
+            <Megaphone className="h-4 w-4 text-zinc-400" aria-hidden="true" />
             <h3 className="text-sm font-bold tracking-wide text-white">
               โปรโมชั่นที่น่าสนใจ
             </h3>
           </div>
           <Link
             href="/promotions"
-            className="text-xs font-semibold text-purple-300 hover:text-white underline cursor-pointer no-underline"
+            className="text-xs font-semibold text-zinc-400 hover:text-zinc-200 underline cursor-pointer no-underline"
           >
             ดูทั้งหมด
           </Link>
@@ -99,7 +99,7 @@ export const JackpotSidebar: React.FC<JackpotSidebarProps> = ({ tournaments, pro
               ) : null}
 
               <div className="min-w-0 flex-1 pr-1">
-                <h4 className="truncate text-xs font-bold text-white transition-colors group-hover:text-purple-300 sm:text-sm">
+                <h4 className="truncate text-xs font-bold text-white transition-colors group-hover:text-zinc-300 sm:text-sm">
                   {promo.title}
                 </h4>
                 <p className="truncate text-[10px] text-zinc-400">{promo.subtitle}</p>

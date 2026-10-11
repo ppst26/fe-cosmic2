@@ -5,6 +5,7 @@ import { X } from "lucide-react";
 import { usePresence } from "@/lib/usePresence";
 import { useT } from "@/lib/i18n/I18nProvider";
 import { cn } from "@/lib/utils";
+import { useBottomNavSuppress } from "@/context/BottomNavUIContext";
 
 interface OverlayPanelProps {
   open: boolean;
@@ -37,6 +38,7 @@ export function OverlayPanel({
   const titleId = useId();
   const descId = useId();
   const presence = usePresence(open);
+  useBottomNavSuppress(open);
 
   useEffect(() => {
     if (!open) return;
@@ -65,7 +67,7 @@ export function OverlayPanel({
         aria-labelledby={titleId}
         aria-describedby={description ? descId : undefined}
         className={cn(
-          "m-dialog-panel relative flex max-h-[88dvh] min-h-0 w-full flex-col rounded-t-[24px] px-4 pb-5 pt-4 text-white md:max-h-[min(90dvh,800px)] md:max-w-[440px] md:rounded-[24px] md:px-6 md:pb-6",
+          "m-dialog-panel relative flex max-h-[min(92dvh,720px)] min-h-[min(52dvh,420px)] w-full flex-col rounded-t-[24px] px-4 pb-[max(1.25rem,env(safe-area-inset-bottom,0px))] pt-4 text-white md:min-h-0 md:max-h-[min(90dvh,800px)] md:max-w-[440px] md:rounded-[24px] md:px-6 md:pb-6",
           panelClassName,
         )}
         onClick={(e) => e.stopPropagation()}

@@ -1,9 +1,11 @@
 "use client";
 
-import React, { type ReactNode } from "react";
+import React from "react";
+import Image from "next/image";
 import { usePathname, useRouter } from "@/lib/i18n/navigation";
 import { useDeposit } from "@/context/DepositContext";
 import { cn } from "@/lib/utils";
+import { BOTTOM_NAV_ICON } from "@/lib/menuIconGold";
 
 export type NavId = "deposit" | "withdraw" | "menu" | "cashback" | "contact";
 
@@ -25,54 +27,11 @@ const NAV_ITEMS: { id: NavId; label: string }[] = [
   { id: "contact", label: "ติดต่อ" },
 ];
 
-function NavIcon({ id }: { id: NavId }) {
-  const shapes: Record<NavId, ReactNode> = {
-    deposit: (
-      <>
-        <path d="M12 3v13m-5-5 5 5 5-5" />
-        <path d="M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5" />
-      </>
-    ),
-    withdraw: (
-      <>
-        <path d="M12 16V3m-5 5 5-5 5 5" />
-        <path d="M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5" />
-      </>
-    ),
-    menu: (
-      <>
-        <path d="M5 7h14M5 12h14M5 17h14" />
-      </>
-    ),
-    cashback: (
-      <>
-        <path d="M3 10a9 9 0 1 1 1.5 7" />
-        <path d="M3 4v6h6" />
-      </>
-    ),
-    contact: (
-      <>
-        <path d="M4 14v-3a8 8 0 0 1 16 0v6a4 4 0 0 1-4 4h-2" />
-        <rect x="2" y="11" width="4" height="7" rx="2" />
-        <rect x="18" y="11" width="4" height="7" rx="2" />
-        <path d="M11 21h3" />
-      </>
-    ),
-  };
-
+function NavGoldIcon({ id, className }: { id: NavId; className?: string }) {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.85"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="h-5 w-5"
-      aria-hidden="true"
-    >
-      {shapes[id]}
-    </svg>
+    <span className={cn("relative h-5 w-5 shrink-0", className)} aria-hidden="true">
+      <Image src={BOTTOM_NAV_ICON[id]} alt="" fill sizes="20px" className="object-contain" />
+    </span>
   );
 }
 
@@ -94,7 +53,7 @@ function SideNavButton({
       className={cn(
         "flex min-h-[44px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-0.5 pb-1.5 pt-1 transition-all duration-200 active:scale-95 border-0 cursor-pointer bg-transparent",
         selected
-          ? "text-[var(--brand-violet-300)]"
+          ? "text-zinc-300"
           : "text-zinc-500 hover:text-zinc-300",
       )}
       aria-current={selected ? "page" : undefined}
@@ -102,10 +61,10 @@ function SideNavButton({
       <span
         className={cn(
           "flex flex-col items-center justify-center gap-1 rounded-xl px-2 py-1 transition-[transform,color,background-color] duration-200 ease-out",
-          selected && "m-pop-soft -translate-y-0.5 border-b-2 border-[var(--brand-violet-400)] bg-[#18212c] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]",
+          selected && "m-pop-soft -translate-y-0.5 border-b-2 border-zinc-500 bg-[#18212c] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]",
         )}
       >
-        <NavIcon id={id} />
+        <NavGoldIcon id={id} />
         <span className="whitespace-nowrap text-[10px] font-semibold leading-none">{label}</span>
       </span>
     </button>
@@ -137,12 +96,18 @@ function CenterMenuButton({
         aria-label={label}
       >
         <span
-          className="flex h-[38px] w-[38px] items-center justify-center rounded-full bg-gradient-to-br from-[#1d2733] to-[#0b121b] text-[var(--brand-violet-300)] shadow-inner"
+          className="relative flex h-[38px] w-[38px] items-center justify-center rounded-full bg-gradient-to-br from-[#1d2733] to-[#0b121b] shadow-inner"
           aria-hidden="true"
         >
-          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor">
-            <path d="M5 6a2 2 0 0 1 2-2h2v4H5V6zm0 6h4v4H7a2 2 0 0 1-2-2v-2zm10-8h2a2 2 0 0 1 2 2v2h-4V4zM15 12h4v2a2 2 0 0 1-2 2h-2v-4z" />
-          </svg>
+          <span className="relative h-7 w-7">
+            <Image
+              src={BOTTOM_NAV_ICON.menu}
+              alt=""
+              fill
+              sizes="28px"
+              className="object-contain"
+            />
+          </span>
         </span>
       </button>
       <span className={cn("mt-0.5 text-[10px] font-semibold leading-none", open ? "text-white" : "text-zinc-300")}>

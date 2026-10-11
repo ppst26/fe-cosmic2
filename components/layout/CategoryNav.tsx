@@ -9,6 +9,7 @@ import { useT } from "@/lib/i18n/I18nProvider";
 import { CATEGORIES_DATA } from "@/app/data/lobbyMockData";
 import { resolveLobbyCategoryFromPath } from "@/app/lib/lobbyCategoryFromPath";
 import type { CategoryId } from "@/app/types/lobby";
+import { LOBBY_CATEGORY_ICON } from "@/lib/menuIconGold";
 
 interface NavEntry {
   id: string;
@@ -16,17 +17,6 @@ interface NavEntry {
   icon: string;
   href: string;
 }
-
-/** ไอคอนของ black-purple ต่อ id หมวด (หมวดและลิงก์มาจาก CATEGORIES_DATA ของ glass) */
-const CATEGORY_ICON: Record<CategoryId, string> = {
-  home: "/menu-icon/home.avif",
-  slots: "/menu-icon/slot.avif",
-  casino: "/menu-icon/casino.avif",
-  sports: "/menu-icon/sport.avif",
-  lottery: "/menu-icon/lotto.avif",
-  fishing: "/menu-icon/fish.avif",
-  cards: "/menu-icon/card.avif",
-};
 
 interface CategoryNavProps {
   /** คงไว้เพื่อความเข้ากันได้กับผู้เรียกเดิม — หมวด active อ่านจาก pathname */
@@ -84,7 +74,7 @@ export const CategoryNav: React.FC<CategoryNavProps> = () => {
       CATEGORIES_DATA.map((c) => ({
         id: c.id,
         name: t(c.labelKey),
-        icon: CATEGORY_ICON[c.id],
+        icon: LOBBY_CATEGORY_ICON[c.id],
         href: c.href,
       })),
     [t],
