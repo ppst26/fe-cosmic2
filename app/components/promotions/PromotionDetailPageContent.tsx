@@ -63,7 +63,7 @@ function PromotionDetailBody({ content }: { content: PromotionDetailContent }) {
           return (
             <div
               key={`${block.title}-${index}`}
-              className="rounded-2xl bg-[#151515] p-3.5 space-y-2 border border-white/[0.04]"
+              className="rounded-2xl surface p-3.5 space-y-2 border border-white/[0.04]"
             >
               <span className="text-xs font-extrabold text-white flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4 text-purple-400 shrink-0" />

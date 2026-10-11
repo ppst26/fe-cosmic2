@@ -20,7 +20,7 @@ export function NotificationCenterPanel() {
   return (
     <div className="flex min-h-0 flex-col">
       <div
-        className="grid grid-cols-3 gap-1 rounded-full bg-[#0d0d0d] p-1"
+        className="grid grid-cols-3 gap-1 rounded-full bg-[#0b121b] p-1"
         role="tablist"
         aria-label={t("notifications.tabsLabel")}
       >

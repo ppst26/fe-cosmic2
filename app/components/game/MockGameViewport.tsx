@@ -98,7 +98,7 @@ export function MockGameViewport({ gameId, title, provider, className }: MockGam
     <section
       ref={rootRef}
       className={cn(
-        "relative flex h-full w-full items-center justify-center overflow-hidden bg-[#0b0b0b]",
+        "relative flex h-full w-full items-center justify-center overflow-hidden bg-[#070c13]",
         isPseudoFullscreen && "fixed inset-0 z-[200] h-dvh w-screen",
         className,
       )}
@@ -114,7 +114,7 @@ export function MockGameViewport({ gameId, title, provider, className }: MockGam
         <Icon className="h-4 w-4" aria-hidden />
       </button>
 
-      <div className="mx-4 flex w-full max-w-xl flex-col items-center gap-2 rounded-[22px] border border-dashed border-[var(--border-default)] bg-gradient-to-b from-[#2a1a4a] to-[#161616] px-6 py-14 text-center">
+      <div className="mx-4 flex w-full max-w-xl flex-col items-center gap-2 rounded-[22px] border border-dashed border-[var(--border-default)] bg-gradient-to-b from-[#2a1a4a] to-[#121a24] px-6 py-14 text-center">
         <p className="rounded-full border border-[var(--border-default)] px-2.5 py-0.5 text-[10px] font-bold tracking-widest text-[var(--brand-violet-300)]">
           MOCK
         </p>

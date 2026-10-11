@@ -11,7 +11,7 @@ export function LuckyWheelLiveWinners() {
   const liveWinners = useWheel().data?.liveWinners ?? [];
   return (
     <section
-      className="flex h-full min-h-0 flex-col rounded-2xl border border-white/[0.06] bg-[#151515] p-4 shadow-sm"
+      className="flex h-full min-h-0 flex-col rounded-2xl border border-white/[0.06] surface p-4 shadow-sm"
       aria-labelledby="wheel-live-title"
     >
       <header className="flex items-center justify-between pb-3.5">
@@ -33,7 +33,7 @@ export function LuckyWheelLiveWinners() {
         {liveWinners.map((entry) => (
           <div
             key={entry.id}
-            className="flex items-center justify-between rounded-xl border border-white/[0.04] bg-[#191919] px-3.5 py-3 text-xs transition-colors hover:bg-[#1e1e1e]"
+            className="flex items-center justify-between rounded-xl border border-white/[0.04] bg-[#121a24] px-3.5 py-3 text-xs transition-colors hover:bg-[#18212c]"
           >
             <div className="flex w-24 shrink-0 items-center gap-2">
               <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs font-bold text-white/90">

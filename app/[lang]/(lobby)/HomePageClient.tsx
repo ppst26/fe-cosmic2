@@ -45,7 +45,7 @@ export function HomePageClient({ content }: { content: LobbyContent }) {
   const heroItems = banners.peek.length > 0 ? banners.peek : banners.promoCarousel;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0b0b0b] text-white">
+    <div className="min-h-screen flex flex-col page text-white">
       {/* 1. Header Bar */}
       <HeaderBar
         onOpenLogin={openLogin}
@@ -92,7 +92,7 @@ export function HomePageClient({ content }: { content: LobbyContent }) {
 
               return (
                 <section key={section.id} className={sectionIndex === 0 ? undefined : "pt-2"}>
-                  <div className="mb-4 flex items-center justify-between rounded-xl border-0 bg-[#161616] px-4 py-2.5 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]">
+                  <div className="mb-4 flex items-center justify-between rounded-xl border-0 bg-[#121a24] px-4 py-2.5 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]">
                     <h2 className="text-base sm:text-lg font-semibold text-white tracking-wide">
                       {title}
                     </h2>

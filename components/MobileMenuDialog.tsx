@@ -5,7 +5,24 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "@/lib/i18n/navigation";
 import { useRouter } from "@/lib/i18n/navigation";
-import { ChevronRight, X } from "lucide-react";
+import {
+  Bell,
+  CalendarDays,
+  ChevronRight,
+  ClipboardList,
+  Coins,
+  Crown,
+  FerrisWheel,
+  FileText,
+  Gem,
+  Gift,
+  Megaphone,
+  Package,
+  Ticket,
+  Users,
+  X,
+  type LucideIcon,
+} from "lucide-react";
 import { useAuth } from "@/app/components/auth/AuthProvider";
 import { useProfile, useWallet } from "@/app/hooks/api/account";
 import { CosmicLogoLink } from "@/components/brand/CosmicLogo";
@@ -15,6 +32,9 @@ import { useLanguagePicker } from "@/app/components/i18n/LanguagePickerProvider"
 import { LocaleFlag } from "@/app/components/i18n/LocaleFlag";
 import { useLocale } from "@/lib/i18n/navigation";
 import type { Locale } from "@/lib/i18n/config";
+
+/** ไอคอน 3D โทนทอง — public/assets/3d/menu-icon-gold */
+const MENU_ICON_GOLD = "/assets/3d/menu-icon-gold";
 
 export interface MobileMenuDialogProps {
   isOpen: boolean;
@@ -31,7 +51,7 @@ type MobileMenuListItem = {
   title?: string;
   label?: string;
   icon?: string;
-  emoji?: string;
+  Icon?: LucideIcon;
   /** ธงภาษา (แทน emoji) */
   locale?: Locale;
   tag?: string;
@@ -60,8 +80,8 @@ function MobileMenuVerticalRow({
         </div>
       )
     : (
-        <span className="text-xl transition-transform duration-200 group-hover:scale-110 sm:text-2xl">
-          {item.emoji}
+        <span className="text-[var(--purple-300)] transition-transform duration-200 group-hover:scale-110">
+          {item.Icon ? <item.Icon className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" /> : null}
         </span>
       );
 
@@ -144,8 +164,8 @@ export function MobileMenuDialog({
     {
       id: "vip",
       title: "ระดับสมาชิก VIP",
-      icon: "/menu-icon/diamond.avif",
-      emoji: "👑",
+      icon: `${MENU_ICON_GOLD}/rank.avif`,
+      Icon: Crown,
       tag: "VIP",
       href: "/vip",
       action: () => {
@@ -156,8 +176,8 @@ export function MobileMenuDialog({
     {
       id: "commission",
       title: "รายได้คอมมิชชั่น",
-      icon: "/menu-icon/cashback.avif",
-      emoji: "🪙",
+      icon: `${MENU_ICON_GOLD}/commision.avif`,
+      Icon: Coins,
       tag: "0.8%",
       href: "/cashback",
       action: () => {
@@ -168,8 +188,8 @@ export function MobileMenuDialog({
     {
       id: "referral",
       title: "แนะนำเพื่อน",
-      icon: "/menu-icon/referral.avif",
-      emoji: "👥",
+      icon: `${MENU_ICON_GOLD}/referral.avif`,
+      Icon: Users,
       tag: "รับ 10%",
       href: "/referral",
       action: () => {
@@ -180,8 +200,8 @@ export function MobileMenuDialog({
     {
       id: "coupon",
       title: "คูปอง",
-      icon: "/assets/3d/menuicon/coupon.avif",
-      emoji: "🎫",
+      icon: `${MENU_ICON_GOLD}/coupon.avif`,
+      Icon: Ticket,
       tag: "โค้ดฟรี",
       action: () => {
         onClose();
@@ -195,8 +215,8 @@ export function MobileMenuDialog({
     {
       id: "shop",
       title: "ร้านค้าเพชร",
-      icon: "/menu-icon/diamond.avif",
-      emoji: "💎",
+      icon: `${MENU_ICON_GOLD}/diamond%20shop.avif`,
+      Icon: Gem,
       tag: "HOT",
       href: "/gems-store",
       action: () => {
@@ -211,8 +231,8 @@ export function MobileMenuDialog({
     {
       id: "promo",
       label: "โปรโมชั่น",
-      icon: "/menu-icon/promotion.avif",
-      emoji: "🎁",
+      icon: `${MENU_ICON_GOLD}/promotion.avif`,
+      Icon: Gift,
       href: "/promotions",
       action: () => {
         onClose();
@@ -223,14 +243,14 @@ export function MobileMenuDialog({
       id: "news",
       label: "ข่าวสาร",
       icon: "/assets/3d/menuicon/news.avif",
-      emoji: "📢",
+      Icon: Megaphone,
       action: () => alert("เปิดหน้าข่าวสารและประกาศจากระบบ"),
     },
     {
       id: "activities",
       label: "กิจกรรม",
       icon: "/menu-icon/event.avif",
-      emoji: "📦",
+      Icon: Package,
       href: "/event",
       action: () => {
         onClose();
@@ -240,8 +260,8 @@ export function MobileMenuDialog({
     {
       id: "history",
       label: "ประวัติ",
-      icon: "/menu-icon/transactions.avif",
-      emoji: "📋",
+      icon: `${MENU_ICON_GOLD}/history.avif`,
+      Icon: ClipboardList,
       href: "/transactions",
       action: () => {
         onClose();
@@ -251,8 +271,8 @@ export function MobileMenuDialog({
     {
       id: "notifications",
       label: "แจ้งเตือน",
-      emoji: "🔔",
-      icon: "/assets/3d/menuicon/bell.avif",
+      Icon: Bell,
+      icon: `${MENU_ICON_GOLD}/notification.avif`,
       action: () => {
         onClose();
         openNotifications();
@@ -261,8 +281,8 @@ export function MobileMenuDialog({
     {
       id: "checkin",
       label: "เช็คอิน",
-      icon: "/menu-icon/checkin.avif",
-      emoji: "📅",
+      icon: `${MENU_ICON_GOLD}/checkin.avif`,
+      Icon: CalendarDays,
       href: "/missions/check-in",
       action: () => {
         onClose();
@@ -272,15 +292,15 @@ export function MobileMenuDialog({
     {
       id: "guide",
       label: "แนะนำการใช้งาน",
-      emoji: "📄",
+      Icon: FileText,
       icon: "/assets/3d/menuicon/doc.avif",
       action: () => alert("เปิดคู่มือการใช้งานและคำถามที่พบบ่อย (FAQ)"),
     },
     {
       id: "wheel",
       label: "วงล้อ",
-      emoji: "🎡",
-      icon: "/assets/3d/menuicon/wheel.avif",
+      Icon: FerrisWheel,
+      icon: `${MENU_ICON_GOLD}/wheel.avif`,
       href: "/wheel",
       action: () => {
         onClose();
@@ -301,7 +321,7 @@ export function MobileMenuDialog({
   type MenuGridItem = MobileMenuListItem;
 
   const gridCellClass =
-    "m-pop m-press flex flex-col items-center justify-center gap-1.5 p-2 rounded-xl hover:bg-[#1e1e1e] transition-colors cursor-pointer group border-0 text-center";
+    "m-pop m-press flex flex-col items-center justify-center gap-1.5 p-2 rounded-xl hover:bg-[#18212c] transition-colors cursor-pointer group border-0 text-center";
 
   function renderMenuIcon(item: MenuGridItem, size: "sm" | "md" = "md") {
     const box =
@@ -325,11 +345,14 @@ export function MobileMenuDialog({
     }
     return (
       <span
-        className={`transition-transform duration-200 group-hover:scale-110 ${
-          size === "sm" ? "text-xl sm:text-2xl" : "text-2xl sm:text-[26px]"
-        }`}
+        className="text-[var(--purple-300)] transition-transform duration-200 group-hover:scale-110"
       >
-        {item.emoji}
+        {item.Icon ? (
+          <item.Icon
+            className={size === "sm" ? "h-5 w-5 sm:h-6 sm:w-6" : "h-6 w-6 sm:h-7 sm:w-7"}
+            aria-hidden="true"
+          />
+        ) : null}
       </span>
     );
   }
@@ -387,7 +410,7 @@ export function MobileMenuDialog({
       />
 
       {/* 2. Slideover Panel (Dark Purple & Black Theme) */}
-      <div className="m-slide-in-right modal-surface-bg relative z-[101] flex h-full w-full max-w-[340px] flex-col overflow-y-auto border-0 border-l border-white/[0.04] p-4 text-white shadow-[-12px_0_35px_rgba(0,0,0,0.85)] sm:max-w-[380px] sm:p-5">
+      <div className="m-slide-in-right bg-[var(--bg-app)] bg-[image:var(--surface-ambient)] relative z-[101] flex h-full w-full max-w-[340px] flex-col overflow-y-auto border-0 border-l border-white/[0.04] p-4 text-white shadow-[-12px_0_35px_rgba(0,0,0,0.85)] sm:max-w-[380px] sm:p-5">
         {/* Top Header: Brand Logo & Close Button */}
         <div className="flex items-center justify-between pb-3.5 mb-2 border-b border-white/[0.04]">
           <CosmicLogoLink size="lg" onClick={onClose} />
@@ -396,7 +419,7 @@ export function MobileMenuDialog({
             type="button"
             onClick={onClose}
             aria-label="ปิดเมนู"
-            className="w-8 h-8 rounded-full bg-[#161616] hover:bg-[#1e1e1e] text-zinc-300 hover:text-white flex items-center justify-center transition-all cursor-pointer border-0 active:scale-95"
+            className="w-8 h-8 rounded-full bg-[#121a24] hover:bg-[#18212c] text-zinc-300 hover:text-white flex items-center justify-center transition-all cursor-pointer border-0 active:scale-95"
           >
             <X className="w-5 h-5" />
           </button>
@@ -404,7 +427,7 @@ export function MobileMenuDialog({
 
         {/* Member Status Pill if Logged In */}
         {isLoggedIn && (
-          <div className="mb-3 flex items-center justify-between rounded-xl border-0 bg-[#161616] p-2.5">
+          <div className="mb-3 flex items-center justify-between rounded-xl border-0 bg-[#121a24] p-2.5">
             <div
               onClick={() => {
                 onClose();
@@ -414,7 +437,7 @@ export function MobileMenuDialog({
             >
               <div className="relative h-8 w-8 shrink-0">
                 <Image
-                  src="/assets/3d/menuicon/profile.avif"
+                  src={`${MENU_ICON_GOLD}/profile.avif`}
                   alt=""
                   fill
                   sizes="32px"
@@ -446,7 +469,7 @@ export function MobileMenuDialog({
           ))}
         </div>
 
-        <div className="mb-4 rounded-3xl border-0 bg-[#161616] p-3 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] sm:p-3.5">
+        <div className="mb-4 rounded-3xl border-0 bg-[var(--surface-2)] p-3 sm:p-3.5">
           <div className="grid grid-cols-3 gap-x-1.5 gap-y-3.5">
             {gridMenuItems.map((item, gIdx) => renderGridItem(item, gIdx + 6))}
           </div>
@@ -483,7 +506,7 @@ export function MobileMenuDialog({
                 onOpenLogin?.();
               }
             }}
-            className="w-full h-12 rounded-full bg-[#161616] hover:bg-[#1e1e1e] text-purple-200 hover:text-white border border-purple-500/25 flex items-center justify-center text-sm sm:text-[15px] font-extrabold cursor-pointer active:scale-98 transition-all px-2 whitespace-nowrap shadow-[0_4px_16px_rgba(0,0,0,0.3)]"
+            className="w-full h-12 rounded-full bg-[#121a24] hover:bg-[#18212c] text-purple-200 hover:text-white border border-purple-500/25 flex items-center justify-center text-sm sm:text-[15px] font-extrabold cursor-pointer active:scale-98 transition-all px-2 whitespace-nowrap shadow-[0_4px_16px_rgba(0,0,0,0.3)]"
           >
             <span>{isLoggedIn ? "ถอนเงิน" : "เข้าสู่ระบบ"}</span>
           </button>

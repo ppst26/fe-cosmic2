@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { Megaphone } from "lucide-react";
 import { useT } from "@/lib/i18n/I18nProvider";
 
 interface MarqueeTickerProps {
@@ -15,12 +16,10 @@ export const MarqueeTicker: React.FC<MarqueeTickerProps> = ({ messages }) => {
 
   return (
     <div className="w-full max-w-[1440px] mx-auto px-2 sm:px-4 lg:px-6 py-1.5 sm:py-2" aria-label={t("announcement.ariaLabel")}>
-      <div className="relative flex items-center h-8 sm:h-10 px-3 sm:px-4 rounded-full bg-[#161616] overflow-hidden shadow-[0_4px_16px_rgba(0,0,0,0.3)] border-0">
+      <div className="relative flex items-center h-8 sm:h-10 px-3 sm:px-4 rounded-full bg-[#121a24] overflow-hidden shadow-[0_4px_16px_rgba(0,0,0,0.3)] border-0">
         {/* Left Speaker Icon Badge */}
-        <div className="flex items-center gap-2 pr-2 sm:pr-3 flex-shrink-0 z-10 bg-[#161616]">
-          <span className="text-purple-400 text-sm sm:text-lg animate-pulse" role="img" aria-hidden="true">
-            📢
-          </span>
+        <div className="flex items-center gap-2 pr-2 sm:pr-3 flex-shrink-0 z-10 bg-[#121a24]">
+          <Megaphone className="h-4 w-4 sm:h-5 sm:w-5 text-purple-400 animate-pulse" aria-hidden="true" />
           <span className="hidden sm:inline text-xs font-bold text-purple-300 uppercase tracking-wide">
             {t("announcement.label")}
           </span>

@@ -37,7 +37,7 @@ export function LoggedInStandaloneShell({
   const { openLogin, openRegister } = useAuthUI();
   const { openDeposit, openWithdraw } = useDeposit();
   return (
-    <div className="min-h-screen flex flex-col bg-[#0b0b0b] text-white selection:bg-purple-600 selection:text-[#26262a]">
+    <div className="min-h-screen flex flex-col page text-white selection:bg-purple-600 selection:text-[#0d141d]">
       <HeaderBar
         activeCat={activeCat}
         onSelectCat={() => {}}
@@ -48,12 +48,12 @@ export function LoggedInStandaloneShell({
         onOpenWithdraw={openWithdraw}
       />
 
-      <div className="sticky top-[56px] z-30 w-full border-b border-white/[0.06] bg-[#141414]/70 backdrop-blur-md sm:top-[64px]">
+      <div className="sticky top-[56px] z-30 w-full border-b border-white/[0.06] bg-[#0b121b]/70 backdrop-blur-md sm:top-[64px]">
         <div className="mx-auto flex max-w-[1240px] items-center gap-3 px-3 py-2 sm:px-4 lg:px-6">
           {showBackButton ? (
             <Link
               href={backHref}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/10 bg-[#1b1b1b] px-2.5 py-1 text-xs font-semibold text-zinc-300 transition-all hover:bg-[#252525] hover:text-white"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/10 bg-[#18212c] px-2.5 py-1 text-xs font-semibold text-zinc-300 transition-all hover:bg-[#1d2733] hover:text-white"
               aria-label="กลับ"
             >
               <ArrowLeft className="h-3.5 w-3.5" />

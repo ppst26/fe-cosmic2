@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useId, useState } from "react";
+import { Crown } from "lucide-react";
 import Image from "next/image";
 import { useT } from "@/lib/i18n/I18nProvider";
 import type { HallOfFameRow, HallOfFameTabId } from "@/app/types/lobby";
@@ -65,9 +66,7 @@ export function HallOfFame({ datasets, className = "" }: HallOfFameProps) {
       {/* Header + tabs */}
       <div className="flex flex-wrap items-center justify-between gap-2 px-1">
         <div className="flex items-center gap-2">
-          <span className="text-xl" aria-hidden="true">
-            👑
-          </span>
+          <Crown className="h-5 w-5 text-[var(--purple-300)]" aria-hidden="true" />
           <h4 className="text-base sm:text-lg font-black text-white tracking-wide">
             Top Performance
           </h4>
@@ -121,18 +120,18 @@ export function HallOfFame({ datasets, className = "" }: HallOfFameProps) {
         {/* Rows */}
         <div className="space-y-2 sm:space-y-2.5 mt-1">
           {rows.length === 0 ? (
-            <p className="rounded-full bg-[#161616] px-4 py-6 text-center text-sm text-zinc-500">
+            <p className="rounded-full bg-[#121a24] px-4 py-6 text-center text-sm text-zinc-500">
               {t("hallOfFame.empty")}
             </p>
           ) : (
             rows.map((row) => (
               <div
                 key={row.id}
-                className="group grid grid-cols-12 items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-full bg-[#161616] hover:bg-[#1e1e1e] border-0 transition-all duration-300 transform hover:-translate-y-0.5 shadow-[0_4px_18px_rgba(0,0,0,0.35)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.5)]"
+                className="group grid grid-cols-12 items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-full bg-[#121a24] hover:bg-[#18212c] border-0 transition-all duration-300 transform hover:-translate-y-0.5 shadow-[0_4px_18px_rgba(0,0,0,0.35)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.5)]"
               >
                 {/* Col 1: Game thumb + name */}
                 <div className="col-span-4 flex items-center gap-2.5 min-w-0">
-                  <span className="relative h-8 w-8 sm:h-9 sm:w-9 shrink-0 overflow-hidden rounded-full bg-[#1f1f1f]">
+                  <span className="relative h-8 w-8 sm:h-9 sm:w-9 shrink-0 overflow-hidden rounded-full bg-[#18212c]">
                     {row.coverSrc ? (
                       <Image
                         src={row.coverSrc}
@@ -178,7 +177,7 @@ export function HallOfFame({ datasets, className = "" }: HallOfFameProps) {
                       className={`inline-block px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-black shadow-none ${
                         row.winMultiple >= 100
                           ? "bg-amber-500/20 text-amber-300"
-                          : "bg-[#212121] text-purple-300"
+                          : "bg-[#18212c] text-purple-300"
                       }`}
                     >
                       x{row.winMultiple}

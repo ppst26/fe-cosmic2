@@ -2,7 +2,7 @@
 
 .gaming-lobby-panel {
   border-radius: 1.25rem;
-  background: #131313;
+  background: #0b121b;
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -33,7 +33,7 @@
 .gaming-provider-nav-tile {
   aspect-ratio: 1;
   border-radius: 0.75rem;
-  background: #1b1b1b;
+  background: #18212c;
   border: 2px solid transparent;
   transition:
     border-color 0.2s,
@@ -75,7 +75,7 @@
 }
 
 .gaming-tab--active {
-  color: #f9c93c;
+  color: #ab4cff;
 }
 
 .gaming-tab--active::after {
@@ -86,14 +86,14 @@
   bottom: -0.35rem;
   height: 2px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #f9c93c, #f9c93c);
+  background: linear-gradient(90deg, #ab4cff, #ab4cff);
 }
 
 .gaming-game-card,
 .provider-game-list-card {
   border-radius: var(--radius-card);
   overflow: hidden;
-  background: #161616;
+  background: #121a24;
 }
 
 .gaming-games-layout {

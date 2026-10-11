@@ -39,7 +39,7 @@ const EMPTY_STEP_TWO: SignUpStepTwoData = {
 
 const labelClass = "block text-xs font-semibold text-zinc-300 mb-1.5";
 const fieldClass =
-  "flex items-center h-11 px-3.5 bg-[#0e0e0e] border-0 rounded-xl focus-within:ring-2 focus-within:ring-purple-500/50 transition-all";
+  "flex items-center h-11 px-3.5 bg-[#070c13] border-0 rounded-xl focus-within:ring-2 focus-within:ring-purple-500/50 transition-all";
 const inputClass =
   "w-full bg-transparent text-sm text-white placeholder-zinc-500 outline-none";
 
@@ -213,7 +213,7 @@ export function SignUpModal({ isOpen, onClose, onLoginClick }: SignUpModalProps)
         </button>
 
         {step === 1 && (
-          <div className="relative shrink-0 overflow-hidden px-6 pt-8 pb-4 bg-gradient-to-b from-purple-950/50 to-[#161616]">
+          <div className="relative shrink-0 overflow-hidden px-6 pt-8 pb-4 bg-gradient-to-b from-purple-950/50 to-[#121a24]">
             <CosmicLogo size="hero" className="mb-2 max-w-[10rem]" />
             <p className="text-sm font-bold text-zinc-300">ยินดีต้อนรับ</p>
             <p className="mt-0.5 text-xs text-zinc-400">เริ่มต้นความสนุกในแบบคุณ</p>

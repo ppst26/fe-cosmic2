@@ -66,7 +66,7 @@ export function WalletConfirmDialog({
           type="button"
           disabled={loading}
           onClick={onClose}
-          className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#1e1e1e] hover:bg-[#282828] text-zinc-400 hover:text-white flex items-center justify-center border-0 cursor-pointer transition-colors disabled:opacity-50"
+          className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#18212c] hover:bg-[#1d2733] text-zinc-400 hover:text-white flex items-center justify-center border-0 cursor-pointer transition-colors disabled:opacity-50"
           aria-label={tc("cancel")}
         >
           <X className="w-4 h-4" />
@@ -88,7 +88,7 @@ export function WalletConfirmDialog({
           <p id="wallet-confirm-desc" className="text-xs text-zinc-400 mt-0.5">{subtitle}</p>
         </div>
 
-        <div className="my-3 p-3.5 rounded-2xl bg-[#0d0d0d] space-y-2.5 text-xs sm:text-[13px]">
+        <div className="my-3 p-3.5 rounded-2xl bg-[#0b121b] space-y-2.5 text-xs sm:text-[13px]">
           <div className="flex items-center justify-between text-zinc-400">
             <span>{isDeposit ? "ช่องทางฝาก" : "โอนเข้าบัญชี"}</span>
             <span className="font-bold text-white flex items-center gap-1">

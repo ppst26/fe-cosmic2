@@ -243,6 +243,25 @@
   box-shadow: var(--cta-primary-box-shadow-active);
 }
 
+/* ปุ่มหลักแบบ standalone (ตาม design: pill ม่วง→ฟ้า + glow) */
+.btn-primary {
+  height: 46px;
+  width: 100%;
+  border-radius: 999px;
+  border: 1px solid var(--primary-border);
+  background: var(--primary-gradient);
+  color: var(--primary-text);
+  font-weight: 700;
+  font-size: 16px;
+  box-shadow: var(--primary-shadow);
+  transition: 0.18s ease;
+}
+
+.btn-primary:active {
+  transform: scale(0.985);
+  filter: brightness(0.94);
+}
+
 .action-row > .cmb-btn {
   flex: 1;
 }
@@ -324,7 +343,7 @@
   justify-content: center;
   min-width: 0;
   width: 100%;
-  height: 3.25rem;
+  height: 3.75rem;
   padding: 0.25rem 0.125rem;
   gap: 0.125rem;
   border-radius: 0.875rem;
@@ -334,7 +353,7 @@
 
 @media (min-width: 640px) {
   .control-outline--sidebar {
-    height: 4rem;
+    height: 4.5rem;
     gap: 0.25rem;
     border-radius: 1rem;
   }
@@ -405,18 +424,19 @@
 .mobile-chrome-surface .header-wallet-actions .btn-gold-outline {
   min-width: 0;
   width: 100%;
-  height: 2.25rem;
-  min-height: 2.25rem;
+  height: 2rem;
+  min-height: 2rem;
   padding: 0 0.5rem;
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   font-weight: 600;
   gap: 0.25rem;
   border-width: 1px;
   border-style: solid;
+  border-radius: var(--radius-control);
 }
 
 .mobile-chrome-surface .header-wallet-actions .button-dark-purple {
-  border-color: color-mix(in srgb, var(--brand-violet-400) 38%, rgb(255 255 255 / 0.12));
+  border-color: var(--primary-border);
 }
 
 .mobile-chrome-surface .header-wallet-actions .btn-gold-outline {
@@ -424,7 +444,7 @@
 }
 
 .mobile-chrome-surface .header-wallet-actions .button-dark-purple:hover {
-  border-color: color-mix(in srgb, var(--brand-violet-300) 48%, rgb(255 255 255 / 0.16));
+  border-color: var(--primary-border);
 }
 
 .mobile-chrome-surface .header-wallet-actions .btn-gold-outline:hover {
@@ -611,4 +631,141 @@
     padding: 0 0.5rem;
     font-size: 0.6875rem;
   }
+}
+
+/* พื้นหลังหน้า + การ์ดหลัก — dark navy + blue/cyan/purple ambient glow */
+.page {
+  min-height: 100vh;
+  background: var(--surface-ambient);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+}
+
+.surface,
+.surface-reference {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-ambient);
+  background-color: var(--surface-base);
+  border: 1px solid var(--surface-border);
+  border-radius: 18px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.025),
+    0 18px 40px rgba(0, 0, 0, 0.28);
+  color: var(--text-primary);
+}
+
+/* TAB SURFACE */
+.tab-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 10px 14px;
+  border-radius: 18px;
+  color: var(--tab-text);
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid var(--tab-border);
+  background:
+    radial-gradient(85% 120% at 100% 50%, rgba(70, 59, 150, 0.12) 0%, rgba(70, 59, 150, 0.04) 42%, transparent 72%),
+    radial-gradient(75% 110% at 0% 20%, rgba(36, 74, 135, 0.08) 0%, transparent 65%),
+    linear-gradient(105deg, var(--tab-bg-start) 0%, #070d1d 28%, var(--tab-bg-mid) 58%, #0d132b 78%, var(--tab-bg-end) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.025),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+    0 4px 12px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* soft top surface */
+.tab-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(255, 255, 255, 0.008) 30%, transparent 58%);
+  pointer-events: none;
+}
+
+.tab-btn:hover {
+  border-color: rgba(120, 132, 190, 0.22);
+  background:
+    radial-gradient(85% 120% at 100% 50%, rgba(76, 63, 164, 0.15) 0%, transparent 70%),
+    linear-gradient(105deg, #060b18 0%, #091023 38%, #0d1530 72%, #141637 100%);
+}
+
+/* selected tab */
+.tab-btn.active {
+  border-color: rgba(106, 91, 220, 0.34);
+  background:
+    radial-gradient(90% 130% at 100% 50%, rgba(88, 67, 200, 0.2) 0%, rgba(88, 67, 200, 0.06) 48%, transparent 72%),
+    radial-gradient(70% 110% at 0% 25%, rgba(40, 81, 155, 0.1) 0%, transparent 65%),
+    linear-gradient(105deg, #060a18 0%, #091126 36%, #101632 68%, #17163a 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.035),
+    0 0 0 1px rgba(101, 85, 210, 0.06),
+    0 5px 14px rgba(0, 0, 0, 0.22);
+}
+
+.tab-btn .icon,
+.tab-btn .label {
+  position: relative;
+  z-index: 1;
+}
+
+/* sidebar หมวดเกมหน้าแรก (มือถือ) — แนวตั้ง ไอคอนบน ชื่อล่าง */
+.tab-btn--sidebar {
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 100%;
+  min-height: 0;
+  height: 3.75rem;
+  padding: 0.25rem 0.125rem;
+  border-radius: 16px;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+@media (min-width: 640px) {
+  .tab-btn--sidebar {
+    height: 4.5rem;
+  }
+}
+
+/* การ์ดสีเดียวกับ tab (.tab-btn) — ไม่มี layout ของปุ่ม */
+.surface-tab {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--tab-border);
+  border-radius: 18px;
+  color: var(--tab-text);
+  background:
+    radial-gradient(85% 120% at 100% 50%, rgba(70, 59, 150, 0.12) 0%, rgba(70, 59, 150, 0.04) 42%, transparent 72%),
+    radial-gradient(75% 110% at 0% 20%, rgba(36, 74, 135, 0.08) 0%, transparent 65%),
+    linear-gradient(105deg, var(--tab-bg-start) 0%, #070d1d 28%, var(--tab-bg-mid) 58%, #0d132b 78%, var(--tab-bg-end) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.025),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+    0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.surface-tab::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(255, 255, 255, 0.008) 30%, transparent 58%);
+  pointer-events: none;
+}
+
+.surface-tab > * {
+  position: relative;
+  z-index: 1;
 }

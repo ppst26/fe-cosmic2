@@ -76,7 +76,7 @@ export function SignUpPickerGridItem({
     <button
       type="button"
       onClick={onSelect}
-      className={`flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl bg-[#0e0e0e] p-2 transition hover:bg-[#1e1e1e] ${
+      className={`flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl bg-[#070c13] p-2 transition hover:bg-[#18212c] ${
         selected ? "ring-2 ring-purple-500 shadow-[0_0_12px_rgba(249,201,60,0.35)]" : ""
       }`}
     >

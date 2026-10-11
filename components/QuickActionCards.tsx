@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { Coins } from "lucide-react";
 import Image from "next/image";
 import Link from "@/lib/i18n/navigation";
 import { useAuth } from "@/app/components/auth/AuthProvider";
@@ -26,13 +27,13 @@ export const QuickActionCards: React.FC = () => {
       {/* Card 1: Promotions Shortcut (Thrill Borderless + Solid Style) */}
       <Link
         href="/promotions"
-        className="md:col-span-3 group relative rounded-3xl border-0 bg-[#161616] p-4 sm:p-5 overflow-hidden cursor-pointer transition-all duration-300 transform hover:-translate-y-1 hover:scale-[1.01] shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_30px_-4px_rgba(0,0,0,0.65)] hover:bg-[#1e1e1e] flex flex-col justify-between min-h-[140px] no-underline"
+        className="md:col-span-3 group relative rounded-3xl border-0 bg-[#121a24] p-4 sm:p-5 overflow-hidden cursor-pointer transition-all duration-300 transform hover:-translate-y-1 hover:scale-[1.01] shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_30px_-4px_rgba(0,0,0,0.65)] hover:bg-[#18212c] flex flex-col justify-between min-h-[140px] no-underline"
       >
         {/* Background Ambient Glow */}
         <div className="absolute top-0 right-0 w-32 h-32 bg-pink-500/10 rounded-full filter blur-xl group-hover:bg-pink-500/20 transition-all pointer-events-none" />
 
         <div className="relative z-10 flex items-center justify-between">
-          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#1e1e1e] text-pink-400">
+          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#18212c] text-pink-400">
             HOT PROMO
           </span>
           <div className="relative w-9 h-9 sm:w-10 sm:h-10 shrink-0 group-hover:scale-110 transition-transform">
@@ -58,12 +59,12 @@ export const QuickActionCards: React.FC = () => {
       {/* Card 2: Events / Activities Shortcut (Thrill Borderless + Solid Style) */}
       <Link
         href="/event"
-        className="md:col-span-3 group relative rounded-3xl border-0 bg-[#161616] p-4 sm:p-5 overflow-hidden cursor-pointer transition-all duration-300 transform hover:-translate-y-1 hover:scale-[1.01] shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_30px_-4px_rgba(0,0,0,0.65)] hover:bg-[#1e1e1e] flex flex-col justify-between min-h-[140px] no-underline"
+        className="md:col-span-3 group relative rounded-3xl border-0 bg-[#121a24] p-4 sm:p-5 overflow-hidden cursor-pointer transition-all duration-300 transform hover:-translate-y-1 hover:scale-[1.01] shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_30px_-4px_rgba(0,0,0,0.65)] hover:bg-[#18212c] flex flex-col justify-between min-h-[140px] no-underline"
       >
         <div className="absolute top-0 right-0 w-32 h-32 bg-purple-500/10 rounded-full filter blur-xl group-hover:bg-purple-500/20 transition-all pointer-events-none" />
 
         <div className="relative z-10 flex items-center justify-between">
-          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#1e1e1e] text-purple-300">
+          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#18212c] text-purple-300">
             QUEST & REWARD
           </span>
           <div className="relative w-9 h-9 sm:w-10 sm:h-10 shrink-0 group-hover:scale-110 transition-transform">
@@ -87,7 +88,7 @@ export const QuickActionCards: React.FC = () => {
       </Link>
 
       {/* Card 3: Referral / Affiliate Card (Thrill Solid Surface) */}
-      <div className="md:col-span-6 relative rounded-3xl border-0 bg-[#161616] p-4 lg:p-5 flex items-center justify-between overflow-hidden shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]">
+      <div className="md:col-span-6 relative rounded-3xl border-0 surface p-4 lg:p-5 flex items-center justify-between overflow-hidden shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]">
         {/* Background Purple Ambient Glow */}
         <div className="absolute -right-6 -bottom-6 w-36 h-36 bg-purple-600/10 rounded-full filter blur-xl pointer-events-none" />
 
@@ -109,7 +110,7 @@ export const QuickActionCards: React.FC = () => {
               <span className="text-xs text-purple-400 font-bold">➔</span>
             </Link>
             {isLoggedIn && (
-              <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#1e1e1e] text-purple-300">
+              <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#18212c] text-purple-300">
                 สมาชิก VIP
               </span>
             )}
@@ -126,7 +127,7 @@ export const QuickActionCards: React.FC = () => {
           </p>
 
           {/* Copy Link Input Container (Thrill Recessed Well) */}
-          <div className="flex h-10 items-center rounded-lg border-0 bg-[#0e0e0e] px-3 max-w-sm">
+          <div className="flex h-10 items-center rounded-lg border-0 bg-[#070c13] px-3 max-w-sm">
             <input
               type="text"
               readOnly
@@ -157,7 +158,7 @@ export const QuickActionCards: React.FC = () => {
 
         {/* 3D Gold Mascot Graphic */}
         <div className="relative z-10 flex-shrink-0 text-5xl sm:text-6xl filter drop-shadow-[0_8px_16px_rgba(0,0,0,0.7)] animate-float">
-          💰
+          <Coins className="h-14 w-14 sm:h-16 sm:w-16 text-[var(--purple-300)]" strokeWidth={1.5} aria-hidden="true" />
         </div>
       </div>
     </div>

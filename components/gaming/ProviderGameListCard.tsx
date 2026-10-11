@@ -34,7 +34,7 @@ export function ProviderGameListCard({
     <article className="m-fade-up min-w-0" style={{ ["--i" as string]: Math.min(index, 12) }}>
       <Link
         href={href}
-        className="provider-game-list-card game-media-thumb group relative block aspect-[142/188] w-full bg-[#161616] shadow-[0_4px_16px_rgba(0,0,0,0.45)] no-underline"
+        className="provider-game-list-card game-media-thumb group relative block aspect-[142/188] w-full bg-[#121a24] shadow-[0_4px_16px_rgba(0,0,0,0.45)] no-underline"
         aria-label={game.title}
       >
         <div
@@ -68,7 +68,7 @@ export function ProviderGameListCard({
         >
           <Heart
             className={`h-3.5 w-3.5 transition-colors ${
-              favorite ? "m-heart-pop fill-[#f9c93c] text-[#f9c93c]" : "text-white/85"
+              favorite ? "m-heart-pop fill-[#f044ae] text-[#f044ae]" : "text-white/85"
             }`}
           />
         </button>

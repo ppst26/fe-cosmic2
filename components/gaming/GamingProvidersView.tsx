@@ -43,7 +43,7 @@ export function GamingProvidersView({ categoryId }: GamingProvidersViewProps) {
           <Link
             key={entry.key}
             href={entry.href}
-            className="game-media-thumb group relative flex aspect-[142/188] bg-[#161616] shadow-[0_4px_16px_rgba(0,0,0,0.4)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(249,201,60,0.25)] min-h-0"
+            className="game-media-thumb group relative flex aspect-[142/188] bg-[#121a24] shadow-[0_4px_16px_rgba(0,0,0,0.4)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_12px_24px_rgba(249,201,60,0.25)] min-h-0"
           >
             {entry.image ? (
               <Image

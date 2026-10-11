@@ -26,7 +26,7 @@ export const GameCard: React.FC<GameCardProps> = ({ game, featured = false }) =>
   const t = useT("games");
   const [isFavorite, setIsFavorite] = useState(false);
 
-  const className = `game-media-thumb group relative flex flex-col cursor-pointer border-0 bg-[#161616] transition-all duration-300 transform hover:-translate-y-1.5 hover:scale-[1.03] hover:z-20 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_30px_-4px_rgba(0,0,0,0.65)] hover:bg-[#1e1e1e] no-underline ${
+  const className = `game-media-thumb group relative flex flex-col cursor-pointer border-0 bg-[#121a24] transition-all duration-300 transform hover:-translate-y-1.5 hover:scale-[1.03] hover:z-20 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_30px_-4px_rgba(0,0,0,0.65)] hover:bg-[#18212c] no-underline ${
     featured ? "row-span-2 aspect-[3/4]" : "aspect-[3/4]"
   }`;
 
@@ -40,7 +40,7 @@ export const GameCard: React.FC<GameCardProps> = ({ game, featured = false }) =>
       <div
         className={`relative w-full h-full ${
           game.coverSrc
-            ? "bg-[#161616]"
+            ? "bg-[#121a24]"
             : `bg-gradient-to-br ${COVER_TONE_GRADIENT[game.coverTone ?? "indigo"]}`
         } game-media-thumb flex items-center justify-center`}
       >
@@ -115,8 +115,8 @@ export const GameCard: React.FC<GameCardProps> = ({ game, featured = false }) =>
 
         {/* Hover Play Button Overlay (Solid Color, No Drop Shadow) */}
         <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-200 z-20 pointer-events-none">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#f9c93c] pl-0.5 transition-transform group-hover:scale-100">
-            <svg className="w-5 h-5 text-[#26262a] fill-current" viewBox="0 0 24 24">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#ab4cff] pl-0.5 transition-transform group-hover:scale-100">
+            <svg className="w-5 h-5 text-[#0d141d] fill-current" viewBox="0 0 24 24">
               <path d="M8 5v14l11-7z" />
             </svg>
           </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { Target, Megaphone } from "lucide-react";
 import Image from "next/image";
 import Link from "@/lib/i18n/navigation";
 import type { HomeLobbyTournamentItem, PromoItem } from "@/app/types/lobby";
@@ -17,10 +18,10 @@ export const JackpotSidebar: React.FC<JackpotSidebarProps> = ({ tournaments, pro
   return (
     <aside className="w-full space-y-3">
       {/* Widget 2: Featured Activities / Quests */}
-      <div className="rounded-2xl border-0 bg-[#161616] p-3 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]">
+      <div className="rounded-2xl border-0 surface p-3 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]">
         <div className="mb-2 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="text-base">🎯</span>
+            <Target className="h-4 w-4 text-[var(--purple-300)]" aria-hidden="true" />
             <h3 className="text-sm font-bold tracking-wide text-white">
               กิจกรรมที่น่าสนใจ
             </h3>
@@ -53,7 +54,7 @@ export const JackpotSidebar: React.FC<JackpotSidebarProps> = ({ tournaments, pro
               </>
             );
             const tileClass =
-              "group flex flex-col items-center justify-center rounded-lg border-0 bg-[#0e0e0e] p-1 transition-all hover:bg-[#1e1e1e] no-underline";
+              "group flex flex-col items-center justify-center rounded-lg border-0 bg-[#070c13] p-1 transition-all hover:bg-[#18212c] no-underline";
             return act.href ? (
               <Link key={act.id} href={act.href} className={tileClass}>
                 {tile}
@@ -68,10 +69,10 @@ export const JackpotSidebar: React.FC<JackpotSidebarProps> = ({ tournaments, pro
       </div>
 
       {/* Widget 3: Featured Promotions List */}
-      <div className="rounded-2xl border-0 bg-[#161616] p-3 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]">
+      <div className="rounded-2xl border-0 surface p-3 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]">
         <div className="mb-2 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="text-base">📢</span>
+            <Megaphone className="h-4 w-4 text-[var(--purple-300)]" aria-hidden="true" />
             <h3 className="text-sm font-bold tracking-wide text-white">
               โปรโมชั่นที่น่าสนใจ
             </h3>
@@ -89,10 +90,10 @@ export const JackpotSidebar: React.FC<JackpotSidebarProps> = ({ tournaments, pro
             <Link
               key={promo.id}
               href={promo.href}
-              className="group flex items-center gap-2 rounded-xl border-0 bg-[#0e0e0e] p-2 transition-all hover:bg-[#1e1e1e] no-underline"
+              className="group flex items-center gap-2 rounded-xl border-0 bg-[#070c13] p-2 transition-all hover:bg-[#18212c] no-underline"
             >
               {promo.bannerSrc ? (
-                <div className="relative h-10 w-16 shrink-0 overflow-hidden rounded-lg bg-[#161616]">
+                <div className="relative h-10 w-16 shrink-0 overflow-hidden rounded-lg bg-[#121a24]">
                   <Image src={promo.bannerSrc} alt="" fill sizes="64px" className="object-cover" />
                 </div>
               ) : null}

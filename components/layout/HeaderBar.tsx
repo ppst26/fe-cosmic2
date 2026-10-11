@@ -20,11 +20,11 @@ import {
   PlusCircle,
   ArrowUpRight,
   Settings2,
-  ArrowLeftRight,
   Users,
   Ticket,
   Calendar,
   Crown,
+  Gem,
 } from "lucide-react";
 import { useAuth } from "@/app/components/auth/AuthProvider";
 import { useProfile, useWallet } from "@/app/hooks/api/account";
@@ -338,6 +338,12 @@ export function Header({
     };
   }, [isLoggedIn]);
 
+  // ให้ element sticky อื่น (เช่น sidebar หน้าแรก) เว้นระยะใต้ header ที่ fixed
+  useEffect(() => {
+    if (mobileChromeHeight <= 0) return;
+    document.documentElement.style.setProperty("--mobile-chrome-height", `${mobileChromeHeight}px`);
+  }, [mobileChromeHeight]);
+
   const handleDeposit = () => {
     if (!isLoggedIn) {
       openLoginFn();
@@ -404,7 +410,7 @@ export function Header({
           </div>
         ) : (
           /* MEMBER: หลังเข้าสู่ระบบ (Black-Purple Solid Style) */
-          <div className="border-0 bg-transparent px-3 pt-2 pb-2">
+          <div className="border-0 bg-transparent px-3 pt-3 pb-2">
             {/* ด้านบน: โลโก้, เครดิตคงเหลือ, กระดิ่ง, เมนู */}
             <div className="flex items-center justify-between gap-2">
               {/* โลโก้ */}
@@ -412,26 +418,9 @@ export function Header({
 
               {/* ขวา: เครดิตคงเหลือ, กระดิ่ง, เมนู */}
               <div className="flex items-center gap-1.5 sm:gap-2.5">
-                {/* กล่องเพชรคงเหลือ & เครดิตคงเหลือ Capsule */}
-                <div className="flex items-center gap-1.5 rounded-full border-0 bg-[#161616] pl-2.5 pr-1.5 sm:px-3.5 py-1">
+                {/* กล่องเครดิตคงเหลือ Capsule */}
+                <div className="flex items-center gap-1.5 rounded-full border-0 bg-[#121a24] px-3 sm:px-3.5 py-1.5">
                   <div className="flex flex-col text-[11px] leading-tight min-w-[64px] sm:min-w-[82px]">
-                    {/* แถวเพชร (เพชรคงเหลือ) */}
-                    <Link
-                      href="/gems-store"
-                      title="เปิดหน้าร้านค้าเพชร"
-                      className="flex items-center justify-between gap-2 pb-0.5 border-b border-[color-mix(in_srgb,var(--brand-violet-500)_35%,transparent)] no-underline cursor-pointer hover:opacity-80"
-                    >
-                      <div className="flex items-center gap-1 font-bold text-meta-gold">
-                        <span>เพชร</span>
-                        <span className="text-[10px]">💎</span>
-                      </div>
-                      <span className="font-semibold font-mono text-display-accent text-[12px]">
-                        {isBalanceHidden
-                          ? "••••"
-                          : diamonds.toLocaleString("en-US")}
-                      </span>
-                    </Link>
-
                     {/* แถวเครดิต (เครดิตคงเหลือ: 1,580.00) */}
                     <div className="flex items-center justify-between gap-2 pt-0.5">
                       <span className="font-bold text-white/80">เครดิต</span>
@@ -444,19 +433,6 @@ export function Header({
                     </div>
                   </div>
 
-                  {/* ปุ่มโยกเงิน / รีเฟรชทรงกลมสีม่วง */}
-                  <button
-                    type="button"
-                    onClick={refreshBalance}
-                    title="โยกเงิน / อัปเดตยอดเงิน"
-                    className="bg-chip-accent w-6 h-6 rounded-full flex items-center justify-center shrink-0 cursor-pointer hover:brightness-110 active:scale-95 transition-all border-0"
-                  >
-                    <ArrowLeftRight
-                      className={`w-3.5 h-3.5 text-white stroke-[2.5] ${
-                        isRefreshingBalance ? "animate-spin" : ""
-                      }`}
-                    />
-                  </button>
                 </div>
 
                 {/* กระดิ่งแจ้งเตือน */}
@@ -475,7 +451,7 @@ export function Header({
             </div>
 
             {/* ด้านล่าง: ปุ่ม เติมเงิน, ปุ่ม ถอน (Black-Purple Solid Style) */}
-            <div className="header-wallet-actions grid grid-cols-2 gap-2 pt-2">
+            <div className="header-wallet-actions grid grid-cols-2 gap-2 pt-3">
               <button
                 type="button"
                 onClick={handleDeposit}
@@ -503,7 +479,7 @@ export function Header({
         />
 
         {/* Mobile Quick Navigation Bar — เลื่อนตามหน้า (ไม่อยู่ในแถบ fixed) */}
-        <div className="w-full px-2 pb-1.5 pt-0.5">
+        <div className="w-full px-2 pb-1.5 pt-2">
           <HeaderQuickNav />
         </div>
 
@@ -567,28 +543,8 @@ export function Header({
               ) : (
                 /* MEMBER: Logged In State (Black-Purple Theme) */
                 <>
-                  {/* Diamonds & Credits Display Pill */}
-                  <div className="flex items-center h-11 px-4 rounded-full bg-[#161616] border-0 gap-3.5">
-                    {/* เพชรคงเหลือ */}
-                    <Link
-                      href="/gems-store"
-                      title="เปิดหน้าร้านค้าเพชร"
-                      className="flex flex-col text-left no-underline cursor-pointer hover:opacity-80"
-                    >
-                      <span className="text-[10px] text-zinc-400 leading-none">เพชร คงเหลือ</span>
-                      <div className="flex items-center gap-1.5 mt-0.5">
-                        <span className="text-xs">💎</span>
-                        <span className="text-[15px] font-black font-mono text-display-accent">
-                          {isBalanceHidden
-                            ? "••••••••"
-                            : diamonds.toLocaleString("en-US")}
-                        </span>
-                      </div>
-                    </Link>
-
-                    {/* เส้นแบ่งแนวตั้ง */}
-                    <div className="h-6 w-[1px] bg-[color-mix(in_srgb,var(--brand-violet-500)_35%,transparent)]" />
-
+                  {/* Credits Display Pill */}
+                  <div className="flex items-center h-11 px-4 rounded-full bg-[#121a24] border-0 gap-3.5">
                     {/* เครดิตคงเหลือ: 1,580.00 */}
                     <div className="flex flex-col text-left">
                       <span className="text-[10px] text-zinc-400 leading-none">เครดิตคงเหลือ</span>
@@ -648,10 +604,10 @@ export function Header({
                   <div className="relative">
                     <button
                       onClick={() => setIsDesktopUserMenuOpen(!isDesktopUserMenuOpen)}
-                      className="flex items-center gap-2 h-12 px-3 rounded-2xl border-0 bg-[#161616] hover:bg-[#1e1e1e] cursor-pointer transition-all"
+                      className="flex items-center gap-2 h-12 px-3 rounded-2xl border-0 bg-[#121a24] hover:bg-[#18212c] cursor-pointer transition-all"
                     >
-                      <div className="w-7 h-7 rounded-full bg-[#f9c93c] flex items-center justify-center text-xs text-[#26262a]">
-                        {"👑"}
+                      <div className="w-7 h-7 rounded-full bg-[#ab4cff] flex items-center justify-center text-xs text-white">
+                        <Crown className="h-3.5 w-3.5" aria-hidden="true" />
                       </div>
                       <div className="flex flex-col text-left">
                         <span className="text-xs font-bold text-white max-w-[90px] truncate">
@@ -664,13 +620,13 @@ export function Header({
                     </button>
 
                     <Presence show={isDesktopUserMenuOpen}>
-                      <div className="absolute right-0 mt-2 w-60 rounded-2xl bg-[#161616] border-0 shadow-[0_10px_30px_rgba(0,0,0,0.6)] p-2 z-50 m-dropdown text-xs">
+                      <div className="absolute right-0 mt-2 w-60 rounded-2xl bg-[#121a24] border-0 shadow-[0_10px_30px_rgba(0,0,0,0.6)] p-2 z-50 m-dropdown text-xs">
                         <div className="p-2.5 border-b border-white/10 mb-1">
                           <p className="font-bold text-white text-sm">{profile.data?.displayName}</p>
                           <p className="text-[11px] text-zinc-400 font-mono mt-0.5">{profile.data?.phoneMasked}</p>
                           <div className="flex items-center justify-between mt-2 pt-2 border-t border-white/10 text-[11px]">
                             <span className="text-zinc-400">เพชรคงเหลือ:</span>
-                            <span className="font-bold text-display-accent">💎 {diamonds.toLocaleString("en-US")}</span>
+                            <span className="inline-flex items-center gap-1 font-bold text-display-accent"><Gem className="h-3 w-3" aria-hidden="true" />{diamonds.toLocaleString("en-US")}</span>
                           </div>
                           <div className="flex items-center justify-between mt-1 text-[11px]">
                             <span className="text-zinc-400">เครดิตคงเหลือ:</span>

@@ -114,7 +114,7 @@ export function HomeScreenShortcutPromo({ className }: { className?: string }) {
       "inline-flex h-10 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full border-0 text-sm font-bold transition-colors active:scale-95 disabled:opacity-60",
       active
         ? "bg-[var(--brand-violet-600)] text-white"
-        : "bg-[#1e1e1e] text-zinc-300 hover:bg-[#282828] hover:text-white",
+        : "bg-[#18212c] text-zinc-300 hover:bg-[#1d2733] hover:text-white",
     );
 
   return (

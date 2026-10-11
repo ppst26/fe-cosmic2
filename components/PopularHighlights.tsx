@@ -56,7 +56,7 @@ export function PopularHighlights({ items, viewAllHref }: PopularHighlightsProps
                 aria-label={item.title}
                 className="game-media-thumb group relative aspect-[2.35/1] min-h-[56px] transition-all duration-150 hover:brightness-110 active:scale-[0.98]"
                 style={{
-                  background: "linear-gradient(135deg, #1d1d1d 0%, #222222 100%)",
+                  background: "linear-gradient(135deg, #18212c 0%, #18212c 100%)",
                 }}
               >
                 <Image

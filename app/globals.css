@@ -4,55 +4,55 @@
 /* surfaces.css gold-tab — cache bust */
 
 @theme {
-  /* purple/violet/indigo/fuchsia → light yellow accent (800-950 = เทาดำ) */
-  --color-purple-50: #fffbea;
-  --color-purple-100: #fff1bd;
-  --color-purple-200: #ffe27a;
-  --color-purple-300: #f9c93c;
-  --color-purple-400: #f5be24;
-  --color-purple-500: #eaab10;
-  --color-purple-600: #d6990a;
-  --color-purple-700: #a8780a;
-  --color-purple-800: #34332e;
-  --color-purple-900: #272727;
-  --color-purple-950: #1a1a1d;
-  --color-violet-50: #fffbea;
-  --color-violet-100: #fff1bd;
-  --color-violet-200: #ffe27a;
-  --color-violet-300: #f9c93c;
-  --color-violet-400: #f5be24;
-  --color-violet-500: #eaab10;
-  --color-violet-600: #d6990a;
-  --color-violet-700: #a8780a;
-  --color-violet-800: #34332e;
-  --color-violet-900: #272727;
-  --color-violet-950: #1a1a1d;
-  --color-indigo-50: #fffbea;
-  --color-indigo-100: #fff1bd;
-  --color-indigo-200: #ffe27a;
-  --color-indigo-300: #f9c93c;
-  --color-indigo-400: #f5be24;
-  --color-indigo-500: #eaab10;
-  --color-indigo-600: #d6990a;
-  --color-indigo-700: #a8780a;
-  --color-indigo-800: #34332e;
-  --color-indigo-900: #272727;
-  --color-indigo-950: #1a1a1d;
-  --color-fuchsia-50: #fffbea;
-  --color-fuchsia-100: #fff1bd;
-  --color-fuchsia-200: #ffe27a;
-  --color-fuchsia-300: #f9c93c;
-  --color-fuchsia-400: #f5be24;
-  --color-fuchsia-500: #eaab10;
-  --color-fuchsia-600: #d6990a;
-  --color-fuchsia-700: #a8780a;
-  --color-fuchsia-800: #34332e;
-  --color-fuchsia-900: #272727;
-  --color-fuchsia-950: #1a1a1d;
+  /* purple/violet/indigo → design purple scale · fuchsia → pink accent */
+  --color-purple-50: #f8efff;
+  --color-purple-100: #efdcff;
+  --color-purple-200: #e0b8ff;
+  --color-purple-300: #c477ff;
+  --color-purple-400: #ab4cff;
+  --color-purple-500: #8d32ff;
+  --color-purple-600: #6e21db;
+  --color-purple-700: #5817b0;
+  --color-purple-800: #2a1c52;
+  --color-purple-900: #1a1436;
+  --color-purple-950: #0e0a22;
+  --color-violet-50: #f8efff;
+  --color-violet-100: #efdcff;
+  --color-violet-200: #e0b8ff;
+  --color-violet-300: #c477ff;
+  --color-violet-400: #ab4cff;
+  --color-violet-500: #8d32ff;
+  --color-violet-600: #6e21db;
+  --color-violet-700: #5817b0;
+  --color-violet-800: #2a1c52;
+  --color-violet-900: #1a1436;
+  --color-violet-950: #0e0a22;
+  --color-indigo-50: #f8efff;
+  --color-indigo-100: #efdcff;
+  --color-indigo-200: #e0b8ff;
+  --color-indigo-300: #c477ff;
+  --color-indigo-400: #ab4cff;
+  --color-indigo-500: #8d32ff;
+  --color-indigo-600: #6e21db;
+  --color-indigo-700: #5817b0;
+  --color-indigo-800: #2a1c52;
+  --color-indigo-900: #1a1436;
+  --color-indigo-950: #0e0a22;
+  --color-fuchsia-50: #fff0f8;
+  --color-fuchsia-100: #ffd9ee;
+  --color-fuchsia-200: #ffb3dc;
+  --color-fuchsia-300: #f877c4;
+  --color-fuchsia-400: #f044ae;
+  --color-fuchsia-500: #e42a91;
+  --color-fuchsia-600: #c01c77;
+  --color-fuchsia-700: #9a165f;
+  --color-fuchsia-800: #3b1530;
+  --color-fuchsia-900: #2a1024;
+  --color-fuchsia-950: #170812;
   --font-sans: var(--font-noto-sans-thai), var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-thai: var(--font-noto-sans-thai), sans-serif;
-  --color-gold: var(--gold-400);
-  --color-gold2: var(--gold-500);
+  --color-gold: var(--purple-400);
+  --color-gold2: var(--purple-500);
   --radius-4xl: 2rem;
 }
 
@@ -78,18 +78,18 @@
     --Main-Primary: var(--purple-400);
     --Main-Primary-Light: var(--purple-300);
     --Main-Primary-Dark: var(--purple-600);
-    --Main-Secondary: var(--gold-400);
+    --Main-Secondary: var(--pink-400);
     --accent: var(--purple-300);
     --text-label-wrapper: var(--text-gold);
 
     /* Status Colors */
-    --status-hot: #e10000;
+    --status-hot: var(--pink-500);
     --status-new: #34a200;
     --brand-line: #06c755;
 
     /* Border & Glow */
     --border-primary: var(--border-gold-soft);
-    --border-accent: rgba(106, 85, 255, 0.45);
+    --border-accent: var(--stroke-accent);
     --active-gradient-border: var(--border-gold);
 
     /* Ambient Elevation Shadows */
@@ -103,7 +103,9 @@ html {
 }
 
 body {
-  background-color: var(--body-bg);
+  background: var(--surface-ambient);
+  background-color: var(--bg-page);
+  background-attachment: fixed;
   color: var(--text-primary);
   font-family: var(--font-noto-sans-thai), var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   overflow-x: clip;
@@ -128,20 +130,20 @@ body {
 /* Custom CTMX Legend Pro Utilities */
 @utility bg-provider-card {
   background: 
-    radial-gradient(137.89% 100% at 50% 0%, #161616 0%, #0d0d0d 55.29%) padding-box,
-    linear-gradient(180deg, #222222 0%, #f9c93c 100%) border-box;
+    radial-gradient(137.89% 100% at 50% 0%, var(--bg-surface) 0%, var(--bg-nav) 55.29%) padding-box,
+    linear-gradient(180deg, var(--stroke-soft) 0%, var(--purple-500) 100%) border-box;
   background-clip: padding-box, border-box;
 }
 
 @utility bg-event-card {
   background: 
-    radial-gradient(137.89% 100% at 50% 0%, #161616 0%, #0d0d0d 55.29%) padding-box,
-    linear-gradient(180deg, #222222 0%, #f9c93c 100%) border-box;
+    radial-gradient(137.89% 100% at 50% 0%, var(--bg-surface) 0%, var(--bg-nav) 55.29%) padding-box,
+    linear-gradient(180deg, var(--stroke-soft) 0%, var(--purple-500) 100%) border-box;
   background-clip: padding-box, border-box;
 }
 
 @utility text-purple-gradient {
-  background: linear-gradient(180deg, #f9c93c 0%, #f9c93c 100%);
+  background: var(--gradient-brand);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -201,9 +203,9 @@ body {
 .btn-bright-magenta {
   background: linear-gradient(
     135deg,
-    #f9c93c 0%,
-    #f9c93c 45%,
-    #f9c93c 100%
+    #ab4cff 0%,
+    #ab4cff 45%,
+    #ab4cff 100%
   );
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.25);
@@ -228,9 +230,9 @@ body {
 
 /* 3. สไตล์ Deep Obsidian Core with Neon Border (ดาร์กแต่ขอบสว่างคมกริบ) */
 .btn-obsidian-neon {
-  background: #171717;
+  background: #121a24;
   color: #f3e8ff;
-  border: 1.5px solid #f9c93c;
+  border: 1.5px solid #ab4cff;
   border-radius: 9999px;
   padding: 10px 20px;
   font-weight: 700;
@@ -238,9 +240,9 @@ body {
 }
 
 .btn-obsidian-neon:hover {
-  background: #1e1e1e;
+  background: #18212c;
   color: #ffffff;
-  border-color: #f9c93c;
+  border-color: #ab4cff;
   transform: translateY(-1px);
 }
 

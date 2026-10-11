@@ -10,7 +10,7 @@ export default async function OfflinePage() {
   const locale = await getLocale();
   const t = await getT("errors");
   return (
-    <main className="flex min-h-dvh flex-col items-center justify-center gap-3 bg-[#0b0b0b] px-6 text-center text-white">
+    <main className="flex min-h-dvh flex-col items-center justify-center gap-3 page px-6 text-center text-white">
       <h1 className="text-xl font-bold">{t("offline.title")}</h1>
       <p className="max-w-xs text-sm text-[var(--text-tertiary)]">{t("offline.description")}</p>
       {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- ตั้งใจโหลดใหม่ทั้งหน้า ไม่ใช้ client navigation ตอนออฟไลน์ */}

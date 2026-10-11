@@ -2,6 +2,7 @@
 
 import { usePresence } from "@/lib/usePresence";
 import React, { useState } from "react";
+import { Eye, EyeOff, RefreshCw } from "lucide-react";
 import { useAuth } from "@/app/components/auth/AuthProvider";
 import {
   isThaiMobilePhone,
@@ -88,7 +89,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
             <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
               {t("fields.phone")}
             </label>
-            <div className="flex items-center h-11 px-3.5 bg-[#0e0e0e] border-0 rounded-xl focus-within:ring-2 focus-within:ring-purple-500/50 transition-all">
+            <div className="flex items-center h-11 px-3.5 bg-[#070c13] border-0 rounded-xl focus-within:ring-2 focus-within:ring-purple-500/50 transition-all">
               <input
                 type="tel"
                 inputMode="tel"
@@ -108,7 +109,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
             <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
               {t("fields.password")}
             </label>
-            <div className="flex items-center h-11 px-3.5 bg-[#0e0e0e] border-0 rounded-xl focus-within:ring-2 focus-within:ring-purple-500/50 transition-all">
+            <div className="flex items-center h-11 px-3.5 bg-[#070c13] border-0 rounded-xl focus-within:ring-2 focus-within:ring-purple-500/50 transition-all">
               <input
                 type={showPassword ? "text" : "password"}
                 placeholder={t("fields.passwordPlaceholder")}
@@ -124,7 +125,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
                 onClick={() => setShowPassword(!showPassword)}
                 className="text-zinc-400 hover:text-white transition-colors cursor-pointer text-sm ml-2"
               >
-                {showPassword ? "👁️" : "👁️‍🗨️"}
+                {showPassword ? <Eye className="h-4 w-4" aria-hidden="true" /> : <EyeOff className="h-4 w-4" aria-hidden="true" />}
               </button>
             </div>
           </div>
@@ -135,7 +136,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
             disabled={isSubmitting}
             className="button-dark-purple w-full h-11 mt-2 text-sm cursor-pointer flex items-center justify-center gap-2"
           >
-            {isSubmitting && <span className="animate-spin">🔄</span>}
+            {isSubmitting && <RefreshCw className="h-4 w-4 animate-spin" aria-hidden="true" />}
             <span>{isSubmitting ? t("loginSheet.submitting") : t("login")}</span>
           </button>
 

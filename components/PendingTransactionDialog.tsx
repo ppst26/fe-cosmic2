@@ -52,7 +52,7 @@ export function PendingTransactionDialog({ payload, onClose }: PendingTransactio
         <button
           type="button"
           onClick={onClose}
-          className="absolute right-3 top-3 w-8 h-8 rounded-full bg-[#1e1e1e] hover:bg-[#282828] text-zinc-400 hover:text-white flex items-center justify-center border-0 cursor-pointer transition-colors"
+          className="absolute right-3 top-3 w-8 h-8 rounded-full bg-[#18212c] hover:bg-[#1d2733] text-zinc-400 hover:text-white flex items-center justify-center border-0 cursor-pointer transition-colors"
           aria-label={t("pending.close")}
         >
           <X className="w-4 h-4" />
@@ -101,7 +101,7 @@ export function PendingTransactionDialog({ payload, onClose }: PendingTransactio
                     <button
                       type="button"
                       onClick={handleCopyRef}
-                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1e1e1e] text-purple-300 hover:bg-[#282828] hover:text-white border-0 cursor-pointer"
+                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#18212c] text-purple-300 hover:bg-[#1d2733] hover:text-white border-0 cursor-pointer"
                       aria-label={t("pending.copyReference")}
                     >
                       {copiedRef ? (

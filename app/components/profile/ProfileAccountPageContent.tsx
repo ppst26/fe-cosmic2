@@ -112,7 +112,7 @@ export function ProfileAccountPageContent({ embedded = false }: { embedded?: boo
           >
             {t("account.tabs.personal")}
             {activeTab === "info" && (
-              <span className="absolute bottom-0 inset-x-6 sm:inset-x-12 h-[2.5px] bg-[#f9c93c] rounded-full shadow-[0_0_12px_rgba(249,201,60,0.8)]" />
+              <span className="absolute bottom-0 inset-x-6 sm:inset-x-12 h-[2.5px] bg-[#ab4cff] rounded-full shadow-[0_0_12px_rgba(171,76,255,0.8)]" />
             )}
           </button>
 
@@ -125,7 +125,7 @@ export function ProfileAccountPageContent({ embedded = false }: { embedded?: boo
           >
             {t("account.tabs.bank")}
             {activeTab === "bank" && (
-              <span className="absolute bottom-0 inset-x-6 sm:inset-x-12 h-[2.5px] bg-[#f9c93c] rounded-full shadow-[0_0_12px_rgba(249,201,60,0.8)]" />
+              <span className="absolute bottom-0 inset-x-6 sm:inset-x-12 h-[2.5px] bg-[#ab4cff] rounded-full shadow-[0_0_12px_rgba(171,76,255,0.8)]" />
             )}
           </button>
         </div>
@@ -149,7 +149,7 @@ export function ProfileAccountPageContent({ embedded = false }: { embedded?: boo
                     type="button"
                     onClick={() => setIsAvatarPickerOpen(true)}
                     aria-label={t("avatar.change")}
-                    className="rounded-full border-0 bg-transparent p-0 cursor-pointer ring-2 ring-[#f9c93c]/60"
+                    className="rounded-full border-0 bg-transparent p-0 cursor-pointer ring-2 ring-[#ab4cff]/60"
                   >
                     <img
                       src={avatarPresetImageUrl(currentAvatarId, 160)}
@@ -169,9 +169,9 @@ export function ProfileAccountPageContent({ embedded = false }: { embedded?: boo
                 />
 
                 {/* Card ข้อมูลบัญชีสมาชิก */}
-                <div className="rounded-[22px] bg-[#151515] p-2.5 sm:p-3 border border-white/[0.04] space-y-2 shadow-sm">
+                <div className="rounded-[22px] surface p-2.5 sm:p-3 border border-white/[0.04] space-y-2 shadow-sm">
                   {/* ยูสเซอร์เข้าเกม (memberId) */}
-                  <div className="rounded-xl bg-[#1b1b1b] p-3 flex items-center justify-between">
+                  <div className="rounded-xl bg-[#18212c] p-3 flex items-center justify-between">
                     <span className="text-xs sm:text-[13px] font-bold text-zinc-300">
                       {t("account.gameUser")}
                     </span>
@@ -197,7 +197,7 @@ export function ProfileAccountPageContent({ embedded = false }: { embedded?: boo
                   </div>
 
                   {/* รหัสผ่าน — glass ยังไม่มี API เปลี่ยนรหัสผ่าน จึง disable ปุ่มแก้ไข */}
-                  <div className="rounded-xl bg-[#1b1b1b] p-3 flex items-center justify-between">
+                  <div className="rounded-xl bg-[#18212c] p-3 flex items-center justify-between">
                     <span className="text-xs sm:text-[13px] font-bold text-zinc-300">
                       {t("account.password")}
                     </span>
@@ -218,7 +218,7 @@ export function ProfileAccountPageContent({ embedded = false }: { embedded?: boo
                   </div>
 
                   {/* LINE — แสดงผลอย่างเดียว (ไม่มี API) */}
-                  <div className="rounded-xl bg-[#1b1b1b] p-3 flex items-center justify-between">
+                  <div className="rounded-xl bg-[#18212c] p-3 flex items-center justify-between">
                     <span className="text-xs sm:text-[13px] font-bold text-zinc-300">LINE</span>
                     <span className="text-xs sm:text-[13px] font-medium text-zinc-400">—</span>
                   </div>
@@ -226,7 +226,7 @@ export function ProfileAccountPageContent({ embedded = false }: { embedded?: boo
                   {/* VIP — ระดับจาก useVipPlayer */}
                   <NavLink
                     href="/vip"
-                    className="rounded-xl bg-[#1b1b1b] p-3 flex items-center justify-between cursor-pointer hover:bg-[#212121] transition-colors no-underline"
+                    className="rounded-xl bg-[#18212c] p-3 flex items-center justify-between cursor-pointer hover:bg-[#18212c] transition-colors no-underline"
                   >
                     <span className="text-xs sm:text-[13px] font-bold text-zinc-300">VIP</span>
                     <div className="flex items-center gap-2">
@@ -240,13 +240,13 @@ export function ProfileAccountPageContent({ embedded = false }: { embedded?: boo
                 </div>
 
                 {/* Card ชวนเพื่อนรับโบนัส */}
-                <div className="rounded-[22px] bg-[#151515] p-4 border border-white/[0.04] space-y-3 shadow-sm">
+                <div className="rounded-[22px] surface p-4 border border-white/[0.04] space-y-3 shadow-sm">
                   <h3 className="text-sm sm:text-base font-extrabold text-white">
                     {t("referralInvite.title")}
                   </h3>
 
                   {/* ลิงก์ชวนเพื่อน */}
-                  <div className="rounded-xl bg-[#1b1b1b] p-3 flex items-center justify-between">
+                  <div className="rounded-xl bg-[#18212c] p-3 flex items-center justify-between">
                     <span className="text-xs sm:text-[13px] font-bold text-zinc-300">
                       {t("referralInvite.linkLabel")}
                     </span>
@@ -299,8 +299,8 @@ export function ProfileAccountPageContent({ embedded = false }: { embedded?: boo
             ) : (
               /* บัญชีธนาคาร — อ่านอย่างเดียวจาก ProfileUser (glass ไม่มี API เพิ่ม/เปลี่ยนบัญชี) */
               <div className="space-y-4 animate-fade-in">
-                <div className="rounded-[22px] bg-[#151515] p-3.5 sm:p-4 border border-white/[0.04] space-y-3 shadow-sm">
-                  <div className="relative rounded-2xl bg-[#1b1b1b] p-3.5 flex items-center gap-3 border border-purple-500/50 ring-1 ring-purple-500/30">
+                <div className="rounded-[22px] surface p-3.5 sm:p-4 border border-white/[0.04] space-y-3 shadow-sm">
+                  <div className="relative rounded-2xl bg-[#18212c] p-3.5 flex items-center gap-3 border border-purple-500/50 ring-1 ring-purple-500/30">
                     <div
                       className={`w-11 h-11 rounded-full ${bankToneClass} flex items-center justify-center text-white shrink-0 shadow-sm`}
                       aria-hidden="true"

@@ -77,8 +77,8 @@ export function ProfileAvatarPicker({
                     }}
                     aria-pressed={selected}
                     className={
-                      "flex w-full flex-col items-center gap-1 rounded-2xl border-0 bg-[#141414] p-1.5 cursor-pointer transition-colors hover:bg-[#1c1c1c] " +
-                      (selected ? "ring-2 ring-[#f9c93c]" : "ring-1 ring-white/[0.05]")
+                      "flex w-full flex-col items-center gap-1 rounded-2xl border-0 bg-[#0b121b] p-1.5 cursor-pointer transition-colors hover:bg-[#121a24] " +
+                      (selected ? "ring-2 ring-[#ab4cff]" : "ring-1 ring-white/[0.05]")
                     }
                   >
                     <img

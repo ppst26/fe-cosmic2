@@ -51,7 +51,7 @@ export function GamingCategoryLayout({
   const isProviderGamesPage = isGamingProviderDetailPath(pathname, meta.basePath);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#0b0b0b] text-white selection:bg-purple-600 selection:text-[#26262a]">
+    <div className="flex min-h-screen flex-col page text-white selection:bg-purple-600 selection:text-[#0d141d]">
       <HeaderBar
         activeCat={activeCat}
         onSelectCat={() => {}}

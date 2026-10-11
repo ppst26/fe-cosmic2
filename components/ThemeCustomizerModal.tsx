@@ -2,6 +2,7 @@
 
 import { usePresence } from "@/lib/usePresence";
 import React from "react";
+import { Crown } from "lucide-react";
 
 interface ThemeOption {
   key: string;
@@ -17,42 +18,42 @@ const THEMES: ThemeOption[] = [
     key: "black-purple",
     name: "Black Purple",
     isDark: true,
-    colors: ["#f9c93c", "#f9c93c", "#f9c93c"],
+    colors: ["#ab4cff", "#ab4cff", "#ab4cff"],
     bgColor: "#090909",
   },
   {
     key: "thunder-x",
     name: "Thunder X",
     isDark: true,
-    colors: ["#202020", "#0e0e0e", "#ffd600"],
+    colors: ["#18212c", "#070c13", "#ffd600"],
     bgColor: "#0c0303",
   },
   {
     key: "dark-mix-berry",
     name: "Dark Mix Berry",
     isDark: true,
-    colors: ["#f9c93c", "#f9c93c", "#f9c93c"],
+    colors: ["#ab4cff", "#ab4cff", "#ab4cff"],
     bgColor: "#0f0f12",
   },
   {
     key: "tron",
     name: "Tron",
     isDark: true,
-    colors: ["#102993", "#121212", "#51b0ff"],
+    colors: ["#102993", "#0b121b", "#51b0ff"],
     bgColor: "#0c0303",
   },
   {
     key: "sanim",
     name: "Sanim",
     isDark: true,
-    colors: ["#202020", "#0e0e0e", "#df6709"],
+    colors: ["#18212c", "#070c13", "#df6709"],
     bgColor: "#0c0303",
   },
   {
     key: "gatsby",
     name: "Gatsby",
     isDark: true,
-    colors: ["#151515", "#1e1e1e", "#fef1cf"],
+    colors: ["#121a24", "#18212c", "#fef1cf"],
     bgColor: "#000000",
   },
   // Light Themes
@@ -104,7 +105,7 @@ export const ThemeCustomizerModal: React.FC<ThemeCustomizerModalProps> = ({
         {/* Modal Header */}
         <div className="flex items-center justify-between pb-4 border-b border-white/10">
           <div className="flex items-center gap-2">
-            <span className="text-xl">👑</span>
+            <Crown className="h-5 w-5 text-[var(--purple-300)]" aria-hidden="true" />
             <h2 className="text-xl font-extrabold text-white tracking-wide">
               Legend Pro Themes
             </h2>
@@ -163,7 +164,7 @@ export const ThemeCustomizerModal: React.FC<ThemeCustomizerModalProps> = ({
                     </div>
 
                     {isSelected && (
-                      <span className="w-5 h-5 rounded-full bg-[#f9c93c] text-[#26262a] flex items-center justify-center text-xs font-black">
+                      <span className="w-5 h-5 rounded-full bg-[#ab4cff] text-white flex items-center justify-center text-xs font-black">
                         ✓
                       </span>
                     )}
@@ -208,7 +209,7 @@ export const ThemeCustomizerModal: React.FC<ThemeCustomizerModalProps> = ({
 
                   <div
                     className="p-2.5 flex items-center justify-between"
-                    style={{ backgroundColor: "#1f1f1f" }}
+                    style={{ backgroundColor: "#18212c" }}
                   >
                     <div>
                       <h4 className="text-xs font-bold text-white">
@@ -218,7 +219,7 @@ export const ThemeCustomizerModal: React.FC<ThemeCustomizerModalProps> = ({
                     </div>
 
                     {isSelected && (
-                      <span className="w-5 h-5 rounded-full bg-[#f9c93c] text-[#26262a] flex items-center justify-center text-xs font-black">
+                      <span className="w-5 h-5 rounded-full bg-[#ab4cff] text-white flex items-center justify-center text-xs font-black">
                         ✓
                       </span>
                     )}

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { Lock } from "lucide-react";
 import Link from "@/lib/i18n/navigation";
 import { CosmicLogoLink } from "@/components/brand/CosmicLogo";
 
@@ -24,7 +25,7 @@ export const Footer: React.FC = () => {
   ];
 
   return (
-    <footer className="w-full bg-[#0b0b0b] border-t border-white/[0.04] pt-12 pb-16 text-zinc-400 text-xs">
+    <footer className="w-full bg-[#070c13] border-t border-white/[0.04] pt-12 pb-16 text-zinc-400 text-xs">
       <div className="max-w-[1440px] mx-auto px-4 lg:px-6">
         {/* Brand & Description Grid */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/[0.06]">
@@ -71,7 +72,7 @@ export const Footer: React.FC = () => {
               {banks.map((b) => (
                 <div
                   key={b.name}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#161616] border-0 text-[11px] font-semibold text-zinc-300"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#121a24] border-0 text-[11px] font-semibold text-zinc-300"
                 >
                   <span className={`w-2 h-2 rounded-full ${b.color}`} />
                   <span>{b.name}</span>
@@ -89,9 +90,10 @@ export const Footer: React.FC = () => {
           {licenses.map((lic) => (
             <div
               key={lic}
-              className="px-3 py-1.5 rounded-full bg-[#161616] border-0 text-[10px] font-bold text-zinc-400 tracking-wider"
+              className="px-3 py-1.5 rounded-full bg-[#121a24] border-0 text-[10px] font-bold text-zinc-400 tracking-wider"
             >
-              🔒 {lic}
+              <Lock className="mr-1 inline-block h-3 w-3 align-[-2px]" aria-hidden="true" />
+              {lic}
             </div>
           ))}
         </div>

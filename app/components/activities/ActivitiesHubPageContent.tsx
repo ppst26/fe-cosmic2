@@ -45,10 +45,10 @@ export function ActivitiesHubPageContent() {
               return (
                 <li
                   key={item.id}
-                  className="group rounded-[20px] bg-[#161616] p-3 sm:p-4 border-0 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] hover:bg-[#191919] transition-all flex items-center gap-3.5 sm:gap-5"
+                  className="group rounded-[20px] bg-[#121a24] p-3 sm:p-4 border-0 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] hover:bg-[#121a24] transition-all flex items-center gap-3.5 sm:gap-5"
                 >
                   <div
-                    className="relative w-[130px] sm:w-[150px] aspect-square rounded-2xl overflow-hidden shrink-0 bg-[#0d0d0d]"
+                    className="relative w-[130px] sm:w-[150px] aspect-square rounded-2xl overflow-hidden shrink-0 bg-[#0b121b]"
                     style={{ background: TONE_GRADIENT[item.thumbTone] }}
                   >
                     {item.imageUrl ? (
@@ -114,7 +114,7 @@ function ActivityDetailModal({ item, onClose }: { item: ActivityHubItem; onClose
           type="button"
           onClick={onClose}
           aria-label={t("activities.closeDetail")}
-          className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#1e1e1e] hover:bg-[#272727] text-zinc-300 hover:text-white flex items-center justify-center border-0 cursor-pointer transition-colors"
+          className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#18212c] hover:bg-[#1d2733] text-zinc-300 hover:text-white flex items-center justify-center border-0 cursor-pointer transition-colors"
         >
           <X className="w-4 h-4" />
         </button>
@@ -126,7 +126,7 @@ function ActivityDetailModal({ item, onClose }: { item: ActivityHubItem; onClose
         <div className="py-4 space-y-3.5 text-xs sm:text-[13px]">
           {item.detailKind === "turn-tier" && item.categoryTabs ? (
             <div
-              className="inline-flex p-1 rounded-xl bg-[#161616]"
+              className="inline-flex p-1 rounded-xl bg-[#121a24]"
               role="tablist"
               aria-label={t("activities.categoryTabsAria")}
             >
@@ -138,7 +138,7 @@ function ActivityDetailModal({ item, onClose }: { item: ActivityHubItem; onClose
                   aria-selected={category === tab.id}
                   onClick={() => setCategory(tab.id)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer border-0 ${
-                    category === tab.id ? "bg-purple-600 text-[#26262a] shadow-sm" : "text-zinc-400 hover:text-white"
+                    category === tab.id ? "bg-purple-600 text-[#0d141d] shadow-sm" : "text-zinc-400 hover:text-white"
                   }`}
                 >
                   {t(tab.labelKey)}
@@ -180,7 +180,7 @@ function ActivityDetailModal({ item, onClose }: { item: ActivityHubItem; onClose
           <button
             type="button"
             onClick={onClose}
-            className="w-full h-11 rounded-xl bg-[#1e1e1e] hover:bg-[#252525] text-zinc-300 font-extrabold text-sm border-0 cursor-pointer transition-colors"
+            className="w-full h-11 rounded-xl bg-[#18212c] hover:bg-[#1d2733] text-zinc-300 font-extrabold text-sm border-0 cursor-pointer transition-colors"
           >
             {t("actions.close")}
           </button>
@@ -195,7 +195,7 @@ function ProgressCard({ progress }: { progress: NonNullable<ActivityHubItem["pro
   const fmt = useFormat();
   const pct = progress.bonusCap > 0 ? Math.min(100, (progress.bonusEarned / progress.bonusCap) * 100) : 0;
   return (
-    <section className="rounded-xl bg-[#151515] p-3.5 border border-white/[0.04]">
+    <section className="rounded-xl bg-[#121a24] p-3.5 border border-white/[0.04]">
       <h4 className="text-center text-sm font-extrabold text-white">{t("activities.progress.title")}</h4>
       <div className="mt-3 grid grid-cols-2 gap-3">
         <div>
@@ -225,7 +225,7 @@ function ProgressCard({ progress }: { progress: NonNullable<ActivityHubItem["pro
 function TierTable({ rows }: { rows: ActivityTierRow[] }) {
   const t = useT("rewards");
   return (
-    <div className="overflow-x-auto rounded-xl bg-[#151515] border border-white/[0.04]">
+    <div className="overflow-x-auto rounded-xl bg-[#121a24] border border-white/[0.04]">
       <table className="w-full min-w-[360px] border-collapse text-left text-xs">
         <thead>
           <tr className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">

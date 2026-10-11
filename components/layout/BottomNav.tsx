@@ -102,7 +102,7 @@ function SideNavButton({
       <span
         className={cn(
           "flex flex-col items-center justify-center gap-1 rounded-xl px-2 py-1 transition-[transform,color,background-color] duration-200 ease-out",
-          selected && "m-pop-soft -translate-y-0.5 border-b-2 border-[var(--brand-violet-400)] bg-[#1b1b1b] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]",
+          selected && "m-pop-soft -translate-y-0.5 border-b-2 border-[var(--brand-violet-400)] bg-[#18212c] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]",
         )}
       >
         <NavIcon id={id} />
@@ -137,7 +137,7 @@ function CenterMenuButton({
         aria-label={label}
       >
         <span
-          className="flex h-[38px] w-[38px] items-center justify-center rounded-full bg-gradient-to-br from-[#282828] to-[#101010] text-[var(--brand-violet-300)] shadow-inner"
+          className="flex h-[38px] w-[38px] items-center justify-center rounded-full bg-gradient-to-br from-[#1d2733] to-[#0b121b] text-[var(--brand-violet-300)] shadow-inner"
           aria-hidden="true"
         >
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor">

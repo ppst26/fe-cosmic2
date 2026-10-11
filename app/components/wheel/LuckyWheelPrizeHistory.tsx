@@ -29,7 +29,7 @@ export function LuckyWheelPrizeHistory({ extraRows = [] }: LuckyWheelPrizeHistor
 
   return (
     <section
-      className="flex h-full min-h-0 flex-col rounded-2xl border border-white/[0.06] bg-[#151515] p-4 shadow-sm"
+      className="flex h-full min-h-0 flex-col rounded-2xl border border-white/[0.06] surface p-4 shadow-sm"
       aria-labelledby="wheel-history-title"
     >
       <header className="flex items-center justify-between pb-3.5">
@@ -47,7 +47,7 @@ export function LuckyWheelPrizeHistory({ extraRows = [] }: LuckyWheelPrizeHistor
         {pageRows.map((row) => (
           <div
             key={row.id}
-            className="flex items-center justify-between rounded-xl border border-white/[0.04] bg-[#191919] px-3.5 py-3 text-xs transition-colors hover:bg-[#1e1e1e]"
+            className="flex items-center justify-between rounded-xl border border-white/[0.04] bg-[#121a24] px-3.5 py-3 text-xs transition-colors hover:bg-[#18212c]"
           >
             <span className="w-24 shrink-0 text-zinc-400 text-xs tabular-nums">{row.atLabel}</span>
             <div className="flex flex-1 items-center justify-center gap-1.5 font-bold text-white">

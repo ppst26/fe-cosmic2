@@ -27,9 +27,9 @@ export function RewardHubShortcutRow({ shortcuts }: { shortcuts: RewardHubShortc
         const active = !inactive && pathname === item.href;
         const cls = cn(
           "flex min-h-[88px] flex-col items-center justify-center gap-1 rounded-[18px] border px-1 py-2 text-center transition-colors",
-          "border-[var(--border-default)] bg-[#161616]",
-          active && "border-[var(--brand-violet-300)] bg-[#1e1e1e]",
-          inactive ? "cursor-not-allowed opacity-50" : "hover:bg-[#1e1e1e]",
+          "border-[var(--border-default)] bg-[#121a24]",
+          active && "border-[var(--brand-violet-300)] bg-[#18212c]",
+          inactive ? "cursor-not-allowed opacity-50" : "hover:bg-[#18212c]",
         );
         const inner = (
           <>

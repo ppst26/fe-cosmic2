@@ -25,7 +25,7 @@ export function FreespinsPageContent() {
       </ResourceGate>
 
       <div
-        className="flex flex-col items-center gap-2 rounded-[22px] bg-[#161616] px-4 py-10 text-center shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]"
+        className="flex flex-col items-center gap-2 rounded-[22px] surface px-4 py-10 text-center shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]"
         role="status"
       >
         <p className="text-sm font-medium text-white">{t("freespins.title")}</p>

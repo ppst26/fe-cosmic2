@@ -1,24 +1,107 @@
 :root {
+  /* =========================================================
+     Design tokens — Dark Podcast UI (css-variable.md)
+     token เดิม (--surface-*, --brand-violet-*, --cta-*) อ้างอิงกลับมาที่ชุดนี้
+  ========================================================= */
+  --bg-app: #03060b;
+  --bg-app-deep: #05080e;
+  --bg-nav: #0b121b;
+  --bg-surface: #121a24;
+  --bg-surface-2: #18212c;
+  --bg-input: #151e29;
+
+  --purple-300: #c477ff;
+  --purple-400: #ab4cff;
+  --purple-500: #8d32ff;
+  --purple-600: #6e21db;
+  --pink-400: #f044ae;
+  --pink-500: #e42a91;
+  --coral-400: #ff7a6d;
+
+  --text-on-accent: #ffffff;
+  --text-disabled: #50576d;
+
+  --stroke-soft: rgba(255, 255, 255, 0.06);
+  --stroke-medium: rgba(255, 255, 255, 0.1);
+  --stroke-accent: rgba(171, 76, 255, 0.55);
+
+  /* Tab */
+  --tab-bg-start: #050916;
+  --tab-bg-mid: #091126;
+  --tab-bg-end: #11142f;
+  --tab-border: rgba(112, 128, 190, 0.14);
+  --tab-text: #f2f4fb;
+  --tab-text-muted: #a8afc2;
+
+  /* Surface (การ์ดใหญ่ / พื้นหลังหน้า) */
+  --surface-base: #07111d;
+  --surface-border: rgba(118, 145, 180, 0.08);
+  --glow-blue: rgba(24, 77, 255, 0.22);
+  --glow-cyan: rgba(0, 163, 255, 0.16);
+  --glow-purple: rgba(133, 39, 255, 0.2);
+  --accent-blue: #2458ff;
+  --accent-purple: #8d32ff;
+  --surface-ambient:
+    radial-gradient(ellipse at 78% 82%, rgba(131, 38, 255, 0.1) 0%, rgba(94, 27, 200, 0.055) 20%, rgba(94, 27, 200, 0.02) 38%, transparent 62%),
+    radial-gradient(ellipse at 5% 45%, rgba(0, 163, 255, 0.08) 0%, rgba(15, 104, 210, 0.04) 26%, transparent 55%),
+    radial-gradient(ellipse at 68% 15%, rgba(40, 65, 255, 0.07) 0%, rgba(31, 50, 180, 0.03) 32%, transparent 58%),
+    radial-gradient(ellipse at 45% 50%, rgba(31, 62, 95, 0.05) 0%, transparent 58%),
+    linear-gradient(145deg, #050b13 0%, #04080f 48%, #03060b 100%);
+
+  /* Primary action (ปุ่มหลัก) */
+  --primary-start: #6d28ff;
+  --primary-mid: #7250ff;
+  --primary-end: #19b8ff;
+  --primary-text: #ffffff;
+  --primary-border: rgba(129, 101, 255, 0.9);
+  --primary-glow-purple: rgba(109, 40, 255, 0.38);
+  --primary-glow-blue: rgba(25, 184, 255, 0.2);
+  --primary-gradient: linear-gradient(100deg, var(--primary-start) 0%, #8b38ff 28%, var(--primary-mid) 60%, var(--primary-end) 100%);
+  --primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 0 8px var(--primary-glow-purple), 0 0 18px var(--primary-glow-blue);
+
+  --gradient-brand: linear-gradient(135deg, #8d32ff 0%, #b13cf0 48%, #e642a1 100%);
+  --gradient-promo: linear-gradient(120deg, #6f2bdf 0%, #b337d0 48%, #ff7b6c 100%);
+  --gradient-purple-soft: linear-gradient(135deg, rgba(141, 50, 255, 0.22), rgba(228, 42, 145, 0.1));
+  --gradient-ambient-purple: radial-gradient(circle, rgba(145, 52, 255, 0.28) 0%, rgba(145, 52, 255, 0) 68%);
+
+  --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.28);
+  --shadow-purple: 0 0 20px rgba(141, 50, 255, 0.2);
+  --shadow-purple-strong: 0 0 32px rgba(141, 50, 255, 0.28);
+
+  --radius-xs: 8px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 28px;
+  --radius-full: 999px;
+
+  --duration-fast: 160ms;
+  --duration-normal: 220ms;
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root {
   color-scheme: dark;
 
   /* =========================================================
      Legend Pro — Surface System (เทาดำไล่เฉด + ทองสว่าง)
      ใช้กับ Tailwind (@theme), shadcn, และคลาสใน surfaces.css
   ========================================================= */
-  --background: #0a0a0b;
-  --foreground: #f7f3ea;
+  --background: var(--bg-app);
+  --foreground: var(--text-primary);
 
-  --surface-0: #0a0a0b;
-  --surface-1: #111113;
-  --surface-2: #18181b;
-  --surface-3: #212125;
-  --surface-4: #2a2a30;
-  --surface-active: #35353c;
-  --surface-purple: #1d1d21;
+  --surface-0: var(--bg-app);
+  --surface-1: var(--bg-nav);
+  --surface-2: var(--bg-surface);
+  --surface-3: var(--bg-surface-2);
+  --surface-4: #1d2733;
+  --surface-active: #252b45;
+  --surface-purple: var(--bg-input);
 
-  --surface-glass: rgba(24, 24, 28, 0.78);
-  --surface-glass-light: rgba(48, 48, 55, 0.62);
-  --surface-overlay: rgba(6, 6, 8, 0.72);
+  --surface-glass: rgba(17, 22, 41, 0.78);
+  --surface-glass-light: rgba(23, 28, 49, 0.62);
+  --surface-overlay: rgba(5, 7, 17, 0.72);
 
   --gold-50: #fff8dd;
   --gold-100: #ffedad;
@@ -29,65 +112,55 @@
   --gold-600: #ba6d0c;
 
   /* CTA หลัก — โทนม่วงน้ำเงินเดียวกับโลโก้ cosmic (~#6a55ff) */
-  --brand-logo: #6a55ff;
-  --brand-violet-50: #f0eeff;
-  --brand-violet-100: #e3deff;
-  --brand-violet-200: #cbc4ff;
-  --brand-violet-300: #a899ff;
-  --brand-violet-400: #8578ff;
-  --brand-violet-500: #6a55ff;
-  --brand-violet-600: #5745e6;
-  --brand-violet-700: #4538c4;
+  --brand-logo: var(--purple-500);
+  --brand-violet-50: #f6ebff;
+  --brand-violet-100: #ecd6ff;
+  --brand-violet-200: #dcb0ff;
+  --brand-violet-300: #c477ff;
+  --brand-violet-400: #ab4cff;
+  --brand-violet-500: #8d32ff;
+  --brand-violet-600: #6e21db;
+  --brand-violet-700: #5817b0;
 
   /* CMB — สเกลม่วงปุ่มสไตล์ใหม่ */
-  --cmb-purple-1: #c8b7ff;
-  --cmb-purple-2: #9d7bff;
-  --cmb-purple-3: #7e57f6;
-  --cmb-purple-4: #5b38d6;
-  --cmb-purple-5: #2b1e56;
-  --cmb-text-light: #f7f4ff;
-  --cmb-text-dim: #d8d2ea;
-  --cmb-stroke-soft: rgba(181, 153, 255, 0.45);
-  --cmb-stroke-dark: rgba(132, 107, 219, 0.4);
-  --cmb-shadow-purple: 0 0 18px rgba(128, 91, 255, 0.28);
-  --cmb-shadow-purple-strong: 0 0 28px rgba(128, 91, 255, 0.38);
+  --cmb-purple-1: #dcb0ff;
+  --cmb-purple-2: #c477ff;
+  --cmb-purple-3: #8d32ff;
+  --cmb-purple-4: #6e21db;
+  --cmb-purple-5: #2a1456;
+  --cmb-text-light: var(--text-primary);
+  --cmb-text-dim: var(--text-secondary);
+  --cmb-stroke-soft: rgba(171, 76, 255, 0.45);
+  --cmb-stroke-dark: rgba(141, 50, 255, 0.35);
+  --cmb-shadow-purple: var(--shadow-purple);
+  --cmb-shadow-purple-strong: var(--shadow-purple-strong);
 
-  --surface-gold: linear-gradient(
-    180deg,
-    #8c63ff 0%,
-    #7446f2 28%,
-    #6034d8 62%,
-    #4824ad 100%
-  );
-  --surface-gold-dark: linear-gradient(180deg, #3d32a8 0%, #1a1438 100%);
+  --surface-gold: var(--gradient-brand);
+  --surface-gold-dark: linear-gradient(135deg, #4a1d99 0%, #1c0f3d 100%);
 
-  --purple-300: var(--brand-violet-300);
-  --purple-400: var(--brand-violet-400);
-  --purple-500: var(--brand-violet-500);
-  --purple-600: var(--brand-violet-600);
 
-  --surface-purple-gradient: linear-gradient(135deg, #3c3c43 0%, #1a1a1e 100%);
+  --surface-purple-gradient: linear-gradient(135deg, var(--bg-surface-2) 0%, var(--bg-nav) 100%);
 
-  --border-default: #35353c;
-  --border-strong: #4c4c55;
-  --border-gold: #8f7dff;
-  --border-gold-soft: rgba(106, 85, 255, 0.42);
+  --border-default: #232942;
+  --border-strong: #333a58;
+  --border-gold: var(--purple-400);
+  --border-gold-soft: rgba(171, 76, 255, 0.45);
 
-  --text-tertiary: #7d7d86;
-  --text-gold: #ffd56c;
-  --text-gold-strong: #ffbf32;
+  --text-tertiary: var(--text-muted);
+  --text-gold: var(--purple-300);
+  --text-gold-strong: var(--purple-400);
 
   --hover-overlay: rgba(255, 255, 255, 0.045);
   --pressed-overlay: rgba(0, 0, 0, 0.2);
   --selected-overlay: rgba(255, 255, 255, 0.07);
 
-  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.28);
-  --shadow-elevated: 0 14px 40px rgba(0, 0, 0, 0.42);
-  --shadow-gold: 0 0 20px rgba(106, 85, 255, 0.3);
-  --shadow-gold-strong: 0 0 28px rgba(106, 85, 255, 0.48);
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.18);
+  --shadow-elevated: 0 12px 32px rgba(0, 0, 0, 0.28);
+  --shadow-gold: var(--shadow-purple);
+  --shadow-gold-strong: var(--shadow-purple-strong);
 
-  --radius-ui-sm: 8px;
-  --radius-ui-md: 12px;
+  --radius-ui-sm: 10px;
+  --radius-ui-md: 14px;
   --radius-ui-lg: 16px;
   --radius-ui-xl: 20px;
   --radius-ui-2xl: 28px;
@@ -111,18 +184,10 @@
     var(--surface-0) 100%
   );
   /* การ์ดย่อยใน hub modal — เทาดำทึบขึ้น อ่านตัวอักษรขาวชัด */
-  --hub-dialog-card-bg: rgb(22 22 25 / 0.78);
+  --hub-dialog-card-bg: rgb(17 22 41 / 0.82);
   /* Glass ใน hub modal — ทับชั้นเทาดำ (ตัวอย่าง wallet dialog) */
-  --glass-fill-modal: linear-gradient(
-    155deg,
-    rgb(34 32 44 / 0.84),
-    rgb(16 15 22 / 0.9)
-  );
-  --glass-fill-modal-subtle: linear-gradient(
-    155deg,
-    rgb(30 29 38 / 0.8),
-    rgb(14 13 20 / 0.86)
-  );
+  --glass-fill-modal: linear-gradient(155deg, rgb(23 28 49 / 0.88), rgb(12 16 32 / 0.92));
+  --glass-fill-modal-subtle: linear-gradient(155deg, rgb(20 25 43 / 0.84), rgb(10 14 28 / 0.88));
   /**
    * พื้น modal / sheet ร่วม — เทาเข้มด้านบนไล่ลงเทาเข้มเกือบดำ
    * .cosmic-modal-shell · .cosmic-mobile-sheet · .m-dialog-panel · hub shell
@@ -136,54 +201,25 @@
   --cosmic-dialog-shell-bg: var(--cosmic-modal-surface-bg);
   --cosmic-mobile-sheet-bg: var(--cosmic-modal-surface-bg);
   /** Header / bottom nav มือถือ — linear โทนม่วง cosmic (ไม่เทา metallic แบบ sheet base) */
-  --cosmic-chrome-surface-bg: linear-gradient(
-    180deg,
-    var(--surface-2) 0%,
-    var(--surface-1) 52%,
-    var(--surface-0) 100%
-  );
+  --cosmic-chrome-surface-bg: var(--bg-nav);
   --cosmic-mobile-sheet-blur: 0px;   /* solid — ปิด backdrop-blur เพื่อลดกระตุก */
   --cosmic-mobile-sheet-saturate: 1;
   --cosmic-mobile-sheet-border: transparent;
   --cosmic-mobile-sheet-shadow: 0 -24px 56px rgb(0 0 0 / 0.58);
   --cosmic-mobile-sheet-handle: rgb(255 255 255 / 0.18);
   /** chip / panel รองใน sheet — เข้มกว่าช่องกรอกเล็กน้อย */
-  --sheet-soft-fill: linear-gradient(
-    145deg,
-    rgb(28 26 34 / 0.62),
-    rgb(18 16 24 / 0.7)
-  );
-  --sheet-soft-fill-hover: linear-gradient(
-    145deg,
-    rgb(36 34 42 / 0.68),
-    rgb(22 20 28 / 0.74)
-  );
+  --sheet-soft-fill: linear-gradient(145deg, rgb(23 28 49 / 0.62), rgb(14 18 34 / 0.7));
+  --sheet-soft-fill-hover: linear-gradient(145deg, rgb(29 34 56 / 0.68), rgb(17 22 41 / 0.74));
   --sheet-soft-border: transparent;
   --sheet-soft-blur: 0px;   /* solid — ปิด blur ใน chip/panel ย่อยใน sheet */
   /** แถวเลือก / panel ใน sheet — อ่อนกว่า shell เล็กน้อย (ฝาก-ถอน ช่องทาง ฯลฯ) */
-  --sheet-row-fill: linear-gradient(
-    145deg,
-    rgb(28 26 34 / 0.86),
-    rgb(20 18 26 / 0.9)
-  );
-  --sheet-row-fill-hover: linear-gradient(
-    145deg,
-    rgb(34 32 40 / 0.88),
-    rgb(24 22 30 / 0.92)
-  );
+  --sheet-row-fill: linear-gradient(145deg, rgb(23 28 49 / 0.86), rgb(15 19 36 / 0.9));
+  --sheet-row-fill-hover: linear-gradient(145deg, rgb(29 34 56 / 0.88), rgb(19 24 44 / 0.92));
   --sheet-icon-well-fill: rgb(255 255 255 / 0.08);
   --sheet-icon-well-border: transparent;
   /** ช่องกรอกใน bottom sheet — ใกล้โทน shell แต่ขอบ/เงาช่วยแยกชั้น */
-  --sheet-field-fill: linear-gradient(
-    145deg,
-    rgb(30 28 36 / 0.88),
-    rgb(22 20 28 / 0.9)
-  );
-  --sheet-field-fill-focus: linear-gradient(
-    145deg,
-    rgb(34 32 40 / 0.9),
-    rgb(26 24 32 / 0.92)
-  );
+  --sheet-field-fill: var(--bg-input);
+  --sheet-field-fill-focus: var(--bg-input);
   --sheet-field-border: transparent;
   --sheet-field-border-focus: transparent;
   --sheet-field-addon-bg: rgb(255 255 255 / 0.05);
@@ -207,31 +243,26 @@
     inset 0 1px 0 rgb(255 255 255 / 0.09),
     0 20px 48px rgb(0 0 0 / 0.38);
   /* Lobby catalog modal (Dexsport-style) — design.md § Dialog & Modal */
-  --hub-lobby-shell-bg: #131315;
-  --hub-lobby-chrome: #1d1d21;
+  --hub-lobby-shell-bg: var(--bg-surface);
+  --hub-lobby-chrome: var(--bg-nav);
   --hub-lobby-sidebar-width: 208px;
   --hub-lobby-grid-gap: 12px;
   --radius-lobby-modal: 22px;
 
-  --text-primary: #f8f5f0;
-  --text-secondary: #bcbcc4;
-  --text-muted: #606068;
-  --icon-default: #bcbcc4;
+  --text-primary: #f7f8ff;
+  --text-secondary: #b6bcd0;
+  --text-muted: #777f98;
+  --icon-default: #b6bcd0;
   --icon-active: var(--brand-violet-300);
-  --border-subtle: #27272c;
+  --border-subtle: #1a2036;
   --border-active: var(--border-gold-soft);
-  --focus-ring: var(--brand-violet-400);
+  --focus-ring: var(--purple-400);
   /** accent UI — แทน hex กระจายใน component */
   --accent-primary: var(--brand-violet-400);
   --accent-highlight: var(--focus-ring);
   --accent-muted: var(--border-active);
   --line-tab-track: rgb(255 255 255 / 0.1);
-  --line-tab-neon-gradient: linear-gradient(
-    90deg,
-    var(--brand-violet-300) 0%,
-    var(--brand-violet-500) 50%,
-    var(--brand-violet-400) 100%
-  );
+  --line-tab-neon-gradient: linear-gradient(90deg, var(--purple-500) 0%, #b13cf0 50%, var(--pink-500) 100%);
   --line-tab-neon-glow: var(--shadow-gold);
   --vip-progress-gradient: linear-gradient(
     90deg,
@@ -299,76 +330,34 @@
   --action-solid-hover: var(--brand-violet-300);
   /* CTA ปุ่มขาว (primary บน glass card / โปรโมชัน) */
   --cta-white-bg: #ffffff;
-  --cta-white-fg: #0a0a0f;
+  --cta-white-fg: #0d141d;
   --cta-white-hover: #f4f4f2;
-  --action-gradient: linear-gradient(
-    90deg,
-    var(--brand-violet-400),
-    var(--brand-violet-500)
-  );
+  --action-gradient: var(--gradient-brand);
   /* CTA ปุ่ม custom (.gold-tab · เติมเงิน · แท็บ active) */
   --cta-primary-shine-overlay: none;
-  --cta-primary-gradient: var(--surface-gold);
-  --cta-primary-highlight: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.16) 0%,
-    rgba(255, 255, 255, 0.06) 55%,
-    rgba(255, 255, 255, 0) 100%
-  );
-  --cta-primary-fg: var(--cta-gold-fg);
-  --cta-primary-box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    inset 0 -3px 7px rgba(30, 12, 82, 0.45),
-    0 0 0 1px rgba(105, 69, 220, 0.28),
-    0 4px 10px rgba(18, 8, 48, 0.38),
-    0 0 12px rgba(106, 66, 244, 0.24);
-  --cta-primary-box-shadow-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    inset 0 -3px 7px rgba(30, 12, 82, 0.45),
-    0 0 0 1px rgba(105, 69, 220, 0.32),
-    0 6px 14px rgba(18, 8, 48, 0.42),
-    0 0 16px rgba(106, 66, 244, 0.32);
-  --cta-primary-box-shadow-active:
-    inset 0 3px 9px rgba(30, 12, 82, 0.52),
-    0 0 10px rgba(106, 66, 244, 0.2);
-  --cta-primary-inset-top: rgba(255, 255, 255, 0.2);
-  --cta-primary-inset-bottom: rgba(30, 12, 82, 0.45);
-  --cta-primary-shadow: rgba(18, 8, 48, 0.38);
-  --cta-primary-glow: rgba(106, 66, 244, 0.24);
-  --cta-primary-glow-strong: rgba(106, 66, 244, 0.32);
-  --cta-primary-rim: rgba(102, 61, 230, 0.3);
-  --cta-secondary-bg:
-    radial-gradient(
-      circle at 50% 0%,
-      rgba(107, 78, 199, 0.2) 0%,
-      rgba(107, 78, 199, 0) 45%
-    ),
-    linear-gradient(180deg, #161922 0%, #12151d 100%);
-  --cta-secondary-border: rgba(132, 107, 219, 0.55);
-  --cta-secondary-border-hover: rgba(160, 132, 255, 0.65);
-  --cta-secondary-box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    inset 0 -2px 6px rgba(0, 0, 0, 0.35),
-    0 0 0 1px rgba(120, 86, 223, 0.08);
-  --cta-secondary-box-shadow-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 -2px 6px rgba(0, 0, 0, 0.35),
-    0 0 0 1px rgba(120, 86, 223, 0.1),
-    0 0 16px rgba(104, 76, 196, 0.14);
-  --cta-secondary-box-shadow-active:
-    inset 0 3px 8px rgba(0, 0, 0, 0.45),
-    0 0 10px rgba(104, 76, 196, 0.1);
-  --cta-secondary-ring-gradient: linear-gradient(
-    180deg,
-    rgba(177, 150, 255, 0.55),
-    rgba(111, 81, 212, 0.25)
-  );
-  --category-active-gradient:
-    linear-gradient(180deg, rgba(106, 85, 255, 0.14), rgba(69, 56, 196, 0.07)),
-    var(--surface-3);
+  --cta-primary-gradient: var(--primary-gradient);
+  --cta-primary-highlight: transparent;
+  --cta-primary-fg: var(--primary-text);
+  --cta-primary-box-shadow: var(--primary-shadow);
+  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 10px rgba(109, 40, 255, 0.5), 0 0 22px rgba(25, 184, 255, 0.28);
+  --cta-primary-box-shadow-active: var(--primary-shadow);
+  --cta-primary-inset-top: transparent;
+  --cta-primary-inset-bottom: transparent;
+  --cta-primary-shadow: rgba(0, 0, 0, 0.2);
+  --cta-primary-glow: rgba(141, 50, 255, 0.20);
+  --cta-primary-glow-strong: rgba(141, 50, 255, 0.28);
+  --cta-primary-rim: transparent;
+  --cta-secondary-bg: rgba(255, 255, 255, 0.04);
+  --cta-secondary-border: var(--stroke-medium);
+  --cta-secondary-border-hover: var(--stroke-accent);
+  --cta-secondary-box-shadow: none;
+  --cta-secondary-box-shadow-hover: var(--shadow-purple);
+  --cta-secondary-box-shadow-active: none;
+  --cta-secondary-ring-gradient: linear-gradient(transparent, transparent);
+  --category-active-gradient: linear-gradient(180deg, rgba(171, 76, 255, 0.14), rgba(141, 50, 255, 0.06)), var(--bg-surface-2);
   --gold-gradient: var(--surface-gold);
   --cta-gold-fg: #ffffff;
-  --cta-gold-border: rgba(143, 103, 255, 0.9);
+  --cta-gold-border: var(--primary-border);
   --success: #41d995;
 
   --space-1: 4px;
@@ -381,11 +370,11 @@
   --space-10: 40px;
   --space-12: 48px;
 
-  --radius-control: 4px;
-  --radius-card: 6px;
+  --radius-control: 12px;
+  --radius-card: 14px;
   /** ปุ่ม/ชิป header — มนกว่า sm เล็กน้อย */
   --header-chip-radius: var(--radius-card);
-  --radius-panel: 18px;
+  --radius-panel: 20px;
   --radius-pill: 999px;
   --page-gutter: clamp(16px, 3vw, 24px);
   /** gutter แนวนอนมาตรฐาน — หน้าแรก (.page-shell) และ standalone ใช้ค่าเดียวกัน */
@@ -431,10 +420,10 @@
   /* พื้น panel เมนู — โทนเดียวกับ .cosmic-bg */
   --menu-top: var(--cosmic-page-base);
   --menu-panel-bg: var(--cosmic-page-base);
-  --menu-bottom: #0d0d0f;
-  --menu-border: #f9c93c;
-  --menu-text: #f7f5ef;
-  --menu-muted: #bcbcc4;
+  --menu-bottom: var(--bg-app-deep);
+  --menu-border: var(--stroke-accent);
+  --menu-text: var(--text-primary);
+  --menu-muted: var(--text-secondary);
   --menu-nav-clearance: calc(
     var(--nav-height) + var(--nav-float-offset) + var(--nav-safe) + 16px
   );
@@ -451,8 +440,8 @@
   --cover-violet: linear-gradient(160deg, #4a4a52, #1a1a1d);
 
   /* Cosmic background — nebula ชั้นบน component (Intro) · พื้นหลังหน้า = .cosmic-bg บน <html> */
-  --nebula-violet: rgb(150 150 160 / 0.14);
-  --nebula-blue: rgb(41 32 50 / 0.35);
+  --nebula-violet: rgb(141 50 255 / 0.14);
+  --nebula-blue: rgb(17 22 41 / 0.35);
 
   /* shadcn ↔ Legend Pro bridge */
   --foreground: var(--text-primary);
@@ -460,7 +449,7 @@
   --card-foreground: var(--text-primary);
   --popover: var(--surface-2);
   --popover-foreground: var(--text-primary);
-  --primary: var(--gold-500);
+  --primary: var(--purple-500);
   --primary-foreground: var(--cta-gold-fg);
   --secondary: var(--surface-3);
   --secondary-foreground: var(--text-primary);
@@ -472,15 +461,15 @@
   --border: var(--border-subtle);
   --input: var(--border-subtle);
   --ring: var(--focus-ring);
-  --chart-1: #f5c43a;
+  --chart-1: var(--purple-400);
   --chart-2: #0968f8;
-  --chart-3: #f9c93c;
+  --chart-3: var(--pink-400);
   --chart-4: #41d995;
-  --chart-5: #d99a08;
+  --chart-5: var(--coral-400);
   --radius: var(--radius-control);
   --sidebar: var(--surface-1);
   --sidebar-foreground: var(--text-primary);
-  --sidebar-primary: var(--gold-500);
+  --sidebar-primary: var(--purple-500);
   --sidebar-primary-foreground: var(--text-primary);
   --sidebar-accent: var(--surface-hover);
   --sidebar-accent-foreground: var(--text-primary);

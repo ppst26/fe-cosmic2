@@ -13,7 +13,7 @@ export function RewardPointsBar({ pointsBalance, className }: { pointsBalance: n
   return (
     <div
       className={cn(
-        "flex items-center justify-between gap-3 rounded-[22px] bg-[#161616] px-4 py-3 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]",
+        "flex items-center justify-between gap-3 rounded-[22px] surface px-4 py-3 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]",
         className,
       )}
     >

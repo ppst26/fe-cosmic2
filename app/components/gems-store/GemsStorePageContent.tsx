@@ -12,6 +12,9 @@ import { formatGemsBalance } from "@/lib/format";
 import { useT } from "@/lib/i18n/I18nProvider";
 import { useFormat } from "@/lib/i18n/useFormat";
 
+/** แสดงเฉพาะแพ็กเกจแลกเครดิตไม่เกินค่านี้ */
+const MAX_DISPLAY_CREDITS = 1000;
+
 const DIAMOND_GEM_SRC = "/assets/gems/diamond.avif";
 
 /** ไอคอนเพชรมาตรฐานหน้าร้านค้า — ใช้ public/assets/gems/diamond.avif */
@@ -92,7 +95,7 @@ function GemsStoreView({ store, embedded }: { store: GemsStoreData; embedded: bo
   return (
     <>
         {/* 3. Diamonds Overview Banner (Black-Purple Solid Theme) */}
-        <div className="rounded-[22px] bg-[#161616] p-4 sm:p-5 mt-2 mb-5 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]">
+        <div className="rounded-[22px] surface-tab p-4 sm:p-5 mt-2 mb-5">
           {/* Top Row: Balance Header */}
           <div className="flex items-start justify-between gap-3">
             <div>
@@ -121,7 +124,7 @@ function GemsStoreView({ store, embedded }: { store: GemsStoreData; embedded: bo
             <div className="flex items-center gap-2">
               <Calendar className="w-4 h-4 text-icon-accent" />
               <span className="text-zinc-300">{t("gemsStore.summary.today")}</span>
-              <span className="font-bold text-white font-mono bg-[#1e1e1e] px-2 py-0.5 rounded-md">
+              <span className="font-bold text-white font-mono bg-[#18212c] px-2 py-0.5 rounded-md">
                 {dailyCount} / {dailyLimit}
               </span>
             </div>
@@ -130,7 +133,7 @@ function GemsStoreView({ store, embedded }: { store: GemsStoreData; embedded: bo
             <div className="flex items-center gap-2">
               <Clock className="w-4 h-4 text-icon-accent" />
               <span className="text-zinc-300">{t("gemsStore.summary.thisWeek")}</span>
-              <span className="font-bold text-white font-mono bg-[#1e1e1e] px-2 py-0.5 rounded-md">
+              <span className="font-bold text-white font-mono bg-[#18212c] px-2 py-0.5 rounded-md">
                 {weeklyCount} / {weeklyLimit}
               </span>
             </div>
@@ -153,17 +156,17 @@ function GemsStoreView({ store, embedded }: { store: GemsStoreData; embedded: bo
           </div>
         </div>
 
-        {/* 5. Exchange Packages Grid — 4 คอลัมน์ */}
-        <div className="grid grid-cols-4 gap-1.5 sm:gap-2.5 mb-5 select-none">
-          {store.packages.map((pkg) => {
+        {/* 5. Exchange Packages Grid — 3 คอลัมน์ · แสดงเฉพาะแพ็กเกจไม่เกิน 1,000 เครดิต */}
+        <div className="grid grid-cols-3 gap-2 sm:gap-2.5 mb-5 select-none">
+          {store.packages.filter((pkg) => pkg.credits <= MAX_DISPLAY_CREDITS).map((pkg) => {
             const canAfford = diamonds >= pkg.gemsCost;
 
             return (
               <div
                 key={pkg.id}
-                className={`relative rounded-2xl bg-[#161616] p-2 sm:p-2.5 flex flex-col items-center justify-between text-center transition-all ${
+                className={`relative rounded-2xl surface-tab p-2 sm:p-2.5 flex flex-col items-center justify-between text-center transition-all ${
                   canAfford
-                    ? "hover:bg-[#1c1c1c] border-0"
+                    ? ""
                     : "opacity-65"
                 }`}
               >
@@ -205,7 +208,7 @@ function GemsStoreView({ store, embedded }: { store: GemsStoreData; embedded: bo
                     <button
                       type="button"
                       disabled
-                      className="w-full h-7 sm:h-8 rounded-lg bg-[#1d1d1d] text-zinc-500 text-[10px] sm:text-xs font-extrabold cursor-not-allowed border-0 flex items-center justify-center px-0.5"
+                      className="w-full h-7 sm:h-8 rounded-lg bg-[#18212c] text-zinc-500 text-[10px] sm:text-xs font-extrabold cursor-not-allowed border-0 flex items-center justify-center px-0.5"
                     >
                       {t("gemsStore.notEnoughShort")}
                     </button>
@@ -217,16 +220,14 @@ function GemsStoreView({ store, embedded }: { store: GemsStoreData; embedded: bo
         </div>
 
         {/* 6. Terms & Conditions Accordion */}
-        <div className="rounded-[20px] bg-[#161616] overflow-hidden my-3">
+        <div className="rounded-[20px] surface-tab overflow-hidden my-3">
           <button
             type="button"
             onClick={() => setIsTermsOpen(!isTermsOpen)}
             className="w-full flex items-center justify-between p-4 text-left cursor-pointer hover:bg-white/[0.02] transition-colors border-0 bg-transparent"
           >
             <div className="flex items-center gap-2.5">
-              <div className="icon-chip-accent w-7 h-7 rounded-lg text-xs">
-                <Info className="w-4 h-4" />
-              </div>
+              <Info className="w-5 h-5 text-[var(--purple-300)]" aria-hidden="true" />
               <span className="text-sm font-bold text-zinc-200">
                 {t("gemsStore.termsTitle")}
               </span>
@@ -256,7 +257,7 @@ function GemsStoreView({ store, embedded }: { store: GemsStoreData; embedded: bo
             <button
               type="button"
               onClick={() => !isRedeeming && setSelectedPkg(null)}
-              className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#1e1e1e] hover:bg-[#282828] text-zinc-400 hover:text-white flex items-center justify-center border-0 cursor-pointer transition-colors"
+              className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#18212c] hover:bg-[#1d2733] text-zinc-400 hover:text-white flex items-center justify-center border-0 cursor-pointer transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
@@ -276,7 +277,7 @@ function GemsStoreView({ store, embedded }: { store: GemsStoreData; embedded: bo
             </div>
 
             {/* Details Box */}
-            <div className="my-3 p-3.5 rounded-2xl bg-[#0d0d0d] border-0 space-y-2.5 text-xs sm:text-[13px]">
+            <div className="my-3 p-3.5 rounded-2xl bg-[#0b121b] border-0 space-y-2.5 text-xs sm:text-[13px]">
               <div className="flex items-center justify-between text-zinc-400">
                 <span>{t("gemsStore.confirm.gemsUsed")}</span>
                 <span className="font-bold text-rose-400 font-mono text-sm">

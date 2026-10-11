@@ -16,7 +16,7 @@ export default function ReferralPage() {
   const { openDeposit, openWithdraw } = useDeposit();
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0b0b0b] text-white">
+    <div className="min-h-screen flex flex-col page text-white">
       <HeaderBar
         onOpenLogin={openLogin}
         onOpenRegister={openRegister}

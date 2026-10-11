@@ -23,7 +23,7 @@ function VipPageInner() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0b0b0b] text-white selection:bg-purple-600 selection:text-[#26262a]">
+    <div className="min-h-screen flex flex-col page text-white selection:bg-purple-600 selection:text-[#0d141d]">
       <HeaderBar
         activeCat={activeCat}
         onSelectCat={setActiveCat}
@@ -34,11 +34,11 @@ function VipPageInner() {
         onOpenWithdraw={() => {}}
       />
 
-      <div className="w-full border-b border-white/[0.06] bg-[#141414]/70 backdrop-blur-md sticky top-[56px] sm:top-[64px] z-30">
+      <div className="w-full border-b border-white/[0.06] bg-[#0b121b]/70 backdrop-blur-md sticky top-[56px] sm:top-[64px] z-30">
         <div className="max-w-[1240px] mx-auto px-3 sm:px-4 lg:px-6 py-2 flex items-center gap-3">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold text-zinc-300 hover:text-white bg-[#1b1b1b] hover:bg-[#252525] transition-all border border-white/10 shrink-0"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold text-zinc-300 hover:text-white bg-[#18212c] hover:bg-[#1d2733] transition-all border border-white/10 shrink-0"
             aria-label="กลับ"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
@@ -73,7 +73,7 @@ export default function VipPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center bg-[#0b0b0b] text-sm text-[var(--text-muted)]">
+        <div className="min-h-screen flex items-center justify-center page text-sm text-[var(--text-muted)]">
           {t("status.loading")}
         </div>
       }
