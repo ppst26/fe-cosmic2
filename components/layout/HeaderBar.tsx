@@ -425,7 +425,7 @@ export function Header({
                     {/* แถวเครดิต (เครดิตคงเหลือ: 1,580.00) */}
                     <div className="flex items-center justify-between gap-2 pt-0.5">
                       <span className="font-bold text-white/80">เครดิต</span>
-                      <span className="font-semibold font-mono text-white text-[12px]">
+                      <span className="cosmic-value cosmic-value--emphasis font-semibold font-mono text-[12px]">
                         {balanceAmount.toLocaleString("en-US", {
                           minimumFractionDigits: 2,
                           maximumFractionDigits: 2,
@@ -550,7 +550,7 @@ export function Header({
                     <div className="flex flex-col text-left">
                       <span className="text-[10px] text-zinc-400 leading-none">เครดิตคงเหลือ</span>
                       <div className="flex items-center gap-1.5 mt-0.5">
-                        <span className="text-[15px] font-black font-mono text-white">
+                        <span className="cosmic-value cosmic-value--emphasis text-[15px] font-black font-mono">
                           {balanceAmount.toLocaleString("en-US", {
                             minimumFractionDigits: 2,
                             maximumFractionDigits: 2,
@@ -607,7 +607,7 @@ export function Header({
                       onClick={() => setIsDesktopUserMenuOpen(!isDesktopUserMenuOpen)}
                       className="flex items-center gap-2 h-12 px-3 rounded-2xl border-0 bg-[#121a24] hover:bg-[#18212c] cursor-pointer transition-all"
                     >
-                      <div className="w-7 h-7 rounded-full bg-[#ab4cff] flex items-center justify-center text-xs text-white">
+                      <div className="w-7 h-7 rounded-full bg-[#3a52a8] flex items-center justify-center text-xs text-white">
                         <Crown className="h-3.5 w-3.5" aria-hidden="true" />
                       </div>
                       <div className="flex flex-col text-left">
@@ -627,11 +627,11 @@ export function Header({
                           <p className="text-[11px] text-zinc-400 font-mono mt-0.5">{profile.data?.phoneMasked}</p>
                           <div className="flex items-center justify-between mt-2 pt-2 border-t border-white/10 text-[11px]">
                             <span className="text-zinc-400">เพชรคงเหลือ:</span>
-                            <span className="inline-flex items-center gap-1 font-bold text-display-accent"><Gem className="h-3 w-3" aria-hidden="true" />{diamonds.toLocaleString("en-US")}</span>
+                            <span className="inline-flex items-center gap-1 font-bold text-semantic-accent"><Gem className="h-3 w-3" aria-hidden="true" />{diamonds.toLocaleString("en-US")}</span>
                           </div>
                           <div className="flex items-center justify-between mt-1 text-[11px]">
                             <span className="text-zinc-400">เครดิตคงเหลือ:</span>
-                            <span className="font-bold text-white">{balanceAmount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                            <span className="cosmic-value cosmic-value--emphasis font-bold">{balanceAmount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                           </div>
                         </div>
 
@@ -697,7 +697,7 @@ export function Header({
                             }}
                             className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 text-left cursor-pointer"
                           >
-                            <Gift className="w-4 h-4 text-pink-400" />
+                            <Gift className="w-4 h-4 text-zinc-400" />
                             <span>ภารกิจ & ของรางวัล</span>
                           </button>
                           <button

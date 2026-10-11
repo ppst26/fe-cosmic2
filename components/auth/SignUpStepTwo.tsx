@@ -16,7 +16,7 @@ import {
 
 const labelClass = "block text-xs font-semibold text-zinc-300 mb-1.5";
 const fieldClass =
-  "flex items-center min-h-11 px-3.5 bg-[#070c13] border-0 rounded-xl focus-within:ring-2 focus-within:ring-purple-500/50 transition-all w-full";
+  "flex items-center min-h-11 px-3.5 bg-[#070c13] border-0 rounded-xl focus-within:ring-2 focus-within:ring-[#243a85]/50 transition-all w-full";
 const inputClass =
   "w-full bg-transparent text-sm text-white placeholder-zinc-500 outline-none";
 
@@ -86,7 +86,7 @@ function SignUpPickerTrigger({
         onClick={onClick}
         className={`${fieldClass} cursor-pointer text-left gap-2.5`}
       >
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#121a24] text-purple-300">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#121a24] text-zinc-300">
           {icon}
         </span>
         <span

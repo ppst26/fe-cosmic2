@@ -8,12 +8,12 @@ import type { CoverTone, GameItem } from "@/app/types/lobby";
 
 /** พื้นหลัง placeholder เมื่อเกมไม่มีรูปปก (โทนตาม coverTone จาก API) */
 const COVER_TONE_GRADIENT: Record<CoverTone, string> = {
-  indigo: "from-indigo-900 to-indigo-950",
+  indigo: "from-[#0d1530] to-[#0a1024]",
   rose: "from-rose-900 to-rose-950",
   emerald: "from-emerald-900 to-emerald-950",
   amber: "from-amber-900 to-amber-950",
   sky: "from-sky-900 to-sky-950",
-  violet: "from-violet-900 to-violet-950",
+  violet: "from-[#0d1530] to-[#0a1024]",
 };
 
 interface GameCardProps {
@@ -110,12 +110,12 @@ export const GameCard: React.FC<GameCardProps> = ({ game, featured = false }) =>
         {/* Bottom Title Bar Overlay */}
         <div className="absolute inset-x-0 bottom-0 py-2 px-2.5 bg-gradient-to-t from-black via-black/85 to-transparent flex flex-col justify-end text-center z-10">
           <p className="text-xs font-bold text-white truncate">{game.title}</p>
-          <p className="text-[10px] text-purple-300/80 font-medium truncate -mt-0.5">{game.provider}</p>
+          <p className="text-[10px] text-zinc-300 font-medium truncate -mt-0.5">{game.provider}</p>
         </div>
 
         {/* Hover Play Button Overlay (Solid Color, No Drop Shadow) */}
         <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-200 z-20 pointer-events-none">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#ab4cff] pl-0.5 transition-transform group-hover:scale-100">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#3a52a8] pl-0.5 transition-transform group-hover:scale-100">
             <svg className="w-5 h-5 text-[#0d141d] fill-current" viewBox="0 0 24 24">
               <path d="M8 5v14l11-7z" />
             </svg>

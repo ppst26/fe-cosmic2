@@ -179,8 +179,8 @@ main.page-shell.lottery-page-main {
 .lottery-market-sidebar__item.glass-card--soft {
   border: 0;
   box-shadow: none;
-  -webkit-backdrop-filter: blur(12px) saturate(1.12);
-  backdrop-filter: blur(12px) saturate(1.12);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 /* รูปประเภทหวย — พื้นหลังซ้ายขยายล้น · ข้อความอยู่ขวา (LotteryMarketSidebarLink) */
@@ -822,7 +822,7 @@ main.page-shell.lottery-page-main {
 }
 
 .lottery-price-chip--100:not(.is-active) {
-  background: color-mix(in srgb, #ab4cff 12%, var(--surface-solid-inner));
+  background: color-mix(in srgb, #3a52a8 12%, var(--surface-solid-inner));
 }
 
 .lottery-price-controls__back {

@@ -10,10 +10,10 @@
   --bg-surface-2: #18212c;
   --bg-input: #151e29;
 
-  --purple-300: #c477ff;
-  --purple-400: #ab4cff;
-  --purple-500: #8d32ff;
-  --purple-600: #6e21db;
+  --purple-300: #b4bac8;
+  --purple-400: #3a52a8;
+  --purple-500: #243a85;
+  --purple-600: #1b2d6b;
   --pink-400: #f044ae;
   --pink-500: #e42a91;
   --coral-400: #ff7a6d;
@@ -38,9 +38,9 @@
   --surface-border: rgba(118, 145, 180, 0.08);
   --glow-blue: rgba(24, 77, 255, 0.22);
   --glow-cyan: rgba(0, 163, 255, 0.16);
-  --glow-purple: rgba(133, 39, 255, 0.2);
+  --glow-purple: rgba(58, 82, 168, 0.2);
   --accent-blue: #2458ff;
-  --accent-purple: #8d32ff;
+  --accent-purple: #243a85;
   /* พื้นหลังหน้า: navy เกือบดำ + radial เทาเข้มตรงกลาง */
   --page-ambient:
     radial-gradient(ellipse 90% 60% at 50% 42%, rgba(50, 56, 70, 0.5) 0%, rgba(34, 39, 52, 0.28) 42%, transparent 78%),
@@ -69,14 +69,14 @@
 
   --primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 0 8px var(--primary-glow-purple), 0 0 18px var(--primary-glow-blue);
 
-  --gradient-brand: linear-gradient(135deg, #8d32ff 0%, #b13cf0 48%, #e642a1 100%);
-  --gradient-promo: linear-gradient(120deg, #6f2bdf 0%, #b337d0 48%, #ff7b6c 100%);
-  --gradient-purple-soft: linear-gradient(135deg, rgba(141, 50, 255, 0.22), rgba(228, 42, 145, 0.1));
-  --gradient-ambient-purple: radial-gradient(circle, rgba(145, 52, 255, 0.28) 0%, rgba(145, 52, 255, 0) 68%);
+  --gradient-brand: linear-gradient(135deg, #1b2d6b 0%, #243a85 55%, #2f4aa0 100%);
+  --gradient-promo: linear-gradient(120deg, #14204f 0%, #243a85 55%, #2f4aa0 100%);
+  --gradient-purple-soft: linear-gradient(135deg, rgba(58, 82, 168, 0.22), rgba(36, 58, 133, 0.1));
+  --gradient-ambient-purple: radial-gradient(circle, rgba(58, 82, 168, 0.28) 0%, rgba(58, 82, 168, 0) 68%);
 
   --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.28);
-  --shadow-purple: 0 0 20px rgba(141, 50, 255, 0.2);
-  --shadow-purple-strong: 0 0 32px rgba(141, 50, 255, 0.28);
+  --shadow-purple: 0 0 20px rgba(58, 82, 168, 0.2);
+  --shadow-purple-strong: 0 0 32px rgba(58, 82, 168, 0.28);
 
   --radius-xs: 8px;
   --radius-sm: 10px;
@@ -123,25 +123,25 @@
 
   /* CTA หลัก — โทนม่วงน้ำเงินเดียวกับโลโก้ cosmic (~#6a55ff) */
   --brand-logo: var(--purple-500);
-  --brand-violet-50: #f6ebff;
-  --brand-violet-100: #ecd6ff;
-  --brand-violet-200: #dcb0ff;
-  --brand-violet-300: #c477ff;
-  --brand-violet-400: #ab4cff;
-  --brand-violet-500: #8d32ff;
-  --brand-violet-600: #6e21db;
-  --brand-violet-700: #5817b0;
+  --brand-violet-50: #f1f3f8;
+  --brand-violet-100: #dfe3ec;
+  --brand-violet-200: #c9cfdc;
+  --brand-violet-300: #b4bac8;
+  --brand-violet-400: #3a52a8;
+  --brand-violet-500: #243a85;
+  --brand-violet-600: #1b2d6b;
+  --brand-violet-700: #14204f;
 
   /* CMB — สเกลม่วงปุ่มสไตล์ใหม่ */
-  --cmb-purple-1: #dcb0ff;
-  --cmb-purple-2: #c477ff;
-  --cmb-purple-3: #8d32ff;
-  --cmb-purple-4: #6e21db;
-  --cmb-purple-5: #2a1456;
+  --cmb-purple-1: #c9cfdc;
+  --cmb-purple-2: #b4bac8;
+  --cmb-purple-3: #243a85;
+  --cmb-purple-4: #1b2d6b;
+  --cmb-purple-5: #101a3d;
   --cmb-text-light: var(--text-primary);
   --cmb-text-dim: var(--text-secondary);
-  --cmb-stroke-soft: rgba(171, 76, 255, 0.45);
-  --cmb-stroke-dark: rgba(141, 50, 255, 0.35);
+  --cmb-stroke-soft: rgba(58, 82, 168, 0.45);
+  --cmb-stroke-dark: rgba(36, 58, 133, 0.35);
   --cmb-shadow-purple: var(--shadow-purple);
   --cmb-shadow-purple-strong: var(--shadow-purple-strong);
 
@@ -272,7 +272,7 @@
   --accent-highlight: var(--focus-ring);
   --accent-muted: var(--border-active);
   --line-tab-track: rgb(255 255 255 / 0.1);
-  --line-tab-neon-gradient: linear-gradient(90deg, var(--purple-500) 0%, #b13cf0 50%, var(--pink-500) 100%);
+  --line-tab-neon-gradient: linear-gradient(90deg, #243a85 0%, #3a52a8 50%, #5f78c8 100%);
   --line-tab-neon-glow: var(--shadow-gold);
   --vip-progress-gradient: linear-gradient(
     90deg,
@@ -285,7 +285,7 @@
     90deg,
     var(--brand-violet-600) 0%,
     var(--brand-violet-400) 55%,
-    #c4b5fd 100%
+    #7f94dc 100%
   );
   --vip-bar-turnover-complete: linear-gradient(90deg, #0d9488 0%, #2dd4bf 55%, #5eead4 100%);
   --vip-panel-base: var(--surface-solid-outer);
@@ -354,8 +354,8 @@
   --cta-primary-inset-top: transparent;
   --cta-primary-inset-bottom: transparent;
   --cta-primary-shadow: rgba(0, 0, 0, 0.2);
-  --cta-primary-glow: rgba(141, 50, 255, 0.20);
-  --cta-primary-glow-strong: rgba(141, 50, 255, 0.28);
+  --cta-primary-glow: rgba(58, 82, 168, 0.20);
+  --cta-primary-glow-strong: rgba(58, 82, 168, 0.28);
   --cta-primary-rim: transparent;
   --cta-secondary-bg: rgba(255, 255, 255, 0.04);
   --cta-secondary-border: var(--stroke-medium);
@@ -364,11 +364,12 @@
   --cta-secondary-box-shadow-hover: var(--shadow-purple);
   --cta-secondary-box-shadow-active: none;
   --cta-secondary-ring-gradient: linear-gradient(transparent, transparent);
-  --category-active-gradient: linear-gradient(180deg, rgba(171, 76, 255, 0.14), rgba(141, 50, 255, 0.06)), var(--bg-surface-2);
+  --category-active-gradient: linear-gradient(180deg, rgba(58, 82, 168, 0.14), rgba(36, 58, 133, 0.06)), var(--bg-surface-2);
   --gold-gradient: var(--surface-gold);
   --cta-gold-fg: #ffffff;
   --cta-gold-border: var(--primary-border);
   --success: #41d995;
+  --warning: #f5b83d;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -450,7 +451,7 @@
   --cover-violet: linear-gradient(160deg, #4a4a52, #1a1a1d);
 
   /* Cosmic background — nebula ชั้นบน component (Intro) · พื้นหลังหน้า = .cosmic-bg บน <html> */
-  --nebula-violet: rgb(141 50 255 / 0.14);
+  --nebula-violet: rgb(58 82 168 / 0.14);
   --nebula-blue: rgb(17 22 41 / 0.35);
 
   /* shadcn ↔ Legend Pro bridge */

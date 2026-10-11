@@ -38,7 +38,7 @@ export function PendingTransactionDialog({ payload, onClose }: PendingTransactio
   return (
     <div
       data-presence={presence.state}
-      className="fixed inset-0 z-[140] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in select-none"
+      className="fixed inset-0 z-[140] flex items-center justify-center p-4 bg-black/80 animate-fade-in select-none"
       role="presentation"
       onClick={onClose}
     >
@@ -79,7 +79,7 @@ export function PendingTransactionDialog({ payload, onClose }: PendingTransactio
         </div>
 
         <p className="mt-6 text-center text-4xl font-black tracking-tight text-white sm:text-[2.75rem]">
-          <span className="text-purple-400">฿</span> {data.amountDisplay}
+          <span className="text-zinc-400">฿</span> {data.amountDisplay}
         </p>
 
         <hr className="my-5 border-white/[0.06]" />
@@ -101,7 +101,7 @@ export function PendingTransactionDialog({ payload, onClose }: PendingTransactio
                     <button
                       type="button"
                       onClick={handleCopyRef}
-                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#18212c] text-purple-300 hover:bg-[#1d2733] hover:text-white border-0 cursor-pointer"
+                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#18212c] text-zinc-300 hover:bg-[#1d2733] hover:text-white border-0 cursor-pointer"
                       aria-label={t("pending.copyReference")}
                     >
                       {copiedRef ? (
@@ -133,7 +133,7 @@ export function PendingTransactionDialog({ payload, onClose }: PendingTransactio
         <Link
           href={data.historyHref}
           onClick={onClose}
-          className="mt-4 block text-center text-sm font-bold text-purple-300 hover:text-white underline underline-offset-4 transition-colors"
+          className="mt-4 block text-center text-sm font-bold text-zinc-300 hover:text-white underline underline-offset-4 transition-colors"
         >
           {t("pending.viewHistory")}
         </Link>

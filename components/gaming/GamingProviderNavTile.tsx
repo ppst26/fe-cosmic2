@@ -36,7 +36,7 @@ export function GamingProviderNavTile({ provider, href, active }: GamingProvider
           }
         />
       ) : (
-        <span className="text-[10px] font-bold text-purple-200">{label}</span>
+        <span className="text-[10px] font-bold text-zinc-300">{label}</span>
       )}
     </Link>
   );

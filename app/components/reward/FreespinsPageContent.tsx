@@ -29,7 +29,7 @@ export function FreespinsPageContent() {
         role="status"
       >
         <p className="text-sm font-medium text-white">{t("freespins.title")}</p>
-        <p className="text-xs uppercase tracking-wide text-[var(--brand-violet-300)]">
+        <p className="text-xs uppercase tracking-wide text-zinc-300">
           {REWARD_FREESPINS_COMING_SOON_LABEL}
         </p>
         <p className="mt-1 max-w-[16rem] text-[11px] leading-relaxed text-[var(--text-tertiary)]">

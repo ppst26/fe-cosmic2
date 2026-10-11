@@ -119,8 +119,7 @@ export function PromoCarousel({ items }: PromoCarouselProps) {
           <div
             className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5 rounded-full px-2.5 py-1.5"
             style={{
-              backgroundColor: "rgba(0,0,0, 0.45)",
-              backdropFilter: "blur(8px)",
+              backgroundColor: "rgba(0,0,0, 0.45)",
             }}
             role="tablist"
             aria-label={t("carousel.pickSlide")}

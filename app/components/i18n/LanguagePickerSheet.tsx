@@ -63,7 +63,7 @@ export function LanguagePickerSheet({ isOpen, onClose }: LanguagePickerSheetProp
                   {LOCALE_LABELS[code].native}
                 </span>
                 {selected ? (
-                  <Check className="h-5 w-5 shrink-0 text-[var(--brand-violet-400)]" aria-hidden />
+                  <Check className="h-5 w-5 shrink-0 text-zinc-400" aria-hidden />
                 ) : null}
               </button>
             </li>

@@ -20,7 +20,7 @@ export const ProviderCard: React.FC<ProviderCardProps> = ({
     >
       {/* Dynamic Ambient Background Art */}
       <div
-        className="relative w-full h-full bg-gradient-to-b from-purple-900/60 to-purple-950/80 game-media-thumb flex flex-col items-center justify-center p-3"
+        className="relative w-full h-full bg-gradient-to-b from-[#0d1530]/60 to-[#0a1024]/80 game-media-thumb flex flex-col items-center justify-center p-3"
       >
         {provider.logoSrc ? (
           <Image
@@ -47,7 +47,7 @@ export const ProviderCard: React.FC<ProviderCardProps> = ({
 
         {/* Provider Brand Logo & Title Overlay (Borderless Solid Pill) */}
         <div className="absolute inset-x-0 bottom-2.5 z-10 text-center px-2">
-          <div className="inline-block px-3.5 py-1 rounded-full bg-[#121a24]/90 backdrop-blur-sm border-0 shadow-md">
+          <div className="inline-block px-3.5 py-1 rounded-full bg-[#121a24]/90 border-0 shadow-md">
             <span className="text-xs sm:text-sm font-black text-white uppercase tracking-wider">
               {provider.name}
             </span>
@@ -55,7 +55,7 @@ export const ProviderCard: React.FC<ProviderCardProps> = ({
         </div>
 
         {/* Hover Ambient Highlight Overlay */}
-        <div className="absolute inset-0 bg-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
+        <div className="absolute inset-0 bg-[#243a85]/10 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
       </div>
     </div>
   );

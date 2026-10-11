@@ -177,21 +177,9 @@ export function BottomNav({
         style={{ height: barHeight }}
         aria-label="เมนูหลัก"
       >
-        {/* พื้นหลัง + รอยเว้าโค้งกลาง */}
+        {/* พื้นหลังชั้นเดียว */}
         <div className="pointer-events-auto absolute inset-x-0 bottom-0 top-0">
-          <svg
-            className="absolute -top-[14px] left-0 w-full h-[22px] text-[var(--surface-2)]"
-            viewBox="0 0 400 22"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path
-              fill="currentColor"
-              d="M0,22 L0,10 C60,10 130,10 168,10 Q200,-2 232,10 C270,10 340,10 400,10 L400,22 Z"
-            />
-          </svg>
-
-          <div className="mobile-chrome-surface mobile-chrome-surface--bottom absolute inset-0 rounded-t-[22px]" />
+          <div className="mobile-chrome-surface mobile-chrome-surface--bottom absolute inset-0" />
 
           <div
             className="relative grid h-[64px] grid-cols-5 items-end"

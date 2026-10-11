@@ -14,7 +14,7 @@ export default function LuckyWheelPage() {
   const { openDeposit, openWithdraw } = useDeposit();
 
   return (
-    <div className="min-h-screen page text-white flex flex-col selection:bg-purple-500 selection:text-[#0d141d]">
+    <div className="min-h-screen page text-white flex flex-col selection:bg-[#243a85] selection:text-[#0d141d]">
       <HeaderBar
         onOpenLogin={openLogin}
         onOpenRegister={openRegister}

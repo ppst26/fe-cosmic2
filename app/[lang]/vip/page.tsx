@@ -23,7 +23,7 @@ function VipPageInner() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col page text-white selection:bg-purple-600 selection:text-[#0d141d]">
+    <div className="min-h-screen flex flex-col page text-white selection:bg-[#1b2d6b] selection:text-[#0d141d]">
       <HeaderBar
         activeCat={activeCat}
         onSelectCat={setActiveCat}
@@ -34,7 +34,7 @@ function VipPageInner() {
         onOpenWithdraw={() => {}}
       />
 
-      <div className="w-full border-b border-white/[0.06] bg-[#0b121b]/70 backdrop-blur-md sticky top-[56px] sm:top-[64px] z-30">
+      <div className="w-full border-b border-white/[0.06] bg-[#0b121b] sticky top-[var(--mobile-chrome-height,56px)] md:top-[64px] z-30">
         <div className="max-w-[1240px] mx-auto px-3 sm:px-4 lg:px-6 py-2 flex items-center gap-3">
           <Link
             href="/"

@@ -52,7 +52,7 @@ export function LotteryRouteShell({
     mainClassName?.includes("lottery-slips-page");
 
   return (
-    <div className="lobby-desktop-shell min-h-screen flex flex-col page text-white selection:bg-purple-600 selection:text-[#0d141d]">
+    <div className="lobby-desktop-shell min-h-screen flex flex-col page text-white selection:bg-[#1b2d6b] selection:text-[#0d141d]">
       <div className="lobby-desktop-shell__header-band shrink-0">
       {/* 1. Global Header Bar */}
       <HeaderBar
@@ -78,7 +78,7 @@ export function LotteryRouteShell({
       />
 
       {/* 2. Breadcrumb & SubHeader Bar */}
-      <div className="w-full border-b border-white/[0.06] bg-[#0b121b]/70 backdrop-blur-md sticky top-[56px] sm:top-[64px] z-30">
+      <div className="w-full border-b border-white/[0.06] bg-[#0b121b] sticky top-[var(--mobile-chrome-height,56px)] md:top-[64px] z-30">
         <div className="max-w-[1240px] mx-auto px-3 sm:px-4 lg:px-6 py-2 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             {subHeader?.backHref && (
@@ -98,7 +98,7 @@ export function LotteryRouteShell({
           <div className="flex items-center gap-2">
             <Link
               href="/lottery/slips"
-              className="px-3 py-1 rounded-full text-xs font-bold text-[#0d141d] hover:text-white bg-purple-500/10 hover:bg-purple-400 border border-purple-500/30 transition-all shrink-0"
+              className="px-3 py-1 rounded-full text-xs font-bold text-[#0d141d] hover:text-white bg-[#243a85]/10 hover:bg-[#3a52a8] border border-[#243a85]/30 transition-all shrink-0"
             >
               <ClipboardList className="mr-1 inline-block h-3.5 w-3.5 align-[-2px]" aria-hidden="true" />
               โพยของฉัน

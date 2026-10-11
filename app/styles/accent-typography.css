@@ -4,11 +4,11 @@
  */
 
 @utility text-display-accent {
-  color: var(--brand-violet-300);
+  color: var(--semantic-reward);
 }
 
 @utility text-display-accent-strong {
-  color: var(--cmb-purple-2);
+  color: #ffd866;
 }
 
 @utility text-meta-gold {

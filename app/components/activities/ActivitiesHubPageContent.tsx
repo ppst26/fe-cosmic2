@@ -73,7 +73,7 @@ export function ActivitiesHubPageContent() {
 
                   <div className="flex-1 flex flex-col justify-between py-0.5 min-w-0">
                     <div>
-                      <h2 className="text-white font-black text-base sm:text-lg lg:text-xl leading-tight line-clamp-1 group-hover:text-purple-300 transition-colors">
+                      <h2 className="text-white font-black text-base sm:text-lg lg:text-xl leading-tight line-clamp-1 group-hover:text-white transition-colors">
                         {item.title}
                       </h2>
                       {item.listMeta ? (
@@ -108,7 +108,7 @@ function ActivityDetailModal({ item, onClose }: { item: ActivityHubItem; onClose
   const tiers = item.detailKind === "turn-tier" ? (item.tiersByCategory?.[category] ?? []) : [];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-[3px] animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 animate-fade-in">
       <div className="m-dialog-panel relative w-full max-w-md max-h-[90vh] overflow-y-auto rounded-[24px] border-0 p-5 text-white sm:p-6">
         <button
           type="button"
@@ -138,7 +138,7 @@ function ActivityDetailModal({ item, onClose }: { item: ActivityHubItem; onClose
                   aria-selected={category === tab.id}
                   onClick={() => setCategory(tab.id)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer border-0 ${
-                    category === tab.id ? "bg-purple-600 text-[#0d141d] shadow-sm" : "text-zinc-400 hover:text-white"
+                    category === tab.id ? "bg-[#1b2d6b] text-[#0d141d] shadow-sm" : "text-zinc-400 hover:text-white"
                   }`}
                 >
                   {t(tab.labelKey)}
@@ -167,7 +167,7 @@ function ActivityDetailModal({ item, onClose }: { item: ActivityHubItem; onClose
               <ul className="space-y-1.5 text-zinc-300 text-xs">
                 {item.rules.map((rule, idx) => (
                   <li key={idx} className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-purple-400 mt-1.5 shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#3a52a8] mt-1.5 shrink-0" />
                     <span>{rule}</span>
                   </li>
                 ))}
@@ -209,7 +209,7 @@ function ProgressCard({ progress }: { progress: NonNullable<ActivityHubItem["pro
       </div>
       <div className="mt-3">
         <div className="h-2 overflow-hidden rounded-full bg-white/10">
-          <div className="h-full rounded-full bg-purple-500" style={{ width: `${pct}%` }} />
+          <div className="h-full rounded-full bg-[#243a85]" style={{ width: `${pct}%` }} />
         </div>
         <p className={valueClass("neutral", "mt-1 text-center text-xs")}>
           {t("activities.progress.rewardCount", {
@@ -273,7 +273,7 @@ function InfoDetail({ item }: { item: ActivityHubItem }) {
         <ul className="space-y-1.5">
           {bullets.map((line) => (
             <li key={line} className="flex items-start gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-purple-400 mt-1.5 shrink-0" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#3a52a8] mt-1.5 shrink-0" />
               <span>{line}</span>
             </li>
           ))}

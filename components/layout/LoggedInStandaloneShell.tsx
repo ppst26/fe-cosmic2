@@ -35,7 +35,7 @@ export function LoggedInStandaloneShell({
   const { openLogin, openRegister } = useAuthUI();
   const { openDeposit, openWithdraw } = useDeposit();
   return (
-    <div className="min-h-screen flex flex-col page text-white selection:bg-purple-600 selection:text-[#0d141d]">
+    <div className="min-h-screen flex flex-col page text-white selection:bg-[#1b2d6b] selection:text-[#0d141d]">
       <HeaderBar
         activeCat={activeCat}
         onSelectCat={() => {}}
@@ -46,7 +46,7 @@ export function LoggedInStandaloneShell({
         onOpenWithdraw={openWithdraw}
       />
 
-      <div className="sticky top-[56px] z-30 w-full border-b border-white/[0.06] bg-[#0b121b]/70 backdrop-blur-md sm:top-[64px]">
+      <div className="sticky top-[var(--mobile-chrome-height,56px)] md:top-[64px] z-30 w-full border-b border-white/[0.06] bg-[#0b121b]">
         <div className="mx-auto flex max-w-[1240px] items-center gap-3 px-3 py-2 sm:px-4 lg:px-6">
           {showBackButton ? (
             <Link

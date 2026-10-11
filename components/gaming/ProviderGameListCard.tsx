@@ -64,7 +64,7 @@ export function ProviderGameListCard({
             e.stopPropagation();
             onToggleFavorite?.();
           }}
-          className="m-press absolute right-1.5 top-1.5 z-10 grid h-7 w-7 cursor-pointer place-items-center rounded-full border-0 bg-black/45 backdrop-blur-sm transition-colors hover:bg-black/65"
+          className="m-press absolute right-1.5 top-1.5 z-10 grid h-7 w-7 cursor-pointer place-items-center rounded-full border-0 bg-black/45 transition-colors hover:bg-black/65"
         >
           <Heart
             className={`h-3.5 w-3.5 transition-colors ${

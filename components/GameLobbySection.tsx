@@ -14,12 +14,12 @@ import type { GamingCategoryId } from "@/lib/gamingCategories";
 import { LOBBY_CATEGORY_ICON } from "@/lib/menuIconGold";
 
 const COVER_TONE_GRADIENT: Record<CoverTone, string> = {
-  indigo: "from-indigo-900 to-indigo-950",
+  indigo: "from-[#0d1530] to-[#0a1024]",
   rose: "from-rose-900 to-rose-950",
   emerald: "from-emerald-900 to-emerald-950",
   amber: "from-amber-900 to-amber-950",
   sky: "from-sky-900 to-sky-950",
-  violet: "from-violet-900 to-violet-950",
+  violet: "from-[#0d1530] to-[#0a1024]",
 };
 
 /** หมวดที่มีค่ายเกม → drilldown ในหน้าเดิม (home/lottery ไม่มีค่าย) */
@@ -78,7 +78,7 @@ function GameCard({ game, index = 0 }: { game: GameItem; index?: number }) {
               e.stopPropagation();
               setLiked((v) => !v);
             }}
-            className="absolute right-1 sm:right-2 top-1 sm:top-2 grid h-5 w-5 sm:h-6 sm:w-6 place-items-center rounded-full bg-black/40 backdrop-blur-sm cursor-pointer hover:bg-black/70 transition-colors z-10 m-press"
+            className="absolute right-1 sm:right-2 top-1 sm:top-2 grid h-5 w-5 sm:h-6 sm:w-6 place-items-center rounded-full bg-black/40 cursor-pointer hover:bg-black/70 transition-colors z-10 m-press"
           >
             <Heart
               className={`h-3 w-3 sm:h-3.5 sm:w-3.5 transition-colors ${liked ? "fill-[#f044ae] text-[#f044ae] m-heart-pop" : "text-white/80"}`}
@@ -136,20 +136,18 @@ export function GameLobbySection({ content }: GameLobbySectionProps) {
             {CATEGORIES_DATA.map((cat) => {
               const active = activeCategory === cat.id;
               const label = t(cat.labelKey);
-              const btnClass = ["tab-btn tab-btn--sidebar no-underline", active ? "active m-pop-soft" : "active:scale-95"].join(" ");
+              const btnClass = ["tab-btn tab-btn--sidebar no-underline", active ? "active" : ""].join(" ");
 
               const content = (
                 <>
-                    <div className="icon relative h-6 w-6 sm:h-8 sm:w-8 shrink-0 transition-transform">
+                    <div className="icon relative h-6 w-6 sm:h-8 sm:w-8 shrink-0">
                       <Image
                         src={LOBBY_CATEGORY_ICON[cat.id]}
                         alt=""
                         fill
                         className={[
                           "object-contain transition-all",
-                          active
-                            ? "scale-110 drop-shadow-[0_2px_4px_rgba(30,30,30,0.35)]"
-                            : "opacity-85 group-hover:opacity-100 group-hover:scale-105",
+                          active ? "" : "opacity-85 group-hover:opacity-100",
                         ].join(" ")}
                       />
                     </div>

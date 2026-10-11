@@ -33,7 +33,7 @@ export function RewardHubShortcutRow({ shortcuts }: { shortcuts: RewardHubShortc
         );
         const inner = (
           <>
-            <Icon className="h-7 w-7 text-[var(--brand-violet-300)]" aria-hidden />
+            <Icon className="h-7 w-7 text-zinc-300" aria-hidden />
             <span className="line-clamp-2 text-[11px] font-medium leading-tight text-white">{t(item.labelKey)}</span>
             {inactive ? (
               <span className="text-[9px] font-medium uppercase tracking-wide text-[var(--text-tertiary)]">

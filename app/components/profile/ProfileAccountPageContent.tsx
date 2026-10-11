@@ -111,7 +111,7 @@ export function ProfileAccountPageContent({ embedded = false }: { embedded?: boo
           >
             {t("account.tabs.personal")}
             {activeTab === "info" && (
-              <span className="absolute bottom-0 inset-x-6 sm:inset-x-12 h-[2.5px] bg-[#ab4cff] rounded-full shadow-[0_0_12px_rgba(171,76,255,0.8)]" />
+              <span className="absolute bottom-0 inset-x-6 sm:inset-x-12 h-[2.5px] bg-[#3a52a8] rounded-full shadow-[0_0_12px_rgba(171,76,255,0.8)]" />
             )}
           </button>
 
@@ -124,7 +124,7 @@ export function ProfileAccountPageContent({ embedded = false }: { embedded?: boo
           >
             {t("account.tabs.bank")}
             {activeTab === "bank" && (
-              <span className="absolute bottom-0 inset-x-6 sm:inset-x-12 h-[2.5px] bg-[#ab4cff] rounded-full shadow-[0_0_12px_rgba(171,76,255,0.8)]" />
+              <span className="absolute bottom-0 inset-x-6 sm:inset-x-12 h-[2.5px] bg-[#3a52a8] rounded-full shadow-[0_0_12px_rgba(171,76,255,0.8)]" />
             )}
           </button>
         </div>
@@ -148,7 +148,7 @@ export function ProfileAccountPageContent({ embedded = false }: { embedded?: boo
                     type="button"
                     onClick={() => setIsAvatarPickerOpen(true)}
                     aria-label={t("avatar.change")}
-                    className="rounded-full border-0 bg-transparent p-0 cursor-pointer ring-2 ring-[#ab4cff]/60"
+                    className="rounded-full border-0 bg-transparent p-0 cursor-pointer ring-2 ring-[#3a52a8]/60"
                   >
                     <img
                       src={avatarPresetImageUrl(currentAvatarId, 160)}
@@ -183,7 +183,7 @@ export function ProfileAccountPageContent({ embedded = false }: { embedded?: boo
                         onClick={() =>
                           void handleCopy(profile.memberId, "username", t("account.gameUserCopied"))
                         }
-                        className="text-zinc-400 hover:text-purple-300 transition-colors p-1 rounded-md bg-transparent border-0 cursor-pointer"
+                        className="text-zinc-400 hover:text-white transition-colors p-1 rounded-md bg-transparent border-0 cursor-pointer"
                         title={t("account.copyGameUser")}
                       >
                         {copiedKey === "username" ? (
@@ -229,7 +229,7 @@ export function ProfileAccountPageContent({ embedded = false }: { embedded?: boo
                   >
                     <span className="text-xs sm:text-[13px] font-bold text-zinc-300">VIP</span>
                     <div className="flex items-center gap-2">
-                      <div className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500/20 to-purple-500/20 border border-purple-500/30 text-purple-300 text-xs font-black">
+                      <div className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500/20 to-[#243a85]/20 border border-[#243a85]/30 text-zinc-300 text-xs font-black">
                         <Crown className="w-3.5 h-3.5 text-amber-400" />
                         <span>{vipRankLabel}</span>
                       </div>
@@ -257,7 +257,7 @@ export function ProfileAccountPageContent({ embedded = false }: { embedded?: boo
                         <button
                           type="button"
                           onClick={() => void handleCopy(refLinkVal, "ref-link", t("referralInvite.linkCopied"))}
-                          className="text-zinc-400 hover:text-purple-300 transition-colors p-1 rounded-md bg-transparent border-0 cursor-pointer shrink-0"
+                          className="text-zinc-400 hover:text-white transition-colors p-1 rounded-md bg-transparent border-0 cursor-pointer shrink-0"
                           title={t("referralInvite.copyLink")}
                         >
                           {copiedKey === "ref-link" ? (
@@ -287,7 +287,7 @@ export function ProfileAccountPageContent({ embedded = false }: { embedded?: boo
                   <div className="text-center pt-1">
                     <NavLink
                       href="/referral"
-                      className="text-xs font-bold text-purple-300 hover:text-white transition-colors no-underline inline-flex items-center gap-1"
+                      className="text-xs font-bold text-zinc-300 hover:text-white transition-colors no-underline inline-flex items-center gap-1"
                     >
                       <span>ดูรายงานและถอนรายได้เครือข่าย</span>
                       <span>➔</span>
@@ -299,7 +299,7 @@ export function ProfileAccountPageContent({ embedded = false }: { embedded?: boo
               /* บัญชีธนาคาร — อ่านอย่างเดียวจาก ProfileUser (glass ไม่มี API เพิ่ม/เปลี่ยนบัญชี) */
               <div className="space-y-4 animate-fade-in">
                 <div className="rounded-[22px] surface p-3.5 sm:p-4 border border-white/[0.04] space-y-3 shadow-sm">
-                  <div className="relative rounded-2xl bg-[#18212c] p-3.5 flex items-center gap-3 border border-purple-500/50 ring-1 ring-purple-500/30">
+                  <div className="relative rounded-2xl bg-[#18212c] p-3.5 flex items-center gap-3 border border-[#243a85]/50 ring-1 ring-[#243a85]/30">
                     <div
                       className={`w-11 h-11 rounded-full ${bankToneClass} flex items-center justify-center text-white shrink-0 shadow-sm`}
                       aria-hidden="true"

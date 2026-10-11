@@ -109,13 +109,13 @@ export function MockGameViewport({ gameId, title, provider, className }: MockGam
         onClick={() => void toggleFullscreen()}
         aria-label={isFullscreen ? t("play.exitFullscreen") : t("play.fullscreen")}
         aria-pressed={isFullscreen}
-        className="absolute right-3 top-3 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-default)] bg-black/60 text-white backdrop-blur transition-colors hover:bg-black/80 focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+        className="absolute right-3 top-3 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-default)] bg-black/60 text-white transition-colors hover:bg-black/80 focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
       >
         <Icon className="h-4 w-4" aria-hidden />
       </button>
 
       <div className="mx-4 flex w-full max-w-xl flex-col items-center gap-2 rounded-[22px] border border-dashed border-[var(--border-default)] bg-gradient-to-b from-[#2a1a4a] to-[#121a24] px-6 py-14 text-center">
-        <p className="rounded-full border border-[var(--border-default)] px-2.5 py-0.5 text-[10px] font-bold tracking-widest text-[var(--brand-violet-300)]">
+        <p className="rounded-full border border-[var(--border-default)] px-2.5 py-0.5 text-[10px] font-bold tracking-widest text-zinc-300">
           MOCK
         </p>
         <h2 className="text-xl font-black text-display-accent sm:text-2xl">{title}</h2>

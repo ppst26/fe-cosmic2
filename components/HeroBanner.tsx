@@ -76,7 +76,7 @@ export function HeroSection({ items }: HeroSectionProps) {
                 className={[
                   "h-1 rounded-full transition-all cursor-pointer border-0",
                   index === active
-                    ? "w-4 bg-[#ab4cff]"
+                    ? "w-4 bg-[#3a52a8]"
                     : "w-1 bg-white/35",
                 ].join(" ")}
               />
@@ -144,7 +144,7 @@ export function HeroSection({ items }: HeroSectionProps) {
                 className={[
                   "h-2 rounded-full transition-all duration-300 cursor-pointer border-0",
                   index === active
-                    ? "w-8 bg-[#ab4cff]"
+                    ? "w-8 bg-[#3a52a8]"
                     : "w-2 bg-white/35 hover:bg-white/55",
                 ].join(" ")}
               />

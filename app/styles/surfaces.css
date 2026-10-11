@@ -14,16 +14,12 @@
 
 .mobile-chrome-surface--top {
   border-bottom: 1px solid color-mix(in srgb, white 8%, transparent);
-  box-shadow:
-    0 4px 24px rgb(0 0 0 / 0.35),
-    0 1px 0 var(--border-gold-soft);
+  box-shadow: none;
 }
 
 .mobile-chrome-surface--bottom {
   border-top: 1px solid color-mix(in srgb, white 8%, transparent);
-  box-shadow:
-    0 -8px 32px rgb(0 0 0 / 0.55),
-    0 -1px 0 var(--border-gold-soft);
+  box-shadow: none;
 }
 
 .theme-section {
@@ -93,8 +89,8 @@
   background: var(--surface-glass);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-panel);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 /* แถวปุ่มคู่ (สมัคร / เข้าสู่ระบบ) */
@@ -670,8 +666,8 @@
 /* พื้นหลังหน้า + การ์ดหลัก — dark navy + blue/cyan/purple ambient glow */
 .page {
   min-height: 100vh;
-  background: var(--page-ambient);
-  background-color: var(--bg-page);
+  /* พื้นหลังมาจาก body::before (fixed) — ไม่ให้ layer เลื่อนตามเนื้อหา */
+  background: transparent;
   color: var(--text-primary);
 }
 

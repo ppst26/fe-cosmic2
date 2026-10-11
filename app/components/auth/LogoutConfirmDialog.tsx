@@ -32,7 +32,7 @@ export function LogoutConfirmDialogView({
   return (
     <div
       data-presence={presence.state}
-      className="fixed inset-0 z-[130] flex items-center justify-center p-4 bg-black/75 backdrop-blur-[3px] animate-fade-in select-none"
+      className="fixed inset-0 z-[130] flex items-center justify-center p-4 bg-black/75 animate-fade-in select-none"
       role="presentation"
       onClick={close}
     >

@@ -37,7 +37,7 @@ export function SignUpPickerSheet({
     <div data-presence={presence.state} className="absolute inset-0 z-30 flex flex-col justify-end pointer-events-auto sm:items-center sm:justify-center sm:p-4">
       <button
         type="button"
-        className="absolute inset-0 bg-black/70 backdrop-blur-sm animate-fade-in"
+        className="absolute inset-0 bg-black/70 animate-fade-in"
         aria-label="ปิดตัวเลือก"
         onClick={onClose}
       />
@@ -49,7 +49,7 @@ export function SignUpPickerSheet({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex shrink-0 justify-center pt-3 pb-2 sm:hidden">
-          <span className="h-1 w-10 rounded-full bg-purple-500/40" aria-hidden="true" />
+          <span className="h-1 w-10 rounded-full bg-[#243a85]/40" aria-hidden="true" />
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {children}
@@ -77,7 +77,7 @@ export function SignUpPickerGridItem({
       type="button"
       onClick={onSelect}
       className={`flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl bg-[#070c13] p-2 transition hover:bg-[#18212c] ${
-        selected ? "ring-2 ring-purple-500 shadow-[0_0_12px_rgba(249,201,60,0.35)]" : ""
+        selected ? "ring-2 ring-[#243a85] shadow-[0_0_12px_rgba(249,201,60,0.35)]" : ""
       }`}
     >
       <span

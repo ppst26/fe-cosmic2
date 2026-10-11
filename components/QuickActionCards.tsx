@@ -30,10 +30,10 @@ export const QuickActionCards: React.FC = () => {
         className="md:col-span-3 group relative rounded-3xl border-0 bg-[#121a24] p-4 sm:p-5 overflow-hidden cursor-pointer transition-all duration-300 transform hover:-translate-y-1 hover:scale-[1.01] shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_30px_-4px_rgba(0,0,0,0.65)] hover:bg-[#18212c] flex flex-col justify-between min-h-[140px] no-underline"
       >
         {/* Background Ambient Glow */}
-        <div className="absolute top-0 right-0 w-32 h-32 bg-pink-500/10 rounded-full filter blur-xl group-hover:bg-pink-500/20 transition-all pointer-events-none" />
+        <div className="absolute top-0 right-0 w-32 h-32 bg-[#243a85]/10 rounded-full filter blur-xl group-hover:bg-[#243a85]/20 transition-all pointer-events-none" />
 
         <div className="relative z-10 flex items-center justify-between">
-          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#18212c] text-pink-400">
+          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#18212c] text-zinc-400">
             HOT PROMO
           </span>
           <div className="relative w-9 h-9 sm:w-10 sm:h-10 shrink-0 group-hover:scale-110 transition-transform">
@@ -61,7 +61,7 @@ export const QuickActionCards: React.FC = () => {
         href="/event"
         className="md:col-span-3 group relative rounded-3xl border-0 bg-[#121a24] p-4 sm:p-5 overflow-hidden cursor-pointer transition-all duration-300 transform hover:-translate-y-1 hover:scale-[1.01] shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_30px_-4px_rgba(0,0,0,0.65)] hover:bg-[#18212c] flex flex-col justify-between min-h-[140px] no-underline"
       >
-        <div className="absolute top-0 right-0 w-32 h-32 bg-purple-500/10 rounded-full filter blur-xl group-hover:bg-purple-500/20 transition-all pointer-events-none" />
+        <div className="absolute top-0 right-0 w-32 h-32 bg-[#243a85]/10 rounded-full filter blur-xl group-hover:bg-[#243a85]/20 transition-all pointer-events-none" />
 
         <div className="relative z-10 flex items-center justify-between">
           <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#18212c] text-zinc-400">
@@ -90,7 +90,7 @@ export const QuickActionCards: React.FC = () => {
       {/* Card 3: Referral / Affiliate Card (Thrill Solid Surface) */}
       <div className="md:col-span-6 relative rounded-3xl border-0 surface p-4 lg:p-5 flex items-center justify-between overflow-hidden shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]">
         {/* Background Purple Ambient Glow */}
-        <div className="absolute -right-6 -bottom-6 w-36 h-36 bg-purple-600/10 rounded-full filter blur-xl pointer-events-none" />
+        <div className="absolute -right-6 -bottom-6 w-36 h-36 bg-[#1b2d6b]/10 rounded-full filter blur-xl pointer-events-none" />
 
         <div className="relative z-10 flex-1 pr-3">
           <div className="flex items-center gap-2">

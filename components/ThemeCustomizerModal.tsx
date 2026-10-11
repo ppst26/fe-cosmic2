@@ -100,7 +100,7 @@ export const ThemeCustomizerModal: React.FC<ThemeCustomizerModalProps> = ({
   const lightThemes = THEMES.filter((t) => !t.isDark);
 
   return (
-    <div data-presence={presence.state} className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
+    <div data-presence={presence.state} className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 animate-fade-in">
       <div className="m-dialog-panel relative w-full max-w-2xl border-0 rounded-3xl shadow-[0_10px_40px_rgba(0,0,0,0.8)] p-6 max-h-[90vh] overflow-y-auto">
         {/* Modal Header */}
         <div className="flex items-center justify-between pb-4 border-b border-white/10">

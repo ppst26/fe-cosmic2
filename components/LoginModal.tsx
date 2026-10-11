@@ -1,7 +1,8 @@
 "use client";
 
 import { usePresence } from "@/lib/usePresence";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { DEMO_LOGIN_PASSWORD, DEMO_LOGIN_PHONE } from "@/lib/auth/demoCredentials";
 import { Eye, EyeOff, RefreshCw } from "lucide-react";
 import { useAuth } from "@/app/components/auth/AuthProvider";
 import {
@@ -34,11 +35,18 @@ export const LoginModal: React.FC<LoginModalProps> = ({
   const { login } = useAuth();
   const { showToast } = useToast();
   const [showPassword, setShowPassword] = useState(false);
-  const [phone, setPhone] = useState("");
-  const [password, setPassword] = useState("");
+  const [phone, setPhone] = useState(DEMO_LOGIN_PHONE);
+  const [password, setPassword] = useState(DEMO_LOGIN_PASSWORD);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const presence = usePresence(isOpen);
+
+  /** เปิด modal แล้วเติมบัญชีเดโม (lib/auth/demoCredentials.ts) */
+  useEffect(() => {
+    if (!isOpen) return;
+    setPhone(DEMO_LOGIN_PHONE);
+    setPassword(DEMO_LOGIN_PASSWORD);
+  }, [isOpen]);
   if (!presence.render) return null;
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -60,13 +68,13 @@ export const LoginModal: React.FC<LoginModalProps> = ({
       return;
     }
     showToast(t("loginSheet.success"), "success");
-    setPhone("");
-    setPassword("");
+    setPhone(DEMO_LOGIN_PHONE);
+    setPassword(DEMO_LOGIN_PASSWORD);
     onClose();
   };
 
   return (
-    <div data-presence={presence.state} className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
+    <div data-presence={presence.state} className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 animate-fade-in">
       <div className="m-dialog-panel relative w-full max-w-[440px] border-0 rounded-[24px] sm:rounded-[28px] shadow-[0_25px_60px_rgba(0,0,0,0.85)] p-6 sm:p-8">
         {/* Close Button */}
         <button
@@ -89,7 +97,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
             <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
               {t("fields.phone")}
             </label>
-            <div className="flex items-center h-11 px-3.5 bg-[#070c13] border-0 rounded-xl focus-within:ring-2 focus-within:ring-purple-500/50 transition-all">
+            <div className="flex items-center h-11 px-3.5 bg-[#070c13] border-0 rounded-xl focus-within:ring-2 focus-within:ring-[#243a85]/50 transition-all">
               <input
                 type="tel"
                 inputMode="tel"
@@ -109,7 +117,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
             <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
               {t("fields.password")}
             </label>
-            <div className="flex items-center h-11 px-3.5 bg-[#070c13] border-0 rounded-xl focus-within:ring-2 focus-within:ring-purple-500/50 transition-all">
+            <div className="flex items-center h-11 px-3.5 bg-[#070c13] border-0 rounded-xl focus-within:ring-2 focus-within:ring-[#243a85]/50 transition-all">
               <input
                 type={showPassword ? "text" : "password"}
                 placeholder={t("fields.passwordPlaceholder")}
@@ -148,13 +156,13 @@ export const LoginModal: React.FC<LoginModalProps> = ({
           <button
             type="button"
             onClick={() => onSwitchToRegister()}
-            className="font-bold text-purple-400 hover:text-purple-300 hover:underline cursor-pointer"
+            className="font-bold text-zinc-400 hover:text-white hover:underline cursor-pointer"
           >
             {t("signUp")}
           </button>
         </div>
 
-        <div className="mt-4 flex items-center justify-center border-t border-purple-500/15 pt-3">
+        <div className="mt-4 flex items-center justify-center border-t border-[#243a85]/15 pt-3">
           <CosmicLogo size="sm" className="opacity-80" />
         </div>
       </div>

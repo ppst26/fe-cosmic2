@@ -31,7 +31,7 @@ export function RewardPromoBannerCard({ banner, termsText }: { banner: RewardPro
           type="button"
           onClick={() => setTermsOpen((v) => !v)}
           aria-expanded={termsOpen}
-          className="text-xs text-[var(--brand-violet-300)] underline-offset-2 hover:underline"
+          className="text-xs text-zinc-300 underline-offset-2 hover:underline"
         >
           {t(banner.termsLabelKey)}
         </button>

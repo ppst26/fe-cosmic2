@@ -134,8 +134,8 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
     <>
       {/* B. HERO CARD */}
       <div className="relative rounded-[24px] bg-gradient-to-br from-[#18212c] via-[#121a24] to-[#0b121b] border border-white/[0.08] p-4 sm:p-5 shadow-[0_10px_35px_rgba(0,0,0,0.6)] overflow-hidden">
-        <div className="absolute top-0 right-0 w-44 h-44 bg-purple-600/15 rounded-full filter blur-2xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-32 h-32 bg-pink-600/10 rounded-full filter blur-xl pointer-events-none" />
+        <div className="absolute top-0 right-0 w-44 h-44 bg-[#1b2d6b]/15 rounded-full filter blur-2xl pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-32 h-32 bg-[#1b2d6b]/10 rounded-full filter blur-xl pointer-events-none" />
 
         <div className="relative z-10 flex items-start justify-between gap-3 mb-4">
           <div className="flex-1 min-w-0 pr-1">
@@ -148,7 +148,7 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
             </p>
 
             {topRate && (
-              <div className="inline-flex items-center gap-1.5 mt-2.5 px-2.5 py-1 rounded-full bg-purple-400 border border-purple-500/30 text-[11px] font-extrabold text-[#0d141d]">
+              <div className="inline-flex items-center gap-1.5 mt-2.5 px-2.5 py-1 rounded-full bg-[#3a52a8] border border-[#243a85]/30 text-[11px] font-extrabold text-[#0d141d]">
                 <Flame className="w-3.5 h-3.5 text-amber-400" />
                 <span>
                   {topRate} {t("tiers.rateHint")}
@@ -171,7 +171,7 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
         <div className="relative z-10 pt-1">
           <span className="text-xs font-bold text-zinc-400 block mb-1.5">{t("link.title")}</span>
 
-          <div className="flex items-center gap-2 rounded-2xl bg-[#070c13]/90 p-1.5 border border-white/[0.06] focus-within:border-purple-500/50 transition-colors">
+          <div className="flex items-center gap-2 rounded-2xl bg-[#070c13]/90 p-1.5 border border-white/[0.06] focus-within:border-[#243a85]/50 transition-colors">
             <input
               type="text"
               readOnly
@@ -223,7 +223,7 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
                   <button
                     type="button"
                     onClick={earnings.refresh}
-                    className={`text-zinc-400 hover:text-purple-300 transition-colors p-1 bg-transparent border-0 cursor-pointer ${
+                    className={`text-zinc-400 hover:text-white transition-colors p-1 bg-transparent border-0 cursor-pointer ${
                       earnings.isRefreshing ? "animate-spin" : ""
                     }`}
                     title="refresh"
@@ -368,7 +368,7 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
       {isGuideModalOpen && (
         <div className="fixed inset-0 z-[120] flex items-center justify-center p-3 select-none animate-fade-in">
           <div
-            className="fixed inset-0 bg-black/80 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/80"
             onClick={() => setIsGuideModalOpen(false)}
           />
           <div className="m-dialog-panel relative z-10 w-full max-w-[440px] max-h-[90vh] overflow-y-auto rounded-[26px] border-0 p-5 space-y-4">
@@ -431,7 +431,7 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
 function EmptyState({ text }: { text: string }) {
   return (
     <div className="py-12 px-4 flex flex-col items-center justify-center text-center">
-      <div className="w-16 h-16 rounded-2xl bg-purple-500/10 flex items-center justify-center text-purple-400 mb-2">
+      <div className="w-16 h-16 rounded-2xl bg-[#243a85]/10 flex items-center justify-center text-zinc-400 mb-2">
         <Inbox className="w-8 h-8 stroke-[1.5]" />
       </div>
       <span className="text-xs sm:text-sm font-bold text-zinc-400">{text}</span>
@@ -527,14 +527,14 @@ function EarningSection({
               ))}
 
               <div className="grid grid-cols-2 bg-[#0b121b] px-4 py-3 text-xs font-black text-white">
-                <div className="text-left text-purple-300">
+                <div className="text-left text-zinc-300">
                   {t("pagination.showing", {
                     start: (current - 1) * REFERRAL_EARNING_PAGE_SIZE + 1,
                     end: Math.min(current * REFERRAL_EARNING_PAGE_SIZE, filtered.length),
                     total: fmt.records(filtered.length),
                   })}
                 </div>
-                <div className="text-right font-mono text-purple-300">+{formatReferralCurrency(total)}</div>
+                <div className="text-right font-mono text-zinc-300">+{formatReferralCurrency(total)}</div>
               </div>
             </div>
           ) : (

@@ -56,7 +56,7 @@ export function CouponModal({ isOpen, onClose }: CouponModalProps) {
     <div data-presence={presence.state} className="fixed inset-0 z-[120] flex items-center justify-center p-4 select-none animate-fade-in">
       {/* 1. Backdrop */}
       <div
-        className="fixed inset-0 bg-black/80 backdrop-blur-[3px] transition-opacity"
+        className="fixed inset-0 bg-black/80 transition-opacity"
         onClick={() => {
           handleReset();
           onClose();
@@ -134,7 +134,7 @@ export function CouponModal({ isOpen, onClose }: CouponModalProps) {
                   maxLength={COUPON_CODE_MAX_LENGTH}
                   autoComplete="off"
                   autoFocus
-                  className="w-full h-12 rounded-xl bg-[#0b121b] border-0 px-4 text-[15px] font-bold text-white placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-purple-500/50 uppercase font-mono tracking-wider transition-all"
+                  className="w-full h-12 rounded-xl bg-[#0b121b] border-0 px-4 text-[15px] font-bold text-white placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-[#243a85]/50 uppercase font-mono tracking-wider transition-all"
                 />
                 {code && (
                   <button

@@ -403,7 +403,7 @@ export function MobileMenuDialog({
     <div data-presence={presence.state} className="fixed inset-0 z-[100] flex justify-end select-none m-fade">
       {/* 1. Backdrop Overlay */}
       <div
-        className="fixed inset-0 bg-black/75 backdrop-blur-[3px] transition-opacity"
+        className="fixed inset-0 bg-black/75 transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />

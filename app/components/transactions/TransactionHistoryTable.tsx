@@ -60,11 +60,11 @@ function statusLabel(status: TransactionStatus, t: TxT): string {
 function statusClass(status: TransactionStatus): string {
   switch (status) {
     case "completed":
-      return "text-[var(--success)]";
+      return "text-semantic-success";
     case "pending":
-      return "text-[var(--text-secondary)]";
+      return "text-semantic-warning";
     case "failed":
-      return "text-[var(--destructive)]";
+      return "text-semantic-danger";
   }
 }
 

@@ -36,7 +36,7 @@ export function PopularHighlights({ items, viewAllHref }: PopularHighlightsProps
         {viewAllHref && (
           <Link
             href={viewAllHref}
-            className="flex items-center gap-1 text-sm font-medium text-purple-400 hover:text-purple-300"
+            className="flex items-center gap-1 text-sm font-medium text-zinc-400 hover:text-white"
           >
             <span>ดูทั้งหมด</span>
             <ChevronRight className="h-4 w-4" />

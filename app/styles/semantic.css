@@ -1,0 +1,82 @@
+/*
+ * Semantic color — สีตามความหมายของข้อมูล (ไม่ใช้สีม่วง/ชมพูตกแต่ง)
+ *  - ค่าสำคัญ: เครดิต (emphasis) · โบนัส/รางวัล (reward) · เพชร/แต้ม (accent)
+ *  - สถานะ: success เขียว · warning เหลือง · danger แดง · info น้ำเงิน
+ * ใช้ผ่าน valueClass(role) ใน lib/semanticValue.ts หรือคลาส .cosmic-value--* / .status-pill--* / .text-semantic-*
+ */
+:root {
+  --semantic-emphasis: #f4f7ff;
+  --semantic-neutral: #b4bac8;
+  --semantic-muted: #6b7385;
+  --semantic-reward: #f5c542;
+  --semantic-accent: #7fb4ff;
+  --semantic-success: #41d995;
+  --semantic-warning: #f5b83d;
+  --semantic-danger: #ff5d6c;
+  --semantic-info: #6ea8ff;
+
+  --semantic-success-bg: rgba(65, 217, 149, 0.14);
+  --semantic-warning-bg: rgba(245, 184, 61, 0.14);
+  --semantic-danger-bg: rgba(255, 93, 108, 0.14);
+  --semantic-info-bg: rgba(110, 168, 255, 0.14);
+  --semantic-reward-bg: rgba(245, 197, 66, 0.14);
+
+  --semantic-success-border: rgba(65, 217, 149, 0.32);
+  --semantic-warning-border: rgba(245, 184, 61, 0.32);
+  --semantic-danger-border: rgba(255, 93, 108, 0.32);
+  --semantic-info-border: rgba(110, 168, 255, 0.32);
+}
+
+/* ค่าตัวเลข / ข้อมูล */
+.cosmic-value {
+  font-variant-numeric: tabular-nums;
+}
+.cosmic-value--emphasis { color: var(--semantic-emphasis); }
+.cosmic-value--neutral { color: var(--semantic-neutral); }
+.cosmic-value--muted { color: var(--semantic-muted); }
+.cosmic-value--success { color: var(--semantic-success); }
+.cosmic-value--warning { color: var(--semantic-warning); }
+.cosmic-value--danger { color: var(--semantic-danger); }
+.cosmic-value--reward { color: var(--semantic-reward); }
+.cosmic-value--accent { color: var(--semantic-accent); }
+.cosmic-value--info { color: var(--semantic-info); }
+
+/* utility สั้น ๆ ใช้ใน className ตรง ๆ */
+@utility text-semantic-emphasis { color: var(--semantic-emphasis); }
+@utility text-semantic-reward { color: var(--semantic-reward); }
+@utility text-semantic-accent { color: var(--semantic-accent); }
+@utility text-semantic-success { color: var(--semantic-success); }
+@utility text-semantic-warning { color: var(--semantic-warning); }
+@utility text-semantic-danger { color: var(--semantic-danger); }
+@utility text-semantic-info { color: var(--semantic-info); }
+
+/* pill สถานะ */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.status-pill--success { color: var(--semantic-success); background: var(--semantic-success-bg); border-color: var(--semantic-success-border); }
+.status-pill--warning { color: var(--semantic-warning); background: var(--semantic-warning-bg); border-color: var(--semantic-warning-border); }
+.status-pill--danger { color: var(--semantic-danger); background: var(--semantic-danger-bg); border-color: var(--semantic-danger-border); }
+.status-pill--info { color: var(--semantic-info); background: var(--semantic-info-bg); border-color: var(--semantic-info-border); }
+.status-pill--reward { color: var(--semantic-reward); background: var(--semantic-reward-bg); border-color: rgba(245, 197, 66, 0.32); }
+
+/* กล่องข้อความ alert */
+.alert-box {
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.alert-box--success { color: var(--semantic-success); background: var(--semantic-success-bg); border-color: var(--semantic-success-border); }
+.alert-box--warning { color: var(--semantic-warning); background: var(--semantic-warning-bg); border-color: var(--semantic-warning-border); }
+.alert-box--danger { color: var(--semantic-danger); background: var(--semantic-danger-bg); border-color: var(--semantic-danger-border); }
+.alert-box--info { color: var(--semantic-info); background: var(--semantic-info-bg); border-color: var(--semantic-info-border); }

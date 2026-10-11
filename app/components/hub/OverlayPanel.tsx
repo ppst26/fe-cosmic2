@@ -55,7 +55,7 @@ export function OverlayPanel({
     <div
       data-presence={presence.state}
       className={cn(
-        "fixed inset-0 flex items-end justify-center bg-black/75 backdrop-blur-[3px] animate-fade-in select-none md:items-center md:p-4",
+        "fixed inset-0 flex items-end justify-center bg-black/75 animate-fade-in select-none md:items-center md:p-4",
         zClassName,
       )}
       role="presentation"

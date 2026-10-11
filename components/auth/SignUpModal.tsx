@@ -39,7 +39,7 @@ const EMPTY_STEP_TWO: SignUpStepTwoData = {
 
 const labelClass = "block text-xs font-semibold text-zinc-300 mb-1.5";
 const fieldClass =
-  "flex items-center h-11 px-3.5 bg-[#070c13] border-0 rounded-xl focus-within:ring-2 focus-within:ring-purple-500/50 transition-all";
+  "flex items-center h-11 px-3.5 bg-[#070c13] border-0 rounded-xl focus-within:ring-2 focus-within:ring-[#243a85]/50 transition-all";
 const inputClass =
   "w-full bg-transparent text-sm text-white placeholder-zinc-500 outline-none";
 
@@ -72,7 +72,7 @@ function SignUpField({
     <div>
       <label htmlFor={id} className={labelClass}>{label}</label>
       <div className={`${fieldClass} gap-2`}>
-        <span className="shrink-0 text-purple-400">{leadingIcon}</span>
+        <span className="shrink-0 text-zinc-400">{leadingIcon}</span>
         <input
           id={id}
           type={type}
@@ -196,7 +196,7 @@ export function SignUpModal({ isOpen, onClose, onLoginClick }: SignUpModalProps)
   };
 
   return (
-    <div data-presence={presence.state} className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
+    <div data-presence={presence.state} className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 animate-fade-in">
       <div
         className="m-dialog-panel relative w-full max-w-[440px] max-h-[min(92dvh,720px)] flex flex-col border-0 rounded-[24px] sm:rounded-[28px] shadow-[0_25px_60px_rgba(0,0,0,0.85)] overflow-hidden"
       >
@@ -213,7 +213,7 @@ export function SignUpModal({ isOpen, onClose, onLoginClick }: SignUpModalProps)
         </button>
 
         {step === 1 && (
-          <div className="relative shrink-0 overflow-hidden px-6 pt-8 pb-4 bg-gradient-to-b from-purple-950/50 to-[#121a24]">
+          <div className="relative shrink-0 overflow-hidden px-6 pt-8 pb-4 bg-gradient-to-b from-[#0a1024]/50 to-[#121a24]">
             <CosmicLogo size="hero" className="mb-2 max-w-[10rem]" />
             <p className="text-sm font-bold text-zinc-300">ยินดีต้อนรับ</p>
             <p className="mt-0.5 text-xs text-zinc-400">เริ่มต้นความสนุกในแบบคุณ</p>
@@ -299,7 +299,7 @@ export function SignUpModal({ isOpen, onClose, onLoginClick }: SignUpModalProps)
                 มีบัญชีอยู่แล้ว?{" "}
                 <button
                   type="button"
-                  className="font-bold text-purple-400 hover:text-purple-300 hover:underline cursor-pointer"
+                  className="font-bold text-zinc-400 hover:text-white hover:underline cursor-pointer"
                   onClick={handleLoginFromFooter}
                 >
                   เข้าสู่ระบบ
