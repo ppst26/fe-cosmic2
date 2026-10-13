@@ -1,0 +1,162 @@
+
+/* =========================================================
+   กฎร่วมของทุกธีม (ธีมเริ่มต้น black-purple ไม่โดน — ใช้ :not([data-theme="black-purple"]))
+   บทบาทสี: ga→gb ไล่สี header/footer/หัวการ์ด · icon = ไอคอน+ขอบปุ่ม · action = ปุ่มหลัก · active = แท็บ
+========================================================= */
+
+/* ข้อความบนพื้นปุ่มหลัก — ใช้สีที่ธีมกำหนด (ธีมสว่างกลับสเกล text-white เป็นสีเข้ม) */
+[data-theme] [class*="primary-gradient"] {
+  color: var(--primary-text);
+}
+
+/* โลโก้: ธีมมืดใช้ cosmic-dark.png · ธีมสว่างใช้ cosmic-light.png */
+.cosmic-logo--light {
+  display: none;
+}
+
+[data-mode="light"] .cosmic-logo--dark {
+  display: none;
+}
+
+[data-mode="light"] .cosmic-logo--light {
+  display: inline-block;
+}
+
+/* ข้อความทับรูป/overlay ดำ (ไล่ from-black) ต้องคงสีขาวแม้ในธีมสว่าง */
+[data-mode="light"] [class*="from-black"],
+[data-mode="light"] .game-media-thumb {
+  --color-white: #ffffff;
+  --color-zinc-100: #f4f4f5;
+  --color-zinc-200: #e4e4e7;
+  --color-zinc-300: #d4d4d8;
+  --color-zinc-400: #a1a1aa;
+}
+
+/* ---- พื้นไล่สี ga→gb: header · footer · หัวการ์ด (.card-head) — ตัวหนังสือขาวเสมอ ---- */
+[data-theme]:not([data-theme="black-purple"]) :is(.theme-brand-surface, .card-head) {
+  color: #ffffff;
+  --color-white: #ffffff;
+  --color-zinc-100: #ffffff;
+  --color-zinc-200: rgba(255, 255, 255, 0.92);
+  --color-zinc-300: rgba(255, 255, 255, 0.88);
+  --color-zinc-400: rgba(255, 255, 255, 0.82);
+  --color-zinc-500: rgba(255, 255, 255, 0.7);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.88);
+  --text-muted: rgba(255, 255, 255, 0.72);
+  --semantic-emphasis: #ffffff;
+  --semantic-neutral: rgba(255, 255, 255, 0.85);
+  --semantic-muted: rgba(255, 255, 255, 0.7);
+  --icon-accent: rgba(255, 255, 255, 0.92);
+  --cta-secondary-border: rgba(255, 255, 255, 0.9);
+  --cta-secondary-border-hover: #ffffff;
+}
+
+/* ช่อง/ปุ่มวงกลมที่ใช้พื้น surface ภายในแถบไล่สี → โปร่งเข้มบางๆ ให้ข้อความขาวอ่านได้ */
+[data-theme]:not([data-theme="black-purple"]) .theme-brand-surface [class*="bg-[var(--bg-surface"]:not(.theme-dropdown) {
+  background: rgba(0, 0, 0, 0.22);
+}
+
+/* dropdown ที่หล่นจากเมนู desktop (เมนูผู้ใช้ / แจ้งเตือน) — พื้นทึบสีธีม ไม่โปร่งใส */
+[data-theme]:not([data-theme="black-purple"]) .theme-brand-surface .theme-dropdown {
+  background: var(--chrome-bg);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* ข้อความ VIP (สีทอง/เทา) และไอคอนในปุ่ม outline บนพื้นไล่สี — ขาวให้อ่านออก */
+[data-theme]:not([data-theme="black-purple"]) .theme-brand-surface .text-meta-gold {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+[data-theme]:not([data-theme="black-purple"]) .theme-brand-surface .btn-gold-outline svg {
+  color: #ffffff;
+}
+
+/* ปุ่มออกจากระบบ (แดง) บน dropdown พื้นแดง — ใช้ชมพูอ่อนให้อ่านออก */
+[data-mode="light"] .theme-dropdown .text-red-400 {
+  color: #ffe0e0;
+}
+
+/* แถบเมนูหมวดเกม desktop — ธีมสว่างใช้เทาเข้มให้อ่านง่าย */
+[data-mode="light"] .category-nav-desktop {
+  background: #1b1e25;
+  border-top-color: rgba(255, 255, 255, 0.08);
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme]:not([data-theme="black-purple"]) .theme-brand-surface .btn-gold-outline {
+  color: #ffffff;
+}
+
+[data-theme]:not([data-theme="black-purple"]) .mobile-chrome-surface--top,
+[data-theme]:not([data-theme="black-purple"]) .mobile-chrome-surface--bottom {
+  background: var(--chrome-bg);
+  border-bottom: 0;
+}
+
+[data-theme]:not([data-theme="black-purple"]) .theme-footer-brand {
+  background: var(--chrome-bg);
+  border-top: 0;
+}
+
+[data-theme]:not([data-theme="black-purple"]) .card-head {
+  background: var(--card-head-bg);
+  border: 0;
+}
+
+/* โลโก้บนพื้นไล่สี = ขาวล้วน */
+[data-theme]:not([data-theme="black-purple"]) .theme-brand-surface .cosmic-logo--dark {
+  display: inline-block;
+  filter: brightness(0) invert(1);
+}
+
+[data-theme]:not([data-theme="black-purple"]) .theme-brand-surface .cosmic-logo--light {
+  display: none;
+}
+
+/* ---- ไอคอน (lucide สีเทา) = สี icon ของธีม ยกเว้นบนพื้นไล่สี ---- */
+[data-theme]:not([data-theme="black-purple"]) svg.lucide[class*="text-zinc-"] {
+  color: var(--t-icon);
+}
+
+[data-theme]:not([data-theme="black-purple"]) :is(.theme-brand-surface, .card-head) svg.lucide[class*="text-zinc-"] {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* ---- แท็บ active / quick nav active = สี active ของธีม ---- */
+[data-theme]:not([data-theme="black-purple"]) .tab-btn.active,
+[data-theme]:not([data-theme="black-purple"]) .tab-btn.active .label,
+[data-theme]:not([data-theme="black-purple"]) .tab-btn.active .icon {
+  color: var(--t-active-text);
+  border-color: var(--t-active);
+}
+
+[data-theme]:not([data-theme="black-purple"]) .quick-nav-item-active {
+  background: color-mix(in srgb, var(--t-active) 12%, var(--card-solid)) !important;
+  border-color: color-mix(in srgb, var(--t-active) 45%, transparent) !important;
+}
+
+[data-theme]:not([data-theme="black-purple"]) .quick-nav-item-active span,
+[data-theme]:not([data-theme="black-purple"]) .quick-nav-item-active svg {
+  color: var(--t-active) !important;
+}
+
+[data-theme]:not([data-theme="black-purple"]) .cosmic-line-tab[aria-selected="true"],
+[data-theme]:not([data-theme="black-purple"]) .cosmic-line-tab.is-active {
+  color: var(--t-active);
+}
+
+/* ธีมสว่าง: ไม่ใช้ drop shadow ใต้การ์ด (ยกเว้น dropdown/dialog ที่ต้องลอยเหนือพื้น) */
+[data-mode="light"] [class*="shadow-["]:not(.theme-dropdown):not(.m-dialog-panel):not([role="dialog"]) {
+  box-shadow: none !important;
+}
+
+/* การ์ด Hot payout picks ในธีมสว่าง = สีขาว (เดิมใช้พื้น --bg-app เทา) */
+[data-mode="light"] .hot-jackpot-card {
+  background: var(--card-solid);
+}
+
+/* พื้นด้านนอกของ drawer เมนูมือถือ = สีไล่ตามธีม (การ์ดข้างในคงสี surface เดิม) */
+[data-theme]:not([data-theme="black-purple"]) .theme-drawer {
+  background: var(--chrome-bg);
+}

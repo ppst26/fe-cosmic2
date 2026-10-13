@@ -9,9 +9,11 @@ interface GamingProviderNavTileProps {
   provider: GamingProviderEntry;
   href: string;
   active: boolean;
+  /** class เพิ่ม (เช่นเปลี่ยนสัดส่วนช่องใน sidebar ตัวกรอง) */
+  className?: string;
 }
 
-export function GamingProviderNavTile({ provider, href, active }: GamingProviderNavTileProps) {
+export function GamingProviderNavTile({ provider, href, active, className = "" }: GamingProviderNavTileProps) {
   const label = provider.shortName ?? provider.title.slice(0, 3).toUpperCase();
 
   return (
@@ -19,7 +21,7 @@ export function GamingProviderNavTile({ provider, href, active }: GamingProvider
       href={href}
       className={`gaming-provider-nav-tile relative flex items-center justify-center overflow-hidden p-1.5 ${
         active ? "gaming-provider-nav-tile--active control-outline" : ""
-      }`}
+      } ${className}`}
       title={provider.title}
       aria-current={active ? "page" : undefined}
     >

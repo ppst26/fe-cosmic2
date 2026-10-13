@@ -9,6 +9,10 @@ import { CATEGORIES_DATA } from "@/app/data/lobbyMockData";
 import type { CategoryId, CoverTone, GameItem } from "@/app/types/lobby";
 import type { LobbyContent } from "@/lib/api/lobby";
 import { MostOnlineSection } from "./MostOnlineSection";
+import { ScrollRow } from "./ScrollRow";
+import { QuickActionCards } from "./QuickActionCards";
+import { HotJackpotRecommend } from "./HotJackpotRecommend";
+import { LobbyActivitiesWidget } from "./JackpotSidebar";
 import { LobbyProviderDrilldown } from "./LobbyProviderDrilldown";
 import type { GamingCategoryId } from "@/lib/gamingCategories";
 import { LOBBY_CATEGORY_ICON } from "@/lib/menuIconGold";
@@ -31,8 +35,6 @@ const DRILLDOWN_CATEGORY: Partial<Record<CategoryId, GamingCategoryId>> = {
   cards: "card",
 };
 
-/** จำนวนการ์ดต่อ section ก่อนกด "แสดงทั้งหมด" (3 คอลัมน์ × 3 แถว) */
-const COLLAPSED_COUNT = 9;
 
 // การ์ดเกม/ค่ายในหน้ารวม (มือถือ grid-cols-3) — กดแล้วไปที่ game.href (หน้าเล่นหรือหน้าค่าย) ตามข้อมูลจาก API
 function GameCard({ game, index = 0 }: { game: GameItem; index?: number }) {
@@ -41,7 +43,7 @@ function GameCard({ game, index = 0 }: { game: GameItem; index?: number }) {
   return (
     <article className="m-fade-up min-w-0" style={{ ["--i" as string]: Math.min(index, 8) }}>
       <Link href={game.href} className="block no-underline" aria-label={`${game.title} — ${game.provider}`}>
-        <div className="game-media-thumb group relative aspect-[142/188] bg-[#121a24] border-0 shadow-[0_2px_10px_rgba(0,0,0,0.4)] transition-all duration-300 transform group-hover:scale-[1.03] group-hover:-translate-y-1 group-hover:shadow-[0_12px_24px_rgba(0,0,0,0.6)]">
+        <div className="game-media-thumb group relative aspect-[142/188] bg-[var(--bg-surface)] border-0 shadow-[0_2px_10px_rgba(0,0,0,0.4)] transition-all duration-300 transform group-hover:scale-[1.03] group-hover:-translate-y-1 group-hover:shadow-[0_12px_24px_rgba(0,0,0,0.6)]">
           {game.coverSrc ? (
             <Image
               src={game.coverSrc}
@@ -86,7 +88,7 @@ function GameCard({ game, index = 0 }: { game: GameItem; index?: number }) {
           </button>
         </div>
 
-        <h3 className="mt-1 sm:mt-1.5 line-clamp-1 text-center text-[11px] sm:text-[12px] md:text-[13px] font-semibold leading-[15px] sm:leading-[17px] text-[#efefef]">
+        <h3 className="mt-1 sm:mt-1.5 line-clamp-1 text-center text-[11px] sm:text-[12px] md:text-[13px] font-semibold leading-[15px] sm:leading-[17px] text-[var(--text-primary)]">
           {game.title}
         </h3>
       </Link>
@@ -110,20 +112,10 @@ export function GameLobbySection({ content }: GameLobbySectionProps) {
     setActiveCategory(id);
     setProviderKey(null);
   };
-  const [expanded, setExpanded] = useState<Set<string>>(new Set());
-
-  const toggleExpanded = (sectionId: string) => {
-    setExpanded((prev) => {
-      const next = new Set(prev);
-      if (next.has(sectionId)) next.delete(sectionId);
-      else next.add(sectionId);
-      return next;
-    });
-  };
 
   return (
-    <section className="md:hidden w-full bg-[#070c13]/50 text-white select-none">
-      <div className="mx-auto flex w-full max-w-[1440px] items-start gap-1.5 sm:gap-2 px-2 sm:px-3 pb-4 pt-1 md:gap-4 md:px-6">
+    <section className="md:hidden w-full bg-[color-mix(in_srgb,var(--bg-app)_5%,transparent)]0 text-white select-none">
+      <div className="mx-auto flex w-full max-w-[var(--lobby-content-max)] items-start gap-1.5 sm:gap-2 px-2 sm:px-3 pb-4 pt-1 md:gap-4 md:px-6">
         {/* Sidebar (Sticky) */}
         <aside
           className={[
@@ -163,7 +155,8 @@ export function GameLobbySection({ content }: GameLobbySectionProps) {
                 </>
               );
 
-              if (cat.id !== "home" && !DRILLDOWN_CATEGORY[cat.id]) {
+              // ทุกหมวดนอกจาก home เปลี่ยน route ไปหน้าหมวด (ไม่ drilldown ในหน้าเดิมแล้ว)
+              if (cat.id !== "home") {
                 return (
                   <Link
                     key={cat.id}
@@ -193,6 +186,13 @@ export function GameLobbySection({ content }: GameLobbySectionProps) {
 
         {/* Content */}
         <div className="min-w-0 flex-1">
+          {!drilldownCategory && (
+            <div className="mb-4 space-y-4">
+              <QuickActionCards />
+              <HotJackpotRecommend />
+              <LobbyActivitiesWidget tournaments={content.tournaments} />
+            </div>
+          )}
           {drilldownCategory ? (
             <LobbyProviderDrilldown
               categoryId={drilldownCategory}
@@ -205,14 +205,13 @@ export function GameLobbySection({ content }: GameLobbySectionProps) {
             </div>
           ) : (
             content.games.sections.map((section, sectionIndex) => {
-              const isExpanded = expanded.has(section.id);
-              const visibleGames = isExpanded ? section.games : section.games.slice(0, COLLAPSED_COUNT);
+              const visibleGames = section.games;
               const title = section.titleKey ? t(section.titleKey) : section.title;
 
               return (
                 <div key={section.id} className={sectionIndex === 0 ? "" : "mt-4 sm:mt-5"}>
                   {/* Section title */}
-                  <div className="mb-2 flex h-9 items-center rounded-xl border-0 bg-[#121a24] px-2.5 sm:mb-2.5 sm:h-11 sm:px-4">
+                  <div className="card-head mb-2 flex h-9 items-center rounded-xl border-0 bg-[var(--bg-surface)] px-2.5 sm:mb-2.5 sm:h-11 sm:px-4">
                     <Flame className="mr-1 sm:mr-2 h-4 sm:h-5 w-4 sm:w-5 fill-[var(--gold-500)] text-[var(--text-gold)]" />
                     <h2 className="truncate text-[13px] sm:text-[16px] md:text-[18px] font-semibold text-white">
                       {title}
@@ -220,27 +219,17 @@ export function GameLobbySection({ content }: GameLobbySectionProps) {
                   </div>
 
                   {visibleGames.length > 0 ? (
-                    <div className="grid grid-cols-3 gap-x-1.5 sm:gap-x-2 gap-y-2 sm:gap-y-3">
+                    <ScrollRow mobileRow gridClassName="">
                       {visibleGames.map((game, index) => (
                         <GameCard key={game.id} game={game} index={index} />
                       ))}
-                    </div>
+                    </ScrollRow>
                   ) : (
                     <div className="grid min-h-[120px] place-items-center rounded-3xl border-0 surface text-xs sm:text-sm text-white/40">
                       {t("sections.empty")}
                     </div>
                   )}
 
-                  {section.games.length > COLLAPSED_COUNT && (
-                    <button
-                      type="button"
-                      onClick={() => toggleExpanded(section.id)}
-                      aria-expanded={isExpanded}
-                      className="mt-3 sm:mt-4 h-9 sm:h-11 w-full rounded-full border-0 bg-[#121a24] text-[13px] sm:text-[15px] font-semibold text-zinc-400 transition hover:bg-[#18212c] hover:text-zinc-200 active:scale-98 cursor-pointer"
-                    >
-                      {isExpanded ? "แสดงน้อยลง" : "แสดงทั้งหมด"}
-                    </button>
-                  )}
                 </div>
               );
             })

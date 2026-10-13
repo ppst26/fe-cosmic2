@@ -130,7 +130,7 @@ function HeroBanner({ hero }: { hero: PromoHubHero }) {
           className="object-cover object-center transition-transform duration-500 hover:scale-[1.02]"
         />
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b121b]/75 via-transparent to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[color-mix(in_srgb,var(--bg-nav)_75%,transparent)] via-transparent to-transparent"
           aria-hidden="true"
         />
       </div>

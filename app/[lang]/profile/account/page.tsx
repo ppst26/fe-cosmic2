@@ -36,8 +36,6 @@ export default function ProfileAccountPage() {
       <ThemeCustomizerModal
         isOpen={isThemeModalOpen}
         onClose={() => setIsThemeModalOpen(false)}
-        activeTheme="black-purple"
-        onSelectTheme={() => setIsThemeModalOpen(false)}
       />
 
       <FloatingControls

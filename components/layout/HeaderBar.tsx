@@ -43,6 +43,7 @@ import { useLanguagePicker } from "@/app/components/i18n/LanguagePickerProvider"
 import { LocaleFlag } from "@/app/components/i18n/LocaleFlag";
 import { useLogoutConfirm } from "@/app/hooks/useLogoutConfirm";
 import { useLocale } from "@/lib/i18n/navigation";
+import { ThemeCustomizerModal } from "@/components/ThemeCustomizerModal";
 import { LOCALE_LABELS } from "@/lib/i18n/config";
 
 /* ========================================================================= */
@@ -303,7 +304,6 @@ export function Header({
   const unreadNotiCount = 0;
 
   const menuUI = useMenuUIOptional();
-  const [searchValue, setSearchValue] = useState("");
   const [isMobileMenuOpenLocal, setIsMobileMenuOpenLocal] = useState(false);
   const isMobileMenuOpen = menuUI?.isMobileMenuOpen ?? isMobileMenuOpenLocal;
   const openMobileMenu = () => (menuUI ? menuUI.openMobileMenu() : setIsMobileMenuOpenLocal(true));
@@ -311,6 +311,9 @@ export function Header({
   const toggleMobileMenu = () =>
     menuUI ? menuUI.toggleMobileMenu() : setIsMobileMenuOpenLocal((v) => !v);
   const [isDesktopUserMenuOpen, setIsDesktopUserMenuOpen] = useState(false);
+  /** หน้าที่ไม่ส่ง onOpenTheme ใช้ modal ธีมของ header เอง */
+  const [isThemeModalLocal, setIsThemeModalLocal] = useState(false);
+  const openTheme = onOpenTheme ?? (() => setIsThemeModalLocal(true));
   const { openCoupon } = useCouponUI();
   const authUI = useAuthUI();
   const deposit = useDeposit();
@@ -374,7 +377,7 @@ export function Header({
         {/* fixed: โลโก้ + ยอด + เติมเงิน/ถอน (sticky บน body+overflow-x:clip มักไม่ทำงาน) */}
         <div
           ref={mobileChromeRef}
-          className="mobile-chrome-surface mobile-chrome-surface--top fixed inset-x-0 top-0 z-40"
+          className="theme-brand-surface mobile-chrome-surface mobile-chrome-surface--top fixed inset-x-0 top-0 z-40"
           style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}
         >
         {!isLoggedIn ? (
@@ -420,7 +423,7 @@ export function Header({
               {/* ขวา: เครดิตคงเหลือ, กระดิ่ง, เมนู */}
               <div className="flex items-center gap-1.5 sm:gap-2.5">
                 {/* กล่องเครดิตคงเหลือ Capsule */}
-                <div className="flex items-center gap-1.5 rounded-full border-0 bg-[#121a24] px-3 sm:px-3.5 py-1.5">
+                <div className="flex items-center gap-1.5 rounded-full border-0 bg-[var(--bg-surface)] px-3 sm:px-3.5 py-1.5">
                   <div className="flex flex-col text-[11px] leading-tight min-w-[64px] sm:min-w-[82px]">
                     {/* แถวเครดิต (เครดิตคงเหลือ: 1,580.00) */}
                     <div className="flex items-center justify-between gap-2 pt-0.5">
@@ -499,29 +502,31 @@ export function Header({
       {/* ========================================================= */}
       {/* 2. DESKTOP HEADER (hidden md:block) */}
       {/* ========================================================= */}
-      <div className="hidden md:block mobile-chrome-surface mobile-chrome-surface--top">
+      <div className="theme-brand-surface hidden md:block mobile-chrome-surface mobile-chrome-surface--top">
         {/* Top row */}
         <div className="relative h-[82px] border-0 bg-transparent">
           <div className="mx-auto flex h-full max-w-[1980px] items-center px-10">
-            {/* Search */}
-            <label className="control-outline control-outline--field flex h-12 w-64 items-center rounded-full px-5 text-zinc-400 transition-[border-color,box-shadow,transform] duration-150">
-              <input
-                type="text"
-                placeholder="ค้นหาเกมที่นี่"
-                value={searchValue}
-                onChange={(e) => setSearchValue(e.target.value)}
-                className="w-full bg-transparent text-[15px] font-semibold outline-none placeholder:text-zinc-500 text-white"
-              />
-              <Search className="h-5 w-5 shrink-0 text-icon-accent" strokeWidth={2.2} />
-            </label>
-
-            {/* Center logo */}
+            {/* โลโก้ชิดซ้าย (แทนที่ช่องค้นหาเดิม) */}
             <CosmicLogoLink
               size="hero"
               priority
               onClick={() => onSelectCat?.("home")}
-              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 transition-transform hover:scale-105"
+              className="transition-transform hover:scale-105"
             />
+
+            {/* กระดิ่งแจ้งเตือน + ปุ่มเปลี่ยนภาษา — ชิดขวาของโลโก้ */}
+            <div className="ml-4 flex items-center gap-2.5">
+              {isLoggedIn && <NotificationDesktopPopover unreadCount={unreadNotiCount} />}
+              <button
+                type="button"
+                onClick={openLanguagePicker}
+                aria-label={LOCALE_LABELS[locale].native}
+                aria-haspopup="dialog"
+                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 hover:opacity-90 transition-opacity"
+              >
+                <LocaleFlag locale={locale} className="h-7 w-7" />
+              </button>
+            </div>
 
             {/* Account controls */}
             <div className="ml-auto flex items-center gap-2.5">
@@ -545,7 +550,7 @@ export function Header({
                 /* MEMBER: Logged In State (Black-Purple Theme) */
                 <>
                   {/* Credits Display Pill */}
-                  <div className="flex items-center h-11 px-4 rounded-full bg-[#121a24] border-0 gap-3.5">
+                  <div className="flex items-center h-11 px-4 rounded-full bg-[var(--bg-surface)] border-0 gap-3.5">
                     {/* เครดิตคงเหลือ: 1,580.00 */}
                     <div className="flex flex-col text-left">
                       <span className="text-[10px] text-zinc-400 leading-none">เครดิตคงเหลือ</span>
@@ -598,16 +603,13 @@ export function Header({
                     <span>ถอน</span>
                   </button>
 
-                  {/* Notification Bell */}
-                  <NotificationDesktopPopover unreadCount={unreadNotiCount} />
-
                   {/* User Profile Avatar Dropdown */}
                   <div className="relative">
                     <button
                       onClick={() => setIsDesktopUserMenuOpen(!isDesktopUserMenuOpen)}
-                      className="flex items-center gap-2 h-12 px-3 rounded-2xl border-0 bg-[#121a24] hover:bg-[#18212c] cursor-pointer transition-all"
+                      className="flex items-center gap-2 h-12 px-3 rounded-2xl border-0 bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-2)] cursor-pointer transition-all"
                     >
-                      <div className="w-7 h-7 rounded-full bg-[#3a52a8] flex items-center justify-center text-xs text-white">
+                      <div className="w-7 h-7 rounded-full bg-purple-400 flex items-center justify-center text-xs text-white">
                         <Crown className="h-3.5 w-3.5" aria-hidden="true" />
                       </div>
                       <div className="flex flex-col text-left">
@@ -621,7 +623,7 @@ export function Header({
                     </button>
 
                     <Presence show={isDesktopUserMenuOpen}>
-                      <div className="absolute right-0 mt-2 w-60 rounded-2xl bg-[#121a24] border-0 shadow-[0_10px_30px_rgba(0,0,0,0.6)] p-2 z-50 m-dropdown text-xs">
+                      <div className="theme-dropdown absolute right-0 mt-2 w-60 rounded-2xl bg-[var(--bg-surface)] border-0 shadow-[0_10px_30px_rgba(0,0,0,0.6)] p-2 z-50 m-dropdown text-xs">
                         <div className="p-2.5 border-b border-white/10 mb-1">
                           <p className="font-bold text-white text-sm">{profile.data?.displayName}</p>
                           <p className="text-[11px] text-zinc-400 font-mono mt-0.5">{profile.data?.phoneMasked}</p>
@@ -703,7 +705,7 @@ export function Header({
                           <button
                             onClick={() => {
                               setIsDesktopUserMenuOpen(false);
-                              onOpenTheme?.();
+                              openTheme();
                             }}
                             className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 text-left cursor-pointer"
                           >
@@ -730,21 +732,14 @@ export function Header({
                 </>
               )}
 
-              {/* Language Flag */}
-              <button
-                type="button"
-                onClick={openLanguagePicker}
-                aria-label={LOCALE_LABELS[locale].native}
-                aria-haspopup="dialog"
-                className="ml-1 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 hover:opacity-90 transition-opacity"
-              >
-                <LocaleFlag locale={locale} className="h-7 w-7" />
-              </button>
             </div>
           </div>
         </div>
       </div>
       <LogoutConfirmDialog />
+      {onOpenTheme ? null : (
+        <ThemeCustomizerModal isOpen={isThemeModalLocal} onClose={() => setIsThemeModalLocal(false)} />
+      )}
     </header>
   );
 }

@@ -27,7 +27,7 @@ export function RewardRedeemBoard({
   return (
     <section
       className={cn(
-        "relative overflow-hidden rounded-[22px] bg-gradient-to-b from-[#2a1a4a] to-[#121a24] p-4 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]",
+        "relative overflow-hidden rounded-[22px] bg-[var(--card-solid)] p-4 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]",
         className,
       )}
       aria-label={heading}
@@ -65,7 +65,7 @@ export function RewardRedeemBoard({
           <button
             type="button"
             disabled
-            className="h-12 w-full rounded-[var(--radius-panel)] border border-[var(--border-default)] bg-[#18212c] text-sm font-bold text-[var(--text-tertiary)] opacity-60"
+            className="h-12 w-full rounded-[var(--radius-panel)] border border-[var(--border-default)] bg-[var(--bg-surface-2)] text-sm font-bold text-[var(--text-tertiary)] opacity-60"
           >
             {t("redeemBoard.startDraw")}
           </button>

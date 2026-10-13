@@ -47,7 +47,7 @@ export function LuckyWheelPrizeHistory({ extraRows = [] }: LuckyWheelPrizeHistor
         {pageRows.map((row) => (
           <div
             key={row.id}
-            className="flex items-center justify-between rounded-xl border border-white/[0.04] bg-[#121a24] px-3.5 py-3 text-xs transition-colors hover:bg-[#18212c]"
+            className="flex items-center justify-between rounded-xl border border-white/[0.04] bg-[var(--bg-surface)] px-3.5 py-3 text-xs transition-colors hover:bg-[var(--bg-surface-2)]"
           >
             <span className="w-24 shrink-0 text-zinc-400 text-xs tabular-nums">{row.atLabel}</span>
             <div className="flex flex-1 items-center justify-center gap-1.5 font-bold text-white">

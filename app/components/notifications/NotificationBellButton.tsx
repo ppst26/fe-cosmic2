@@ -31,7 +31,7 @@ export const NotificationBellButton = React.forwardRef<
       ref={ref}
       type={type}
       className={cn(
-        "relative grid shrink-0 cursor-pointer place-items-center border-0 bg-[#121a24] text-icon-accent transition-colors hover:bg-[#18212c] active:scale-95",
+        "relative grid shrink-0 cursor-pointer place-items-center border-0 bg-[var(--bg-surface)] text-icon-accent transition-colors hover:bg-[var(--bg-surface-2)] active:scale-95",
         small ? "h-8 w-8 rounded-full" : "h-11 w-11 rounded-xl",
         className,
       )}

@@ -34,7 +34,7 @@ export function ProviderGameListCard({
     <article className="m-fade-up min-w-0" style={{ ["--i" as string]: Math.min(index, 12) }}>
       <Link
         href={href}
-        className="provider-game-list-card game-media-thumb group relative block aspect-[142/188] w-full bg-[#121a24] shadow-[0_4px_16px_rgba(0,0,0,0.45)] no-underline"
+        className="provider-game-list-card game-media-thumb group relative block aspect-[142/188] w-full bg-[var(--bg-surface)] shadow-[0_4px_16px_rgba(0,0,0,0.45)] no-underline"
         aria-label={game.title}
       >
         <div
@@ -73,20 +73,9 @@ export function ProviderGameListCard({
           />
         </button>
 
-        {/* ชื่อเกม + ค่ายบนการ์ด */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] bg-gradient-to-t from-black/95 via-black/55 to-transparent px-2 pb-3 pt-14 text-center">
-          <p className="line-clamp-2 text-[11px] font-black uppercase leading-tight tracking-wide text-white drop-shadow-sm sm:text-xs">
-            {game.title}
-          </p>
-          {providerLabel ? (
-            <p className="mt-0.5 truncate text-[8px] font-bold uppercase tracking-wider text-white/65 sm:text-[9px]">
-              {providerLabel}
-            </p>
-          ) : null}
-        </div>
       </Link>
 
-      <h3 className="mt-1.5 line-clamp-2 min-h-[2rem] text-center text-[11px] font-semibold leading-tight text-[#efefef] sm:text-[12px]">
+      <h3 className="mt-1.5 line-clamp-2 min-h-[2rem] text-center text-[11px] font-semibold leading-tight text-[var(--text-primary)] sm:text-[12px]">
         {game.title}
       </h3>
     </article>

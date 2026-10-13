@@ -1,15 +1,14 @@
 "use client";
 
 import React from "react";
-import { usePathname } from "@/lib/i18n/navigation";
-import { HeaderBar, Footer, CategoryNav, JackpotSidebar } from "@/components/layout";
-import { GameSearchBar } from "@/components/GameSearchBar";
+import { HeaderBar, Footer, CategoryNav } from "@/components/layout";
+import { HeroSection } from "@/components/HeroBanner";
+import { MarqueeTicker } from "@/components/MarqueeTicker";
+import { LobbyCategorySidebar } from "@/components/LobbyCategorySidebar";
 import { useAuthUI } from "@/context/AuthUIContext";
 import { useDeposit } from "@/context/DepositContext";
-import { useT } from "@/lib/i18n/I18nProvider";
 import type { LobbyContent } from "@/lib/api/lobby";
 import { getGamingCategory, type GamingCategoryId } from "@/lib/gamingCategories";
-import { isGamingProviderDetailPath } from "@/lib/gamingLayout";
 import "@/app/styles/gaming-lobby.css";
 
 function navCatFromCategory(categoryId: GamingCategoryId): string {
@@ -35,23 +34,22 @@ export function GamingCategoryLayout({
   children,
 }: {
   categoryId: GamingCategoryId;
-  /** เนื้อหา lobby ที่ layout (server) โหลดผ่าน loadLobbyContent() */
+  /** เนื้อหา lobby ที่ layout (server) โหลดผ่าน loadLobbyContent() — มือถือใช้แสดง hero banner + marquee */
   content: LobbyContent;
   children: React.ReactNode;
 }) {
-  const t = useT("home");
   const meta = getGamingCategory(categoryId);
-  const pathname = usePathname();
   const { openLogin, openRegister } = useAuthUI();
   const { openDeposit, openWithdraw } = useDeposit();
   const activeCat = navCatFromCategory(categoryId);
 
   if (!meta) return null;
 
-  const isProviderGamesPage = isGamingProviderDetailPath(pathname, meta.basePath);
+  const { banners } = content;
+  const heroItems = banners.peek.length > 0 ? banners.peek : banners.promoCarousel;
 
   return (
-    <div className="flex min-h-screen flex-col page text-white selection:bg-[#1b2d6b] selection:text-[#0d141d]">
+    <div className="flex min-h-screen flex-col page text-white selection:bg-purple-600 selection:text-[#0d141d]">
       <HeaderBar
         activeCat={activeCat}
         onSelectCat={() => {}}
@@ -63,24 +61,20 @@ export function GamingCategoryLayout({
 
       <CategoryNav />
 
-      <div className="w-full max-w-[1440px] mx-auto flex-1 px-2 sm:px-4 lg:px-6 py-3 sm:py-4">
-        <GameSearchBar className="my-2 sm:my-2.5" placeholder={t("categoryProviders.searchPlaceholder.default")} />
+      {/* พื้นที่ด้านบนเว้นไว้สำหรับภาพ bg ของหมวด — ใส่รูปด้วย --category-hero-bg ใน gaming-lobby.css */}
+      {/* มือถือ: layout เหมือนหน้าแรก — hero banner + marquee (ไม่มีพื้นที่ว่างสำหรับ bg) */}
+      <div className="md:hidden">
+        <HeroSection items={heroItems} />
+        <MarqueeTicker messages={content.announcements} />
+      </div>
 
-        <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
-          <div
-            className={
-              isProviderGamesPage ? "min-w-0 lg:col-span-12" : "min-w-0 lg:col-span-8 xl:col-span-9"
-            }
-          >
-            {children}
-          </div>
-          {!isProviderGamesPage ? (
-            <div className="hidden lg:block lg:col-span-4 xl:col-span-3">
-              <div>
-                <JackpotSidebar tournaments={content.tournaments} promotions={content.banners.promoCarousel} />
-              </div>
-            </div>
-          ) : null}
+      <div className="gaming-category-hero hidden md:block" data-category={categoryId} aria-hidden="true" />
+
+      <div className="w-full max-w-[var(--lobby-content-max)] mx-auto flex-1 px-2 sm:px-4 lg:px-6 py-3 sm:py-4">
+        <div className="flex items-start gap-1.5 sm:gap-2 md:block">
+          {/* ต้องเป็น flex item ตรง ๆ (ไม่ห่อ div) เพื่อให้ sticky ทำงานตลอดความสูงของลิสต์ */}
+          <LobbyCategorySidebar className="md:hidden" />
+          <div className="min-w-0 flex-1">{children}</div>
         </div>
       </div>
 

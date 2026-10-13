@@ -1,10 +1,11 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "@/lib/i18n/navigation";
 import { ArrowLeft } from "lucide-react";
 import { HeaderBar, Footer, FloatingControls } from "@/components/layout";
 import { Breadcrumb, type BreadcrumbItem } from "@/components/Breadcrumb";
+import { ThemeCustomizerModal } from "@/components/ThemeCustomizerModal";
 import { useAuthUI } from "@/context/AuthUIContext";
 import { useDeposit } from "@/context/DepositContext";
 export interface LoggedInStandaloneShellProps {
@@ -34,19 +35,20 @@ export function LoggedInStandaloneShell({
 }: LoggedInStandaloneShellProps) {
   const { openLogin, openRegister } = useAuthUI();
   const { openDeposit, openWithdraw } = useDeposit();
+  const [isThemeModalOpen, setIsThemeModalOpen] = useState(false);
   return (
-    <div className="min-h-screen flex flex-col page text-white selection:bg-[#1b2d6b] selection:text-[#0d141d]">
+    <div className="min-h-screen flex flex-col page text-white selection:bg-purple-600 selection:text-[#0d141d]">
       <HeaderBar
         activeCat={activeCat}
         onSelectCat={() => {}}
         onOpenLogin={openLogin}
         onOpenRegister={openRegister}
-        onOpenTheme={() => {}}
+        onOpenTheme={() => setIsThemeModalOpen(true)}
         onOpenDeposit={openDeposit}
         onOpenWithdraw={openWithdraw}
       />
 
-      <div className="sticky top-[var(--mobile-chrome-height,56px)] md:top-[64px] z-30 w-full border-b border-white/[0.06] bg-[#0b121b]">
+      <div className="sticky top-[var(--mobile-chrome-height,56px)] md:top-[64px] z-30 w-full border-b border-white/[0.06] bg-[var(--bg-nav)]">
         <div className="mx-auto flex max-w-[1240px] items-center gap-3 px-3 py-2 sm:px-4 lg:px-6">
           {showBackButton ? (
             <Link
@@ -74,7 +76,11 @@ export function LoggedInStandaloneShell({
 
       <Footer />
 
-      <FloatingControls onOpenTheme={() => {}} onOpenChat={() => {}} />
+      <ThemeCustomizerModal
+        isOpen={isThemeModalOpen}
+        onClose={() => setIsThemeModalOpen(false)}
+      />
+      <FloatingControls onOpenTheme={() => setIsThemeModalOpen(true)} onOpenChat={() => {}} />
 
     </div>
   );

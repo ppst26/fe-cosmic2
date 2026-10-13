@@ -220,7 +220,7 @@ function CheckInView({ checkIn, embedded }: { checkIn: CheckInData; embedded: bo
               type="button"
               onClick={() => setMilestoneDay(null)}
               aria-label={t("actions.close")}
-              className="absolute right-4 top-4 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-0 bg-[#18212c] text-zinc-400 transition-colors hover:bg-[#1d2733] hover:text-white"
+              className="absolute right-4 top-4 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-0 bg-[var(--bg-surface-2)] text-zinc-400 transition-colors hover:bg-[var(--surface-4)] hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>

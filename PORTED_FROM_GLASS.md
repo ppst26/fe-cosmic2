@@ -311,3 +311,8 @@
 | 13-14 | `app/manifest.ts` | 132f1b4 | cd5bfe8 | ลอกแล้วแก้ชื่อแบรนด์/สี |
 
 หมายเหตุ: `lib/i18n/messages/**` (ก๊อปในขั้น 4a, commit 71b9b39) ถูกแก้ภายหลังตามคำสั่งผู้ใช้: แทนที่ชื่อแบรนด์ "Cosmicbet" เป็น "CMB Neptune" ทุกไฟล์ และตั้ง `meta.title`/`meta.description` (th, en) เป็น "CMB Neptune Theme เดิมพันออนไลน์"
+
+## Theme switch (UI/CSS ของ black-purple เท่านั้น — ไม่มีใน glass)
+
+- ตาม `docs/THEME-SWITCH-GUIDE.md`: `scripts/themes/*` → `app/styles/themes.css` + `lib/themes.ts` (generated), `lib/theme.ts`, `ThemeCustomizerModal`, `CosmicLogo` dark/light
+- ปรับเข้ากับ token เดิม: hex แบรนด์ → `var(--purple-*)`/`--bg-surface*`, เพิ่ม token ใน generator (`--brand-violet-700`, `--nebula-*`, `--category-active-gradient`, `--cta-primary-glow*`, `--sheet-*-fill`)

@@ -320,7 +320,7 @@ export function MobileMenuDialog({
   type MenuGridItem = MobileMenuListItem;
 
   const gridCellClass =
-    "m-pop m-press flex flex-col items-center justify-center gap-1.5 p-2 rounded-xl hover:bg-[#18212c] transition-colors cursor-pointer group border-0 text-center";
+    "m-pop m-press flex flex-col items-center justify-center gap-1.5 p-2 rounded-xl hover:bg-[var(--bg-surface-2)] transition-colors cursor-pointer group border-0 text-center";
 
   function renderMenuIcon(item: MenuGridItem, size: "sm" | "md" = "md") {
     const box =
@@ -409,16 +409,16 @@ export function MobileMenuDialog({
       />
 
       {/* 2. Slideover Panel (Dark Purple & Black Theme) */}
-      <div className="m-slide-in-right bg-[var(--bg-app)] bg-[image:var(--page-ambient)] relative z-[101] flex h-full w-full max-w-[340px] flex-col overflow-y-auto border-0 border-l border-white/[0.04] p-4 text-white shadow-[-12px_0_35px_rgba(0,0,0,0.85)] sm:max-w-[380px] sm:p-5">
+      <div className="theme-drawer m-slide-in-right bg-[var(--bg-app)] bg-[image:var(--page-ambient)] relative z-[101] flex h-full w-full max-w-[340px] flex-col overflow-y-auto border-0 border-l border-white/[0.04] p-4 text-white shadow-[-12px_0_35px_rgba(0,0,0,0.85)] sm:max-w-[380px] sm:p-5">
         {/* Top Header: Brand Logo & Close Button */}
-        <div className="flex items-center justify-between pb-3.5 mb-2 border-b border-white/[0.04]">
+        <div className="theme-brand-surface flex items-center justify-between pb-3.5 mb-2 border-b border-white/[0.04]">
           <CosmicLogoLink size="lg" onClick={onClose} />
 
           <button
             type="button"
             onClick={onClose}
             aria-label="ปิดเมนู"
-            className="w-8 h-8 rounded-full bg-[#121a24] hover:bg-[#18212c] text-zinc-300 hover:text-white flex items-center justify-center transition-all cursor-pointer border-0 active:scale-95"
+            className="w-8 h-8 rounded-full bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-2)] text-zinc-300 hover:text-white flex items-center justify-center transition-all cursor-pointer border-0 active:scale-95"
           >
             <X className="w-5 h-5" />
           </button>
@@ -426,7 +426,7 @@ export function MobileMenuDialog({
 
         {/* Member Status Pill if Logged In */}
         {isLoggedIn && (
-          <div className="mb-3 flex items-center justify-between rounded-xl border-0 bg-[#121a24] p-2.5">
+          <div className="mb-3 flex items-center justify-between rounded-xl border-0 bg-[var(--bg-surface)] p-2.5">
             <div
               onClick={() => {
                 onClose();
@@ -505,7 +505,7 @@ export function MobileMenuDialog({
                 onOpenLogin?.();
               }
             }}
-            className="w-full h-12 rounded-full bg-[#121a24] hover:bg-[#18212c] text-zinc-400 hover:text-zinc-200 border border-white/10 flex items-center justify-center text-sm sm:text-[15px] font-extrabold cursor-pointer active:scale-98 transition-all px-2 whitespace-nowrap shadow-[0_4px_16px_rgba(0,0,0,0.3)]"
+            className="w-full h-12 rounded-full bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-2)] text-zinc-400 hover:text-zinc-200 border border-white/10 flex items-center justify-center text-sm sm:text-[15px] font-extrabold cursor-pointer active:scale-98 transition-all px-2 whitespace-nowrap shadow-[0_4px_16px_rgba(0,0,0,0.3)]"
           >
             <span>{isLoggedIn ? "ถอนเงิน" : "เข้าสู่ระบบ"}</span>
           </button>

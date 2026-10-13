@@ -67,12 +67,12 @@ export function LobbyProviderDrilldown({
   if (provider) {
     return (
       <div key={`games-${provider.key}`} className="m-fade-up">
-        <div className="mb-2 flex h-9 items-center gap-1.5 rounded-xl border-0 bg-[#121a24] px-1.5 sm:mb-2.5 sm:h-11 sm:px-2.5">
+        <div className="mb-2 flex h-9 items-center gap-1.5 rounded-xl border-0 bg-[var(--bg-surface)] px-1.5 sm:mb-2.5 sm:h-11 sm:px-2.5">
           <button
             type="button"
             onClick={() => onSelectProvider(null)}
             aria-label={`กลับไปรายการค่าย ${title}`}
-            className="grid h-7 w-7 shrink-0 cursor-pointer place-items-center rounded-lg border-0 bg-[#18212c] text-zinc-400 transition active:scale-95 hover:text-white"
+            className="grid h-7 w-7 shrink-0 cursor-pointer place-items-center rounded-lg border-0 bg-[var(--bg-surface-2)] text-zinc-400 transition active:scale-95 hover:text-white"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -102,7 +102,7 @@ export function LobbyProviderDrilldown({
 
   return (
     <div key={`providers-${categoryId}`} className="m-fade-up">
-      <div className="mb-2 flex h-9 items-center justify-between rounded-xl border-0 bg-[#121a24] px-2.5 sm:mb-2.5 sm:h-11 sm:px-4">
+      <div className="mb-2 flex h-9 items-center justify-between rounded-xl border-0 bg-[var(--bg-surface)] px-2.5 sm:mb-2.5 sm:h-11 sm:px-4">
         <h2 className="truncate text-[13px] font-semibold text-white sm:text-[16px]">{title}</h2>
         <span className="shrink-0 text-[10px] font-semibold text-zinc-400 sm:text-xs">
           {t("categoryProviders.providerCount", { count: providers.length })}
@@ -118,7 +118,7 @@ export function LobbyProviderDrilldown({
             aria-label={entry.title}
             className="group min-w-0 cursor-pointer border-0 bg-transparent p-0 text-center"
           >
-            <div className="game-media-thumb relative aspect-[142/188] bg-[#121a24] shadow-[0_2px_10px_rgba(0,0,0,0.4)] transition duration-300 group-active:scale-[0.97]">
+            <div className="game-media-thumb relative aspect-[142/188] bg-[var(--bg-surface)] shadow-[0_2px_10px_rgba(0,0,0,0.4)] transition duration-300 group-active:scale-[0.97]">
               {entry.image ? (
                 <Image
                   src={entry.image}
@@ -135,7 +135,7 @@ export function LobbyProviderDrilldown({
                 </span>
               )}
             </div>
-            <span className="mt-1 block line-clamp-1 text-[11px] font-semibold leading-[15px] text-[#efefef] sm:text-[12px]">
+            <span className="mt-1 block line-clamp-1 text-[11px] font-semibold leading-[15px] text-[var(--text-primary)] sm:text-[12px]">
               {entry.title}
             </span>
           </button>

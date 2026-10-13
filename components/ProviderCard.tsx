@@ -16,7 +16,7 @@ export const ProviderCard: React.FC<ProviderCardProps> = ({
   return (
     <div
       onClick={onClick}
-      className="game-media-thumb group relative flex flex-col aspect-square w-full border-0 bg-[#121a24] cursor-pointer transition-all duration-300 transform hover:-translate-y-1.5 hover:scale-[1.02] shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_30px_-4px_rgba(0,0,0,0.65)] hover:bg-[#18212c]"
+      className="game-media-thumb group relative flex flex-col aspect-square w-full border-0 bg-[var(--bg-surface)] cursor-pointer transition-all duration-300 transform hover:-translate-y-1.5 hover:scale-[1.02] shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_30px_-4px_rgba(0,0,0,0.65)] hover:bg-[var(--bg-surface-2)]"
     >
       {/* Dynamic Ambient Background Art */}
       <div
@@ -42,20 +42,8 @@ export const ProviderCard: React.FC<ProviderCardProps> = ({
           </>
         )}
 
-        {/* Bottom Dark Gradient Mask (ความสูง 80px ตามสเปก Legend Pro) */}
-        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#070c13] via-[#070c13]/85 to-transparent pointer-events-none" />
-
-        {/* Provider Brand Logo & Title Overlay (Borderless Solid Pill) */}
-        <div className="absolute inset-x-0 bottom-2.5 z-10 text-center px-2">
-          <div className="inline-block px-3.5 py-1 rounded-full bg-[#121a24]/90 border-0 shadow-md">
-            <span className="text-xs sm:text-sm font-black text-white uppercase tracking-wider">
-              {provider.name}
-            </span>
-          </div>
-        </div>
-
         {/* Hover Ambient Highlight Overlay */}
-        <div className="absolute inset-0 bg-[#243a85]/10 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
+        <div className="absolute inset-0 bg-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
       </div>
     </div>
   );

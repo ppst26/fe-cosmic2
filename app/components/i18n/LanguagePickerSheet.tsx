@@ -54,8 +54,8 @@ export function LanguagePickerSheet({ isOpen, onClose }: LanguagePickerSheetProp
                 aria-pressed={selected}
                 onClick={() => select(code)}
                 className={cn(
-                  "flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-2xl border-0 bg-[#121a24] px-3.5 py-2.5 text-left outline-none transition-colors hover:bg-[#18212c] focus-visible:ring-2 focus-visible:ring-[var(--brand-violet-500)]",
-                  selected && "bg-[#18212c] ring-2 ring-[var(--brand-violet-500)]",
+                  "flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-2xl border-0 bg-[var(--bg-surface)] px-3.5 py-2.5 text-left outline-none transition-colors hover:bg-[var(--bg-surface-2)] focus-visible:ring-2 focus-visible:ring-[var(--brand-violet-500)]",
+                  selected && "bg-[var(--bg-surface-2)] ring-2 ring-[var(--brand-violet-500)]",
                 )}
               >
                 <LocaleFlag locale={code} className="h-8 w-8" />

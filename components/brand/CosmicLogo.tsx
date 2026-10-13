@@ -4,6 +4,8 @@ import { cn } from "@/lib/utils";
 
 /** โลโก้หลักแบรนด์ — public/cosmic-dark.png */
 export const COSMIC_LOGO_SRC = "/cosmic-dark.png";
+/** โลโก้สำหรับธีมสว่าง (ตัวอักษร bet สีเข้ม) — สลับด้วย [data-mode="light"] ใน themes.css */
+export const COSMIC_LOGO_LIGHT_SRC = "/cosmic-light.png";
 
 const SIZE_CLASS = {
   sm: "h-7 w-auto",
@@ -23,15 +25,25 @@ type CosmicLogoProps = {
 
 /** รูปโลโก้ cosmic (wordmark) */
 export function CosmicLogo({ size = "md", priority = false, className }: CosmicLogoProps) {
+  const cls = cn("max-w-[9.5rem] object-contain object-left", SIZE_CLASS[size], className);
   return (
-    <Image
-      src={COSMIC_LOGO_SRC}
-      alt="cosmic"
-      width={160}
-      height={48}
-      priority={priority}
-      className={cn("max-w-[9.5rem] object-contain object-left", SIZE_CLASS[size], className)}
-    />
+    <>
+      <Image
+        src={COSMIC_LOGO_SRC}
+        alt="cosmic"
+        width={160}
+        height={48}
+        priority={priority}
+        className={cn(cls, "cosmic-logo--dark")}
+      />
+      <Image
+        src={COSMIC_LOGO_LIGHT_SRC}
+        alt="cosmic"
+        width={160}
+        height={48}
+        className={cn(cls, "cosmic-logo--light")}
+      />
+    </>
   );
 }
 

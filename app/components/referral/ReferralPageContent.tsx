@@ -55,7 +55,7 @@ function Pager({
 }) {
   if (totalPages <= 1) return null;
   const btn =
-    "px-3 py-1 rounded-lg bg-[#18212c] text-xs font-bold text-zinc-300 border border-white/[0.06] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed";
+    "px-3 py-1 rounded-lg bg-[var(--bg-surface-2)] text-xs font-bold text-zinc-300 border border-white/[0.06] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed";
   return (
     <div className="flex items-center justify-center gap-3 py-3" role="navigation" aria-label={label}>
       <button type="button" className={btn} disabled={page <= 1} onClick={() => onChange(page - 1)}>
@@ -133,9 +133,9 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
   return (
     <>
       {/* B. HERO CARD */}
-      <div className="relative rounded-[24px] bg-gradient-to-br from-[#18212c] via-[#121a24] to-[#0b121b] border border-white/[0.08] p-4 sm:p-5 shadow-[0_10px_35px_rgba(0,0,0,0.6)] overflow-hidden">
-        <div className="absolute top-0 right-0 w-44 h-44 bg-[#1b2d6b]/15 rounded-full filter blur-2xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-32 h-32 bg-[#1b2d6b]/10 rounded-full filter blur-xl pointer-events-none" />
+      <div className="relative rounded-[24px] bg-[var(--card-solid)] border border-white/[0.08] p-4 sm:p-5 shadow-[0_10px_35px_rgba(0,0,0,0.6)] overflow-hidden">
+        <div className="absolute top-0 right-0 w-44 h-44 bg-purple-600/15 rounded-full filter blur-2xl pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-32 h-32 bg-purple-600/10 rounded-full filter blur-xl pointer-events-none" />
 
         <div className="relative z-10 flex items-start justify-between gap-3 mb-4">
           <div className="flex-1 min-w-0 pr-1">
@@ -148,7 +148,7 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
             </p>
 
             {topRate && (
-              <div className="inline-flex items-center gap-1.5 mt-2.5 px-2.5 py-1 rounded-full bg-[#3a52a8] border border-[#243a85]/30 text-[11px] font-extrabold text-[#0d141d]">
+              <div className="inline-flex items-center gap-1.5 mt-2.5 px-2.5 py-1 rounded-full bg-purple-400 border border-purple-500/30 text-[11px] font-extrabold text-[#0d141d]">
                 <Flame className="w-3.5 h-3.5 text-amber-400" />
                 <span>
                   {topRate} {t("tiers.rateHint")}
@@ -171,7 +171,7 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
         <div className="relative z-10 pt-1">
           <span className="text-xs font-bold text-zinc-400 block mb-1.5">{t("link.title")}</span>
 
-          <div className="flex items-center gap-2 rounded-2xl bg-[#070c13]/90 p-1.5 border border-white/[0.06] focus-within:border-[#243a85]/50 transition-colors">
+          <div className="flex items-center gap-2 rounded-2xl bg-[color-mix(in_srgb,var(--bg-app)_90%,transparent)] p-1.5 border border-white/[0.06] focus-within:border-purple-500/50 transition-colors">
             <input
               type="text"
               readOnly
@@ -200,7 +200,7 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
       {/* C. CARD: รายได้จากเครือข่าย */}
       <div className="rounded-[22px] surface p-4 sm:p-5 border border-white/[0.04] space-y-3.5 shadow-sm">
         <div className="text-center pb-0.5">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-[#18212c] border border-white/[0.06] text-xs sm:text-sm font-black text-white tracking-wide">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-[var(--bg-surface-2)] border border-white/[0.06] text-xs sm:text-sm font-black text-white tracking-wide">
             {t("stats.title")}
           </span>
         </div>
@@ -211,7 +211,7 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
           errorTitle={t("status.earningsError")}
         >
           {(data) => (
-            <div className="rounded-2xl bg-[#0b121b] p-3.5 sm:p-4 flex items-center justify-between border border-white/[0.04]">
+            <div className="rounded-2xl bg-[var(--bg-nav)] p-3.5 sm:p-4 flex items-center justify-between border border-white/[0.04]">
               <div>
                 <span className="text-[11px] sm:text-xs font-bold text-zinc-400 block">
                   {t("earning.claimableIncome")}
@@ -247,19 +247,19 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
 
         {/* สถิติเครือข่าย */}
         <div className="grid grid-cols-3 gap-2 text-center">
-          <div className="rounded-xl bg-[#18212c] p-2.5 border border-white/[0.02]">
+          <div className="rounded-xl bg-[var(--bg-surface-2)] p-2.5 border border-white/[0.02]">
             <span className="text-[10px] font-bold text-zinc-400 block">{t("stats.friends")}</span>
             <span className="text-sm font-black text-white font-mono">
               {fmt.people(overview.stats.friendsCount)}
             </span>
           </div>
-          <div className="rounded-xl bg-[#18212c] p-2.5 border border-white/[0.02]">
+          <div className="rounded-xl bg-[var(--bg-surface-2)] p-2.5 border border-white/[0.02]">
             <span className="text-[10px] font-bold text-zinc-400 block">{t("stats.totalTurnover")}</span>
             <span className="text-sm font-black text-white font-mono">
               {formatReferralCurrency(overview.stats.totalTurnoverThb)}
             </span>
           </div>
-          <div className="rounded-xl bg-[#18212c] p-2.5 border border-white/[0.02]">
+          <div className="rounded-xl bg-[var(--bg-surface-2)] p-2.5 border border-white/[0.02]">
             <span className="text-[10px] font-bold text-zinc-400 block">{t("stats.totalEarnings")}</span>
             <span className="text-sm font-black text-display-accent font-mono">
               {formatReferralCurrency(overview.stats.totalEarningsThb)}
@@ -270,7 +270,7 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
         {/* วิธีการสร้างเครือข่าย */}
         <div
           onClick={() => setIsGuideModalOpen(true)}
-          className="rounded-xl bg-[#18212c] hover:bg-[#18212c] p-3 flex items-center justify-between cursor-pointer transition-colors border border-white/[0.02]"
+          className="rounded-xl bg-[var(--bg-surface-2)] hover:bg-[var(--bg-surface-2)] p-3 flex items-center justify-between cursor-pointer transition-colors border border-white/[0.02]"
         >
           <span className="text-xs sm:text-[13px] font-extrabold text-white">{t("steps.title")}</span>
           <div className="w-6 h-6 rounded-full bg-white/5 flex items-center justify-center text-zinc-300 hover:text-white">
@@ -280,7 +280,7 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
       </div>
 
       {/* Tab: earning / users */}
-      <div className="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-[#121a24] border border-white/[0.04]">
+      <div className="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-[var(--bg-surface)] border border-white/[0.04]">
         <button type="button" onClick={() => setTab("earning")} className={tabBtn(tab === "earning")}>
           {t("tabs.earning")}
         </button>
@@ -330,7 +330,7 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
                   <span className="text-xs font-bold text-zinc-400">{fmt.people(rows.length)}</span>
                 </div>
                 <div className="rounded-[22px] surface overflow-hidden border border-white/[0.04] shadow-sm">
-                  <div className="grid grid-cols-2 bg-[#18212c] px-4 py-3 text-xs font-black text-zinc-300">
+                  <div className="grid grid-cols-2 bg-[var(--bg-surface-2)] px-4 py-3 text-xs font-black text-zinc-300">
                     <div className="text-left">Username</div>
                     <div className="text-right">{t("users.registeredAt")}</div>
                   </div>
@@ -339,7 +339,7 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
                       {pageRows.map((row) => (
                         <div
                           key={row.id}
-                          className="grid grid-cols-2 px-4 py-3.5 items-center hover:bg-[#121a24] transition-colors text-xs"
+                          className="grid grid-cols-2 px-4 py-3.5 items-center hover:bg-[var(--bg-surface)] transition-colors text-xs"
                         >
                           <div className="text-left font-extrabold text-white">{row.username}</div>
                           <div className="text-right font-mono text-zinc-400">
@@ -388,14 +388,14 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
 
             <div className="space-y-3 text-xs sm:text-[13px] leading-relaxed">
               {overview.steps.map((step, index) => (
-                <div key={step.id} className="p-3 rounded-2xl bg-[#18212c] border border-white/[0.04] space-y-1">
+                <div key={step.id} className="p-3 rounded-2xl bg-[var(--bg-surface-2)] border border-white/[0.04] space-y-1">
                   <span className="font-black text-display-accent block">
                     {index + 1}. {t(step.labelKey)}
                   </span>
                 </div>
               ))}
               {overview.tiers.map((tier) => (
-                <div key={tier.id} className="p-3 rounded-2xl bg-[#18212c] border border-white/[0.04] space-y-1">
+                <div key={tier.id} className="p-3 rounded-2xl bg-[var(--bg-surface-2)] border border-white/[0.04] space-y-1">
                   <span className="font-black text-display-accent block">
                     {t(tier.titleKey)} — {tier.rateLabel} {t(tier.rateHintKey)}
                   </span>
@@ -431,7 +431,7 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
 function EmptyState({ text }: { text: string }) {
   return (
     <div className="py-12 px-4 flex flex-col items-center justify-center text-center">
-      <div className="w-16 h-16 rounded-2xl bg-[#243a85]/10 flex items-center justify-center text-zinc-400 mb-2">
+      <div className="w-16 h-16 rounded-2xl bg-purple-500/10 flex items-center justify-center text-zinc-400 mb-2">
         <Inbox className="w-8 h-8 stroke-[1.5]" />
       </div>
       <span className="text-xs sm:text-sm font-bold text-zinc-400">{text}</span>
@@ -471,7 +471,7 @@ function EarningSection({
     <>
       {/* TIME FILTER TABS */}
       <div
-        className="grid grid-cols-4 gap-1 p-1 rounded-2xl bg-[#121a24] border border-white/[0.04]"
+        className="grid grid-cols-4 gap-1 p-1 rounded-2xl bg-[var(--bg-surface)] border border-white/[0.04]"
         role="group"
         aria-label={t("periods.ariaLabel")}
       >
@@ -505,7 +505,7 @@ function EarningSection({
         </div>
 
         <div className="rounded-[22px] surface overflow-hidden border border-white/[0.04] shadow-sm">
-          <div className="grid grid-cols-2 bg-[#18212c] px-4 py-3 text-xs font-black text-zinc-300">
+          <div className="grid grid-cols-2 bg-[var(--bg-surface-2)] px-4 py-3 text-xs font-black text-zinc-300">
             <div className="text-left">{t("earning.date")}</div>
             <div className="text-right">{t("earning.bonusAmount")}</div>
           </div>
@@ -515,7 +515,7 @@ function EarningSection({
               {pageRows.map((item) => (
                 <div
                   key={item.id}
-                  className="grid grid-cols-2 px-4 py-3.5 items-center hover:bg-[#121a24] transition-colors text-xs"
+                  className="grid grid-cols-2 px-4 py-3.5 items-center hover:bg-[var(--bg-surface)] transition-colors text-xs"
                 >
                   <div className="text-left font-mono text-zinc-400">
                     {formatReferralEarningDateTime(item.occurredAt)}
@@ -526,7 +526,7 @@ function EarningSection({
                 </div>
               ))}
 
-              <div className="grid grid-cols-2 bg-[#0b121b] px-4 py-3 text-xs font-black text-white">
+              <div className="grid grid-cols-2 bg-[var(--bg-nav)] px-4 py-3 text-xs font-black text-white">
                 <div className="text-left text-zinc-300">
                   {t("pagination.showing", {
                     start: (current - 1) * REFERRAL_EARNING_PAGE_SIZE + 1,

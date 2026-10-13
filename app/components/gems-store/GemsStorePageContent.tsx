@@ -124,7 +124,7 @@ function GemsStoreView({ store, embedded }: { store: GemsStoreData; embedded: bo
             <div className="flex items-center gap-2">
               <Calendar className="w-4 h-4 text-icon-accent" />
               <span className="text-zinc-300">{t("gemsStore.summary.today")}</span>
-              <span className="font-bold text-white font-mono bg-[#18212c] px-2 py-0.5 rounded-md">
+              <span className="font-bold text-white font-mono bg-[var(--bg-surface-2)] px-2 py-0.5 rounded-md">
                 {dailyCount} / {dailyLimit}
               </span>
             </div>
@@ -133,7 +133,7 @@ function GemsStoreView({ store, embedded }: { store: GemsStoreData; embedded: bo
             <div className="flex items-center gap-2">
               <Clock className="w-4 h-4 text-icon-accent" />
               <span className="text-zinc-300">{t("gemsStore.summary.thisWeek")}</span>
-              <span className="font-bold text-white font-mono bg-[#18212c] px-2 py-0.5 rounded-md">
+              <span className="font-bold text-white font-mono bg-[var(--bg-surface-2)] px-2 py-0.5 rounded-md">
                 {weeklyCount} / {weeklyLimit}
               </span>
             </div>
@@ -208,7 +208,7 @@ function GemsStoreView({ store, embedded }: { store: GemsStoreData; embedded: bo
                     <button
                       type="button"
                       disabled
-                      className="w-full h-7 sm:h-8 rounded-lg bg-[#18212c] text-zinc-500 text-[10px] sm:text-xs font-extrabold cursor-not-allowed border-0 flex items-center justify-center px-0.5"
+                      className="w-full h-7 sm:h-8 rounded-lg bg-[var(--bg-surface-2)] text-zinc-500 text-[10px] sm:text-xs font-extrabold cursor-not-allowed border-0 flex items-center justify-center px-0.5"
                     >
                       {t("gemsStore.notEnoughShort")}
                     </button>
@@ -257,7 +257,7 @@ function GemsStoreView({ store, embedded }: { store: GemsStoreData; embedded: bo
             <button
               type="button"
               onClick={() => !isRedeeming && setSelectedPkg(null)}
-              className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#18212c] hover:bg-[#1d2733] text-zinc-400 hover:text-white flex items-center justify-center border-0 cursor-pointer transition-colors"
+              className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[var(--bg-surface-2)] hover:bg-[var(--surface-4)] text-zinc-400 hover:text-white flex items-center justify-center border-0 cursor-pointer transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
@@ -277,7 +277,7 @@ function GemsStoreView({ store, embedded }: { store: GemsStoreData; embedded: bo
             </div>
 
             {/* Details Box */}
-            <div className="my-3 p-3.5 rounded-2xl bg-[#0b121b] border-0 space-y-2.5 text-xs sm:text-[13px]">
+            <div className="my-3 p-3.5 rounded-2xl bg-[var(--bg-nav)] border-0 space-y-2.5 text-xs sm:text-[13px]">
               <div className="flex items-center justify-between text-zinc-400">
                 <span>{t("gemsStore.confirm.gemsUsed")}</span>
                 <span className="font-bold text-rose-400 font-mono text-sm">

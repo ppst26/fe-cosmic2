@@ -61,7 +61,7 @@ function SideNavButton({
       <span
         className={cn(
           "flex flex-col items-center justify-center gap-1 rounded-xl px-2 py-1 transition-[transform,color,background-color] duration-200 ease-out",
-          selected && "m-pop-soft -translate-y-0.5 border-b-2 border-zinc-500 bg-[#18212c] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]",
+          selected && "m-pop-soft -translate-y-0.5 border-b-2 border-zinc-500 bg-[var(--bg-surface-2)] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]",
         )}
       >
         <NavGoldIcon id={id} />
@@ -96,7 +96,7 @@ function CenterMenuButton({
         aria-label={label}
       >
         <span
-          className="relative flex h-[38px] w-[38px] items-center justify-center rounded-full bg-gradient-to-br from-[#1d2733] to-[#0b121b] shadow-inner"
+          className="relative flex h-[38px] w-[38px] items-center justify-center rounded-full bg-gradient-to-br from-[var(--surface-4)] to-[var(--bg-nav)] shadow-inner"
           aria-hidden="true"
         >
           <span className="relative h-7 w-7">
@@ -178,7 +178,7 @@ export function BottomNav({
         aria-label="เมนูหลัก"
       >
         {/* พื้นหลังชั้นเดียว */}
-        <div className="pointer-events-auto absolute inset-x-0 bottom-0 top-0">
+        <div className="theme-brand-surface pointer-events-auto absolute inset-x-0 bottom-0 top-0">
           <div className="mobile-chrome-surface mobile-chrome-surface--bottom absolute inset-0" />
 
           <div

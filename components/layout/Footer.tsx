@@ -38,8 +38,8 @@ export const Footer: React.FC = () => {
   ];
 
   return (
-    <footer className="w-full bg-[#070c13] border-t border-white/[0.04] pt-12 pb-16 text-zinc-400 text-xs">
-      <div className="max-w-[1440px] mx-auto px-4 lg:px-6">
+    <footer className="theme-brand-surface theme-footer-brand w-full bg-[var(--bg-app)] border-t border-white/[0.04] pt-12 pb-16 text-zinc-400 text-xs">
+      <div className="max-w-[var(--lobby-content-max)] mx-auto px-4 lg:px-6">
         {/* Brand & Description Grid */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/[0.06]">
           <div className="md:col-span-5 space-y-3">
@@ -100,7 +100,7 @@ export const Footer: React.FC = () => {
           {licenses.map((lic) => (
             <div
               key={lic}
-              className="px-3 py-1.5 rounded-full bg-[#121a24] border-0 text-[10px] font-bold text-zinc-400 tracking-wider"
+              className="px-3 py-1.5 rounded-full bg-[var(--bg-surface)] border-0 text-[10px] font-bold text-zinc-400 tracking-wider"
             >
               <Lock className="mr-1 inline-block h-3 w-3 align-[-2px]" aria-hidden="true" />
               {lic}

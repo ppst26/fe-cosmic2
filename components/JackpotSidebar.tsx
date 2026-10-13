@@ -13,13 +13,19 @@ interface JackpotSidebarProps {
   promotions: PromoItem[];
 }
 
-export const JackpotSidebar: React.FC<JackpotSidebarProps> = ({ tournaments, promotions }) => {
-
+/** กริดกิจกรรมทัวร์นาเมนต์ — ใช้แถบบนหน้าแรกและ JackpotSidebar */
+export function LobbyActivitiesWidget({
+  tournaments,
+  className = "",
+}: {
+  tournaments: HomeLobbyTournamentItem[];
+  className?: string;
+}) {
   return (
-    <aside className="w-full space-y-3">
-      {/* Widget 2: Featured Activities / Quests */}
-      <div className="rounded-2xl border-0 surface p-3 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]">
-        <div className="mb-2 flex items-center justify-between">
+    <div
+      className={`rounded-2xl border-0 surface p-3 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] ${className}`}
+    >
+        <div className="card-head -mx-3 -mt-3 mb-3 flex items-center justify-between px-3 py-2.5">
           <div className="flex items-center gap-2">
             <Target className="h-4 w-4 text-zinc-400" aria-hidden="true" />
             <h3 className="text-sm font-bold tracking-wide text-white">
@@ -54,7 +60,7 @@ export const JackpotSidebar: React.FC<JackpotSidebarProps> = ({ tournaments, pro
               </>
             );
             const tileClass =
-              "group flex flex-col items-center justify-center rounded-lg border-0 bg-[#070c13] p-1 transition-all hover:bg-[#18212c] no-underline";
+              "group flex flex-col items-center justify-center rounded-lg border-0 bg-[var(--bg-app)] p-1 transition-all hover:bg-[var(--bg-surface-2)] no-underline";
             return act.href ? (
               <Link key={act.id} href={act.href} className={tileClass}>
                 {tile}
@@ -66,11 +72,23 @@ export const JackpotSidebar: React.FC<JackpotSidebarProps> = ({ tournaments, pro
             );
           })}
         </div>
-      </div>
+    </div>
+  );
+}
 
-      {/* Widget 3: Featured Promotions List */}
-      <div className="rounded-2xl border-0 surface p-3 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]">
-        <div className="mb-2 flex items-center justify-between">
+/** รายการโปรโมชั่นแนวตั้ง — ใช้ใน JackpotSidebar */
+export function LobbyPromotionsWidget({
+  promotions,
+  className = "",
+}: {
+  promotions: PromoItem[];
+  className?: string;
+}) {
+  return (
+    <div
+      className={`rounded-2xl border-0 surface p-3 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] ${className}`}
+    >
+        <div className="card-head -mx-3 -mt-3 mb-3 flex items-center justify-between px-3 py-2.5">
           <div className="flex items-center gap-2">
             <Megaphone className="h-4 w-4 text-zinc-400" aria-hidden="true" />
             <h3 className="text-sm font-bold tracking-wide text-white">
@@ -90,10 +108,10 @@ export const JackpotSidebar: React.FC<JackpotSidebarProps> = ({ tournaments, pro
             <Link
               key={promo.id}
               href={promo.href}
-              className="group flex items-center gap-2 rounded-xl border-0 bg-[#070c13] p-2 transition-all hover:bg-[#18212c] no-underline"
+              className="group flex items-center gap-2 rounded-xl border-0 bg-[var(--bg-app)] p-2 transition-all hover:bg-[var(--bg-surface-2)] no-underline"
             >
               {promo.bannerSrc ? (
-                <div className="relative h-10 w-16 shrink-0 overflow-hidden rounded-lg bg-[#121a24]">
+                <div className="relative h-10 w-16 shrink-0 overflow-hidden rounded-lg bg-[var(--bg-surface)]">
                   <Image src={promo.bannerSrc} alt="" fill sizes="64px" className="object-cover" />
                 </div>
               ) : null}
@@ -107,7 +125,15 @@ export const JackpotSidebar: React.FC<JackpotSidebarProps> = ({ tournaments, pro
             </Link>
           ))}
         </div>
-      </div>
+    </div>
+  );
+}
+
+export const JackpotSidebar: React.FC<JackpotSidebarProps> = ({ tournaments, promotions }) => {
+  return (
+    <aside className="w-full space-y-3">
+      <LobbyActivitiesWidget tournaments={tournaments} />
+      <LobbyPromotionsWidget promotions={promotions} />
     </aside>
   );
 };

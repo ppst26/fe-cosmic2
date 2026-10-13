@@ -42,7 +42,7 @@ export function NotificationDesktopPopover({ unreadCount = 0 }: { unreadCount?: 
         <div
           role="dialog"
           aria-label={t("notifications.title")}
-          className="m-dropdown absolute right-0 z-50 mt-2.5 w-[min(22rem,90vw)] rounded-2xl bg-[#121a24] p-3 shadow-[0_10px_30px_rgba(0,0,0,0.6)]"
+          className="theme-dropdown m-dropdown absolute left-0 z-50 mt-2.5 w-[min(22rem,90vw)] rounded-2xl bg-[var(--bg-surface)] p-3 shadow-[0_10px_30px_rgba(0,0,0,0.6)]"
         >
           <NotificationCenterPanel />
         </div>

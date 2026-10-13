@@ -77,7 +77,7 @@ export function CashbackClaimRow({
   const t = useT("cashback");
 
   return (
-    <div className="flex items-center justify-between gap-3 rounded-2xl bg-[#0b121b] p-3.5 sm:gap-4 sm:p-4">
+    <div className="flex items-center justify-between gap-3 rounded-2xl bg-[var(--bg-nav)] p-3.5 sm:gap-4 sm:p-4">
       <div className="min-w-0 flex-1">
         <p className="text-xs font-medium text-[var(--text-secondary)] sm:text-[13px]">{amountLabel}</p>
         <div className="mt-0.5 flex items-center gap-1.5">
@@ -119,7 +119,7 @@ export function CashbackInsightPeriodTabs({ activeId, onSelect }: CashbackInsigh
   const t = useT("cashback");
   return (
     <div
-      className="grid grid-cols-4 gap-1 rounded-2xl bg-[#0b121b] p-1"
+      className="grid grid-cols-4 gap-1 rounded-2xl bg-[var(--bg-nav)] p-1"
       role="group"
       aria-label={t("periods.ariaLabel")}
     >

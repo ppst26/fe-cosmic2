@@ -97,7 +97,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
             <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
               {t("fields.phone")}
             </label>
-            <div className="flex items-center h-11 px-3.5 bg-[#070c13] border-0 rounded-xl focus-within:ring-2 focus-within:ring-[#243a85]/50 transition-all">
+            <div className="flex items-center h-11 px-3.5 bg-[var(--bg-app)] border-0 rounded-xl focus-within:ring-2 focus-within:ring-purple-500/50 transition-all">
               <input
                 type="tel"
                 inputMode="tel"
@@ -117,7 +117,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
             <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
               {t("fields.password")}
             </label>
-            <div className="flex items-center h-11 px-3.5 bg-[#070c13] border-0 rounded-xl focus-within:ring-2 focus-within:ring-[#243a85]/50 transition-all">
+            <div className="flex items-center h-11 px-3.5 bg-[var(--bg-app)] border-0 rounded-xl focus-within:ring-2 focus-within:ring-purple-500/50 transition-all">
               <input
                 type={showPassword ? "text" : "password"}
                 placeholder={t("fields.passwordPlaceholder")}
@@ -162,7 +162,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
           </button>
         </div>
 
-        <div className="mt-4 flex items-center justify-center border-t border-[#243a85]/15 pt-3">
+        <div className="mt-4 flex items-center justify-center border-t border-purple-500/15 pt-3">
           <CosmicLogo size="sm" className="opacity-80" />
         </div>
       </div>

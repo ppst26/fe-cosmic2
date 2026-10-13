@@ -7,6 +7,7 @@ import { ArrowLeft } from "lucide-react";
 import type { VipModalTabId } from "@/app/types/vip";
 import { HeaderBar, Footer, FloatingControls } from "@/components/layout";
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { ThemeCustomizerModal } from "@/components/ThemeCustomizerModal";
 import { VipPageContent } from "@/app/components/vip/VipPageContent";
 import { parseVipPageTab, VIP_PAGE_TAB_QUERY_KEY } from "@/lib/vipRoutes";
 import { useT } from "@/lib/i18n/I18nProvider";
@@ -15,6 +16,7 @@ import { useUrlTab } from "@/app/hooks/useUrlTab";
 function VipPageInner() {
   const router = useRouter();
   const [activeCat, setActiveCat] = useState("vip");
+  const [isThemeModalOpen, setIsThemeModalOpen] = useState(false);
   /** สลับแท็บทันที (state) แล้วค่อยสะท้อนลง URL ด้วย history.replaceState — ไม่รอ navigation */
   const [activeTab, handleSelectTab] = useUrlTab<VipModalTabId>(
     VIP_PAGE_TAB_QUERY_KEY,
@@ -23,22 +25,22 @@ function VipPageInner() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col page text-white selection:bg-[#1b2d6b] selection:text-[#0d141d]">
+    <div className="min-h-screen flex flex-col page text-white selection:bg-purple-600 selection:text-[#0d141d]">
       <HeaderBar
         activeCat={activeCat}
         onSelectCat={setActiveCat}
         onOpenLogin={() => router.push("/")}
         onOpenRegister={() => router.push("/")}
-        onOpenTheme={() => {}}
+        onOpenTheme={() => setIsThemeModalOpen(true)}
         onOpenDeposit={() => {}}
         onOpenWithdraw={() => {}}
       />
 
-      <div className="w-full border-b border-white/[0.06] bg-[#0b121b] sticky top-[var(--mobile-chrome-height,56px)] md:top-[64px] z-30">
+      <div className="w-full border-b border-white/[0.06] bg-[var(--bg-nav)] sticky top-[var(--mobile-chrome-height,56px)] md:top-[64px] z-30">
         <div className="max-w-[1240px] mx-auto px-3 sm:px-4 lg:px-6 py-2 flex items-center gap-3">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold text-zinc-300 hover:text-white bg-[#18212c] hover:bg-[#1d2733] transition-all border border-white/10 shrink-0"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold text-zinc-300 hover:text-white bg-[var(--bg-surface-2)] hover:bg-[var(--surface-4)] transition-all border border-white/10 shrink-0"
             aria-label="กลับ"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
@@ -58,8 +60,13 @@ function VipPageInner() {
         <VipPageContent activeTab={activeTab} onSelectTab={handleSelectTab} />
       </main>
 
+      <ThemeCustomizerModal
+        isOpen={isThemeModalOpen}
+        onClose={() => setIsThemeModalOpen(false)}
+      />
+
       <Footer />
-      <FloatingControls onOpenTheme={() => {}} onOpenChat={() => {}} />
+      <FloatingControls onOpenTheme={() => setIsThemeModalOpen(true)} onOpenChat={() => {}} />
     </div>
   );
 }

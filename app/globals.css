@@ -9,10 +9,10 @@
   --color-purple-100: #dfe3ec;
   --color-purple-200: #c9cfdc;
   --color-purple-300: #b4bac8;
-  --color-purple-400: #3a52a8;
-  --color-purple-500: #243a85;
-  --color-purple-600: #1b2d6b;
-  --color-purple-700: #14204f;
+  --color-purple-400: var(--purple-400);
+  --color-purple-500: var(--purple-500);
+  --color-purple-600: var(--purple-600);
+  --color-purple-700: var(--brand-violet-700);
   --color-purple-800: #101a3d;
   --color-purple-900: #0d1530;
   --color-purple-950: #0a1024;
@@ -20,10 +20,10 @@
   --color-violet-100: #dfe3ec;
   --color-violet-200: #c9cfdc;
   --color-violet-300: #b4bac8;
-  --color-violet-400: #3a52a8;
-  --color-violet-500: #243a85;
-  --color-violet-600: #1b2d6b;
-  --color-violet-700: #14204f;
+  --color-violet-400: var(--purple-400);
+  --color-violet-500: var(--purple-500);
+  --color-violet-600: var(--purple-600);
+  --color-violet-700: var(--brand-violet-700);
   --color-violet-800: #101a3d;
   --color-violet-900: #0d1530;
   --color-violet-950: #0a1024;
@@ -31,10 +31,10 @@
   --color-indigo-100: #dfe3ec;
   --color-indigo-200: #c9cfdc;
   --color-indigo-300: #b4bac8;
-  --color-indigo-400: #3a52a8;
-  --color-indigo-500: #243a85;
-  --color-indigo-600: #1b2d6b;
-  --color-indigo-700: #14204f;
+  --color-indigo-400: var(--purple-400);
+  --color-indigo-500: var(--purple-500);
+  --color-indigo-600: var(--purple-600);
+  --color-indigo-700: var(--brand-violet-700);
   --color-indigo-800: #101a3d;
   --color-indigo-900: #0d1530;
   --color-indigo-950: #0a1024;
@@ -42,10 +42,10 @@
   --color-fuchsia-100: #dfe3ec;
   --color-fuchsia-200: #c9cfdc;
   --color-fuchsia-300: #b4bac8;
-  --color-fuchsia-400: #3a52a8;
-  --color-fuchsia-500: #243a85;
-  --color-fuchsia-600: #1b2d6b;
-  --color-fuchsia-700: #14204f;
+  --color-fuchsia-400: var(--purple-400);
+  --color-fuchsia-500: var(--purple-500);
+  --color-fuchsia-600: var(--purple-600);
+  --color-fuchsia-700: var(--brand-violet-700);
   --color-fuchsia-800: #101a3d;
   --color-fuchsia-900: #0d1530;
   --color-fuchsia-950: #0a1024;
@@ -228,9 +228,9 @@ body::before {
 .btn-bright-magenta {
   background: linear-gradient(
     135deg,
-    #3a52a8 0%,
-    #3a52a8 45%,
-    #3a52a8 100%
+    var(--purple-400) 0%,
+    var(--purple-400) 45%,
+    var(--purple-400) 100%
   );
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.25);
@@ -255,9 +255,9 @@ body::before {
 
 /* 3. สไตล์ Deep Obsidian Core with Neon Border (ดาร์กแต่ขอบสว่างคมกริบ) */
 .btn-obsidian-neon {
-  background: #121a24;
+  background: var(--bg-surface);
   color: #f3e8ff;
-  border: 1.5px solid #3a52a8;
+  border: 1.5px solid var(--purple-400);
   border-radius: 9999px;
   padding: 10px 20px;
   font-weight: 700;
@@ -265,9 +265,9 @@ body::before {
 }
 
 .btn-obsidian-neon:hover {
-  background: #18212c;
+  background: var(--bg-surface-2);
   color: #ffffff;
-  border-color: #3a52a8;
+  border-color: var(--purple-400);
   transform: translateY(-1px);
 }
 

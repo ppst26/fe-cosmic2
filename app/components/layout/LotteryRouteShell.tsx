@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import Link from "@/lib/i18n/navigation";
 import { ArrowLeft, ClipboardList } from "lucide-react";
 import { HeaderBar, Footer, FloatingControls } from "@/components/layout";
-import { Breadcrumb } from "@/components/Breadcrumb";
 import { LoginModal } from "@/components/LoginModal";
 import { WalletModal } from "@/components/WalletModal";
 import { ThemeCustomizerModal } from "@/components/ThemeCustomizerModal";
@@ -29,21 +28,11 @@ export function LotteryRouteShell({
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [isRegisterOpen, setIsRegisterOpen] = useState(false);
   const [isThemeModalOpen, setIsThemeModalOpen] = useState(false);
-  const [activeTheme, setActiveTheme] = useState("black-purple");
   const [walletModal, setWalletModal] = useState<{
     isOpen: boolean;
     tab?: "deposit-withdraw" | "promo" | "history";
     subTab?: "deposit" | "withdraw";
   }>({ isOpen: false, tab: "deposit-withdraw", subTab: "deposit" });
-
-  const breadcrumbItems: { label: string; href?: string }[] = [
-    { label: "หน้าหลัก", href: "/" },
-    { label: "แทงหวย", href: "/lottery" },
-  ];
-
-  if (subHeader && subHeader.title !== "หวย" && subHeader.title !== "แทงหวย") {
-    breadcrumbItems.push({ label: subHeader.title });
-  }
 
   const isLotteryShell = activeCategoryId === "lottery" || activeCategoryId === "lotto";
   const isScrollableLotteryPage =
@@ -52,7 +41,7 @@ export function LotteryRouteShell({
     mainClassName?.includes("lottery-slips-page");
 
   return (
-    <div className="lobby-desktop-shell min-h-screen flex flex-col page text-white selection:bg-[#1b2d6b] selection:text-[#0d141d]">
+    <div className="lobby-desktop-shell min-h-screen flex flex-col page text-white selection:bg-purple-600 selection:text-[#0d141d]">
       <div className="lobby-desktop-shell__header-band shrink-0">
       {/* 1. Global Header Bar */}
       <HeaderBar
@@ -78,13 +67,13 @@ export function LotteryRouteShell({
       />
 
       {/* 2. Breadcrumb & SubHeader Bar */}
-      <div className="w-full border-b border-white/[0.06] bg-[#0b121b] sticky top-[var(--mobile-chrome-height,56px)] md:top-[64px] z-30">
-        <div className="max-w-[1240px] mx-auto px-3 sm:px-4 lg:px-6 py-2 flex items-center justify-between gap-3">
+      <div className="w-full border-b border-white/[0.06] bg-[var(--bg-nav)] sticky top-[var(--mobile-chrome-height,56px)] md:top-[64px] z-30">
+        <div className="max-w-[var(--lobby-content-max)] mx-auto px-3 sm:px-4 lg:px-6 py-2 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             {subHeader?.backHref && (
               <Link
                 href={subHeader.backHref}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold text-zinc-300 hover:text-white bg-[#18212c] hover:bg-[#1d2733] transition-all border border-white/10 shrink-0"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold text-zinc-300 hover:text-white bg-[var(--bg-surface-2)] hover:bg-[var(--surface-4)] transition-all border border-white/10 shrink-0"
                 aria-label="กลับ"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
@@ -92,13 +81,12 @@ export function LotteryRouteShell({
               </Link>
             )}
 
-            <Breadcrumb items={breadcrumbItems} className="py-0" />
           </div>
 
           <div className="flex items-center gap-2">
             <Link
               href="/lottery/slips"
-              className="px-3 py-1 rounded-full text-xs font-bold text-[#0d141d] hover:text-white bg-[#243a85]/10 hover:bg-[#3a52a8] border border-[#243a85]/30 transition-all shrink-0"
+              className="px-3 py-1 rounded-full text-xs font-bold text-[#0d141d] hover:text-white bg-purple-500/10 hover:bg-purple-400 border border-purple-500/30 transition-all shrink-0"
             >
               <ClipboardList className="mr-1 inline-block h-3.5 w-3.5 align-[-2px]" aria-hidden="true" />
               โพยของฉัน
@@ -116,7 +104,7 @@ export function LotteryRouteShell({
                 <div className="lobby-desktop-center flex min-h-0 flex-1 flex-col">
                   <main
                     className={cn(
-                      "page-shell page-shell--feature mx-auto flex w-full min-h-0 min-w-0 max-w-[1240px] flex-col overflow-x-clip px-2 sm:px-4 lg:mx-0 lg:max-w-none lg:px-6",
+                      "page-shell page-shell--feature mx-auto flex w-full min-h-0 min-w-0 max-w-[var(--lobby-content-max)] flex-col overflow-x-clip px-2 sm:px-4 lg:px-6",
                       isLotteryShell ? "lottery-page-main pt-0" : "pt-4 py-4 sm:py-6",
                       isLotteryShell
                         ? hideBottomNav
@@ -162,11 +150,6 @@ export function LotteryRouteShell({
       <ThemeCustomizerModal
         isOpen={isThemeModalOpen}
         onClose={() => setIsThemeModalOpen(false)}
-        activeTheme={activeTheme}
-        onSelectTheme={(themeKey) => {
-          setActiveTheme(themeKey);
-          setIsThemeModalOpen(false);
-        }}
       />
 
       <WalletModal

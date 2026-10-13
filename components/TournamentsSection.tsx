@@ -78,7 +78,7 @@ export function TournamentsSection({ items, title: titleProp }: TournamentsSecti
     <section className="mt-10 w-full min-w-0 sm:mt-12" aria-labelledby="lobby-tournaments-title">
       <div className="mb-3 flex items-center justify-between gap-2 sm:mb-4">
         <div className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#243a85]/15">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-purple-500/15">
             <CalendarDays className="h-5 w-5 text-zinc-400" />
           </div>
           <h2 id="lobby-tournaments-title" className="text-lg font-bold text-white sm:text-xl">

@@ -87,7 +87,7 @@ export function OverlayPanel({
             type="button"
             onClick={onClose}
             aria-label={closeAriaLabel ?? tc("close")}
-            className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-[#18212c] text-zinc-400 transition-colors hover:bg-[#1d2733] hover:text-white"
+            className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-[var(--bg-surface-2)] text-zinc-400 transition-colors hover:bg-[var(--surface-4)] hover:text-white"
           >
             <X className="h-4 w-4" />
           </button>

@@ -104,6 +104,10 @@
       "subtitle": "News you shouldn't miss"
     }
   },
+  "hotJackpot": {
+    "title": "Hot payout picks",
+    "amountLabel": "Jackpot"
+  },
   "mostOnline": {
     "title": "Most Played Right Now",
     "favoriteAdd": "Add to favorites",

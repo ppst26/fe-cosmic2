@@ -33,7 +33,7 @@ export function LuckyWheelLiveWinners() {
         {liveWinners.map((entry) => (
           <div
             key={entry.id}
-            className="flex items-center justify-between rounded-xl border border-white/[0.04] bg-[#121a24] px-3.5 py-3 text-xs transition-colors hover:bg-[#18212c]"
+            className="flex items-center justify-between rounded-xl border border-white/[0.04] bg-[var(--bg-surface)] px-3.5 py-3 text-xs transition-colors hover:bg-[var(--bg-surface-2)]"
           >
             <div className="flex w-24 shrink-0 items-center gap-2">
               <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs font-bold text-white/90">

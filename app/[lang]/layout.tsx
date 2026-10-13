@@ -9,6 +9,10 @@ import { localeFontClass } from "@/lib/i18n/fonts";
 import { MessagesBoundary } from "@/lib/i18n/MessagesBoundary";
 import { NAMESPACES } from "@/lib/i18n/messages";
 import { getT } from "@/lib/i18n/server";
+import { DEFAULT_THEME, LIGHT_THEME_KEYS, THEME_KEYS, THEME_STORAGE_KEY } from "@/lib/themes";
+
+/** ตั้ง data-theme ก่อน paint ครั้งแรก (ดู guides/preventing-flash-before-hydration) */
+const THEME_INIT_SCRIPT = `try{var k=localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)});var d=document.documentElement;if(!(k&&${JSON.stringify(THEME_KEYS)}.indexOf(k)>-1))k=${JSON.stringify(DEFAULT_THEME)};d.dataset.theme=k;d.dataset.mode=${JSON.stringify(LIGHT_THEME_KEYS)}.indexOf(k)>-1?"light":"dark"}catch(e){}`;
 
 /** variable weight — ลด @font-face หลายไฟล์ (แก้ Turbopack build บน Vercel) */
 const notoSansThai = Noto_Sans_Thai({
@@ -72,9 +76,13 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
+      suppressHydrationWarning
       className={`${notoSansThai.variable} ${geistSans.variable} ${geistMono.variable} ${localeFontClass(locale)} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#000000] text-white">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="min-h-full flex flex-col bg-[var(--bg-app)] text-[var(--text-primary)]">
         <MessagesBoundary namespaces={NAMESPACES}>
           <AppProviders>{children}</AppProviders>
         </MessagesBoundary>

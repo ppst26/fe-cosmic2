@@ -82,7 +82,7 @@ export function CouponModal({ isOpen, onClose }: CouponModalProps) {
               onClose();
             }}
             aria-label={t("coupon.close")}
-            className="w-8 h-8 rounded-full bg-[#18212c] hover:bg-[#1d2733] text-zinc-400 hover:text-white flex items-center justify-center transition-colors border-0 cursor-pointer active:scale-95"
+            className="w-8 h-8 rounded-full bg-[var(--bg-surface-2)] hover:bg-[var(--surface-4)] text-zinc-400 hover:text-white flex items-center justify-center transition-colors border-0 cursor-pointer active:scale-95"
           >
             <X className="w-4 h-4" />
           </button>
@@ -134,7 +134,7 @@ export function CouponModal({ isOpen, onClose }: CouponModalProps) {
                   maxLength={COUPON_CODE_MAX_LENGTH}
                   autoComplete="off"
                   autoFocus
-                  className="w-full h-12 rounded-xl bg-[#0b121b] border-0 px-4 text-[15px] font-bold text-white placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-[#243a85]/50 uppercase font-mono tracking-wider transition-all"
+                  className="w-full h-12 rounded-xl bg-[var(--bg-nav)] border-0 px-4 text-[15px] font-bold text-white placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-purple-500/50 uppercase font-mono tracking-wider transition-all"
                 />
                 {code && (
                   <button
@@ -163,7 +163,7 @@ export function CouponModal({ isOpen, onClose }: CouponModalProps) {
                 disabled={!code.trim() || status === "loading"}
                 className={`w-full h-12 rounded-xl font-extrabold text-[15px] cursor-pointer border-0 flex items-center justify-center transition-all ${
                   !code.trim() || status === "loading"
-                    ? "bg-[#1d2733] text-zinc-500 cursor-not-allowed"
+                    ? "bg-[var(--surface-4)] text-zinc-500 cursor-not-allowed"
                     : "button-dark-purple active:scale-98"
                 }`}
               >

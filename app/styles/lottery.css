@@ -14,10 +14,10 @@ main.page-shell.lottery-page-main {
 }
 
 :is(.lottery-market-shell, .thai-lotto-layout, .yiki-layout, .yiki-page-main) {
-  --lottery-page-bg: #070c13;
-  --lottery-surface-outer: #0b121b;
-  --lottery-surface-inner: #121a24;
-  --lottery-surface-raised: #121a24;
+  --lottery-page-bg: var(--bg-app);
+  --lottery-surface-outer: var(--bg-nav);
+  --lottery-surface-inner: var(--inner-card-gray);
+  --lottery-surface-raised: var(--bg-surface);
   --surface-solid-outer: var(--lottery-surface-outer);
   --surface-solid-inner: var(--lottery-surface-inner);
   --inner-card-fill: var(--lottery-surface-inner);
@@ -822,7 +822,7 @@ main.page-shell.lottery-page-main {
 }
 
 .lottery-price-chip--100:not(.is-active) {
-  background: color-mix(in srgb, #3a52a8 12%, var(--surface-solid-inner));
+  background: color-mix(in srgb, var(--purple-400) 12%, var(--surface-solid-inner));
 }
 
 .lottery-price-controls__back {
@@ -1130,7 +1130,7 @@ main.page-shell.lottery-page-main {
 
 .thai-lotto-grid__btn.is-active {
   background: #ffcc00;
-  color: #070c13;
+  color: var(--bg-app);
 }
 
 .thai-lotto-grid__btn:disabled {

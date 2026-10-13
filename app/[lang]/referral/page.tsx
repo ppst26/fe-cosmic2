@@ -40,8 +40,6 @@ export default function ReferralPage() {
       <ThemeCustomizerModal
         isOpen={isThemeModalOpen}
         onClose={() => setIsThemeModalOpen(false)}
-        activeTheme="black-purple"
-        onSelectTheme={() => setIsThemeModalOpen(false)}
       />
 
       <FloatingControls onOpenTheme={() => setIsThemeModalOpen(true)} onOpenChat={() => {}} />

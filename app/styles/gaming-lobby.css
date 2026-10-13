@@ -2,7 +2,7 @@
 
 .gaming-lobby-panel {
   border-radius: 1.25rem;
-  background: #0b121b;
+  background: var(--bg-nav);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -33,7 +33,7 @@
 .gaming-provider-nav-tile {
   aspect-ratio: 1;
   border-radius: 0.75rem;
-  background: #18212c;
+  background: var(--bg-surface-2);
   border: 2px solid transparent;
   transition:
     border-color 0.2s,
@@ -93,7 +93,7 @@
 .provider-game-list-card {
   border-radius: var(--radius-card);
   overflow: hidden;
-  background: #121a24;
+  background: var(--bg-surface);
 }
 
 .gaming-games-layout {
@@ -108,4 +108,57 @@
   .gaming-games-layout {
     gap: 1rem;
   }
+}
+
+/* ---- หน้าหมวดเกม: พื้นที่ bg ด้านบน + sidebar ตัวกรอง ---- */
+
+/* เว้นพื้นที่ด้านบนสำหรับรูป bg ของหมวด — ตั้งรูปด้วย --category-hero-bg ต่อหมวด เช่น
+   .gaming-category-hero[data-category="slot"] { --category-hero-bg: url("/bg/slot.webp"); } */
+.gaming-category-hero {
+  height: clamp(7rem, 16vw, 13rem);
+  background-color: var(--bg-app);
+  background-image:
+    var(--category-hero-bg, none),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--t-ga, var(--accent-primary)) 38%, var(--bg-app)) 0%,
+      var(--bg-app) 100%
+    );
+  background-size: cover;
+  background-position: center;
+}
+
+.gaming-filter-sidebar {
+  position: sticky;
+  top: 9rem;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: var(--bg-nav);
+  border: 1px solid var(--surface-border, rgba(255, 255, 255, 0.06));
+}
+
+.gaming-filter-bar {
+  background: var(--card-head-bg, var(--bg-surface-2));
+  color: #fff;
+}
+
+.gaming-filter-result {
+  background: var(--bg-surface-2);
+  border: 1px solid var(--surface-border, rgba(255, 255, 255, 0.08));
+  color: var(--text-primary);
+}
+
+.gaming-filter-clear {
+  background: transparent;
+  border: 1px solid var(--cta-secondary-border, rgba(255, 255, 255, 0.2));
+  color: var(--text-primary);
+}
+
+.gaming-filter-clear:hover {
+  border-color: var(--cta-secondary-border-hover, #fff);
+}
+
+.gaming-filter-sidebar .card-head {
+  background: var(--card-head-bg, var(--bg-surface-2));
+  color: #fff;
 }

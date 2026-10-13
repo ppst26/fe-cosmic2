@@ -279,7 +279,7 @@ export function WalletModal({
                 setDepositMessage(null);
               }}
               aria-label={t("deposit.confirm.back")}
-              className="w-8 h-8 rounded-full bg-[#18212c] hover:bg-[#1d2733] text-zinc-300 hover:text-white flex items-center justify-center transition-all cursor-pointer border-0 active:scale-95"
+              className="w-8 h-8 rounded-full bg-[var(--bg-surface-2)] hover:bg-[var(--surface-4)] text-zinc-300 hover:text-white flex items-center justify-center transition-all cursor-pointer border-0 active:scale-95"
             >
               <ChevronLeft className="w-5 h-5 stroke-[2.5]" />
             </button>
@@ -308,7 +308,7 @@ export function WalletModal({
                 type="button"
                 onClick={onClose}
                 aria-label={activeActionTab === "withdraw" ? t("withdraw.close") : t("deposit.close")}
-                className="m-press flex h-8 w-8 items-center justify-center rounded-full border-0 bg-[#18212c] text-zinc-300 transition-colors hover:bg-[#1d2733] hover:text-white cursor-pointer"
+                className="m-press flex h-8 w-8 items-center justify-center rounded-full border-0 bg-[var(--bg-surface-2)] text-zinc-300 transition-colors hover:bg-[var(--surface-4)] hover:text-white cursor-pointer"
               >
                 <X className="h-5 w-5 stroke-[2.2]" />
               </button>
@@ -316,7 +316,7 @@ export function WalletModal({
 
             {/* Top 3 Segmented Tabs: [ฝาก/ถอน]  [โปรโมชั่น]  [ประวัติ] — พื้นทองเลื่อนตามแท็บ */}
             <div
-              className="wallet-main-tabs m-tab-slider mb-3 border-0 bg-[#0b121b]"
+              className="wallet-main-tabs m-tab-slider mb-3 border-0 bg-[var(--bg-nav)]"
               style={{
                 ["--tabs" as string]: 3,
                 ["--tab-index" as string]: ["deposit-withdraw", "promo", "history"].indexOf(activeMainTab),
@@ -488,7 +488,7 @@ export function WalletModal({
                       maxLength={MONEY_AMOUNT_MAX_DIGITS}
                       onChange={(e) => handleWithdrawInput(e.target.value)}
                       aria-label={t("withdraw.amountLabel")}
-                      className="text-4xl sm:text-5xl font-black text-white font-mono tracking-tight bg-transparent text-center w-48 sm:w-56 focus:outline-none border-b-2 border-transparent focus:border-[#243a85]/50"
+                      className="text-4xl sm:text-5xl font-black text-white font-mono tracking-tight bg-transparent text-center w-48 sm:w-56 focus:outline-none border-b-2 border-transparent focus:border-purple-500/50"
                     />
                   </div>
                 </div>
@@ -521,7 +521,7 @@ export function WalletModal({
                           className={`flex-1 py-2 rounded-full text-xs font-black transition-all cursor-pointer border-0 ${
                             isActive
                               ? "bg-white text-black shadow-sm scale-105"
-                              : "bg-[#121a24] text-zinc-300 hover:bg-[#18212c] hover:text-white"
+                              : "bg-[var(--bg-surface)] text-zinc-300 hover:bg-[var(--bg-surface-2)] hover:text-white"
                           }`}
                         >
                           {formatWithdrawAmount(value)}
@@ -590,8 +590,8 @@ export function WalletModal({
                             onClick={() => setDepositChannel(method.id)}
                             className={`p-2.5 rounded-2xl flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer border-0 ${
                               depositChannel === method.id
-                                ? "bg-[#18212c] ring-1 ring-[var(--brand-violet-400)] text-white m-pop-soft"
-                                : "bg-[#121a24] text-zinc-400 hover:bg-[#121a24]"
+                                ? "bg-[var(--bg-surface-2)] ring-1 ring-[var(--brand-violet-400)] text-white m-pop-soft"
+                                : "bg-[var(--bg-surface)] text-zinc-400 hover:bg-[var(--bg-surface)]"
                             }`}
                           >
                             <Icon className={`w-5 h-5 ${color}`} />
@@ -604,7 +604,7 @@ export function WalletModal({
                 </ResourceGate>
 
                 {/* กล่องจำนวนเงินที่ต้องการฝาก */}
-                <div className="wallet-surface-card border-0 bg-[#121a24]">
+                <div className="wallet-surface-card border-0 bg-[var(--bg-surface)]">
                   <span className="mb-2.5 block text-xs font-bold text-zinc-400">
                     {t("deposit.bank.quickAmountHint")}
                   </span>
@@ -623,7 +623,7 @@ export function WalletModal({
                           className={`py-2 px-1 rounded-xl text-xs font-black transition-all cursor-pointer border-0 ${
                             isActive
                               ? "bg-[var(--brand-violet-400)] text-[var(--cta-gold-fg)]"
-                              : "bg-[#0b121b] text-zinc-300 hover:bg-[#18212c]"
+                              : "bg-[var(--bg-nav)] text-zinc-300 hover:bg-[var(--bg-surface-2)]"
                           }`}
                         >
                           ฿{formatDepositAmount(value)}
@@ -644,7 +644,7 @@ export function WalletModal({
                       onChange={(e) => handleDepositInput(e.target.value)}
                       aria-label={t("deposit.bank.amountLabel")}
                       placeholder={t("deposit.bank.amountLabel")}
-                      className="w-full h-11 pl-9 pr-3 rounded-xl bg-[#0b121b] border-0 text-white font-mono font-bold text-sm focus:outline-none focus:ring-1 focus:ring-[var(--brand-violet-400)]"
+                      className="w-full h-11 pl-9 pr-3 rounded-xl bg-[var(--bg-nav)] border-0 text-white font-mono font-bold text-sm focus:outline-none focus:ring-1 focus:ring-[var(--brand-violet-400)]"
                     />
                   </div>
                 </div>
@@ -751,7 +751,7 @@ export function WalletModal({
 
                   <label
                     htmlFor="slip-upload-input"
-                    className="relative rounded-[20px] bg-[#121a24] hover:bg-[#18212c] border-2 border-dashed border-[#243a85]/30 hover:border-[#243a85]/60 p-3.5 flex items-center justify-between cursor-pointer transition-all group"
+                    className="relative rounded-[20px] bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-2)] border-2 border-dashed border-purple-500/30 hover:border-purple-500/60 p-3.5 flex items-center justify-between cursor-pointer transition-all group"
                   >
                     <input
                       id="slip-upload-input"
@@ -763,7 +763,7 @@ export function WalletModal({
                     />
 
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-10 h-10 rounded-xl bg-[#18212c] flex items-center justify-center text-zinc-300 group-hover:text-white transition-colors">
+                      <div className="w-10 h-10 rounded-xl bg-[var(--bg-surface-2)] flex items-center justify-center text-zinc-300 group-hover:text-white transition-colors">
                         {attachedSlip ? (
                           <CheckCircle2 className="w-6 h-6 text-emerald-400" />
                         ) : (
@@ -781,7 +781,7 @@ export function WalletModal({
                       </div>
                     </div>
 
-                    <div className="w-7 h-7 rounded-full bg-[#18212c] text-white group-hover:bg-[var(--brand-violet-400)] group-hover:text-[var(--cta-gold-fg)] flex items-center justify-center flex-shrink-0 transition-colors">
+                    <div className="w-7 h-7 rounded-full bg-[var(--bg-surface-2)] text-white group-hover:bg-[var(--brand-violet-400)] group-hover:text-[var(--cta-gold-fg)] flex items-center justify-center flex-shrink-0 transition-colors">
                       <Plus className="w-4 h-4 stroke-[2.5]" />
                     </div>
                   </label>
@@ -838,7 +838,7 @@ export function WalletModal({
               </div>
             </div>
 
-            <div className="wallet-surface-card space-y-3 border-0 bg-[#121a24]">
+            <div className="wallet-surface-card space-y-3 border-0 bg-[var(--bg-surface)]">
               <div className="flex items-center justify-between text-xs font-bold">
                 <span className="text-white">-</span>
                 <span className="text-zinc-300 font-semibold">เติมครั้งแรก</span>

@@ -93,8 +93,8 @@
 .vip-modal {
   --vip-benefits-row-base: color-mix(in srgb, var(--surface-solid-inner) 28%, transparent);
   --vip-benefits-row-alt: color-mix(in srgb, var(--surface-solid-inner) 62%, transparent);
-  --vip-benefits-label-base: #0b121b;
-  --vip-benefits-label-alt: #18212c;
+  --vip-benefits-label-base: var(--bg-nav);
+  --vip-benefits-label-alt: var(--bg-surface-2);
   --vip-benefits-label-head-bg: #181818;
   --vip-benefits-fade-base: var(--cosmic-page-base);
 }
@@ -102,9 +102,9 @@
 .hub-modal-shell.vip-modal {
   --vip-benefits-row-base: color-mix(in srgb, var(--hub-modal-lift) 18%, var(--hub-modal-base));
   --vip-benefits-row-alt: color-mix(in srgb, var(--hub-modal-lift) 38%, var(--hub-modal-base));
-  --vip-benefits-label-base: #0b121b;
-  --vip-benefits-label-alt: #18212c;
-  --vip-benefits-label-head-bg: #121a24;
+  --vip-benefits-label-base: var(--bg-nav);
+  --vip-benefits-label-alt: var(--bg-surface-2);
+  --vip-benefits-label-head-bg: var(--bg-surface);
   --vip-benefits-fade-base: var(--hub-modal-base);
 }
 

@@ -685,6 +685,19 @@
   color: var(--text-primary);
 }
 
+/* inner card — การ์ดที่ซ้อนอยู่ใน surface/glass-card อื่น ใช้เทาเข้มทึบ ไม่ซ้ำ ambient */
+.surface .surface,
+.surface .surface-reference,
+.surface-reference .surface,
+.surface .glass-card,
+.surface .glass-card--soft,
+.glass-card .surface {
+  background: var(--inner-card-gray);
+  background-color: var(--inner-card-gray);
+  border-color: var(--inner-card-gray-border);
+  box-shadow: none;
+}
+
 /* TAB SURFACE */
 .tab-btn {
   position: relative;
@@ -699,10 +712,7 @@
   font-size: 14px;
   font-weight: 600;
   border: 1px solid var(--tab-border);
-  background:
-    radial-gradient(85% 120% at 100% 50%, rgba(70, 59, 150, 0.12) 0%, rgba(70, 59, 150, 0.04) 42%, transparent 72%),
-    radial-gradient(75% 110% at 0% 20%, rgba(36, 74, 135, 0.08) 0%, transparent 65%),
-    linear-gradient(105deg, var(--tab-bg-start) 0%, #070d1d 28%, var(--tab-bg-mid) 58%, #0d132b 78%, var(--tab-bg-end) 100%);
+  background: var(--tab-solid-bg);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.025),
     inset 0 -1px 0 rgba(0, 0, 0, 0.28),
@@ -726,18 +736,13 @@
 
 .tab-btn:hover {
   border-color: rgba(120, 132, 190, 0.22);
-  background:
-    radial-gradient(85% 120% at 100% 50%, rgba(76, 63, 164, 0.15) 0%, transparent 70%),
-    linear-gradient(105deg, #060b18 0%, #091023 38%, #0d1530 72%, #141637 100%);
+  background: var(--tab-solid-bg-hover);
 }
 
 /* selected tab */
 .tab-btn.active {
   border-color: rgba(106, 91, 220, 0.34);
-  background:
-    radial-gradient(90% 130% at 100% 50%, rgba(88, 67, 200, 0.2) 0%, rgba(88, 67, 200, 0.06) 48%, transparent 72%),
-    radial-gradient(70% 110% at 0% 25%, rgba(40, 81, 155, 0.1) 0%, transparent 65%),
-    linear-gradient(105deg, #060a18 0%, #091126 36%, #101632 68%, #17163a 100%);
+  background: var(--tab-active-bg);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.035),
     0 0 0 1px rgba(101, 85, 210, 0.06),
@@ -776,10 +781,7 @@
   border: 1px solid var(--tab-border);
   border-radius: 18px;
   color: var(--tab-text);
-  background:
-    radial-gradient(85% 120% at 100% 50%, rgba(70, 59, 150, 0.12) 0%, rgba(70, 59, 150, 0.04) 42%, transparent 72%),
-    radial-gradient(75% 110% at 0% 20%, rgba(36, 74, 135, 0.08) 0%, transparent 65%),
-    linear-gradient(105deg, var(--tab-bg-start) 0%, #070d1d 28%, var(--tab-bg-mid) 58%, #0d132b 78%, var(--tab-bg-end) 100%);
+  background: var(--tab-solid-bg);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.025),
     inset 0 -1px 0 rgba(0, 0, 0, 0.28),

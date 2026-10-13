@@ -16,7 +16,7 @@
 }
 
 @utility text-icon-accent {
-  color: #a1a1aa;
+  color: var(--icon-accent, #a1a1aa);
 }
 
 @utility badge-pill-accent {
