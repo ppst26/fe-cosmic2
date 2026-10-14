@@ -211,7 +211,7 @@ export function GameLobbySection({ content }: GameLobbySectionProps) {
               return (
                 <div key={section.id} className={sectionIndex === 0 ? "" : "mt-4 sm:mt-5"}>
                   {/* Section title */}
-                  <div className="card-head mb-2 flex h-9 items-center rounded-xl border-0 bg-[var(--bg-surface)] px-2.5 sm:mb-2.5 sm:h-11 sm:px-4">
+                  <div className="card-head mb-2 flex h-9 items-center rounded-md border-0 bg-[var(--bg-surface)] px-2.5 sm:mb-2.5 sm:h-11 sm:px-4">
                     <Flame className="mr-1 sm:mr-2 h-4 sm:h-5 w-4 sm:w-5 fill-[var(--gold-500)] text-[var(--text-gold)]" />
                     <h2 className="truncate text-[13px] sm:text-[16px] md:text-[18px] font-semibold text-white">
                       {title}

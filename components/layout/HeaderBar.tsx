@@ -1,6 +1,5 @@
 "use client";
 
-import { Presence } from "@/components/Presence";
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { CosmicLogoLink } from "@/components/brand/CosmicLogo";
@@ -8,27 +7,15 @@ import Link from "@/lib/i18n/navigation";
 import { usePathname, useRouter } from "@/lib/i18n/navigation";
 import {
   Search,
-  Bell,
   Menu,
   Eye,
   EyeOff,
   RotateCw,
-  LogOut,
-  User as UserIcon,
-  Clock,
-  Gift,
   PlusCircle,
   ArrowUpRight,
-  Settings2,
-  Users,
-  Ticket,
-  Calendar,
-  Crown,
-  Gem,
 } from "lucide-react";
 import { useAuth } from "@/app/components/auth/AuthProvider";
-import { useProfile, useWallet } from "@/app/hooks/api/account";
-import { useProfileHubStats } from "@/app/hooks/api/member";
+import { useWallet } from "@/app/hooks/api/account";
 import { useMenuUIOptional } from "@/context/MenuUIContext";
 import { MobileMenuDialog } from "@/components/MobileMenuDialog";
 import { useCouponUI } from "@/context/CouponUIContext";
@@ -37,13 +24,13 @@ import { HEADER_QUICK_NAV_ICON } from "@/lib/menuIconGold";
 import { useDeposit } from "@/context/DepositContext";
 import { useNotifications } from "@/app/components/notifications/NotificationProvider";
 import { NotificationBellButton } from "@/app/components/notifications/NotificationBellButton";
+import { DesktopMenuDrawer } from "@/components/layout/DesktopMenuDrawer";
+import { AnimatedMenuIcon } from "@/components/layout/AnimatedMenuIcon";
 import { NotificationDesktopPopover } from "@/app/components/notifications/NotificationDesktopPopover";
-import { useDesktopHubModal } from "@/app/components/hub/DesktopHubModalProvider";
 import { useLanguagePicker } from "@/app/components/i18n/LanguagePickerProvider";
 import { LocaleFlag } from "@/app/components/i18n/LocaleFlag";
 import { useLogoutConfirm } from "@/app/hooks/useLogoutConfirm";
 import { useLocale } from "@/lib/i18n/navigation";
-import { ThemeCustomizerModal } from "@/components/ThemeCustomizerModal";
 import { LOCALE_LABELS } from "@/lib/i18n/config";
 
 /* ========================================================================= */
@@ -278,28 +265,22 @@ export interface HeaderProps {
 export function Header({
   onOpenLogin,
   onOpenRegister,
-  onOpenTheme,
   onOpenDeposit,
   onOpenWithdraw,
   activeCat = "home",
   onSelectCat,
 }: HeaderProps) {
   const { isAuthenticated: isLoggedIn } = useAuth();
-  const router = useRouter();
-  const { openLogoutConfirm, LogoutConfirmDialog } = useLogoutConfirm();
+  const { LogoutConfirmDialog } = useLogoutConfirm();
   const { openNotifications } = useNotifications();
-  const { openHub } = useDesktopHubModal();
   const { openLanguagePicker } = useLanguagePicker();
   const locale = useLocale();
   const wallet = useWallet();
-  const profile = useProfile();
-  const hubStats = useProfileHubStats();
   const [isBalanceHidden, setIsBalanceHidden] = useState(false);
   const toggleHideBalance = () => setIsBalanceHidden((v) => !v);
   const refreshBalance = wallet.refresh;
   const isRefreshingBalance = wallet.isRefreshing;
   const balanceAmount = wallet.data?.amount ?? 0;
-  const diamonds = hubStats.data?.diamonds ?? 0;
   /** glass ไม่มี source จำนวนแจ้งเตือนที่ยังไม่อ่าน — 0 = ซ่อน badge */
   const unreadNotiCount = 0;
 
@@ -311,9 +292,6 @@ export function Header({
   const toggleMobileMenu = () =>
     menuUI ? menuUI.toggleMobileMenu() : setIsMobileMenuOpenLocal((v) => !v);
   const [isDesktopUserMenuOpen, setIsDesktopUserMenuOpen] = useState(false);
-  /** หน้าที่ไม่ส่ง onOpenTheme ใช้ modal ธีมของ header เอง */
-  const [isThemeModalLocal, setIsThemeModalLocal] = useState(false);
-  const openTheme = onOpenTheme ?? (() => setIsThemeModalLocal(true));
   const { openCoupon } = useCouponUI();
   const authUI = useAuthUI();
   const deposit = useDeposit();
@@ -588,7 +566,8 @@ export function Header({
                   {/* เติมเงิน / Deposit */}
                   <button
                     onClick={handleDeposit}
-                    className="button-dark-purple h-11 px-4 text-[16px] cursor-pointer flex items-center gap-1.5"
+                    style={{ width: "9rem", minWidth: "9rem", height: "2.75rem", minHeight: "2.75rem", boxSizing: "border-box" }}
+                    className="button-dark-purple px-4 text-[16px] cursor-pointer flex items-center justify-center gap-1.5"
                   >
                     <PlusCircle className="w-5 h-5 text-white" />
                     <span>เติมเงิน</span>
@@ -597,7 +576,8 @@ export function Header({
                   {/* ถอน / Withdraw */}
                   <button
                     onClick={handleWithdraw}
-                    className="btn-gold-outline h-11 px-4 text-[16px] cursor-pointer active:scale-95 transition-all flex items-center gap-1.5"
+                    style={{ width: "9rem", minWidth: "9rem", height: "2.75rem", minHeight: "2.75rem", boxSizing: "border-box" }}
+                    className="btn-gold-outline px-4 text-[16px] cursor-pointer active:scale-95 transition-all flex items-center justify-center gap-1.5"
                   >
                     <ArrowUpRight className="w-5 h-5 text-[var(--text-gold)]" />
                     <span>ถอน</span>
@@ -606,128 +586,14 @@ export function Header({
                   {/* User Profile Avatar Dropdown */}
                   <div className="relative">
                     <button
+                      type="button"
                       onClick={() => setIsDesktopUserMenuOpen(!isDesktopUserMenuOpen)}
-                      className="flex items-center gap-2 h-12 px-3 rounded-2xl border-0 bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-2)] cursor-pointer transition-all"
+                      aria-label="เมนูผู้ใช้"
+                      aria-expanded={isDesktopUserMenuOpen}
+                      className="group grid h-12 w-12 cursor-pointer place-items-center rounded-2xl border-0 bg-[var(--bg-surface)] transition-all hover:bg-[var(--bg-surface-2)] active:scale-95"
                     >
-                      <div className="w-7 h-7 rounded-full bg-purple-400 flex items-center justify-center text-xs text-white">
-                        <Crown className="h-3.5 w-3.5" aria-hidden="true" />
-                      </div>
-                      <div className="flex flex-col text-left">
-                        <span className="text-xs font-bold text-white max-w-[90px] truncate">
-                          {profile.data?.memberId}
-                        </span>
-                        <span className="text-[10px] text-meta-gold font-semibold leading-none">
-                          {hubStats.data?.vipLabel}
-                        </span>
-                      </div>
+                      <AnimatedMenuIcon open={isDesktopUserMenuOpen} />
                     </button>
-
-                    <Presence show={isDesktopUserMenuOpen}>
-                      <div className="theme-dropdown absolute right-0 mt-2 w-60 rounded-2xl bg-[var(--bg-surface)] border-0 shadow-[0_10px_30px_rgba(0,0,0,0.6)] p-2 z-50 m-dropdown text-xs">
-                        <div className="p-2.5 border-b border-white/10 mb-1">
-                          <p className="font-bold text-white text-sm">{profile.data?.displayName}</p>
-                          <p className="text-[11px] text-zinc-400 font-mono mt-0.5">{profile.data?.phoneMasked}</p>
-                          <div className="flex items-center justify-between mt-2 pt-2 border-t border-white/10 text-[11px]">
-                            <span className="text-zinc-400">เพชรคงเหลือ:</span>
-                            <span className="inline-flex items-center gap-1 font-bold text-semantic-accent"><Gem className="h-3 w-3" aria-hidden="true" />{diamonds.toLocaleString("en-US")}</span>
-                          </div>
-                          <div className="flex items-center justify-between mt-1 text-[11px]">
-                            <span className="text-zinc-400">เครดิตคงเหลือ:</span>
-                            <span className="cosmic-value cosmic-value--emphasis font-bold">{balanceAmount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
-                          </div>
-                        </div>
-
-                        <div className="space-y-0.5">
-                          <Link
-                            href="/profile/account"
-                            onClick={() => setIsDesktopUserMenuOpen(false)}
-                            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 text-left cursor-pointer no-underline"
-                          >
-                            <UserIcon className="w-4 h-4 text-zinc-400" />
-                            <span>ข้อมูลส่วนตัว</span>
-                          </Link>
-                          <Link
-                            href="/referral"
-                            onClick={() => setIsDesktopUserMenuOpen(false)}
-                            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 text-left cursor-pointer no-underline"
-                          >
-                            <Users className="w-4 h-4 text-zinc-400" />
-                            <span>แนะนำเพื่อน (สร้างรายได้)</span>
-                          </Link>
-                          <button
-                            onClick={() => {
-                              setIsDesktopUserMenuOpen(false);
-                              openCoupon();
-                            }}
-                            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 text-left cursor-pointer"
-                          >
-                            <Ticket className="w-4 h-4 text-zinc-400" />
-                            <span>กรอกรหัสคูปอง</span>
-                          </button>
-                          <Link
-                            href="/missions/check-in"
-                            onClick={() => setIsDesktopUserMenuOpen(false)}
-                            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 text-left cursor-pointer no-underline"
-                          >
-                            <Calendar className="w-4 h-4 text-zinc-400" />
-                            <span>เช็คอินรายวัน (รับเพชรฟรี)</span>
-                          </Link>
-                          <button
-                            onClick={() => {
-                              setIsDesktopUserMenuOpen(false);
-                              openHub("vip");
-                            }}
-                            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 text-left cursor-pointer"
-                          >
-                            <Crown className="w-4 h-4 text-amber-400" />
-                            <span>ระดับสมาชิก VIP & สิทธิประโยชน์</span>
-                          </button>
-                          <button
-                            onClick={() => {
-                              setIsDesktopUserMenuOpen(false);
-                              openHub("transactions");
-                            }}
-                            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 text-left cursor-pointer"
-                          >
-                            <Clock className="w-4 h-4 text-zinc-400" />
-                            <span>ประวัติการเงิน</span>
-                          </button>
-                          <button
-                            onClick={() => {
-                              setIsDesktopUserMenuOpen(false);
-                              router.push("/reward");
-                            }}
-                            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 text-left cursor-pointer"
-                          >
-                            <Gift className="w-4 h-4 text-zinc-400" />
-                            <span>ภารกิจ & ของรางวัล</span>
-                          </button>
-                          <button
-                            onClick={() => {
-                              setIsDesktopUserMenuOpen(false);
-                              openTheme();
-                            }}
-                            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 text-left cursor-pointer"
-                          >
-                            <Settings2 className="w-4 h-4 text-zinc-400" />
-                            <span>เปลี่ยนธีมหน้าเว็บ</span>
-                          </button>
-                        </div>
-
-                        <div className="pt-1 mt-1 border-t border-white/10">
-                          <button
-                            onClick={() => {
-                              setIsDesktopUserMenuOpen(false);
-                              openLogoutConfirm();
-                            }}
-                            className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-red-400 hover:bg-red-500/10 font-bold cursor-pointer text-left"
-                          >
-                            <LogOut className="w-4 h-4" />
-                            <span>ออกจากระบบ</span>
-                          </button>
-                        </div>
-                      </div>
-                    </Presence>
                   </div>
                 </>
               )}
@@ -736,10 +602,14 @@ export function Header({
           </div>
         </div>
       </div>
+      <DesktopMenuDrawer
+        isOpen={isDesktopUserMenuOpen}
+        onClose={() => setIsDesktopUserMenuOpen(false)}
+        onDeposit={handleDeposit}
+        onWithdraw={handleWithdraw}
+        onOpenCoupon={openCoupon}
+      />
       <LogoutConfirmDialog />
-      {onOpenTheme ? null : (
-        <ThemeCustomizerModal isOpen={isThemeModalLocal} onClose={() => setIsThemeModalLocal(false)} />
-      )}
     </header>
   );
 }

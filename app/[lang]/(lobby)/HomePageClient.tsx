@@ -98,7 +98,7 @@ export function HomePageClient({ content }: { content: LobbyContent }) {
 
               return (
                 <section key={section.id} className={sectionIndex === 0 ? undefined : "pt-2"}>
-                  <div className="card-head mb-4 flex items-center justify-between rounded-xl border-0 bg-[var(--bg-surface)] px-4 py-2.5 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]">
+                  <div className="card-head mb-4 flex items-center justify-between rounded-md border-0 bg-[var(--bg-surface)] px-4 py-2.5 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]">
                     <h2 className="text-base sm:text-lg font-semibold text-white tracking-wide">
                       {title}
                     </h2>

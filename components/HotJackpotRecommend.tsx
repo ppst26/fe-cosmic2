@@ -37,7 +37,7 @@ function JackpotCard({ item }: { item: HotJackpotRecommendItem }) {
   return (
     <Link
       href={item.href}
-      className="hot-jackpot-card group flex min-w-[min(100%,280px)] max-w-[320px] shrink-0 snap-start items-center gap-3 rounded-2xl border border-[color-mix(in_srgb,var(--gold-500)_35%,transparent)] bg-[var(--bg-app)] p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_8px_24px_rgba(0,0,0,0.45)] transition hover:border-[color-mix(in_srgb,var(--gold-500)_55%,transparent)] hover:brightness-105 no-underline"
+      className="hot-jackpot-card group flex min-w-[min(100%,280px)] max-w-[320px] shrink-0 snap-start items-center gap-3 rounded-md border border-[color-mix(in_srgb,var(--gold-500)_35%,transparent)] bg-[var(--bg-app)] p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_8px_24px_rgba(0,0,0,0.45)] transition hover:border-[color-mix(in_srgb,var(--gold-500)_55%,transparent)] hover:brightness-105 no-underline"
     >
       <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-[var(--bg-surface)]">
         <Image src={item.coverSrc} alt="" fill sizes="56px" className="object-cover" />

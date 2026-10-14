@@ -32,64 +32,63 @@ export function ActivitiesHubPageContent() {
   const [selected, setSelected] = useState<ActivityHubItem | null>(null);
 
   return (
-    <div className="mx-auto w-full max-w-4xl">
+    <div className="w-full">
       <ResourceGate
         resource={activities}
         loadingLabel={t("activities.loading")}
         errorTitle={t("activities.loadError")}
       >
         {(items) => (
-          <ul className="space-y-3.5 sm:space-y-4" aria-label={t("activities.listAria")}>
+          <ul
+            className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 xl:grid-cols-4"
+            aria-label={t("activities.listAria")}
+          >
             {items.map((item) => {
               const closed = Boolean(item.statusOverlay);
               return (
-                <li
-                  key={item.id}
-                  className="group rounded-[20px] bg-[var(--bg-surface)] p-3 sm:p-4 border-0 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] hover:bg-[var(--bg-surface)] transition-all flex items-center gap-3.5 sm:gap-5"
-                >
-                  <div
-                    className="relative w-[130px] sm:w-[150px] aspect-square rounded-2xl overflow-hidden shrink-0 bg-[var(--bg-nav)]"
-                    style={{ background: TONE_GRADIENT[item.thumbTone] }}
+                <li key={item.id} className="min-w-0">
+                  <button
+                    type="button"
+                    onClick={() => setSelected(item)}
+                    aria-label={`${item.title} — ${t("activities.viewDetails")}`}
+                    className="group flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-md border-0 bg-[var(--bg-surface)] p-0 text-left shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] transition duration-300 hover:-translate-y-1"
                   >
-                    {item.imageUrl ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={item.imageUrl}
-                        alt={item.title}
-                        loading="lazy"
-                        className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 ${
-                          closed ? "grayscale opacity-50 brightness-75" : ""
-                        }`}
-                      />
-                    ) : null}
-                    {item.statusOverlay ? (
-                      <div className="absolute inset-0 flex items-center justify-center p-2 z-10 pointer-events-none">
-                        <span className="px-2.5 py-1 rounded-full bg-gradient-to-r from-red-600 to-rose-700 text-white font-extrabold text-[10px] sm:text-xs shadow-[0_4px_12px_rgba(220,38,38,0.5)] text-center whitespace-nowrap">
-                          {item.statusOverlay}
-                        </span>
-                      </div>
-                    ) : null}
-                  </div>
+                    <div
+                      className="relative aspect-square w-full overflow-hidden bg-[var(--bg-nav)]"
+                      style={{ background: TONE_GRADIENT[item.thumbTone] }}
+                    >
+                      {item.imageUrl ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={item.imageUrl}
+                          alt=""
+                          loading="lazy"
+                          className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 ${
+                            closed ? "grayscale opacity-50 brightness-75" : ""
+                          }`}
+                        />
+                      ) : null}
+                      {item.statusOverlay ? (
+                        <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center p-2">
+                          <span className="whitespace-nowrap rounded-full bg-gradient-to-r from-red-600 to-rose-700 px-2.5 py-1 text-center text-[10px] font-extrabold text-[#ffffff] shadow-[0_4px_12px_rgba(220,38,38,0.5)] sm:text-xs">
+                            {item.statusOverlay}
+                          </span>
+                        </div>
+                      ) : null}
+                    </div>
 
-                  <div className="flex-1 flex flex-col justify-between py-0.5 min-w-0">
-                    <div>
-                      <h2 className="text-white font-black text-base sm:text-lg lg:text-xl leading-tight line-clamp-1 group-hover:text-white transition-colors">
+                    <div className="flex flex-1 flex-col gap-1 p-3">
+                      <h2 className="line-clamp-2 text-[15px] font-black leading-tight text-white sm:text-base">
                         {item.title}
                       </h2>
                       {item.listMeta ? (
-                        <p className="text-xs sm:text-[13.5px] text-zinc-400 font-medium mt-1.5">{item.listMeta}</p>
+                        <p className="line-clamp-2 text-xs font-medium text-zinc-400">{item.listMeta}</p>
                       ) : null}
-                    </div>
-                    <div className="mt-3.5">
-                      <button
-                        type="button"
-                        onClick={() => setSelected(item)}
-                        className="h-9 sm:h-10 px-5 sm:px-6 rounded-xl font-extrabold text-xs sm:text-sm active:scale-95 transition-all cursor-pointer border-0 flex items-center justify-center button-dark-purple"
-                      >
+                      <span className="button-dark-purple mt-auto flex h-9 items-center justify-center rounded-xl px-4 text-xs font-extrabold sm:text-sm">
                         {t("activities.viewDetails")}
-                      </button>
+                      </span>
                     </div>
-                  </div>
+                  </button>
                 </li>
               );
             })}

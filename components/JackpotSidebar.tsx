@@ -23,7 +23,7 @@ export function LobbyActivitiesWidget({
 }) {
   return (
     <div
-      className={`rounded-2xl border-0 surface p-3 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] ${className}`}
+      className={`rounded-md border-0 surface p-3 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] ${className}`}
     >
         <div className="card-head -mx-3 -mt-3 mb-3 flex items-center justify-between px-3 py-2.5">
           <div className="flex items-center gap-2">
@@ -86,7 +86,7 @@ export function LobbyPromotionsWidget({
 }) {
   return (
     <div
-      className={`rounded-2xl border-0 surface p-3 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] ${className}`}
+      className={`rounded-md border-0 surface p-3 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] ${className}`}
     >
         <div className="card-head -mx-3 -mt-3 mb-3 flex items-center justify-between px-3 py-2.5">
           <div className="flex items-center gap-2">

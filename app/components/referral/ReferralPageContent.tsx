@@ -132,6 +132,8 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
 
   return (
     <>
+      <div className={embedded ? "space-y-4" : "space-y-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-5 lg:space-y-0"}>
+      <div className="space-y-4">
       {/* B. HERO CARD */}
       <div className="relative rounded-[24px] bg-[var(--card-solid)] border border-white/[0.08] p-4 sm:p-5 shadow-[0_10px_35px_rgba(0,0,0,0.6)] overflow-hidden">
         <div className="absolute top-0 right-0 w-44 h-44 bg-purple-600/15 rounded-full filter blur-2xl pointer-events-none" />
@@ -279,6 +281,8 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
         </div>
       </div>
 
+      </div>
+      <div className="space-y-4">
       {/* Tab: earning / users */}
       <div className="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-[var(--bg-surface)] border border-white/[0.04]">
         <button type="button" onClick={() => setTab("earning")} className={tabBtn(tab === "earning")}>
@@ -363,6 +367,9 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
           }}
         </ResourceGate>
       )}
+
+      </div>
+      </div>
 
       {/* Modal: วิธีการสร้างเครือข่าย */}
       {isGuideModalOpen && (

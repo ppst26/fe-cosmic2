@@ -33,20 +33,20 @@ export function PromotionDetailPageContent({ id }: { id: string }) {
 function PromotionDetailBody({ content }: { content: PromotionDetailContent }) {
   const t = useT("promotions");
   return (
-    <article className="m-dialog-panel mx-auto w-full max-w-[560px] overflow-hidden rounded-[26px] border-0">
+    <article className="m-dialog-panel mx-auto w-full max-w-[560px] overflow-hidden rounded-[26px] border-0 lg:grid lg:max-w-none lg:grid-cols-2 lg:items-start lg:rounded-md">
       {content.bannerSrc ? (
         <Image
           src={content.bannerSrc}
           alt=""
           width={1600}
           height={900}
-          sizes="(max-width: 640px) 100vw, 560px"
+          sizes="(max-width: 1024px) 100vw, 50vw"
           priority
-          className="block h-auto w-full"
+          className="block h-auto w-full lg:h-full lg:object-cover"
         />
       ) : null}
 
-      <div className="space-y-4 p-5">
+      <div className="space-y-4 p-5 lg:p-8">
         <div className="space-y-1.5">
           <span className="badge-pill-accent inline-flex items-center gap-1.5 px-3 py-1 text-xs font-black">
             <Sparkles className="w-3.5 h-3.5" />

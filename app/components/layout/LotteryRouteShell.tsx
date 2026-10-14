@@ -67,7 +67,7 @@ export function LotteryRouteShell({
       />
 
       {/* 2. Breadcrumb & SubHeader Bar */}
-      <div className="w-full border-b border-white/[0.06] bg-[var(--bg-nav)] sticky top-[var(--mobile-chrome-height,56px)] md:top-[64px] z-30">
+      <div className="md:hidden w-full border-b border-white/[0.06] bg-[var(--bg-nav)] sticky top-[var(--mobile-chrome-height,56px)] md:top-[64px] z-30">
         <div className="max-w-[var(--lobby-content-max)] mx-auto px-3 sm:px-4 lg:px-6 py-2 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             {subHeader?.backHref && (

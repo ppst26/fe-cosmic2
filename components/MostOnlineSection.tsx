@@ -28,7 +28,7 @@ export function MostOnlineSection({ items, className = "" }: MostOnlineSectionPr
   return (
     <section className={`w-full ${className}`}>
       {/* 1. Header Bar: Thrill Borderless & Solid Style */}
-      <div className="card-head mb-2 sm:mb-3 flex items-center justify-between gap-2 rounded-xl border-0 bg-[var(--bg-surface)] px-2.5 py-1.5 sm:px-4 sm:py-2.5 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]">
+      <div className="card-head mb-2 sm:mb-3 flex items-center justify-between gap-2 rounded-md border-0 bg-[var(--bg-surface)] px-2.5 py-1.5 sm:px-4 sm:py-2.5 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]">
         <div className="flex min-w-0 items-center gap-1.5 sm:gap-2.5">
           <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-[#f59e0b] flex items-center justify-center flex-shrink-0 text-white">
             <Zap className="w-3.5 h-3.5 sm:w-4.5 sm:h-4.5 fill-white text-white" />

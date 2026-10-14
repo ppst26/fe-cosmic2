@@ -395,3 +395,27 @@
     animation: none !important;
   }
 }
+
+/* ไอคอนเมนู 3 ขีด (AnimatedMenuIcon) — ความยาวสั้น/ยาวสลับตลอดเวลา คนละจังหวะต่อเส้น */
+@keyframes menu-bar-a {
+  0%, 100% { width: 100%; }
+  50% { width: 55%; }
+}
+@keyframes menu-bar-b {
+  0%, 100% { width: 55%; }
+  50% { width: 100%; }
+}
+@keyframes menu-bar-c {
+  0%, 100% { width: 80%; }
+  50% { width: 35%; }
+}
+.menu-bar--a { animation: menu-bar-a 1.6s ease-in-out infinite; }
+.menu-bar--b { animation: menu-bar-b 1.9s ease-in-out infinite; }
+.menu-bar--c { animation: menu-bar-c 1.3s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-bar--a, .menu-bar--b, .menu-bar--c { animation: none; }
+  .menu-bar--a { width: 100%; }
+  .menu-bar--b { width: 62%; }
+  .menu-bar--c { width: 82%; }
+}

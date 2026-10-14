@@ -90,6 +90,8 @@ function CheckInView({ checkIn, embedded }: { checkIn: CheckInData; embedded: bo
 
   return (
     <>
+        <div className={embedded ? "" : "lg:grid lg:grid-cols-2 lg:items-start lg:gap-8"}>
+        <div>
         {/* หัวข้อ + ความคืบหน้าสัปดาห์ */}
         <section className="mt-2 mb-4">
           <div className="flex items-start justify-between gap-3">
@@ -138,7 +140,9 @@ function CheckInView({ checkIn, embedded }: { checkIn: CheckInData; embedded: bo
           </div>
         </section>
 
-        <section className="mb-4">
+        </div>
+        <div>
+        <section className="mb-4 lg:mt-2">
           <CheckInMilestoneTrack milestones={milestones} streakDays={checkedInCount} onSelect={setMilestoneDay} />
         </section>
 
@@ -177,6 +181,8 @@ function CheckInView({ checkIn, embedded }: { checkIn: CheckInData; embedded: bo
             ))}
           </ul>
         </section>
+        </div>
+        </div>
 
       {claimSuccessCredits !== null && renderDialogLayer(embedded, (
         <div
