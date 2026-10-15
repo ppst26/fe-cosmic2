@@ -427,3 +427,67 @@
     animation: m-sheet-out var(--motion-out) var(--ease-in) both;
   }
 }
+
+/* ═════════ Entrance / Page transition ═════════
+ * ใช้ fill-mode: backwards (ไม่ค้าง transform หลังจบ) — กันกระทบ position: fixed/sticky ของลูก
+ */
+@keyframes m-page-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* หน้าที่ main ถูกสร้างใหม่ตอนเปลี่ยน route (หน้า standalone ทั้งหมด) เล่น entrance อัตโนมัติ */
+body main {
+  animation: m-page-in var(--motion-slow) var(--ease-out) backwards;
+}
+
+/* เนื้อหากลางหน้าใน shell ที่คงอยู่ (LobbyShell · PageTransition) — เล่นใหม่ทุกครั้งที่ key เปลี่ยน */
+.m-page-enter {
+  animation: m-page-in var(--motion-slow) var(--ease-out) backwards;
+}
+.m-page-enter main {
+  animation: none;
+}
+
+/* ลูกโผล่ไล่ทีละใบ (กริดการ์ด/รายการ) — ลูกที่ 13 ขึ้นไปใช้ delay เท่าใบที่ 12 */
+.m-stagger > * {
+  animation: m-fade-up var(--motion-slow) var(--ease-out) backwards;
+  animation-delay: 480ms;
+}
+.m-stagger > *:nth-child(1) { animation-delay: 0ms; }
+.m-stagger > *:nth-child(2) { animation-delay: 40ms; }
+.m-stagger > *:nth-child(3) { animation-delay: 80ms; }
+.m-stagger > *:nth-child(4) { animation-delay: 120ms; }
+.m-stagger > *:nth-child(5) { animation-delay: 160ms; }
+.m-stagger > *:nth-child(6) { animation-delay: 200ms; }
+.m-stagger > *:nth-child(7) { animation-delay: 240ms; }
+.m-stagger > *:nth-child(8) { animation-delay: 280ms; }
+.m-stagger > *:nth-child(9) { animation-delay: 320ms; }
+.m-stagger > *:nth-child(10) { animation-delay: 360ms; }
+.m-stagger > *:nth-child(11) { animation-delay: 400ms; }
+.m-stagger > *:nth-child(12) { animation-delay: 440ms; }
+
+/* Reveal — เผยตอนเลื่อนถึง (components/motion/Reveal.tsx) */
+.m-reveal {
+  transition:
+    opacity var(--motion-slow) var(--ease-out),
+    transform var(--motion-slow) var(--ease-out);
+}
+.m-reveal[data-state="hidden"] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body main,
+  .m-page-enter,
+  .m-stagger > * {
+    animation: none !important;
+  }
+  .m-reveal,
+  .m-reveal[data-state="hidden"] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

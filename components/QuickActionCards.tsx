@@ -22,7 +22,7 @@ export const QuickActionCards: React.FC = () => {
   };
 
   return (
-    <div className="w-full grid grid-cols-1 md:grid-cols-12 gap-3 lg:gap-4">
+    <div className="m-stagger w-full grid grid-cols-1 md:grid-cols-12 gap-3 lg:gap-4">
       {/* Card 1: Promotions Shortcut (Thrill Borderless + Solid Style) */}
       <Link
         href="/promotions"

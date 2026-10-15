@@ -187,7 +187,7 @@ export function DesktopMenuDrawer({
         </div>
 
         {/* รายการยาว */}
-        <div className="mt-3 flex flex-col gap-2">
+        <div className="m-stagger mt-3 flex flex-col gap-2">
           {rows.map((r) => (
             <button key={r.id} type="button" onClick={r.onClick} className={rowCls} style={{ background: GRADIENT }}>
               <span className="relative h-8 w-8 shrink-0 rounded-md bg-[rgba(255,255,255,0.9)] p-0.5">

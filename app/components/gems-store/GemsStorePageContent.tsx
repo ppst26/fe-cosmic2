@@ -6,7 +6,8 @@ import Image from "next/image";
 import { Calendar, Clock, ChevronDown, ChevronUp, Info, X } from "lucide-react";
 import { ResourceGate } from "@/app/components/ui/ResourceGate";
 import { useGemsStore } from "@/app/hooks/api/member";
-import type { GemsStoreData } from "@/lib/api/gemsStore";
+import { redeemGemsPackage, type GemsStoreData } from "@/lib/api/gemsStore";
+import { useToastOptional } from "@/context/ToastContext";
 import type { GemsStorePackage } from "@/app/types/reward";
 import { formatGemsBalance } from "@/lib/format";
 import { useT } from "@/lib/i18n/I18nProvider";
@@ -75,6 +76,7 @@ function GemsStoreView({ store, embedded }: { store: GemsStoreData; embedded: bo
   const [selectedPkg, setSelectedPkg] = useState<GemsStorePackage | null>(null);
   const [redeemedPkg, setRedeemedPkg] = useState<GemsStorePackage | null>(null);
   const [isRedeeming, setIsRedeeming] = useState(false);
+  const { showToast } = useToastOptional();
   const [isTermsOpen, setIsTermsOpen] = useState(false);
 
   const handleOpenConfirm = (pkg: GemsStorePackage) => {
@@ -86,6 +88,15 @@ function GemsStoreView({ store, embedded }: { store: GemsStoreData; embedded: bo
     if (!selectedPkg || diamonds < selectedPkg.gemsCost) return;
     setIsRedeeming(true);
     try {
+      const res = await redeemGemsPackage({
+        packageId: selectedPkg.id,
+        gemsCost: selectedPkg.gemsCost,
+        credits: selectedPkg.credits,
+      });
+      if (!res.ok) {
+        showToast(res.error, "error");
+        return;
+      }
       setDiamonds((prev) => prev - selectedPkg.gemsCost);
       setSelectedPkg(null);
       setRedeemedPkg(selectedPkg);

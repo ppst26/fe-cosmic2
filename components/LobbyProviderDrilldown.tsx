@@ -6,9 +6,7 @@ import { ChevronLeft } from "lucide-react";
 import { useT } from "@/lib/i18n/I18nProvider";
 import { getGamingCategory, type GamingCategoryId } from "@/lib/gamingCategories";
 import { listProvidersForCategory } from "@/lib/gamingProviders";
-import { resolveCategoryProviderId } from "@/lib/categoryProviderPaths";
-import { getGamesByProvider } from "@/app/data/providerGamesData";
-import { getCasinoTablesByProvider, getSportTypesByProvider } from "@/app/data/lobbySubGames";
+import { useProviderGames } from "@/app/hooks/api/games";
 import { GamingGameCard } from "@/components/gaming/GamingGameCard";
 
 interface LobbyProviderDrilldownProps {
@@ -16,14 +14,6 @@ interface LobbyProviderDrilldownProps {
   /** ค่ายที่เปิดอยู่ (null = แสดงรายการค่าย) — คุมจากภายนอกเพื่อให้กดแท็บซ้ำแล้วย้อนกลับได้ */
   providerKey: string | null;
   onSelectProvider: (key: string | null) => void;
-}
-
-/** slug ค่าย → providerId สำหรับ getGamesByProvider (เหมือน GamingGamesView) */
-function resolveProviderId(categoryId: GamingCategoryId, slug: string): string {
-  if (categoryId === "fish") return resolveCategoryProviderId("fishing", slug);
-  if (categoryId === "card") return resolveCategoryProviderId("cards", slug);
-  if (categoryId === "casino") return resolveCategoryProviderId("casino", slug);
-  return slug;
 }
 
 /**
@@ -41,16 +31,9 @@ export function LobbyProviderDrilldown({
 
   const providers = useMemo(() => (meta ? listProvidersForCategory(meta) : []), [meta]);
   const provider = providerKey ? (providers.find((p) => p.key === providerKey) ?? null) : null;
-  const games = useMemo(
-    () => {
-      if (!provider) return [];
-      // คาสิโนสด/กีฬา: ไม่มีรายการสล็อต — drilldown เป็นโต๊ะ/ประเภทกีฬา
-      if (categoryId === "casino") return getCasinoTablesByProvider(provider.key);
-      if (categoryId === "sport") return getSportTypesByProvider(provider.key);
-      return getGamesByProvider(resolveProviderId(categoryId, provider.key));
-    },
-    [categoryId, provider],
-  );
+  // คาสิโนสด/กีฬา: ไม่มีรายการสล็อต — drilldown เป็นโต๊ะ/ประเภทกีฬา (view=lobby)
+  const gamesApi = useProviderGames(categoryId, provider?.key ?? null, "lobby");
+  const games = useMemo(() => (provider ? (gamesApi.data ?? []) : []), [provider, gamesApi.data]);
 
   if (!meta) return null;
 

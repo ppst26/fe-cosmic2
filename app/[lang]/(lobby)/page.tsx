@@ -1,11 +1,6 @@
-import { loadLobbyContent } from "@/lib/api/lobby";
-import { HomePageClient } from "./HomePageClient";
-
 /**
- * หน้าแรก — โหลดเนื้อหา lobby ฝั่ง server (loadLobbyContent) แล้วส่งเป็น props
- * เหมือน glass: HTML แรกมีแบนเนอร์/เกมครบ ไม่กระพริบ
+ * หน้าแรก — เนื้อหาถูก render โดย LobbyShell ใน (lobby)/layout.tsx (คง header/nav ไว้ข้ามหมวด)
  */
-export default async function HomePage() {
-  const content = await loadLobbyContent();
-  return <HomePageClient content={content} />;
+export default function HomePage() {
+  return null;
 }

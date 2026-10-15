@@ -41,7 +41,7 @@ export function GamingProvidersView({ categoryId }: GamingProvidersViewProps) {
           {title} <span className="text-[var(--text-muted)]">({providers.length.toLocaleString("en-US")} ค่าย)</span>
         </h2>
 
-        <div className="grid grid-cols-3 gap-2 sm:gap-3 lg:grid-cols-4 xl:grid-cols-6">
+        <div className="m-stagger grid grid-cols-3 gap-2 sm:gap-3 lg:grid-cols-4 xl:grid-cols-6">
           {providers.map((entry) => (
             <Link key={entry.key} href={entry.href} className="group block min-w-0 no-underline">
               <div className="game-media-thumb relative grid aspect-[142/188] w-full place-items-center bg-[var(--bg-surface)] transition duration-300 group-hover:-translate-y-1">

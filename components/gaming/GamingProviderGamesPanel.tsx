@@ -29,7 +29,7 @@ export function GamingProviderGamesPanel({
         {favoritesFilterActive && games.length === 0 ? ` — ${t("providerGames.favoriteAdd")}` : ""}
       </p>
 
-      <div className="grid grid-cols-3 gap-2 sm:grid-cols-3 sm:gap-2.5 lg:grid-cols-4 xl:grid-cols-5">
+      <div className="m-stagger grid grid-cols-3 gap-2 sm:grid-cols-3 sm:gap-2.5 lg:grid-cols-4 xl:grid-cols-5">
         {games.map((game, idx) => (
           <GamingGameCard
             key={game.id}

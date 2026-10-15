@@ -80,7 +80,7 @@ function PromotionsHubInner() {
             <p className="py-10 text-center text-sm text-zinc-400">{t("empty.category")}</p>
           ) : (
             <>
-              <ul className="m-0 list-none space-y-2.5 p-0 lg:hidden" aria-label={t("hub.promotionsListAria")}>
+              <ul className="m-stagger m-0 list-none space-y-2.5 p-0 lg:hidden" aria-label={t("hub.promotionsListAria")}>
                 {items.map((item) => (
                   <li key={item.id}>
                     <PromoHubRowCard item={item} />
@@ -88,7 +88,7 @@ function PromotionsHubInner() {
                 ))}
               </ul>
               <ul
-                className="m-0 hidden list-none grid-cols-3 gap-4 p-0 lg:grid xl:grid-cols-4"
+                className="m-stagger m-0 hidden list-none grid-cols-3 gap-4 p-0 lg:grid xl:grid-cols-4"
                 aria-label={t("hub.promotionsListAria")}
               >
                 {items.map((item) => (

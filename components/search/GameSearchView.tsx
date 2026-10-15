@@ -5,44 +5,12 @@ import { useSearchParams } from "next/navigation";
 import { usePathname } from "@/lib/i18n/navigation";
 import { Search, X } from "lucide-react";
 import { useT } from "@/lib/i18n/I18nProvider";
-import { getGamesByProvider } from "@/app/data/providerGamesData";
-import { GAMING_CATEGORIES } from "@/lib/gamingCategories";
-import { listProvidersForCategory } from "@/lib/gamingProviders";
-import { resolveCategoryProviderId } from "@/lib/categoryProviderPaths";
-import type { ProviderGameItem } from "@/app/types/providers";
+import { useGameSearch } from "@/app/hooks/api/games";
 import { SearchGameCard } from "./SearchGameCard";
 
 const MIN_QUERY_LENGTH = 3;
-const DEFAULT_COUNT = 12;
-
-interface IndexedGame {
-  game: ProviderGameItem;
-  provider: string;
-}
-
-/** รวมเกมจากค่ายสล็อต/ยิงปลา/เกมไพ่ (ข้อมูลชุดเดียวกับ glass) แล้วตัดซ้ำตามชื่อเกม */
-function buildGameIndex(): IndexedGame[] {
-  const seen = new Set<string>();
-  const out: IndexedGame[] = [];
-  const categories = [GAMING_CATEGORIES.slot, GAMING_CATEGORIES.fish, GAMING_CATEGORIES.card];
-  for (const meta of categories) {
-    for (const provider of listProvidersForCategory(meta)) {
-      const providerId =
-        meta.id === "fish"
-          ? resolveCategoryProviderId("fishing", provider.key)
-          : meta.id === "card"
-            ? resolveCategoryProviderId("cards", provider.key)
-            : provider.key;
-      for (const game of getGamesByProvider(providerId)) {
-        const key = game.title.toLowerCase();
-        if (seen.has(key)) continue;
-        seen.add(key);
-        out.push({ game, provider: provider.title });
-      }
-    }
-  }
-  return out;
-}
+/** หน่วงคำค้นก่อนยิง API (ms) — ไม่ยิงทุกตัวอักษรที่พิมพ์ */
+const SEARCH_DEBOUNCE_MS = 250;
 
 export function GameSearchView() {
   const t = useT("home");
@@ -50,8 +18,6 @@ export function GameSearchView() {
   const searchParams = useSearchParams();
   const [query, setQuery] = useState(searchParams.get("q") ?? "");
   const inputRef = useRef<HTMLInputElement>(null);
-
-  const index = useMemo(buildGameIndex, []);
 
   useEffect(() => {
     inputRef.current?.focus();
@@ -66,17 +32,20 @@ export function GameSearchView() {
   const trimmed = query.trim();
   const isSearching = trimmed.length >= MIN_QUERY_LENGTH;
 
-  const results = useMemo(() => {
-    if (!isSearching) {
-      return index.filter(({ game }) => Boolean(game.badge)).slice(0, DEFAULT_COUNT);
+  // คำค้นที่ส่งไป API — หน่วงตอนพิมพ์ · สั้นกว่า 3 ตัวอักษรส่งว่าง (ได้เกมแนะนำ)
+  const [debouncedTerm, setDebouncedTerm] = useState(isSearching ? trimmed : "");
+  useEffect(() => {
+    const next = isSearching ? trimmed : "";
+    if (next === "") {
+      setDebouncedTerm("");
+      return;
     }
-    const q = trimmed.toLowerCase();
-    return index
-      .filter(
-        ({ game, provider }) =>
-          game.title.toLowerCase().includes(q) || provider.toLowerCase().includes(q),
-      );
-  }, [index, isSearching, trimmed]);
+    const timer = window.setTimeout(() => setDebouncedTerm(next), SEARCH_DEBOUNCE_MS);
+    return () => window.clearTimeout(timer);
+  }, [isSearching, trimmed]);
+
+  const searchApi = useGameSearch(debouncedTerm);
+  const results = useMemo(() => searchApi.data?.items ?? [], [searchApi.data]);
 
   return (
     <div className="mx-auto w-full max-w-[720px]">

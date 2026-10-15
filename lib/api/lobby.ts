@@ -1,5 +1,11 @@
 import { DESKTOP_PLAYER_PANEL_MOCK } from "@/app/data/desktopLobbyMockData";
 import { HALL_OF_FAME_DATA } from "@/app/data/hallOfFameMockData";
+import {
+  HOT_JACKPOT_RANDOM_POOL,
+  HOT_JACKPOT_RECOMMEND_ITEMS,
+  type HotJackpotPoolGame,
+  type HotJackpotRecommendItem,
+} from "@/app/data/hotJackpotRecommendData";
 import { LOBBY_ANNOUNCEMENT_MESSAGES } from "@/app/data/lobbyAnnouncementMockData";
 import {
   FEATURE_ACTIONS_DATA,
@@ -93,7 +99,10 @@ export function fetchLobbyAnnouncements(): Promise<ApiResult<readonly string[]>>
   return mockResult(LOBBY_ANNOUNCEMENT_MESSAGES);
 }
 
-/** Hall of Fame รอบแรก — GET /api/lobby/hall-of-fame */
+/**
+ * Hall of Fame รอบแรก — GET /api/lobby/hall-of-fame
+ * หมายเหตุ: รายการที่แสดงสดสุ่มสร้างฝั่ง client (components/HallOfFame + hallOfFameGenerator) ไม่ต้องมี endpoint เพิ่ม
+ */
 export function fetchHallOfFame(): Promise<ApiResult<HallOfFameData>> {
   return mockResult(HALL_OF_FAME_DATA);
 }
@@ -101,6 +110,21 @@ export function fetchHallOfFame(): Promise<ApiResult<HallOfFameData>> {
 /** แผงผู้เล่น desktop — GET /api/lobby/desktop-player (ยังไม่มี UI ใช้) */
 export function fetchDesktopPlayerPanel(): Promise<ApiResult<typeof DESKTOP_PLAYER_PANEL_MOCK>> {
   return mockResult(DESKTOP_PLAYER_PANEL_MOCK);
+}
+
+export interface HotJackpotsData {
+  /** การ์ดเกมแตกดีที่แสดงประจำ */
+  items: HotJackpotRecommendItem[];
+  /** พูลเกมสำหรับการ์ดสุ่ม — ฝั่ง client สุ่มสลับแสดงเรื่อยๆ */
+  pool: HotJackpotPoolGame[];
+}
+
+/**
+ * เกมแตกดีหน้าแรก — GET /api/lobby/hot-jackpots
+ * mock ใช้ภาพจาก assets · ต่อ backend: ส่ง coverSrc/ยอดแจ็คพอต/พูลเกมมาจากระบบ
+ */
+export function fetchHotJackpots(): Promise<ApiResult<HotJackpotsData>> {
+  return mockResult({ items: HOT_JACKPOT_RECOMMEND_ITEMS, pool: HOT_JACKPOT_RANDOM_POOL });
 }
 
 /** ทุกอย่างที่หน้า lobby ใช้ — ส่งเป็น props ให้ HomeLobbyPage */
@@ -111,9 +135,11 @@ export interface LobbyContent {
   tournaments: HomeLobbyTournamentItem[];
   announcements: readonly string[];
   hallOfFame: HallOfFameData;
+  hotJackpots: HotJackpotsData;
 }
 
 const EMPTY_HALL_OF_FAME: HallOfFameData = { "latest-winner": [], "top-win-multiple": [] };
+const EMPTY_HOT_JACKPOTS: HotJackpotsData = { items: [], pool: [] };
 
 function orFallback<T>(res: ApiResult<T>, fallback: T, label: string): T {
   if (res.ok) return res.data;
@@ -126,13 +152,14 @@ function orFallback<T>(res: ApiResult<T>, fallback: T, label: string): T {
  * ใช้ใน app/(lobby)/layout.tsx (server)
  */
 export async function loadLobbyContent(): Promise<LobbyContent> {
-  const [banners, games, mostOnline, tournaments, announcements, hallOfFame] = await Promise.all([
+  const [banners, games, mostOnline, tournaments, announcements, hallOfFame, hotJackpots] = await Promise.all([
     fetchHomeBanners(),
     fetchHomeGames(),
     fetchHomeMostOnline(),
     fetchHomeTournaments(),
     fetchLobbyAnnouncements(),
     fetchHallOfFame(),
+    fetchHotJackpots(),
   ]);
   return {
     banners: orFallback(banners, { welcomeSlides: [], promoCarousel: [], peek: [] }, "banners"),
@@ -141,5 +168,6 @@ export async function loadLobbyContent(): Promise<LobbyContent> {
     tournaments: orFallback(tournaments, [], "tournaments"),
     announcements: orFallback(announcements, [], "announcements"),
     hallOfFame: orFallback(hallOfFame, EMPTY_HALL_OF_FAME, "hall of fame"),
+    hotJackpots: orFallback(hotJackpots, EMPTY_HOT_JACKPOTS, "hot jackpots"),
   };
 }

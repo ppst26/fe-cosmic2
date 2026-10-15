@@ -4,7 +4,8 @@ import React, { useCallback, useState } from "react";
 import Link from "@/lib/i18n/navigation";
 import { ArrowLeft } from "lucide-react";
 import { useWheel } from "@/app/hooks/api/member";
-import type { WheelData } from "@/lib/api/wheel";
+import { spinWheel, type WheelData } from "@/lib/api/wheel";
+import { useToastOptional } from "@/context/ToastContext";
 import type { WheelPrizeHistoryRow, WheelSegment, WheelSpinMethod } from "@/app/types/reward";
 import { resolveWheelTheme } from "@/lib/domain/wheelTheme";
 import { formatGemsBalance } from "@/lib/format";
@@ -39,6 +40,7 @@ function LuckyWheelPlay({ wheel, embedded }: { wheel: WheelData; embedded: boole
   const [spinning, setSpinning] = useState(false);
   const [lastWin, setLastWin] = useState<string | null>(null);
   const [recentHistoryRows, setRecentHistoryRows] = useState<WheelPrizeHistoryRow[]>([]);
+  const { showToast } = useToastOptional();
 
   const currentGemsCost = wheel.gemsPerSpin;
   const currentTicketCost = wheel.ticketsPerSpin;
@@ -48,10 +50,18 @@ function LuckyWheelPlay({ wheel, embedded }: { wheel: WheelData; embedded: boole
       ? gemsBalance >= currentGemsCost
       : ticketCount >= currentTicketCost && ticketCount > 0;
 
-  const handleSpin = useCallback(() => {
+  const handleSpin = useCallback(async () => {
     if (spinning || !canAfford) return;
 
-    const targetIndex = Math.floor(Math.random() * wheel.segments.length);
+    // ล็อกปุ่มทันทีระหว่างรอผลจาก spinWheel (mock → POST /api/wheel/spin) กันกดซ้ำ
+    setSpinning(true);
+    const res = await spinWheel({ method: spinMethod, segmentCount: wheel.segments.length });
+    if (!res.ok) {
+      setSpinning(false);
+      showToast(res.error, "error");
+      return;
+    }
+    const targetIndex = res.data.segmentIndex;
     const segment: WheelSegment = wheel.segments[targetIndex];
     const extraTurns = 5 * 360;
     const targetAngle = 360 - targetIndex * segmentDeg - segmentDeg / 2;
@@ -65,7 +75,6 @@ function LuckyWheelPlay({ wheel, embedded }: { wheel: WheelData; embedded: boole
       setTicketCount((tc) => Math.max(0, tc - currentTicketCost));
     }
 
-    setSpinning(true);
     setRotation(nextRotation);
 
     window.setTimeout(() => {
@@ -81,7 +90,7 @@ function LuckyWheelPlay({ wheel, embedded }: { wheel: WheelData; embedded: boole
       };
       setRecentHistoryRows((prev) => [row, ...prev].slice(0, 5));
     }, spinDurationMs);
-  }, [t, spinDurationMs, canAfford, currentGemsCost, currentTicketCost, rotation, segmentDeg, spinMethod, spinning, wheel.segments]);
+  }, [t, showToast, spinDurationMs, canAfford, currentGemsCost, currentTicketCost, rotation, segmentDeg, spinMethod, spinning, wheel.segments]);
 
   return (
     <div className={`lucky-wheel-page ${embedded ? "lucky-wheel-page--embedded" : ""}`}>

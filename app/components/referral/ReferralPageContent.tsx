@@ -22,7 +22,8 @@ import {
 import { useUrlTab } from "@/app/hooks/useUrlTab";
 import { ResourceGate } from "@/app/components/ui/ResourceGate";
 import { LoginPrompt } from "@/app/components/ui/LoginPrompt";
-import type { ReferralOverviewData } from "@/lib/api/referral";
+import { claimReferralEarnings, type ReferralEarningsData, type ReferralOverviewData } from "@/lib/api/referral";
+import { useWallet } from "@/app/hooks/api/account";
 import type { ReferralEarningPeriodId } from "@/app/types/referral";
 import { buildReferralLink, filterReferralEarningHistoryByPeriod } from "@/lib/domain/referral";
 import { formatReferralCurrency, formatReferralEarningDateTime, formatReferralRegisteredAt } from "@/lib/format";
@@ -98,6 +99,22 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
   const fmt = useFormat();
   const { showToast } = useToast();
   const earnings = useReferralEarnings();
+  const wallet = useWallet();
+  const [claimingEarnings, setClaimingEarnings] = useState(false);
+
+  /** รับรายได้แนะนำเพื่อน — claimReferralEarnings (mock → POST /api/referral/claim) แล้วรีเซ็ตยอดที่รับได้ */
+  const handleClaimEarnings = async (data: ReferralEarningsData) => {
+    if (claimingEarnings || data.summary.bonusClaimableThb <= 0) return;
+    setClaimingEarnings(true);
+    const res = await claimReferralEarnings({ claimableThb: data.summary.bonusClaimableThb });
+    setClaimingEarnings(false);
+    if (!res.ok) {
+      showToast(res.error, "error");
+      return;
+    }
+    earnings.setData({ ...data, summary: { ...data.summary, bonusClaimableThb: 0 } });
+    wallet.refresh();
+  };
   const users = useReferralUsers();
 
   // embedded: แท็บเป็น local state ไม่เขียน URL
@@ -235,11 +252,11 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
                 </div>
               </div>
 
-              {/* glass ยังไม่มี API เคลมโบนัส → ปิดปุ่มไว้ ไม่จำลองการบันทึก */}
               <button
                 type="button"
-                disabled
-                className="button-dark-purple py-2.5 px-4 sm:px-5 rounded-xl text-xs sm:text-[13px] font-extrabold flex items-center gap-1.5 border-0 opacity-70 cursor-not-allowed"
+                disabled={claimingEarnings || data.summary.bonusClaimableThb <= 0}
+                onClick={() => void handleClaimEarnings(data)}
+                className="button-dark-purple py-2.5 px-4 sm:px-5 rounded-xl text-xs sm:text-[13px] font-extrabold flex items-center gap-1.5 border-0 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
               >
                 <span>{t("earning.claim")}</span>
               </button>

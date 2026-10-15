@@ -5,7 +5,8 @@ import { createPortal } from "react-dom";
 import { Calendar, CheckCircle2, ChevronRight, Info, X } from "lucide-react";
 import { ResourceGate } from "@/app/components/ui/ResourceGate";
 import { useCheckIn } from "@/app/hooks/api/member";
-import type { CheckInData } from "@/lib/api/checkIn";
+import { claimCheckInDay, claimCheckInMilestone, type CheckInData } from "@/lib/api/checkIn";
+import { useToastOptional } from "@/context/ToastContext";
 import { countCheckedInDays } from "@/lib/domain/checkIn";
 import type { DailyCheckInDayReward } from "@/app/types/checkIn";
 import { useT } from "@/lib/i18n/I18nProvider";
@@ -40,6 +41,8 @@ function CheckInView({ checkIn, embedded }: { checkIn: CheckInData; embedded: bo
   const [claimSuccessCredits, setClaimSuccessCredits] = useState<number | null>(null);
   const [milestoneDay, setMilestoneDay] = useState<number | null>(null);
   const [claimedMilestones, setClaimedMilestones] = useState<number[]>([]);
+  const [claiming, setClaiming] = useState(false);
+  const { showToast } = useToastOptional();
 
   const checkedInCount = countCheckedInDays(rewards);
   const todayReward = rewards.find((d) => d.status === "today");
@@ -47,12 +50,19 @@ function CheckInView({ checkIn, embedded }: { checkIn: CheckInData; embedded: bo
   const remainingForBonus = Math.max(0, 7 - checkedInCount);
   const weekProgress = Math.min(100, Math.max(10, (checkedInCount / 7) * 100));
 
-  const handleClaim = (dayNum?: number) => {
+  const handleClaim = async (dayNum?: number) => {
     const targetDay = dayNum ?? todayReward?.day;
-    if (!targetDay) return;
+    if (!targetDay || claiming) return;
     const reward = rewards.find((d) => d.day === targetDay);
     if (!reward || reward.status !== "today") return;
     const nextDay = reward.day + 1;
+    setClaiming(true);
+    const res = await claimCheckInDay({ day: reward.day, credits: reward.credits });
+    setClaiming(false);
+    if (!res.ok) {
+      showToast(res.error, "error");
+      return;
+    }
     setRewards((prev) =>
       prev.map((item) => {
         if (item.day === targetDay && item.status === "today") return { ...item, status: "claimed" };
@@ -78,8 +88,15 @@ function CheckInView({ checkIn, embedded }: { checkIn: CheckInData; embedded: bo
   const milestoneClaimed = activeMilestone ? claimedMilestones.includes(activeMilestone.days) : false;
   const milestoneCanClaim = activeMilestone ? !milestoneClaimed && checkedInCount >= activeMilestone.days : false;
 
-  const handleClaimMilestone = () => {
-    if (!activeMilestone || !milestoneCanClaim) return;
+  const handleClaimMilestone = async () => {
+    if (!activeMilestone || !milestoneCanClaim || claiming) return;
+    setClaiming(true);
+    const res = await claimCheckInMilestone({ milestoneDay: activeMilestone.days, gemsReward: activeMilestone.reward });
+    setClaiming(false);
+    if (!res.ok) {
+      showToast(res.error, "error");
+      return;
+    }
     setClaimedMilestones((prev) => [...prev, activeMilestone.days]);
     setMilestoneDay(null);
     setClaimSuccessCredits(activeMilestone.reward);

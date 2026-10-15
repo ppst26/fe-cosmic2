@@ -27,5 +27,6 @@ test("loadLobbyContent bundles every lobby section", async () => {
   assert.equal(content.banners.welcomeSlides, WELCOME_BANNER_SLIDES);
   assert.equal(content.announcements, LOBBY_ANNOUNCEMENT_MESSAGES);
   assert.equal(content.hallOfFame, HALL_OF_FAME_DATA);
+  assert.ok(content.hotJackpots.items.length > 0 && content.hotJackpots.pool.length > 0);
   assert.ok(content.games.sections.length > 0);
 });

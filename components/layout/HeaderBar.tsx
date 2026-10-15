@@ -16,7 +16,7 @@ import {
   Gem,
 } from "lucide-react";
 import { useAuth } from "@/app/components/auth/AuthProvider";
-import { useWallet } from "@/app/hooks/api/account";
+import { useNotificationFeed, useWallet } from "@/app/hooks/api/account";
 import { useMenuUIOptional } from "@/context/MenuUIContext";
 import { MobileMenuDialog } from "@/components/MobileMenuDialog";
 import { useCouponUI } from "@/context/CouponUIContext";
@@ -270,7 +270,7 @@ export function Header({
   const wallet = useWallet();
   const balanceAmount = wallet.data?.amount ?? 0;
   /** glass ไม่มี source จำนวนแจ้งเตือนที่ยังไม่อ่าน — 0 = ซ่อน badge */
-  const unreadNotiCount = 0;
+  const unreadNotiCount = useNotificationFeed().data?.unreadCount ?? 0;
 
   const menuUI = useMenuUIOptional();
   const [isMobileMenuOpenLocal, setIsMobileMenuOpenLocal] = useState(false);

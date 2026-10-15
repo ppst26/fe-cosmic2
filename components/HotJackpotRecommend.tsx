@@ -7,12 +7,8 @@ import { Play } from "lucide-react";
 import { useT } from "@/lib/i18n/I18nProvider";
 import { useCarouselAutoplay } from "@/app/hooks/useCarouselAutoplay";
 import "@/app/styles/hot-jackpot.css";
-import {
-  HOT_JACKPOT_RECOMMEND_ITEMS,
-  HOT_JACKPOT_RANDOM_POOL,
-  type HotJackpotRecommendItem,
-  type HotJackpotPoolGame,
-} from "@/app/data/hotJackpotRecommendData";
+import type { HotJackpotRecommendItem, HotJackpotPoolGame } from "@/app/data/hotJackpotRecommendData";
+import type { HotJackpotsData } from "@/lib/api/lobby";
 import { buildGamePlayHref } from "@/lib/gamePlayPaths";
 
 const amountFormatter = new Intl.NumberFormat("en-US", {
@@ -89,31 +85,32 @@ function poolToItem(game: HotJackpotPoolGame): HotJackpotRecommendItem {
 /**
  * การ์ดสุ่มเกมแตกดี — เริ่มจากเกมแรกในพูล (กัน hydration mismatch) แล้วสุ่มเกมใหม่ทุก ~8 วินาที
  */
-function RandomJackpotCard() {
-  const [item, setItem] = useState<HotJackpotRecommendItem>(() => {
-    const first = HOT_JACKPOT_RANDOM_POOL[0];
+function RandomJackpotCard({ fixedItems, pool }: { fixedItems: HotJackpotRecommendItem[]; pool: HotJackpotPoolGame[] }) {
+  const [item, setItem] = useState<HotJackpotRecommendItem | null>(() => {
+    const first = pool[0];
+    if (!first) return null;
     return { ...poolToItem(first), playerMasked: "*****2468*****", jackpotBase: first.jackpotMin };
   });
 
   useEffect(() => {
+    const fixedTitles = new Set(fixedItems.map((i) => i.gameTitle));
     const timer = window.setInterval(() => {
       setItem((prev) => {
-        const fixedTitles = new Set(HOT_JACKPOT_RECOMMEND_ITEMS.map((i) => i.gameTitle));
-        const candidates = HOT_JACKPOT_RANDOM_POOL.filter(
-          (g) => g.title !== prev.gameTitle && !fixedTitles.has(g.title),
-        );
+        const candidates = pool.filter((g) => g.title !== prev?.gameTitle && !fixedTitles.has(g.title));
         const next = candidates[Math.floor(Math.random() * candidates.length)];
         return next ? poolToItem(next) : prev;
       });
     }, 8000);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [fixedItems, pool]);
+
+  if (!item) return null;
 
   return <JackpotCard key={item.id} item={item} className="animate-fade-in" />;
 }
 
 /** แถบแนะนำเกมแตกดี — carousel เลื่อนอัตโนมัติ */
-export function HotJackpotRecommend({ className = "" }: { className?: string }) {
+export function HotJackpotRecommend({ data, className = "" }: { data: HotJackpotsData; className?: string }) {
   const t = useT("home");
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -157,10 +154,10 @@ export function HotJackpotRecommend({ className = "" }: { className?: string }) 
         ref={trackRef}
         className="hot-jackpot-track -mx-1 mt-3 flex gap-3 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden snap-x snap-mandatory"
       >
-        {HOT_JACKPOT_RECOMMEND_ITEMS.map((item) => (
+        {data.items.map((item) => (
           <JackpotCard key={item.id} item={item} />
         ))}
-        <RandomJackpotCard />
+        <RandomJackpotCard fixedItems={data.items} pool={data.pool} />
       </div>
     </section>
   );

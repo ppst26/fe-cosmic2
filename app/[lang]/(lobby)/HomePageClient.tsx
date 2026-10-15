@@ -1,14 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "@/lib/i18n/navigation";
-import { useRouter } from "@/lib/i18n/navigation";
-import {
-  HeaderBar,
-  CategoryNav,
-  FloatingControls,
-  Footer,
-} from "@/components/layout";
 import { HeroSection } from "@/components/HeroBanner";
 import { GameLobbySection } from "@/components/GameLobbySection";
 import { HomeScreenShortcutPromo } from "@/app/components/home/HomeScreenShortcutPromo";
@@ -20,11 +13,9 @@ import { LobbyActivitiesWidget, LobbyPromotionsWidget } from "@/components/Jackp
 import { GameCard } from "@/components/GameCard";
 import { ProviderCard } from "@/components/ProviderCard";
 import { ScrollRow } from "@/components/ScrollRow";
-import { ThemeCustomizerModal } from "@/components/ThemeCustomizerModal";
 import { HallOfFame } from "@/components/HallOfFame";
 import { ProvidersSection } from "@/components/ProvidersSection";
-import { useAuthUI } from "@/context/AuthUIContext";
-import { useDeposit } from "@/context/DepositContext";
+import { Reveal } from "@/components/motion/Reveal";
 import { useT } from "@/lib/i18n/I18nProvider";
 import type { LobbyContent } from "@/lib/api/lobby";
 
@@ -33,31 +24,16 @@ function viewAllLink(href: string): string | null {
   return href.startsWith("/games") ? null : href;
 }
 
-export function HomePageClient({ content }: { content: LobbyContent }) {
+/**
+ * เนื้อหากลางหน้าแรก (hero · marquee · เกม · Hall of Fame) — header/nav/footer อยู่ใน LobbyShell ที่คงอยู่ข้ามหมวด
+ */
+export function HomePageBody({ content }: { content: LobbyContent }) {
   const t = useT("home");
-  const router = useRouter();
-  const { openLogin, openRegister } = useAuthUI();
-  const { openDeposit, openWithdraw } = useDeposit();
-  const [isThemeModalOpen, setIsThemeModalOpen] = useState(false);
-
   const { banners, games } = content;
   const heroItems = banners.peek.length > 0 ? banners.peek : banners.promoCarousel;
 
   return (
-    <div className="min-h-screen flex flex-col page text-white">
-      {/* 1. Header Bar */}
-      <HeaderBar
-        onOpenLogin={openLogin}
-        onOpenRegister={openRegister}
-        onOpenTheme={() => setIsThemeModalOpen(true)}
-        onOpenDeposit={openDeposit}
-        onOpenWithdraw={openWithdraw}
-        activeCat="home"
-        onSelectCat={() => {}}
-      />
-
-      <CategoryNav />
-
+    <>
       {/* 2. Hero Carousel Banner */}
       <HeroSection items={heroItems} />
 
@@ -78,7 +54,7 @@ export function HomePageClient({ content }: { content: LobbyContent }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6">
           <div className="lg:col-span-8 xl:col-span-9 space-y-4">
             <QuickActionCards />
-            <HotJackpotRecommend />
+            <HotJackpotRecommend data={content.hotJackpots} />
           </div>
           <div className="lg:col-span-4 xl:col-span-3">
             <LobbyActivitiesWidget tournaments={content.tournaments} />
@@ -88,7 +64,9 @@ export function HomePageClient({ content }: { content: LobbyContent }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6">
           {/* Main Feed Column (75%) */}
           <div className="lg:col-span-8 xl:col-span-9 space-y-6">
-            <MostOnlineSection items={content.mostOnline} />
+            <Reveal>
+              <MostOnlineSection items={content.mostOnline} />
+            </Reveal>
 
             {/* Game sections จาก lobby API */}
             {games.sections.map((section, sectionIndex) => {
@@ -97,7 +75,8 @@ export function HomePageClient({ content }: { content: LobbyContent }) {
               const isProviderSection = section.id === "section-slots";
 
               return (
-                <section key={section.id} className={sectionIndex === 0 ? undefined : "pt-2"}>
+                <Reveal key={section.id}>
+                <section className={sectionIndex === 0 ? undefined : "pt-2"}>
                   <div className="card-head mb-4 flex items-center justify-between rounded-md border-0 bg-[var(--bg-surface)] px-4 py-2.5 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]">
                     <h2 className="text-base sm:text-lg font-semibold text-white tracking-wide">
                       {title}
@@ -135,36 +114,29 @@ export function HomePageClient({ content }: { content: LobbyContent }) {
                     </ScrollRow>
                   )}
                 </section>
+                </Reveal>
               );
             })}
           </div>
 
           {/* Right Sidebar Widgets Column (25%) */}
           <div className="lg:col-span-4 xl:col-span-3">
-            <LobbyPromotionsWidget promotions={banners.promoCarousel} />
+            <Reveal>
+              <LobbyPromotionsWidget promotions={banners.promoCarousel} />
+            </Reveal>
           </div>
         </div>
       </main>
 
       {/* Hall of Fame Section (ต่อด้านล่าง ก่อน Footer) */}
       <section className="w-full max-w-[var(--lobby-content-max)] mx-auto px-2 sm:px-4 lg:px-6 py-4 space-y-2">
-        <HallOfFame datasets={content.hallOfFame} />
-        <ProvidersSection />
+        <Reveal>
+          <HallOfFame datasets={content.hallOfFame} />
+        </Reveal>
+        <Reveal>
+          <ProvidersSection />
+        </Reveal>
       </section>
-
-      {/* 6. Footer */}
-      <Footer />
-
-      {/* 7. Floating Controls (Theme FAB & Live Chat) — ปุ่มแชทไปหน้า /support เหมือน glass (CosmicFooter) */}
-      <FloatingControls
-        onOpenTheme={() => setIsThemeModalOpen(true)}
-        onOpenChat={() => router.push("/support")}
-      />
-
-      <ThemeCustomizerModal
-        isOpen={isThemeModalOpen}
-        onClose={() => setIsThemeModalOpen(false)}
-      />
-    </div>
+    </>
   );
 }

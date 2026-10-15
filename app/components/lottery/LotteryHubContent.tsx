@@ -52,7 +52,7 @@ export function LotteryHubContent({
 
       <section className="lottery-hub__featured" aria-label={t("hub.featuredAria")}>
         <div
-          className="lottery-feature-grid grid grid-cols-1 gap-3 sm:grid-cols-3"
+          className="m-stagger lottery-feature-grid grid grid-cols-1 gap-3 sm:grid-cols-3"
         >
           {resolvedFeatured.map((item) => (
             <div key={item.id} className="min-w-0">
@@ -72,7 +72,7 @@ export function LotteryHubContent({
 
       <section className="lottery-hub__markets min-w-0" aria-label={t("hub.allMarketsAria")}>
         <div
-          className="lottery-type-grid grid grid-cols-2 gap-2 md:grid-cols-3 md:gap-3 lg:grid-cols-6"
+          className="m-stagger lottery-type-grid grid grid-cols-2 gap-2 md:grid-cols-3 md:gap-3 lg:grid-cols-6"
         >
           {resolvedGridItems.map((item) => (
             <div key={item.id} className="min-w-0">

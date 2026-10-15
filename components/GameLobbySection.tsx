@@ -192,7 +192,7 @@ export function GameLobbySection({ content }: GameLobbySectionProps) {
               <div className="hidden">
                 <QuickActionCards />
               </div>
-              <HotJackpotRecommend />
+              <HotJackpotRecommend data={content.hotJackpots} />
               <div className="hidden">
                 <LobbyActivitiesWidget tournaments={content.tournaments} />
               </div>

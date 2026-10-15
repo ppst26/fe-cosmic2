@@ -5,10 +5,9 @@ import { notFound } from "next/navigation";
 import { GamingFilterSidebar, GamingProviderChips, categoryShowsProviderLogos } from "@/components/gaming/GamingFilterSidebar";
 import { GamingProviderGamesHeader } from "@/components/gaming/GamingProviderGamesHeader";
 import { GamingProviderGamesPanel } from "@/components/gaming/GamingProviderGamesPanel";
-import { getGamesByProvider } from "@/app/data/providerGamesData";
 import { resolveCategoryProviderId } from "@/lib/categoryProviderPaths";
 import { getGamingCategory, type GamingCategoryId } from "@/lib/gamingCategories";
-import { useGamingProviders } from "@/app/hooks/api/games";
+import { useGamingProviders, useProviderGames } from "@/app/hooks/api/games";
 
 type GameTab = "all" | "favorite";
 
@@ -38,10 +37,8 @@ export function GamingGamesView({ categoryId, providerKey }: GamingGamesViewProp
   const [tab, setTab] = useState<GameTab>("all");
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
 
-  const games = useMemo(
-    () => getGamesByProvider(resolveProviderId(meta.id, providerKey)),
-    [meta.id, providerKey],
-  );
+  const gamesApi = useProviderGames(categoryId, providerKey);
+  const games = useMemo(() => gamesApi.data ?? [], [gamesApi.data]);
 
   const visibleGames = useMemo(() => {
     if (tab === "favorite") {
@@ -59,7 +56,7 @@ export function GamingGamesView({ categoryId, providerKey }: GamingGamesViewProp
     });
   };
 
-  if (!provider) return null;
+  if (!provider || !gamesApi.data) return null;
 
   return (
     <div className="gaming-games-layout">

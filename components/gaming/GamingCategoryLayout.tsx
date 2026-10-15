@@ -1,14 +1,10 @@
 "use client";
 
 import React from "react";
-import { HeaderBar, Footer, CategoryNav, FloatingControls } from "@/components/layout";
-import { ThemeCustomizerModal } from "@/components/ThemeCustomizerModal";
-import { useRouter } from "@/lib/i18n/navigation";
 import { HeroSection } from "@/components/HeroBanner";
 import { MarqueeTicker } from "@/components/MarqueeTicker";
 import { LobbyCategorySidebar } from "@/components/LobbyCategorySidebar";
-import { useAuthUI } from "@/context/AuthUIContext";
-import { useDeposit } from "@/context/DepositContext";
+import { PageTransition } from "@/components/motion/PageTransition";
 import type { LobbyContent } from "@/lib/api/lobby";
 import { getGamingCategory, type GamingCategoryId } from "@/lib/gamingCategories";
 import "@/app/styles/gaming-lobby.css";
@@ -22,7 +18,7 @@ const CATEGORY_TITLES: Record<GamingCategoryId, { th: string; en: string }> = {
   card: { th: "เกมไพ่", en: "Card Games" },
 };
 
-function navCatFromCategory(categoryId: GamingCategoryId): string {
+export function navCatFromCategory(categoryId: GamingCategoryId): string {
   switch (categoryId) {
     case "slot":
       return "slot";
@@ -39,7 +35,7 @@ function navCatFromCategory(categoryId: GamingCategoryId): string {
   }
 }
 
-export function GamingCategoryLayout({
+export function GamingCategoryBody({
   categoryId,
   content,
   children,
@@ -50,31 +46,13 @@ export function GamingCategoryLayout({
   children: React.ReactNode;
 }) {
   const meta = getGamingCategory(categoryId);
-  const { openLogin, openRegister } = useAuthUI();
-  const { openDeposit, openWithdraw } = useDeposit();
-  const activeCat = navCatFromCategory(categoryId);
-  const router = useRouter();
-  const [isThemeModalOpen, setIsThemeModalOpen] = React.useState(false);
-
   if (!meta) return null;
 
   const { banners } = content;
   const heroItems = banners.peek.length > 0 ? banners.peek : banners.promoCarousel;
 
   return (
-    <div className="flex min-h-screen flex-col page text-white selection:bg-purple-600 selection:text-[#0d141d]">
-      <HeaderBar
-        activeCat={activeCat}
-        onSelectCat={() => {}}
-        onOpenLogin={openLogin}
-        onOpenRegister={openRegister}
-        onOpenDeposit={openDeposit}
-        onOpenWithdraw={openWithdraw}
-      />
-
-      <CategoryNav />
-
-      {/* พื้นที่ด้านบนเว้นไว้สำหรับภาพ bg ของหมวด — ใส่รูปด้วย --category-hero-bg ใน gaming-lobby.css */}
+    <>
       {/* มือถือ: layout เหมือนหน้าแรก — hero banner + marquee (ไม่มีพื้นที่ว่างสำหรับ bg) */}
       <div className="md:hidden">
         <HeroSection items={heroItems} />
@@ -82,7 +60,7 @@ export function GamingCategoryLayout({
       </div>
 
       <div className="gaming-category-hero hidden md:flex" data-category={categoryId}>
-        <h1 className="gaming-category-hero__title">
+        <h1 key={categoryId} className="gaming-category-hero__title m-fade-up">
           <span className="gaming-category-hero__th lobby-hero-title">{CATEGORY_TITLES[categoryId].th}</span>
           <span className="gaming-category-hero__en">{CATEGORY_TITLES[categoryId].en}</span>
         </h1>
@@ -92,15 +70,11 @@ export function GamingCategoryLayout({
         <div className="flex items-start gap-1.5 sm:gap-2 md:block">
           {/* ต้องเป็น flex item ตรง ๆ (ไม่ห่อ div) เพื่อให้ sticky ทำงานตลอดความสูงของลิสต์ */}
           <LobbyCategorySidebar className="md:hidden" />
-          <div className="min-w-0 flex-1">{children}</div>
+          <div className="min-w-0 flex-1">
+            <PageTransition>{children}</PageTransition>
+          </div>
         </div>
       </div>
-
-      <Footer />
-
-      {/* ปุ่มลอย: เปลี่ยนสีธีม + live chat (mock → /support) */}
-      <FloatingControls onOpenTheme={() => setIsThemeModalOpen(true)} onOpenChat={() => router.push("/support")} />
-      <ThemeCustomizerModal isOpen={isThemeModalOpen} onClose={() => setIsThemeModalOpen(false)} />
-    </div>
+    </>
   );
 }
