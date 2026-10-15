@@ -28,7 +28,7 @@ function nativeFullscreenElement(): Element | null {
 
 /**
  * พื้นที่ mock เกมกลางจอ (หน้า /play/[gameId]) — พฤติกรรมเหมือน glass
- * ปุ่มเต็มจอ: Fullscreen API ก่อน · ไม่รองรับ/ถูกปฏิเสธ → โหมดเต็มจอแบบ CSS (fixed คลุม viewport) · ออกด้วยปุ่มเดิมหรือ Esc
+ * ปุ่มเต็มจอ: Fullscreen API ก่อน · ไม่รองรับ/ถูกปฏิเสธ → โหมดเต็มจอแบบ CSS (fixed คลุม viewport + ซ่อน chrome) · ออกด้วยปุ่มเดิมหรือ Esc
  */
 export function MockGameViewport({ gameId, title, provider, className }: MockGameViewportProps) {
   const t = useT("games");
@@ -47,20 +47,20 @@ export function MockGameViewport({ gameId, title, provider, className }: MockGam
     };
   }, []);
 
-  /** โหมดเต็มจอแบบ CSS: ล็อกการเลื่อนของหน้า + ออกด้วย Esc */
+  /** โหมดเต็มจอ: ล็อก scroll + ซ่อน header/bottom nav (html.is-game-fullscreen) */
   useEffect(() => {
-    if (!isPseudoFullscreen) return;
-    const prevOverflow = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = "hidden";
+    const root = document.documentElement;
+    const active = isPseudoFullscreen || isNativeFullscreen;
+    root.classList.toggle("is-game-fullscreen", active);
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setIsPseudoFullscreen(false);
+      if (event.key === "Escape" && isPseudoFullscreen) setIsPseudoFullscreen(false);
     };
-    window.addEventListener("keydown", onKeyDown);
+    if (active) window.addEventListener("keydown", onKeyDown);
     return () => {
-      document.documentElement.style.overflow = prevOverflow;
+      root.classList.remove("is-game-fullscreen");
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [isPseudoFullscreen]);
+  }, [isPseudoFullscreen, isNativeFullscreen]);
 
   const toggleFullscreen = useCallback(async () => {
     const el = rootRef.current as FullscreenCapableElement | null;
@@ -97,31 +97,25 @@ export function MockGameViewport({ gameId, title, provider, className }: MockGam
   return (
     <section
       ref={rootRef}
-      className={cn(
-        "relative flex h-full w-full items-center justify-center overflow-hidden bg-[var(--bg-app)]",
-        isPseudoFullscreen && "fixed inset-0 z-[200] h-dvh w-screen",
-        className,
-      )}
+      className={cn("mock-game-viewport", isPseudoFullscreen && "is-pseudo-fullscreen", className)}
       aria-label={t("play.playingAriaLabel", { title })}
     >
       <button
         type="button"
+        className="mock-game-viewport__fullscreen"
         onClick={() => void toggleFullscreen()}
         aria-label={isFullscreen ? t("play.exitFullscreen") : t("play.fullscreen")}
         aria-pressed={isFullscreen}
-        className="absolute right-3 top-3 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-default)] bg-black/60 text-white transition-colors hover:bg-black/80 focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
       >
         <Icon className="h-4 w-4" aria-hidden />
       </button>
 
-      <div className="mx-4 flex w-full max-w-xl flex-col items-center gap-2 rounded-[22px] border border-dashed border-[var(--border-default)] bg-gradient-to-b from-[#2a1a4a] to-[var(--bg-surface)] px-6 py-14 text-center">
-        <p className="rounded-full border border-[var(--border-default)] px-2.5 py-0.5 text-[10px] font-bold tracking-widest text-zinc-300">
-          MOCK
-        </p>
-        <h2 className="text-xl font-black text-display-accent sm:text-2xl">{title}</h2>
-        {provider ? <p className="text-sm text-[var(--text-tertiary)]">{provider}</p> : null}
-        <p className="text-xs text-[var(--text-tertiary)]">{t("play.iframePlaceholder")}</p>
-        <p className="font-mono text-[11px] text-[var(--text-tertiary)]">gameId: {gameId}</p>
+      <div className="mock-game-viewport__frame">
+        <p className="mock-game-viewport__badge">MOCK</p>
+        <h2 className="mock-game-viewport__title">{title}</h2>
+        {provider ? <p className="mock-game-viewport__meta">{provider}</p> : null}
+        <p className="mock-game-viewport__hint">{t("play.iframePlaceholder")}</p>
+        <p className="mock-game-viewport__id">gameId: {gameId}</p>
       </div>
     </section>
   );

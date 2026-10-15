@@ -16,7 +16,6 @@ import {
   FileText,
   Gem,
   Gift,
-  Megaphone,
   Package,
   Ticket,
   Users,
@@ -221,7 +220,7 @@ export function MobileMenuDialog({
     },
   ];
 
-  // 2. เมนูแบบกริด 3x3 (Card 2: 9 รายการ)
+  // 2. เมนูแบบกริด 4 คอลัมน์ (Card 2: 8 รายการ)
   const gridMenuItems = [
     {
       id: "promo",
@@ -233,13 +232,6 @@ export function MobileMenuDialog({
         onClose();
         router.push("/promotions");
       },
-    },
-    {
-      id: "news",
-      label: "ข่าวสาร",
-      icon: "/assets/3d/menuicon/news.avif",
-      Icon: Megaphone,
-      action: () => alert("เปิดหน้าข่าวสารและประกาศจากระบบ"),
     },
     {
       id: "activities",
@@ -465,7 +457,7 @@ export function MobileMenuDialog({
         </div>
 
         <div className="mb-3 rounded-3xl border-0 bg-[var(--surface-2)] p-3 sm:p-3.5">
-          <div className="grid grid-cols-3 gap-x-1.5 gap-y-3.5">
+          <div className="grid grid-cols-4 gap-x-1 gap-y-3">
             {gridMenuItems.map((item, gIdx) => renderGridItem(item, gIdx + 6))}
           </div>
         </div>

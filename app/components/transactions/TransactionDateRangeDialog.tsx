@@ -21,6 +21,8 @@ interface TransactionDateRangeDialogProps {
   to: Date;
   onOpenChange: (open: boolean) => void;
   onConfirm: (from: Date, to: Date) => void;
+  /** inline = ฝังใน Wallet modal ให้ panel ขยายตาม (ไม่ fixed overlay) */
+  presentation?: "dialog" | "inline";
 }
 
 export function TransactionDateRangeDialog({
@@ -29,6 +31,7 @@ export function TransactionDateRangeDialog({
   to,
   onOpenChange,
   onConfirm,
+  presentation = "dialog",
 }: TransactionDateRangeDialogProps) {
   const [viewMonth, setViewMonth] = useState(() => startOfDay(from));
   const [rangeStart, setRangeStart] = useState<Date | null>(from);
@@ -77,15 +80,15 @@ export function TransactionDateRangeDialog({
   const presence = usePresence(open);
   if (!presence.render) return null;
 
-  return (
-    <div data-presence={presence.state} className="fixed inset-0 z-[80] flex items-center justify-center p-4" role="dialog" aria-modal="true">
-      <button
-        type="button"
-        className="cosmic-dialog-overlay animate-fade-in absolute inset-0"
-        aria-label={t("calendar.close")}
-        onClick={() => onOpenChange(false)}
-      />
-      <div className="tx-calendar-dialog m-dialog-panel relative z-[81] w-[min(92vw,360px)] p-4">
+  const panel = (
+      <div
+        className={cn(
+          "tx-calendar-dialog m-dialog-panel relative p-4",
+          presentation === "inline" ? "mt-3 w-full" : "z-[81] w-[min(92vw,360px)]",
+        )}
+        role="dialog"
+        aria-modal={presentation === "dialog"}
+      >
         <div className="mb-3 flex items-center justify-between gap-2">
           <h2 className="text-sm font-medium">{t("calendar.title")}</h2>
           <button
@@ -110,7 +113,7 @@ export function TransactionDateRangeDialog({
               <SelectTrigger aria-label={t("calendar.title")}>
                 <SelectValue>{monthLabels[viewMonth.getMonth()]}</SelectValue>
               </SelectTrigger>
-              <SelectContent className="cosmic-select-content--calendar z-[95]">
+              <SelectContent className="cosmic-select-content--calendar z-[130]">
                 {monthLabels.map((label, index) => (
                   <SelectItem key={label} value={String(index)}>
                     {label}
@@ -130,7 +133,7 @@ export function TransactionDateRangeDialog({
               <SelectTrigger aria-label={t("calendar.title")}>
                 <SelectValue>{viewMonth.getFullYear()}</SelectValue>
               </SelectTrigger>
-              <SelectContent className="cosmic-select-content--calendar z-[95]">
+              <SelectContent className="cosmic-select-content--calendar z-[130]">
                 {years.map((year) => (
                   <SelectItem key={year} value={String(year)}>
                     {year}
@@ -196,6 +199,25 @@ export function TransactionDateRangeDialog({
           </button>
         </div>
       </div>
+  );
+
+  if (presentation === "inline") {
+    return <div data-presence={presence.state}>{panel}</div>;
+  }
+
+  return (
+    <div
+      data-presence={presence.state}
+      className="fixed inset-0 z-[80] flex items-center justify-center p-4"
+      role="presentation"
+    >
+      <button
+        type="button"
+        className="cosmic-dialog-overlay animate-fade-in absolute inset-0"
+        aria-label={t("calendar.close")}
+        onClick={() => onOpenChange(false)}
+      />
+      {panel}
     </div>
   );
 }

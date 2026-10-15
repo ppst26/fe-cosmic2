@@ -161,11 +161,7 @@ export function CouponModal({ isOpen, onClose }: CouponModalProps) {
               <button
                 type="submit"
                 disabled={!code.trim() || status === "loading"}
-                className={`w-full h-12 rounded-xl font-extrabold text-[15px] cursor-pointer border-0 flex items-center justify-center transition-all ${
-                  !code.trim() || status === "loading"
-                    ? "bg-[var(--surface-4)] text-zinc-500 cursor-not-allowed"
-                    : "button-dark-purple active:scale-98"
-                }`}
+                className="button-dark-purple flex h-12 w-full cursor-pointer items-center justify-center rounded-xl border-0 text-[15px] font-extrabold transition-all active:scale-98 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {status === "loading" ? t("coupon.submitting") : t("coupon.submit")}
               </button>

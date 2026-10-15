@@ -14,6 +14,9 @@ interface TransactionDateFilterProps {
   onSearch: () => void;
   onClear: () => void;
   compact?: boolean;
+  /** Wallet modal — ปฏิทินฝังใน panel แทน overlay */
+  inlineCalendar?: boolean;
+  onPickerOpenChange?: (open: boolean) => void;
 }
 
 /**

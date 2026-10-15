@@ -30,6 +30,8 @@ interface TransactionsPageContentProps {
   embedded?: boolean;
   /** ใน Wallet modal — ฟิลเตอร์แถบเดียว ตัวอักษรเล็กลง */
   compact?: boolean;
+  /** Wallet modal — ปรับ overflow ของ panel เมื่อเปิดปฏิทิน */
+  onDatePickerOpenChange?: (open: boolean) => void;
 }
 
 /**
@@ -111,6 +113,11 @@ export function TransactionsPageContent({
           draftFrom={draftFrom}
           draftTo={draftTo}
           compact={compact}
+          inlineCalendar={embedded}
+          onPickerOpenChange={(open) => {
+            setDatePickerOpen(open);
+            onDatePickerOpenChange?.(open);
+          }}
           onDraftChange={(from, to) => {
             setDraftFrom(from);
             setDraftTo(to);
@@ -119,6 +126,7 @@ export function TransactionsPageContent({
           onClear={handleClear}
         />
 
+        {embedded && datePickerOpen ? null : (
         <ResourceGate resource={transactions} loadingLabel={t("loading")} errorTitle={t("loadError")}>
           {() => (
           <>
@@ -185,6 +193,7 @@ export function TransactionsPageContent({
           </>
           )}
         </ResourceGate>
+        )}
       </section>
     </div>
   );

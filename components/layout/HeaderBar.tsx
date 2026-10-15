@@ -340,7 +340,7 @@ export function Header({
       {/* 1. MOBILE HEADER (md:hidden) */}
       {/* ========================================================= */}
       <div className="md:hidden">
-        {/* fixed: โลโก้ + ยอด + เติมเงิน/ถอน (sticky บน body+overflow-x:clip มักไม่ทำงาน) */}
+        {/* fixed: โลโก้ + ยอด (ฝาก/ถอนอยู่ที่ BottomNav) */}
         <div
           ref={mobileChromeRef}
           className="theme-brand-surface mobile-chrome-surface mobile-chrome-surface--top fixed inset-x-0 top-0 z-40"
@@ -419,31 +419,12 @@ export function Header({
                 </button>
               </div>
             </div>
-
-            {/* ด้านล่าง: ปุ่ม เติมเงิน, ปุ่ม ถอน (Black-Purple Solid Style) */}
-            <div className="header-wallet-actions grid grid-cols-2 gap-1.5 pt-1">
-              <button
-                type="button"
-                onClick={handleDeposit}
-                className="button-dark-purple w-full cursor-pointer flex items-center justify-center border-0"
-              >
-                เติมเงิน
-              </button>
-
-              <button
-                type="button"
-                onClick={handleWithdraw}
-                className="btn-gold-outline w-full active:scale-95 transition-all cursor-pointer flex items-center justify-center"
-              >
-                ถอน
-              </button>
-            </div>
           </div>
         )}
         </div>
 
         <div
-          className={`md:hidden w-full shrink-0 ${mobileChromeHeight === 0 ? (isLoggedIn ? "min-h-[4.25rem]" : "min-h-[2.5rem]") : ""}`}
+          className={`md:hidden w-full shrink-0 ${mobileChromeHeight === 0 ? (isLoggedIn ? "min-h-[2.75rem]" : "min-h-[2.5rem]") : ""}`}
           style={mobileChromeHeight > 0 ? { height: mobileChromeHeight } : undefined}
           aria-hidden
         />

@@ -46,16 +46,18 @@ function JackpotCard({ item, className = "" }: { item: HotJackpotRecommendItem; 
     <Link
       href={item.href}
       data-hot-jackpot-card
-      className={`hot-jackpot-card group flex h-[4.75rem] w-[min(100%,17.5rem)] shrink-0 snap-start items-stretch gap-0 rounded-none border border-[var(--t-ga,var(--primary-start))] bg-[radial-gradient(ellipse_90%_80%_at_50%_100%,color-mix(in_srgb,var(--t-ga,var(--primary-start))_38%,transparent),transparent_75%)] bg-[color:var(--bg-surface)] p-0 transition hover:border-[var(--t-gb,var(--primary-end))] hover:brightness-105 no-underline sm:h-20 sm:w-72 ${className}`}
+      className={`hot-jackpot-card group flex h-[5.75rem] w-[min(100%,17.5rem)] shrink-0 snap-start items-stretch gap-0 rounded-none border border-[var(--t-ga,var(--primary-start))] bg-[radial-gradient(ellipse_90%_80%_at_50%_100%,color-mix(in_srgb,var(--t-ga,var(--primary-start))_38%,transparent),transparent_75%)] bg-[color:var(--bg-surface)] p-0 transition hover:border-[var(--t-gb,var(--primary-end))] hover:brightness-105 no-underline sm:h-24 sm:w-72 ${className}`}
     >
-      <div className="hot-jackpot-card__cover relative h-full w-[4.75rem] shrink-0 bg-[var(--bg-nav)] sm:w-20">
-        <Image src={item.coverSrc} alt="" fill sizes="80px" className="object-cover object-center" />
+      <div className="hot-jackpot-card__cover relative h-full w-[5.75rem] shrink-0 bg-[var(--bg-nav)] sm:w-24">
+        <Image src={item.coverSrc} alt="" fill sizes="96px" className="object-cover object-center" />
       </div>
-      <div className="flex min-w-0 flex-1 flex-col justify-center px-2.5 py-1.5 sm:px-3">
-        <h4 className="truncate text-sm font-bold text-white">{item.gameTitle}</h4>
-        <p className="truncate text-[10px] font-mono text-zinc-500">{item.playerMasked}</p>
-        <p className="mt-0.5 text-[10px] font-medium text-zinc-400">{t("hotJackpot.amountLabel")}</p>
-        <p className="text-base font-extrabold tabular-nums tracking-tight text-[var(--text-gold)]">
+      <div className="hot-jackpot-card__body flex min-h-0 min-w-0 flex-1 flex-col justify-center gap-0.5 px-2 py-2 sm:gap-1 sm:px-3 sm:py-2.5">
+        <h4 className="truncate text-xs font-bold leading-tight text-[var(--t-active,var(--primary-start))] sm:text-sm">
+          {item.gameTitle}
+        </h4>
+        <p className="truncate text-[10px] font-mono leading-tight text-[var(--text-muted)]">{item.playerMasked}</p>
+        <p className="text-[10px] font-medium leading-tight text-[var(--text-secondary)]">{t("hotJackpot.amountLabel")}</p>
+        <p className="text-sm font-extrabold leading-none tabular-nums tracking-tight text-[var(--t-active,var(--primary-start))] sm:text-base">
           {amountFormatter.format(jackpot)}
         </p>
       </div>

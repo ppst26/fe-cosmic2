@@ -18,9 +18,9 @@ export default function GamePlayMockPage() {
   const provider = searchParams.get("provider")?.trim() || undefined;
 
   return (
-    <div className="flex h-dvh max-h-dvh flex-col overflow-hidden bg-[var(--bg-app)] text-white">
+    <div className="game-play-page flex h-dvh max-h-dvh flex-col overflow-hidden bg-[var(--bg-app)] text-white">
       <HeaderBar />
-      <main className="min-h-0 flex-1">
+      <main className="game-play-page__main min-h-0 flex-1">
         <MockGameViewport gameId={gameId} title={title} provider={provider} />
       </main>
     </div>

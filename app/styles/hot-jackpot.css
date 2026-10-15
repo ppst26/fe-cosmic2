@@ -1,10 +1,15 @@
-/* แนะนำเกมแตกดี — รูปเต็มความสูงการ์ด มุมตรง */
+/* แนะนำเกมแตกดี — รูปเต็มความสูงการ์ด มุมตรง · clip เฉพาะ cover ไม่ตัดข้อความ */
 .hot-jackpot-card {
-  overflow: hidden;
+  overflow: visible;
 }
 
 .hot-jackpot-card__cover {
+  overflow: hidden;
   border-radius: 0;
+}
+
+.hot-jackpot-card__body {
+  overflow: visible;
 }
 
 .hot-jackpot-card__cover img {

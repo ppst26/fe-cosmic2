@@ -12,7 +12,6 @@ import {
   Check,
   Bell,
   ChevronRight,
-  AlertCircle,
   ImageIcon,
   Plus,
   CheckCircle2,
@@ -45,6 +44,18 @@ import { WalletConfirmDialog, type WalletConfirmKind } from "@/components/Wallet
 import { TransactionsPageContent } from "@/app/components/transactions/TransactionsPageContent";
 import type { TransactionKind } from "@/app/types/transaction";
 import type { DepositMethodId } from "@/app/types/wallet";
+import { cn } from "@/lib/utils";
+
+/** ช่องยอดเงิน — พื้นโปร่ง ขอบเทา (ฝาก/ถอน) */
+const WALLET_AMOUNT_FIELD_CLASS =
+  "border border-[var(--border-default)] bg-transparent focus-within:border-[var(--t-active,var(--primary-start))]";
+
+/** ปุ่มยอดด่วน — outline · แท็บที่เลือกเน้นขอบธีม */
+function walletQuickAmountBtnClass(active: boolean): string {
+  return active
+    ? "border-2 border-[var(--t-active,var(--primary-start))] bg-transparent text-[var(--text-primary)]"
+    : "border border-[var(--border-default)] bg-transparent text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]";
+}
 
 export interface WalletModalProps {
   isOpen: boolean;
@@ -95,6 +106,8 @@ export function WalletModal({
   const [historyKind, setHistoryKind] = useState<TransactionKind>(
     initialHistorySubTab === "withdraw-history" ? "withdraw" : "deposit",
   );
+  /** เปิดปฏิทินในแท็บประวัติ — ปล่อย panel ขยาย ไม่ scroll ภายใน */
+  const [historyDatePickerOpen, setHistoryDatePickerOpen] = useState(false);
 
   // Deposit: ช่องทาง · ยอด (ตัวเลขล้วน) · ชื่อไฟล์สลิป
   const defaultDepositAmount = depositQuick.data?.defaultAmount ?? 0;
@@ -157,6 +170,7 @@ export function WalletModal({
       setConfirmKind(null);
     } else {
       resetForms();
+      setHistoryDatePickerOpen(false);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen, initialTab, initialSubTab, initialHistorySubTab]);
@@ -265,7 +279,14 @@ export function WalletModal({
       />
 
       {/* 2. Modal Container (Black-Purple Theme & Thrill Borderless Aesthetic) */}
-      <div className="m-dialog-panel wallet-modal-panel relative z-10 flex w-full max-w-[440px] max-h-[92vh] flex-col overflow-y-auto border-0 rounded-[26px] shadow-[0_20px_60px_rgba(0,0,0,0.85)] sm:rounded-[30px]">
+      <div
+        className={cn(
+          "m-dialog-panel wallet-modal-panel relative z-10 flex w-full max-w-[440px] flex-col border-0 rounded-[26px] shadow-[0_20px_60px_rgba(0,0,0,0.85)] sm:rounded-[30px]",
+          historyDatePickerOpen
+            ? "max-h-none overflow-visible"
+            : "max-h-[92vh] overflow-y-auto",
+        )}
+      >
         {/* ========================================================= */}
         {/* Step 2 Header: สำหรับฝากเงิน Step 2                          */}
         {/* ========================================================= */}
@@ -477,7 +498,9 @@ export function WalletModal({
                     {t("withdraw.amountLabel")}
                   </span>
 
-                  <div className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-[color-mix(in_srgb,var(--t-active,var(--primary-start))_45%,transparent)] bg-[color-mix(in_srgb,var(--t-active,var(--primary-start))_14%,var(--bg-surface))] px-3 py-2 sm:gap-2">
+                  <div
+                    className={`flex w-full items-center justify-center gap-1.5 rounded-xl px-3 py-2 transition-colors sm:gap-2 ${WALLET_AMOUNT_FIELD_CLASS}`}
+                  >
                     <span className="text-2xl sm:text-3xl font-black text-display-accent">
                       ฿
                     </span>
@@ -518,11 +541,7 @@ export function WalletModal({
                           key={value}
                           type="button"
                           onClick={() => applyWithdrawAmount(value)}
-                          className={`flex-1 py-2 rounded-full text-xs font-black transition-all cursor-pointer border-0 ${
-                            isActive
-                              ? "bg-[linear-gradient(135deg,var(--t-ga,var(--primary-start)),var(--t-gb,var(--primary-end)))] text-[#ffffff]"
-                              : "bg-[color-mix(in_srgb,var(--t-active,var(--primary-start))_18%,var(--bg-surface))] text-[var(--text-primary)] hover:brightness-95"
-                          }`}
+                          className={`flex-1 rounded-full py-2 text-xs font-black transition-all cursor-pointer ${walletQuickAmountBtnClass(isActive)}`}
                         >
                           {formatWithdrawAmount(value)}
                         </button>
@@ -620,11 +639,7 @@ export function WalletModal({
                             setDepositAmount(value);
                             setDepositInput(String(value));
                           }}
-                          className={`py-2 px-1 rounded-xl text-xs font-black transition-all cursor-pointer border-0 ${
-                            isActive
-                              ? "bg-[linear-gradient(135deg,var(--t-ga,var(--primary-start)),var(--t-gb,var(--primary-end)))] text-[#ffffff]"
-                              : "bg-[color-mix(in_srgb,var(--t-active,var(--primary-start))_18%,var(--bg-surface))] text-[var(--text-primary)] hover:brightness-95"
-                          }`}
+                          className={`rounded-xl px-1 py-2 text-xs font-black transition-all cursor-pointer ${walletQuickAmountBtnClass(isActive)}`}
                         >
                           ฿{formatDepositAmount(value)}
                         </button>
@@ -644,7 +659,7 @@ export function WalletModal({
                       onChange={(e) => handleDepositInput(e.target.value)}
                       aria-label={t("deposit.bank.amountLabel")}
                       placeholder={t("deposit.bank.amountLabel")}
-                      className="w-full h-11 pl-9 pr-3 rounded-xl bg-[color-mix(in_srgb,var(--t-active,var(--primary-start))_14%,var(--bg-surface))] border border-[color-mix(in_srgb,var(--t-active,var(--primary-start))_45%,transparent)] text-white font-mono font-bold text-sm focus:outline-none focus:ring-1 focus:ring-[var(--t-active,var(--primary-start))]"
+                      className={`h-11 w-full rounded-xl pl-9 pr-3 font-mono text-sm font-bold text-white focus:outline-none focus:ring-1 focus:ring-[var(--t-active,var(--primary-start))] ${WALLET_AMOUNT_FIELD_CLASS}`}
                     />
                   </div>
                 </div>
@@ -844,11 +859,6 @@ export function WalletModal({
                 <span className="text-zinc-300 font-semibold">เติมครั้งแรก</span>
               </div>
 
-              <div className="p-2.5 rounded-xl bg-rose-500/15 border border-rose-500/25 flex items-center gap-2 text-[11px] font-bold text-rose-300 text-center justify-center">
-                <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
-                <span>ลูกค้าต้องทำตามเงื่อนไขที่กำหนดให้ครบถึงจะถอนได้</span>
-              </div>
-
               <div className="space-y-2 pt-1 text-xs">
                 <div className="flex items-center justify-between font-bold">
                   <span className="text-white font-semibold">เงื่อนไขที่ 1</span>
@@ -901,6 +911,7 @@ export function WalletModal({
               isAuthenticated={isAuthenticated}
               embedded
               compact
+              onDatePickerOpenChange={setHistoryDatePickerOpen}
             />
           </div>
         )}

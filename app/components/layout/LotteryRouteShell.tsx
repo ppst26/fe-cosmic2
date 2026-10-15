@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "@/lib/i18n/navigation";
 import { ArrowLeft } from "lucide-react";
-import { HeaderBar, Footer, FloatingControls, FeaturePageTitle } from "@/components/layout";
+import { HeaderBar, FloatingControls, FeaturePageTitle } from "@/components/layout";
 import { LoginModal } from "@/components/LoginModal";
 import { WalletModal } from "@/components/WalletModal";
 import { ThemeCustomizerModal } from "@/components/ThemeCustomizerModal";
@@ -42,7 +42,7 @@ export function LotteryRouteShell({
     isSlipsPage;
 
   return (
-    <div className="lobby-desktop-shell min-h-screen flex flex-col page text-white selection:bg-purple-600 selection:text-[#0d141d]">
+    <div className="lobby-desktop-shell lobby-desktop-shell--lottery min-h-screen flex flex-col page text-white selection:bg-purple-600 selection:text-[#0d141d]">
       <div className="lobby-desktop-shell__header-band shrink-0">
       {/* 1. Global Header Bar */}
       <HeaderBar
@@ -100,7 +100,7 @@ export function LotteryRouteShell({
                   <main
                     className={cn(
                       "page-shell page-shell--feature mx-auto flex w-full min-h-0 min-w-0 max-w-[var(--lobby-content-max)] flex-col overflow-x-clip px-2 sm:px-4 lg:px-6",
-                      isLotteryShell ? "lottery-page-main pt-0" : "pt-4 py-4 sm:py-6",
+                      isLotteryShell ? "lottery-page-main flex min-h-0 flex-1 flex-col pt-0" : "pt-4 py-4 sm:py-6",
                       isLotteryShell && subHeader?.title && "lottery-page-main--with-route-title",
                       isLotteryShell
                         ? hideBottomNav
@@ -143,10 +143,6 @@ export function LotteryRouteShell({
             </div>
           </div>
         </div>
-      </div>
-
-      <div className="relative z-[1] shrink-0">
-        <Footer />
       </div>
 
       {/* 5. Floating Controls */}

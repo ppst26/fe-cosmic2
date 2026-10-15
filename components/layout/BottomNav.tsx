@@ -51,7 +51,7 @@ function SideNavButton({
       type="button"
       onClick={onClick}
       className={cn(
-        "flex min-h-[32px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-0.5 pb-0.5 pt-0.5 transition-all duration-200 active:scale-95 border-0 cursor-pointer bg-transparent",
+        "flex min-h-[36px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-0.5 pb-0.5 pt-0.5 transition-all duration-200 active:scale-95 border-0 cursor-pointer bg-transparent",
         selected
           ? "text-zinc-300"
           : "text-zinc-500 hover:text-zinc-300",
@@ -165,8 +165,8 @@ export function BottomNav({
     }
   };
 
-  const barHeight = "calc(40px + env(safe-area-inset-bottom, 0px))";
-  const spacerHeight = "calc(48px + env(safe-area-inset-bottom, 0px))";
+  const barHeight = "calc(48px + env(safe-area-inset-bottom, 0px))";
+  const spacerHeight = "calc(56px + env(safe-area-inset-bottom, 0px))";
 
   return (
     <>
@@ -182,7 +182,7 @@ export function BottomNav({
           <div className="mobile-chrome-surface mobile-chrome-surface--bottom absolute inset-0" />
 
           <div
-            className="relative grid h-[40px] grid-cols-5 items-end"
+            className="relative grid h-[48px] grid-cols-5 items-end"
             style={{
               paddingBottom: "env(safe-area-inset-bottom, 0px)",
               paddingInline:
