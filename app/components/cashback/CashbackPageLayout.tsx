@@ -100,7 +100,7 @@ export function CashbackClaimRow({
         type="button"
         disabled={!canClaim}
         onClick={onClaim}
-        className="btn-primary shrink-0 cursor-pointer disabled:cursor-not-allowed disabled:opacity-45"
+        className="btn-primary shrink-0 cursor-pointer disabled:cursor-not-allowed disabled:opacity-70"
         style={{ width: "auto", height: 40, padding: "0 18px", fontSize: 13 }}
       >
         {claimLabel}
@@ -119,7 +119,7 @@ export function CashbackInsightPeriodTabs({ activeId, onSelect }: CashbackInsigh
   const t = useT("cashback");
   return (
     <div
-      className="grid grid-cols-4 gap-1 rounded-2xl bg-[var(--bg-nav)] p-1"
+      className="grid grid-cols-4 gap-1 rounded-full border-0 bg-[color-mix(in_srgb,var(--text-primary)_10%,var(--bg-surface))] p-1"
       role="group"
       aria-label={t("periods.ariaLabel")}
     >
@@ -132,10 +132,10 @@ export function CashbackInsightPeriodTabs({ activeId, onSelect }: CashbackInsigh
             aria-pressed={isActive}
             onClick={() => onSelect(period.id)}
             className={cn(
-              "min-h-9 cursor-pointer rounded-xl border-0 px-1.5 py-2 text-xs font-medium leading-snug transition-colors sm:text-[13px]",
+              "min-h-9 cursor-pointer rounded-full border-0 px-1.5 py-2 text-xs font-medium leading-snug transition-colors sm:text-[13px]",
               isActive
-                ? "bg-[image:var(--primary-gradient)] text-white shadow-[var(--primary-shadow)]"
-                : "bg-transparent text-[var(--text-secondary)] hover:text-white",
+                ? "bg-[image:var(--primary-gradient)] text-[var(--primary-text,#fff)] font-semibold"
+                : "bg-transparent text-[var(--text-primary)] hover:bg-[color-mix(in_srgb,var(--text-primary)_8%,transparent)]",
             )}
           >
             {t(period.labelKey)}

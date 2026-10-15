@@ -33,13 +33,13 @@ export const FloatingControls: React.FC<FloatingControlsProps> = ({
   };
 
   return (
-    <div className="hidden md:flex fixed bottom-6 right-5 z-40 flex-col items-center gap-3">
+    <div className="fixed bottom-[88px] right-3 z-40 flex flex-col items-center gap-3 md:bottom-6 md:right-5">
       {/* Scroll to Top */}
       {showScrollTop && (
         <button
           onClick={scrollToTop}
           title="เลื่อนขึ้นด้านบน"
-          className="w-11 h-11 rounded-full bg-[var(--bg-surface)] text-zinc-400 hover:text-zinc-200 hover:bg-[var(--bg-surface-2)] flex items-center justify-center transition-all cursor-pointer active:scale-95 border-0"
+          className="hidden md:flex w-11 h-11 rounded-full bg-[var(--bg-surface)] text-zinc-400 hover:text-zinc-200 hover:bg-[var(--bg-surface-2)] items-center justify-center transition-all cursor-pointer active:scale-95 border-0"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 10l7-7m0 0l7 7m-7-7v18" />
@@ -57,7 +57,7 @@ export const FloatingControls: React.FC<FloatingControlsProps> = ({
           }
         }}
         title={isLoggedIn ? "คลิกเพื่อสลับเป็น: ยังไม่เข้าสู่ระบบ (Guest)" : "คลิกเพื่อสลับเป็น: เข้าสู่ระบบแล้ว (Member)"}
-        className={`group relative px-3.5 py-2 rounded-full border-0 transition-all duration-300 active:scale-95 cursor-pointer flex items-center gap-2 ${
+        className={`hidden md:flex group relative px-3.5 py-2 rounded-full border-0 transition-all duration-300 active:scale-95 cursor-pointer items-center gap-2 ${
           isLoggedIn
             ? "bg-[var(--bg-surface-2)] text-zinc-200 font-extrabold"
             : "bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-2)] text-zinc-400 font-bold"

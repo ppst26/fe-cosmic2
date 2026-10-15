@@ -174,7 +174,7 @@ export function TransactionDateRangeDialog({
             type="button"
             onClick={handleConfirm}
             disabled={!rangeStart}
-            className={`${COSMIC_BTN_PRIMARY} cosmic-cta-primary--sm !min-h-11 w-full text-sm disabled:opacity-45`}
+            className={`${COSMIC_BTN_PRIMARY} cosmic-cta-primary--sm !min-h-11 w-full text-sm disabled:opacity-70`}
           >
             {t("calendar.confirm")}
           </button>

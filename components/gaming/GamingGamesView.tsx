@@ -8,10 +8,7 @@ import { GamingProviderGamesPanel } from "@/components/gaming/GamingProviderGame
 import { getGamesByProvider } from "@/app/data/providerGamesData";
 import { resolveCategoryProviderId } from "@/lib/categoryProviderPaths";
 import { getGamingCategory, type GamingCategoryId } from "@/lib/gamingCategories";
-import {
-  listProvidersForCategory,
-  resolveProviderForCategory,
-} from "@/lib/gamingProviders";
+import { useGamingProviders } from "@/app/hooks/api/games";
 
 type GameTab = "all" | "favorite";
 
@@ -32,9 +29,11 @@ export function GamingGamesView({ categoryId, providerKey }: GamingGamesViewProp
   const meta = getGamingCategory(categoryId);
   if (!meta) notFound();
 
-  const providers = listProvidersForCategory(meta);
-  const provider = resolveProviderForCategory(meta, providerKey);
-  if (!provider) notFound();
+  const providerApi = useGamingProviders(categoryId);
+  const providers = providerApi.data ?? [];
+  const provider = providers.find((p) => p.key === providerKey) ?? null;
+  // ยังโหลดรายการค่ายไม่เสร็จ = ยังไม่รู้ว่ามีค่ายนี้ไหม → ไม่ 404 จนกว่าข้อมูลจะมา
+  if (providerApi.data && !provider) notFound();
 
   const [tab, setTab] = useState<GameTab>("all");
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
@@ -59,6 +58,8 @@ export function GamingGamesView({ categoryId, providerKey }: GamingGamesViewProp
       return next;
     });
   };
+
+  if (!provider) return null;
 
   return (
     <div className="gaming-games-layout">

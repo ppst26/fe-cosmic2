@@ -17,9 +17,9 @@ interface GamingFilterSidebarProps {
   resultUnit: string;
 }
 
-/** หมวดที่แสดงโลโก้ค่ายใน sidebar — สล็อตและยิงปลาเท่านั้น (คาสิโน/กีฬา/เกมไพ่ ค่ายคือรายการฝั่งขวา) */
+/** หมวดที่แสดงโลโก้ค่ายใน sidebar/แถบสลับค่าย — สล็อต ยิงปลา เกมไพ่ (คาสิโน/กีฬาไม่มี) */
 export function categoryShowsProviderLogos(meta: GamingCategoryMeta): boolean {
-  return meta.id === "slot" || meta.id === "fish";
+  return meta.id === "slot" || meta.id === "fish" || meta.id === "card";
 }
 
 /** แถวโลโก้ค่ายแนวนอนสำหรับมือถือ (สล็อต/ยิงปลา) — แทน sidebar ตัวกรองที่ซ่อนต่ำกว่า lg */

@@ -31,6 +31,7 @@
   --t-ga: #202020;
   --icon-accent: var(--t-icon);
   --cta-gold-fg: #111111;
+  --t-at: #111111;
   --t-gb: #0b0d11;
   --t-icon: #ffd600;
   --t-action: #ffd600;
@@ -109,6 +110,7 @@
   --t-ga: #ff2d95;
   --icon-accent: var(--t-icon);
   --cta-gold-fg: #2a0a1c;
+  --t-at: #2a0a1c;
   --t-gb: #b5179e;
   --t-icon: #ff7ac3;
   --t-action: #ff7ac3;
@@ -187,6 +189,7 @@
   --t-ga: #102993;
   --icon-accent: var(--t-icon);
   --cta-gold-fg: #04123a;
+  --t-at: #04123a;
   --t-gb: #050f3b;
   --t-icon: #51b0ff;
   --t-action: #51b0ff;
@@ -265,6 +268,7 @@
   --t-ga: #202020;
   --icon-accent: var(--t-icon);
   --cta-gold-fg: #ffffff;
+  --t-at: #ffffff;
   --t-gb: #0b0d11;
   --t-icon: #df6709;
   --t-action: #df6709;
@@ -343,6 +347,7 @@
   --t-ga: #101421;
   --icon-accent: var(--t-icon);
   --cta-gold-fg: #1a1405;
+  --t-at: #1a1405;
   --t-gb: #002830;
   --t-icon: #fef1cf;
   --t-action: #fef1cf;
@@ -421,6 +426,7 @@
   --t-ga: #772639;
   --icon-accent: var(--t-icon);
   --cta-gold-fg: #2a0a14;
+  --t-at: #2a0a14;
   --t-gb: #400a1a;
   --t-icon: #e6e6e6;
   --t-action: #e6e6e6;
@@ -562,6 +568,7 @@
   --t-ga: #d9202e;
   --icon-accent: var(--t-icon);
   --cta-gold-fg: #3a2a00;
+  --t-at: #3a2a00;
   --t-gb: #99121d;
   --t-icon: #99121d;
   --t-action: #ffd864;
@@ -703,6 +710,7 @@
   --t-ga: #4ea8ff;
   --icon-accent: var(--t-icon);
   --cta-gold-fg: #3a2a00;
+  --t-at: #3a2a00;
   --t-gb: #0078ab;
   --t-icon: #0078ab;
   --t-action: #ffd864;
@@ -844,6 +852,7 @@
   --t-ga: #5ed076;
   --icon-accent: var(--t-icon);
   --cta-gold-fg: #3a2a00;
+  --t-at: #3a2a00;
   --t-gb: #10943e;
   --t-icon: #10943e;
   --t-action: #ffd864;
@@ -985,6 +994,7 @@
   --t-ga: #df5c90;
   --icon-accent: var(--t-icon);
   --cta-gold-fg: #3a2a00;
+  --t-at: #3a2a00;
   --t-gb: #741a61;
   --t-icon: #741a61;
   --t-action: #ffd864;
@@ -1126,6 +1136,7 @@
   --t-ga: #1f2735;
   --icon-accent: var(--t-icon);
   --cta-gold-fg: #0b1530;
+  --t-at: #0b1530;
   --t-gb: #0e131c;
   --t-icon: #0e131c;
   --t-action: #72a3f9;
@@ -1254,11 +1265,33 @@
   color: #ffe0e0;
 }
 
-/* แถบเมนูหมวดเกม desktop — ธีมสว่างใช้เทาเข้มให้อ่านง่าย */
-[data-mode="light"] .category-nav-desktop {
-  background: #1b1e25;
-  border-top-color: rgba(255, 255, 255, 0.08);
-  border-bottom-color: rgba(255, 255, 255, 0.06);
+/* แถบเมนูหมวดเกม desktop — พื้นไล่สีธีมเหมือน header · active = glow + เส้นล่างสีขาว */
+[data-theme]:not([data-theme="black-purple"]) .category-nav-desktop {
+  background: var(--chrome-bg);
+  border-top-color: rgba(255, 255, 255, 0.18);
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+[data-theme]:not([data-theme="black-purple"]) .category-nav-desktop__item {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+[data-theme]:not([data-theme="black-purple"]) .category-nav-desktop__item:hover,
+[data-theme]:not([data-theme="black-purple"]) .category-nav-desktop__item.is-active {
+  color: #ffffff;
+}
+
+[data-theme]:not([data-theme="black-purple"]) .category-nav-desktop__glow {
+  background: radial-gradient(ellipse 85% 120% at 50% 100%, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.1) 45%, transparent 72%);
+}
+
+[data-theme]:not([data-theme="black-purple"]) .category-nav-desktop__indicator {
+  background: #ffffff;
+  box-shadow: none;
+}
+
+[data-theme]:not([data-theme="black-purple"]) .category-nav-desktop__item.is-active .category-nav-desktop__icon img {
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
 }
 
 [data-theme]:not([data-theme="black-purple"]) .theme-brand-surface .btn-gold-outline {
@@ -1323,8 +1356,8 @@
   color: var(--t-active);
 }
 
-/* ธีมสว่าง: ไม่ใช้ drop shadow ใต้การ์ด (ยกเว้น dropdown/dialog ที่ต้องลอยเหนือพื้น) */
-[data-mode="light"] [class*="shadow-["]:not(.theme-dropdown):not(.m-dialog-panel):not([role="dialog"]) {
+/* ทุกธีม: ไม่ใช้ drop shadow ใต้การ์ด (ยกเว้น dropdown/dialog ที่ต้องลอยเหนือพื้น) */
+[data-theme] [class*="shadow-["]:not(.theme-dropdown):not(.m-dialog-panel):not([role="dialog"]) {
   box-shadow: none !important;
 }
 
@@ -1336,4 +1369,56 @@
 /* พื้นด้านนอกของ drawer เมนูมือถือ = สีไล่ตามธีม (การ์ดข้างในคงสี surface เดิม) */
 [data-theme]:not([data-theme="black-purple"]) .theme-drawer {
   background: var(--chrome-bg);
+}
+
+/* ธีมสว่าง: ปุ่มหลัก / tab / chip ที่ถูกเลือกในเนื้อหา = สีธีม (active) + ตัวอักษรตามคู่สี · บนพื้น brand (header/drawer) คงปุ่มสีทองเดิม */
+[data-theme][data-mode="light"] {
+  --primary-gradient: linear-gradient(135deg, var(--t-active), color-mix(in srgb, var(--t-active) 78%, black));
+  --primary-text: var(--t-active-text);
+  --primary-border: transparent;
+  --primary-shadow: none;
+  --cta-primary-gradient: var(--primary-gradient);
+  --cta-primary-box-shadow: none;
+  --cta-gold-fg: var(--t-active-text);
+  --cta-gold-border: transparent;
+}
+
+[data-theme][data-mode="light"] :is(.theme-brand-surface, .mobile-chrome-surface--top, .mobile-chrome-surface--bottom, .theme-drawer, .theme-footer-brand) {
+  --primary-gradient: linear-gradient(100deg, var(--primary-start) 0%, color-mix(in srgb, var(--primary-start) 70%, var(--primary-mid)) 28%, var(--primary-mid) 60%, var(--primary-end) 100%);
+  --primary-text: var(--t-at);
+  --primary-border: color-mix(in srgb, var(--t-pe) 80%, transparent);
+  --primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  --cta-primary-gradient: var(--primary-gradient);
+  --cta-primary-box-shadow: var(--primary-shadow);
+  --cta-gold-fg: var(--t-at);
+  --cta-gold-border: var(--primary-border);
+}
+
+/* ธีมสว่าง: การ์ด/แท็บพื้นผิวไม่มีเงาด้านในล่าง (ให้ขอบเรียบเหมือนการ์ดแบน) */
+[data-mode="light"] :is(.surface, .surface-reference, .surface-tab, .tab-btn, .tab-btn.active, .vip-panel-card) {
+  box-shadow: none;
+}
+
+/* ธีมสว่าง: ป้ายเมนูพื้นอ่อนสีธีม + ตัวอักษรสีเข้ม (พื้นเข้ม + ตัวอักษรเข้มอ่านไม่ออก) */
+[data-mode="light"] .menu-row-tag {
+  background: color-mix(in srgb, var(--accent-primary) 16%, #ffffff);
+  color: color-mix(in srgb, var(--accent-primary) 45%, #000000);
+  border: 1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent);
+}
+
+/* ธีมสว่าง: การ์ด/ตารางต้องแยกจากพื้นหลังชัด — พื้นขาว + ขอบเข้มขึ้น (เดิมเทาอ่อนกลืนกับ --bg-app) */
+[data-mode="light"] .glass-card--soft,
+[data-mode="light"] .glass-card {
+  background: var(--card-solid);
+  border: 1px solid var(--border-default);
+}
+[data-mode="light"] .tx-history-table-wrap {
+  background: var(--card-solid);
+  border: 1px solid var(--border-default);
+}
+[data-mode="light"] .tx-history-table thead th {
+  background: color-mix(in srgb, var(--t-active, var(--primary-start)) 12%, var(--card-solid));
+}
+[data-mode="light"] .tx-history-table tbody td {
+  border-top-color: var(--border-subtle);
 }

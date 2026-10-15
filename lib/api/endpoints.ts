@@ -43,6 +43,7 @@ export const ENDPOINTS = {
   fetchHomeHighlights: { method: "GET", path: "/api/lobby/highlights", auth: false, client: "fetchHomeHighlights" },
   fetchHomeGames: { method: "GET", path: "/api/lobby/games", auth: false, client: "fetchHomeGames" },
   fetchHomeProviders: { method: "GET", path: "/api/lobby/providers", auth: false, client: "fetchHomeProviders" },
+  fetchGamingProviders: { method: "GET", path: "/api/games/providers", auth: false, client: "fetchGamingProviders" },
   fetchHomeFeatureActions: { method: "GET", path: "/api/lobby/feature-actions", auth: false, client: "fetchHomeFeatureActions" },
   fetchHomeTournaments: { method: "GET", path: "/api/lobby/tournaments", auth: false, client: "fetchHomeTournaments" },
   fetchHomeMostOnline: { method: "GET", path: "/api/lobby/most-online", auth: false, client: "fetchHomeMostOnline" },

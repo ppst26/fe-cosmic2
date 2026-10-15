@@ -48,8 +48,8 @@ export function LoggedInStandaloneShell({
         onOpenWithdraw={openWithdraw}
       />
 
-      <div className="sticky top-[var(--mobile-chrome-height,56px)] md:top-[64px] z-30 w-full border-b border-white/[0.06] bg-[var(--bg-nav)]">
-        <div className="mx-auto flex max-w-[var(--lobby-content-max)] items-center gap-3 px-3 py-2 sm:px-4 lg:px-6">
+      <div className="sticky top-[var(--mobile-chrome-height,56px)] z-30 w-full md:hidden border-b border-white/[0.06] bg-[var(--bg-nav)]">
+        <div className="mx-auto flex max-w-[var(--lobby-content-max)] items-center gap-3 px-3 py-1 sm:px-4 lg:px-6">
           {showBackButton ? (
             <Link
               href={backHref}
@@ -67,7 +67,7 @@ export function LoggedInStandaloneShell({
         </div>
       </div>
 
-      <main className="mx-auto w-full max-w-[var(--lobby-content-max)] flex-1 px-3 py-3 sm:px-4 sm:py-4 lg:px-6">
+      <main className="mx-auto w-full max-w-[var(--lobby-content-max)] flex-1 px-3 py-2 sm:px-4 sm:py-4 lg:px-6">
         {hidePageTitle ? null : (
           <h1 className="mb-4 text-xl font-semibold text-white sm:text-2xl">{title}</h1>
         )}

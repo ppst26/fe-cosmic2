@@ -25,7 +25,7 @@ export default function ReferralPage() {
         onOpenWithdraw={openWithdraw}
       />
 
-      <main className="flex-1 w-full max-w-[var(--lobby-content-max)] mx-auto px-3.5 sm:px-5 lg:px-6 py-3 sm:py-5 space-y-4">
+      <main className="flex-1 w-full max-w-[var(--lobby-content-max)] mx-auto px-3.5 sm:px-5 lg:px-6 py-1.5 sm:py-5 space-y-4">
         <Breadcrumb
           items={[
             { label: "กิจกรรม", href: "/" },

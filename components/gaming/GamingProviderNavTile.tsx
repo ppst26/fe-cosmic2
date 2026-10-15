@@ -14,7 +14,7 @@ interface GamingProviderNavTileProps {
 }
 
 export function GamingProviderNavTile({ provider, href, active, className = "" }: GamingProviderNavTileProps) {
-  const label = provider.shortName ?? provider.title.slice(0, 3).toUpperCase();
+  const label = provider.shortName ?? provider.title;
 
   return (
     <Link
@@ -38,7 +38,7 @@ export function GamingProviderNavTile({ provider, href, active, className = "" }
           }
         />
       ) : (
-        <span className="text-[10px] font-bold text-zinc-300">{label}</span>
+        <span className="line-clamp-2 break-words text-center text-[8.5px] font-bold leading-tight text-zinc-300">{label}</span>
       )}
     </Link>
   );

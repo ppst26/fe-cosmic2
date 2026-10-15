@@ -175,7 +175,9 @@
       "balanceAfter": "คงเหลือหลังแลก",
       "cancel": "ยกเลิก",
       "confirm": "ยืนยัน",
-      "processing": "กำลังดำเนินการ…"
+      "processing": "กำลังดำเนินการ…",
+      "successTitle": "แลกเครดิตสำเร็จ",
+      "success": "คุณได้รับเครดิต {amount} แล้ว"
     }
   },
   "activities": {

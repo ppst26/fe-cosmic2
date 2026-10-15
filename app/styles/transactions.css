@@ -107,7 +107,7 @@
   background: transparent;
   padding: 0.5rem 0.35rem;
   font-size: 0.8125rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-muted);
   cursor: pointer;
   transition: color 150ms ease;
@@ -192,14 +192,14 @@
 
 .tx-history-summary strong,
 .tx-history-summary .tabular-nums {
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .tx-calendar-dialog {
   border: 0;
   border-radius: var(--radius-panel);
   background: var(--cosmic-modal-surface-bg);
-  box-shadow: 0 24px 56px rgb(0 0 0 / 0.65);
+  box-shadow: none;
 }
 
 .tx-calendar-grid {

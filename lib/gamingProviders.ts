@@ -3,7 +3,12 @@ import { CASINO_ITEMS } from "@/app/data/casinoProvidersData";
 import { FISHING_ITEMS } from "@/app/data/fishingProvidersData";
 import { FEATURED_SLOT_PROVIDERS, GRID_SLOT_PROVIDERS } from "@/app/data/slotProvidersData";
 import { SPORT_ITEMS } from "@/app/data/sportProvidersData";
-import { slotProviderNavLogoSrc } from "@/data/slotProviderNavLogos";
+import {
+  CARD_PROVIDER_NAV_LOGOS,
+  FISH_PROVIDER_NAV_LOGOS,
+  providerNavLogoSrc,
+  slotProviderNavLogoSrc,
+} from "@/data/slotProviderNavLogos";
 import type { GamingCategoryMeta } from "@/lib/gamingCategories";
 
 export type GamingProviderEntry = {
@@ -31,7 +36,8 @@ export function listProvidersForCategory(meta: GamingCategoryMeta): GamingProvid
         return {
           key: p.id,
           title: p.name,
-          image: navLogo ?? p.coverSrc,
+          // สล็อตแสดงเฉพาะโลโก้ค่าย (public/slot provider logo) — ไม่ใช้ภาพปกเกม; ค่ายที่ไม่มีโลโก้แสดงเป็นชื่อ
+          image: navLogo,
           navLogo: Boolean(navLogo),
           href: p.href || `/slots/${p.id}`,
         };
@@ -41,9 +47,15 @@ export function listProvidersForCategory(meta: GamingCategoryMeta): GamingProvid
     case "sport":
       return SPORT_ITEMS.map((p) => ({ key: lastSegment(p.href), title: p.title, image: p.coverSrc, href: p.href }));
     case "fish":
-      return FISHING_ITEMS.map((p) => ({ key: lastSegment(p.href), title: p.title, image: p.coverSrc, href: p.href }));
+      return FISHING_ITEMS.map((p) => {
+        const logo = providerNavLogoSrc(FISH_PROVIDER_NAV_LOGOS, lastSegment(p.href));
+        return { key: lastSegment(p.href), title: p.title, image: logo, navLogo: Boolean(logo), href: p.href };
+      });
     case "card":
-      return CARDS_ITEMS.map((p) => ({ key: lastSegment(p.href), title: p.title, image: p.coverSrc, href: p.href }));
+      return CARDS_ITEMS.map((p) => {
+        const logo = providerNavLogoSrc(CARD_PROVIDER_NAV_LOGOS, lastSegment(p.href));
+        return { key: lastSegment(p.href), title: p.title, image: logo, navLogo: Boolean(logo), href: p.href };
+      });
   }
 }
 

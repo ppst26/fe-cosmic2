@@ -520,7 +520,7 @@ export function WalletModal({
                           onClick={() => applyWithdrawAmount(value)}
                           className={`flex-1 py-2 rounded-full text-xs font-black transition-all cursor-pointer border-0 ${
                             isActive
-                              ? "bg-white text-black shadow-sm scale-105"
+                              ? "bg-white text-black shadow-sm"
                               : "bg-[var(--bg-surface)] text-zinc-300 hover:bg-[var(--bg-surface-2)] hover:text-white"
                           }`}
                         >

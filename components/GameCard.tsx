@@ -88,7 +88,7 @@ export const GameCard: React.FC<GameCardProps> = ({ game, featured = false }) =>
           }}
           className={`absolute top-2 right-2 z-10 w-7 h-7 rounded-full flex items-center justify-center transition-all cursor-pointer border-0 ${
             isFavorite
-              ? "bg-[#ef4444] text-white scale-110"
+              ? "bg-[#ef4444] text-white"
               : "bg-black/50 text-zinc-300 hover:text-white hover:bg-black/80"
           }`}
         >

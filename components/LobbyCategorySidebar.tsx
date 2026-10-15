@@ -39,7 +39,7 @@ export function LobbyCategorySidebar({ className = "" }: { className?: string })
               </div>
               <span
                 className={[
-                  "label mt-0.5 block whitespace-nowrap text-[10.5px] font-semibold leading-none sm:text-[12px]",
+                  "label mt-0.5 block whitespace-nowrap text-[10px] font-medium leading-none sm:text-[11px]",
                   active ? "" : "text-white/90",
                 ].join(" ")}
               >

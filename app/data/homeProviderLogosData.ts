@@ -5,7 +5,7 @@ import type { HomeProviderLogoItem } from "@/app/types/providers";
  * ถูกเรียกใช้โดย ProviderLogoMarquee.tsx / ProvidersSection.tsx
  */
 
-const PROVIDER_LOGO_DIR = "/provider%20logo";
+const PROVIDER_LOGO_DIR = "/slot%20provider%20logo";
 
 function providerLogo(file: string): string {
   return `${PROVIDER_LOGO_DIR}/${file}`;

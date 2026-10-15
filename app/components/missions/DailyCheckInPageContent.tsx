@@ -192,8 +192,8 @@ function CheckInView({ checkIn, embedded }: { checkIn: CheckInData; embedded: bo
           aria-labelledby="checkin-success-title"
         >
           <div className="m-dialog-panel relative w-full max-w-[340px] rounded-[24px] border-0 p-6 text-center shadow-[0_20px_50px_rgba(0,0,0,0.85)] animate-scale-up">
-            <div className="relative mx-auto mb-3 h-16 w-16">
-              <CheckInGemIcon className="relative h-16 w-16" />
+            <div className="mx-auto mb-3 grid h-20 w-20 place-items-center rounded-full" style={{ background: "linear-gradient(135deg, var(--t-ga, var(--primary-start)), var(--t-gb, var(--primary-end)))" }}>
+              <CheckInGemIcon className="relative h-14 w-14" />
             </div>
 
             <h3 id="checkin-success-title" className="text-lg font-black text-white">{t("checkIn.success.title")}</h3>

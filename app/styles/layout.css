@@ -520,7 +520,6 @@
   color: var(--cta-gold-fg);
   background: var(--action-solid);
   box-shadow: 0 4px 16px rgb(249 201 60 / 35%);
-  transform: scale(1.02);
 }
 
 /*

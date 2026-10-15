@@ -111,10 +111,10 @@ export function HomeScreenShortcutPromo({ className }: { className?: string }) {
   const stepsPanelId = "home-a2hs-steps-panel";
   const platformBtn = (active: boolean) =>
     cn(
-      "inline-flex h-10 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full border-0 text-sm font-bold transition-colors active:scale-95 disabled:opacity-60",
+      "inline-flex h-10 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full border-0 text-sm font-semibold transition-colors disabled:opacity-60",
       active
-        ? "bg-[var(--brand-violet-600)] text-white"
-        : "bg-[var(--bg-surface-2)] text-zinc-300 hover:bg-[var(--surface-4)] hover:text-white",
+        ? "bg-[#ffffff] text-[#1b2230]"
+        : "bg-[#ffffff]/20 text-[#ffffff] hover:bg-[#ffffff]/30",
     );
 
   return (
@@ -126,10 +126,10 @@ export function HomeScreenShortcutPromo({ className }: { className?: string }) {
         {t("a2hs.title")}
       </h2>
 
-      <div className="flex items-center gap-3 overflow-hidden rounded-2xl bg-[var(--surface-2)] p-4">
+      <div className="flex items-center gap-3 overflow-hidden rounded-2xl p-4 text-[#ffffff]" style={{ background: "var(--chrome-bg, var(--primary-gradient))" }}>
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-black text-white">{t("a2hs.cardTitle")}</p>
-          <p className="mt-0.5 text-xs text-[var(--text-tertiary)]">{t("a2hs.cardSubtitle")}</p>
+          <p className="text-sm font-semibold text-[#ffffff]">{t("a2hs.cardTitle")}</p>
+          <p className="mt-0.5 text-xs text-[#ffffff]/80">{t("a2hs.cardSubtitle")}</p>
 
           <div className="mt-3 flex gap-2" role="group" aria-label={t("a2hs.platformsAriaLabel")}>
             <button
@@ -166,7 +166,7 @@ export function HomeScreenShortcutPromo({ className }: { className?: string }) {
         </div>
       </div>
 
-      <div className="mt-2 overflow-hidden rounded-2xl bg-[var(--surface-1)]">
+      <div className="mt-2 overflow-hidden rounded-2xl bg-[var(--surface-2)]">
         <button
           type="button"
           className="flex w-full cursor-pointer items-center justify-between gap-2 border-0 bg-transparent px-4 py-3 text-left text-sm font-bold text-white"

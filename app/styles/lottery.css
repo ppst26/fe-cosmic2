@@ -900,7 +900,7 @@ main.page-shell.lottery-page-main {
   border-color: rgb(255 255 255 / 0.38);
   background: var(--cta-white-bg);
   color: var(--cta-white-fg);
-  box-shadow: 0 2px 12px rgb(0 0 0 / 0.16);
+  box-shadow: none;
 }
 
 /* ประเภทการแทง */

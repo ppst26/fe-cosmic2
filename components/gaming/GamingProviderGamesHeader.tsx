@@ -23,9 +23,9 @@ export function GamingProviderGamesHeader({
     <div
       className="gaming-lobby-panel flex items-center justify-between gap-2 px-2.5 py-2.5 sm:px-3 sm:py-3"
     >
-      <h1 className="min-w-0 truncate text-sm font-black uppercase tracking-wide text-[var(--accent-primary)] sm:text-base">
+      <h2 className="min-w-0 truncate text-sm font-black uppercase tracking-wide text-[var(--accent-primary)] sm:text-base">
         {providerTitle}
-      </h1>
+      </h2>
       <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
         <Link
           href="/search"

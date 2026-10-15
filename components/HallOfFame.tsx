@@ -88,10 +88,8 @@ export function HallOfFame({ datasets, className = "" }: HallOfFameProps) {
                 aria-selected={selected}
                 aria-controls={`${panelId}-panel`}
                 onClick={() => setActiveTab(tab.id)}
-                className={`min-h-8 whitespace-nowrap cursor-pointer font-semibold transition-all ${
-                  selected
-                    ? "gold-tab gold-tab--compact"
-                    : "px-4 py-1.5 rounded-full border-0 text-xs sm:text-sm bg-[var(--surface-2)] lobby-tab-inactive hover:bg-[var(--surface-3)]"
+                className={`hof-tab h-9 sm:h-10 whitespace-nowrap cursor-pointer rounded-full border-0 px-4 text-[0.8125rem] font-semibold sm:text-sm ${
+                  selected ? "hof-tab--active" : "bg-[var(--surface-2)] lobby-tab-inactive"
                 }`}
               >
                 {tab.label}

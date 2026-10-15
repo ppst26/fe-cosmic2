@@ -126,7 +126,7 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
   };
 
   const tabBtn = (active: boolean) =>
-    `py-2 px-1 text-center rounded-xl text-xs sm:text-[13px] font-extrabold transition-all cursor-pointer border-0 active:scale-95 ${
+    `!h-10 !min-w-0 !gap-0 !px-1.5 !py-0 whitespace-nowrap text-center !rounded-xl !text-[11px] min-[400px]:!text-xs sm:!text-[13px] !font-semibold !shadow-none transition-colors cursor-pointer border-0 active:scale-95 ${
       active ? "button-dark-purple shadow-none" : "bg-transparent text-zinc-400 hover:text-white"
     }`;
 
@@ -161,11 +161,11 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
 
           <div className="relative w-28 h-28 sm:w-32 sm:h-32 shrink-0 -mr-2 -mt-2">
             <Image
-              src="/assets/referral-money-bag.png"
+              src="/menu-icon/referral.avif"
               alt={t("promo.ariaLabel")}
               fill
               priority
-              className="object-contain filter drop-shadow-[0_8px_20px_rgba(249,201,60,0.35)] transform hover:scale-105 transition-transform duration-300"
+              className="object-contain transform hover:scale-105 transition-transform duration-300"
             />
           </div>
         </div>
@@ -218,8 +218,8 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
                 <span className="text-[11px] sm:text-xs font-bold text-zinc-400 block">
                   {t("earning.claimableIncome")}
                 </span>
-                <div className="flex items-baseline gap-1.5 mt-0.5">
-                  <span className="text-2xl sm:text-3xl font-black text-white font-mono tracking-tight">
+                <div className="mt-1 flex items-center gap-1.5">
+                  <span className="cosmic-value cosmic-value--reward text-2xl sm:text-3xl font-black font-mono tracking-tight">
                     {formatReferralCurrency(data.summary.bonusClaimableThb)}
                   </span>
                   <button
@@ -239,7 +239,7 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
               <button
                 type="button"
                 disabled
-                className="button-dark-purple py-2.5 px-4 sm:px-5 rounded-xl text-xs sm:text-[13px] font-extrabold flex items-center gap-1.5 border-0 opacity-45 cursor-not-allowed"
+                className="button-dark-purple py-2.5 px-4 sm:px-5 rounded-xl text-xs sm:text-[13px] font-extrabold flex items-center gap-1.5 border-0 opacity-70 cursor-not-allowed"
               >
                 <span>{t("earning.claim")}</span>
               </button>
@@ -251,19 +251,19 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
         <div className="grid grid-cols-3 gap-2 text-center">
           <div className="rounded-xl bg-[var(--bg-surface-2)] p-2.5 border border-white/[0.02]">
             <span className="text-[10px] font-bold text-zinc-400 block">{t("stats.friends")}</span>
-            <span className="text-sm font-black text-white font-mono">
+            <span className="cosmic-value cosmic-value--emphasis text-sm font-black font-mono">
               {fmt.people(overview.stats.friendsCount)}
             </span>
           </div>
           <div className="rounded-xl bg-[var(--bg-surface-2)] p-2.5 border border-white/[0.02]">
             <span className="text-[10px] font-bold text-zinc-400 block">{t("stats.totalTurnover")}</span>
-            <span className="text-sm font-black text-white font-mono">
+            <span className="cosmic-value cosmic-value--emphasis text-sm font-black font-mono">
               {formatReferralCurrency(overview.stats.totalTurnoverThb)}
             </span>
           </div>
           <div className="rounded-xl bg-[var(--bg-surface-2)] p-2.5 border border-white/[0.02]">
             <span className="text-[10px] font-bold text-zinc-400 block">{t("stats.totalEarnings")}</span>
-            <span className="text-sm font-black text-display-accent font-mono">
+            <span className="cosmic-value cosmic-value--reward text-sm font-black font-mono">
               {formatReferralCurrency(overview.stats.totalEarningsThb)}
             </span>
           </div>
@@ -493,7 +493,7 @@ function EarningSection({
       <div className="rounded-[20px] surface p-4 flex items-center justify-between border border-white/[0.04] shadow-sm">
         <div>
           <span className="text-xs font-bold text-zinc-400 block">{t("earning.networkIncomePeriod")}</span>
-          <span className="text-2xl sm:text-3xl font-black text-white font-mono tracking-tight block mt-0.5">
+          <span className="cosmic-value cosmic-value--reward text-2xl sm:text-3xl font-black font-mono tracking-tight block mt-0.5">
             {formatReferralCurrency(total)}
           </span>
         </div>
@@ -527,7 +527,7 @@ function EarningSection({
                   <div className="text-left font-mono text-zinc-400">
                     {formatReferralEarningDateTime(item.occurredAt)}
                   </div>
-                  <div className="text-right font-mono font-black text-display-accent">
+                  <div className="text-right font-mono font-black cosmic-value cosmic-value--success">
                     +{formatReferralCurrency(item.amountThb)}
                   </div>
                 </div>
@@ -541,7 +541,7 @@ function EarningSection({
                     total: fmt.records(filtered.length),
                   })}
                 </div>
-                <div className="text-right font-mono text-zinc-300">+{formatReferralCurrency(total)}</div>
+                <div className="text-right font-mono cosmic-value cosmic-value--success">+{formatReferralCurrency(total)}</div>
               </div>
             </div>
           ) : (

@@ -2,6 +2,8 @@
 
 import { useCallback, useState } from "react";
 import { useAuth } from "@/app/components/auth/AuthProvider";
+import { useT } from "@/lib/i18n/I18nProvider";
+import { useToastOptional } from "@/context/ToastContext";
 import { LogoutConfirmDialogView } from "@/app/components/auth/LogoutConfirmDialog";
 
 /**
@@ -9,6 +11,8 @@ import { LogoutConfirmDialogView } from "@/app/components/auth/LogoutConfirmDial
  */
 export function useLogoutConfirm(onSuccess?: () => void) {
   const { logout } = useAuth();
+  const t = useT("auth");
+  const { showToast } = useToastOptional();
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -20,10 +24,11 @@ export function useLogoutConfirm(onSuccess?: () => void) {
       await logout();
       onSuccess?.();
       setOpen(false);
+      showToast(t("logoutConfirm.success"), "success");
     } finally {
       setLoading(false);
     }
-  }, [logout, onSuccess]);
+  }, [logout, onSuccess, showToast, t]);
 
   const LogoutConfirmDialog = useCallback(
     () => (

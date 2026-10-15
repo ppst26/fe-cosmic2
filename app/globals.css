@@ -4,6 +4,10 @@
 /* surfaces.css gold-tab — cache bust */
 
 @theme {
+  /* น้ำหนักตัวอักษรสูงสุด = semi-bold (600) — bold/extrabold/black ทุก utility ถูกจำกัดที่นี่ */
+  --font-weight-bold: 600;
+  --font-weight-extrabold: 600;
+  --font-weight-black: 600;
   /* purple/violet/indigo → design purple scale · fuchsia → pink accent */
   --color-purple-50: #f1f3f8;
   --color-purple-100: #dfe3ec;
@@ -236,7 +240,7 @@ body::before {
   border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 9999px;
   padding: 10px 20px;
-  font-weight: 700;
+  font-weight: 600;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
   transition: all 0.2s ease;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
@@ -260,7 +264,7 @@ body::before {
   border: 1.5px solid var(--purple-400);
   border-radius: 9999px;
   padding: 10px 20px;
-  font-weight: 700;
+  font-weight: 600;
   transition: all 0.2s ease;
 }
 

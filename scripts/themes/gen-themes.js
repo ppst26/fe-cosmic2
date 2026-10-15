@@ -51,6 +51,7 @@ function common(t) {
   --t-ga: ${t.ga};
   --icon-accent: var(--t-icon);
   --cta-gold-fg: ${t.at};
+  --t-at: ${t.at};
   --t-gb: ${t.gb};
   --t-icon: ${t.icon};
   --t-action: ${t.action};

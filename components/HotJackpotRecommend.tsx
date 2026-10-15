@@ -37,7 +37,7 @@ function JackpotCard({ item }: { item: HotJackpotRecommendItem }) {
   return (
     <Link
       href={item.href}
-      className="hot-jackpot-card group flex min-w-[min(100%,280px)] max-w-[320px] shrink-0 snap-start items-center gap-3 rounded-md border border-[color-mix(in_srgb,var(--gold-500)_35%,transparent)] bg-[var(--bg-app)] p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_8px_24px_rgba(0,0,0,0.45)] transition hover:border-[color-mix(in_srgb,var(--gold-500)_55%,transparent)] hover:brightness-105 no-underline"
+      className="hot-jackpot-card group flex min-w-[min(100%,280px)] max-w-[320px] shrink-0 snap-start items-center gap-3 rounded-md border border-[var(--t-ga,var(--primary-start))] bg-[radial-gradient(ellipse_90%_80%_at_50%_100%,color-mix(in_srgb,var(--t-ga,var(--primary-start))_38%,transparent),transparent_75%)] bg-[color:var(--bg-surface)] p-3 transition hover:border-[var(--t-gb,var(--primary-end))] hover:brightness-105 no-underline"
     >
       <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-[var(--bg-surface)]">
         <Image src={item.coverSrc} alt="" fill sizes="56px" className="object-cover" />
@@ -51,7 +51,7 @@ function JackpotCard({ item }: { item: HotJackpotRecommendItem }) {
         </p>
       </div>
       <span
-        className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--gold-500)] text-[#26262a] shadow-[0_2px_8px_rgba(0,0,0,0.35)] transition group-hover:scale-105"
+        className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,var(--t-ga,var(--primary-start)),var(--t-gb,var(--primary-end)))] text-[#ffffff] shadow-[0_2px_8px_rgba(0,0,0,0.35)] transition group-hover:scale-105"
         aria-hidden="true"
       >
         <Play className="h-4 w-4 fill-current pl-0.5" />
@@ -75,7 +75,7 @@ export function HotJackpotRecommend({ className = "" }: { className?: string }) 
         </h2>
       </div>
       <div
-        className="h-px w-full bg-gradient-to-r from-transparent via-[color-mix(in_srgb,var(--gold-500)_70%,transparent)] to-transparent"
+        className="h-px w-full bg-gradient-to-r from-transparent via-[var(--t-ga,var(--primary-start))] to-transparent"
         aria-hidden="true"
       />
       <div

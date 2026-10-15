@@ -188,9 +188,14 @@ export function GameLobbySection({ content }: GameLobbySectionProps) {
         <div className="min-w-0 flex-1">
           {!drilldownCategory && (
             <div className="mb-4 space-y-4">
-              <QuickActionCards />
+              {/* มือถือซ่อนการ์ด HOT PROMO / QUEST / ชวนเพื่อน และกิจกรรมที่น่าสนใจ */}
+              <div className="hidden">
+                <QuickActionCards />
+              </div>
               <HotJackpotRecommend />
-              <LobbyActivitiesWidget tournaments={content.tournaments} />
+              <div className="hidden">
+                <LobbyActivitiesWidget tournaments={content.tournaments} />
+              </div>
             </div>
           )}
           {drilldownCategory ? (

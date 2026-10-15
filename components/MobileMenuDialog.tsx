@@ -87,17 +87,13 @@ function MobileMenuVerticalRow({
   const inner = (
     <>
       {iconBox}
-      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="truncate text-xs font-bold leading-snug text-zinc-100 transition-colors group-hover:text-white">
+      <div className="flex min-w-0 flex-1 items-center gap-2">
+        <span className="min-w-0 truncate text-[13px] font-semibold leading-snug text-zinc-100 transition-colors group-hover:text-white sm:text-sm">
           {title}
         </span>
         {item.tag ? (
           <span
-            className="inline-flex w-fit max-w-full items-center rounded-md px-1.5 py-px text-[9px] font-extrabold leading-tight text-[var(--cta-gold-fg)]"
-            style={{
-              background:
-                "linear-gradient(180deg, var(--accent-primary) 0%, color-mix(in srgb, var(--accent-primary) 82%, #000) 100%)",
-            }}
+            className="menu-row-tag inline-flex shrink-0 items-center rounded-md px-2 py-0.5 text-[10px] font-semibold leading-tight"
           >
             {item.tag}
           </span>
@@ -409,7 +405,7 @@ export function MobileMenuDialog({
       />
 
       {/* 2. Slideover Panel (Dark Purple & Black Theme) */}
-      <div className="theme-drawer m-slide-in-right bg-[var(--bg-app)] bg-[image:var(--page-ambient)] relative z-[101] flex h-full w-full max-w-[340px] flex-col overflow-y-auto border-0 border-l border-white/[0.04] p-4 text-white shadow-[-12px_0_35px_rgba(0,0,0,0.85)] sm:max-w-[380px] sm:p-5">
+      <div className="theme-drawer m-slide-in-right bg-[var(--bg-app)] bg-[image:var(--page-ambient)] relative z-[101] flex h-full w-full max-w-[340px] flex-col overflow-y-auto border-0 border-l border-white/[0.04] p-4 text-white shadow-[-12px_0_35px_rgba(0,0,0,0.85)] sm:max-w-[380px] sm:p-5 pb-28 sm:pb-28">
         {/* Top Header: Brand Logo & Close Button */}
         <div className="theme-brand-surface flex items-center justify-between pb-3.5 mb-2 border-b border-white/[0.04]">
           <CosmicLogoLink size="lg" onClick={onClose} />
@@ -468,7 +464,7 @@ export function MobileMenuDialog({
           ))}
         </div>
 
-        <div className="mb-4 rounded-3xl border-0 bg-[var(--surface-2)] p-3 sm:p-3.5">
+        <div className="mb-3 rounded-3xl border-0 bg-[var(--surface-2)] p-3 sm:p-3.5">
           <div className="grid grid-cols-3 gap-x-1.5 gap-y-3.5">
             {gridMenuItems.map((item, gIdx) => renderGridItem(item, gIdx + 6))}
           </div>
@@ -477,7 +473,7 @@ export function MobileMenuDialog({
         {/* ========================================================= */}
         {/* Section 3: ปุ่มกดด้านล่าง (2 คอลัมน์ grid-cols-2)             */}
         {/* ========================================================= */}
-        <div className="mt-auto pt-2 grid grid-cols-2 gap-2 sm:gap-2.5">
+        <div className="pt-1 grid grid-cols-2 gap-2 sm:gap-2.5">
           {/* ปุ่ม 1: เติมเงินด่วน / สมัครสมาชิก (Primary Button สไตล์ Electric Vivid Purple) */}
           <button
             type="button"

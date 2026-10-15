@@ -181,7 +181,9 @@
       "balanceAfter": "Balance after",
       "cancel": "Cancel",
       "confirm": "Confirm",
-      "processing": "Processing…"
+      "processing": "Processing…",
+      "successTitle": "Exchange successful",
+      "success": "You received {amount} credits"
     }
   },
   "activities": {

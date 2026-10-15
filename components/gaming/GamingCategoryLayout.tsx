@@ -1,7 +1,9 @@
 "use client";
 
 import React from "react";
-import { HeaderBar, Footer, CategoryNav } from "@/components/layout";
+import { HeaderBar, Footer, CategoryNav, FloatingControls } from "@/components/layout";
+import { ThemeCustomizerModal } from "@/components/ThemeCustomizerModal";
+import { useRouter } from "@/lib/i18n/navigation";
 import { HeroSection } from "@/components/HeroBanner";
 import { MarqueeTicker } from "@/components/MarqueeTicker";
 import { LobbyCategorySidebar } from "@/components/LobbyCategorySidebar";
@@ -10,6 +12,15 @@ import { useDeposit } from "@/context/DepositContext";
 import type { LobbyContent } from "@/lib/api/lobby";
 import { getGamingCategory, type GamingCategoryId } from "@/lib/gamingCategories";
 import "@/app/styles/gaming-lobby.css";
+
+/** ชื่อหน้าบนพื้นที่ hero (desktop) — ไทยใหญ่ · อังกฤษเล็ก */
+const CATEGORY_TITLES: Record<GamingCategoryId, { th: string; en: string }> = {
+  slot: { th: "สล็อต", en: "Slots" },
+  casino: { th: "คาสิโน", en: "Live Casino" },
+  sport: { th: "กีฬา", en: "Sports" },
+  fish: { th: "ยิงปลา", en: "Fishing" },
+  card: { th: "เกมไพ่", en: "Card Games" },
+};
 
 function navCatFromCategory(categoryId: GamingCategoryId): string {
   switch (categoryId) {
@@ -42,6 +53,8 @@ export function GamingCategoryLayout({
   const { openLogin, openRegister } = useAuthUI();
   const { openDeposit, openWithdraw } = useDeposit();
   const activeCat = navCatFromCategory(categoryId);
+  const router = useRouter();
+  const [isThemeModalOpen, setIsThemeModalOpen] = React.useState(false);
 
   if (!meta) return null;
 
@@ -68,9 +81,14 @@ export function GamingCategoryLayout({
         <MarqueeTicker messages={content.announcements} />
       </div>
 
-      <div className="gaming-category-hero hidden md:block" data-category={categoryId} aria-hidden="true" />
+      <div className="gaming-category-hero hidden md:flex" data-category={categoryId}>
+        <h1 className="gaming-category-hero__title">
+          <span className="gaming-category-hero__th">{CATEGORY_TITLES[categoryId].th}</span>
+          <span className="gaming-category-hero__en">{CATEGORY_TITLES[categoryId].en}</span>
+        </h1>
+      </div>
 
-      <div className="w-full max-w-[var(--lobby-content-max)] mx-auto flex-1 px-2 sm:px-4 lg:px-6 py-3 sm:py-4">
+      <div className="w-full max-w-[var(--lobby-content-max)] mx-auto flex-1 px-2 sm:px-4 lg:px-6 py-2 sm:py-4">
         <div className="flex items-start gap-1.5 sm:gap-2 md:block">
           {/* ต้องเป็น flex item ตรง ๆ (ไม่ห่อ div) เพื่อให้ sticky ทำงานตลอดความสูงของลิสต์ */}
           <LobbyCategorySidebar className="md:hidden" />
@@ -79,6 +97,10 @@ export function GamingCategoryLayout({
       </div>
 
       <Footer />
+
+      {/* ปุ่มลอย: เปลี่ยนสีธีม + live chat (mock → /support) */}
+      <FloatingControls onOpenTheme={() => setIsThemeModalOpen(true)} onOpenChat={() => router.push("/support")} />
+      <ThemeCustomizerModal isOpen={isThemeModalOpen} onClose={() => setIsThemeModalOpen(false)} />
     </div>
   );
 }

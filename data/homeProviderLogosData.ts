@@ -2,7 +2,7 @@
  * โลโก้ค่ายสำหรับ marquee หน้าแรก — public/provider logo
  */
 
-const PROVIDER_LOGO_DIR = "/provider%20logo";
+const PROVIDER_LOGO_DIR = "/slot%20provider%20logo";
 
 export interface HomeProviderLogoItem {
   id: string;

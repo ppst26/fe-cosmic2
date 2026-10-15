@@ -73,6 +73,7 @@ function GemsStoreView({ store, embedded }: { store: GemsStoreData; embedded: bo
   const [diamonds, setDiamonds] = useState<number>(store.balance);
   const { dailyUsed: dailyCount, dailyLimit, weeklyUsed: weeklyCount, weeklyLimit } = store.quota;
   const [selectedPkg, setSelectedPkg] = useState<GemsStorePackage | null>(null);
+  const [redeemedPkg, setRedeemedPkg] = useState<GemsStorePackage | null>(null);
   const [isRedeeming, setIsRedeeming] = useState(false);
   const [isTermsOpen, setIsTermsOpen] = useState(false);
 
@@ -87,6 +88,7 @@ function GemsStoreView({ store, embedded }: { store: GemsStoreData; embedded: bo
     try {
       setDiamonds((prev) => prev - selectedPkg.gemsCost);
       setSelectedPkg(null);
+      setRedeemedPkg(selectedPkg);
     } finally {
       setIsRedeeming(false);
     }
@@ -249,6 +251,32 @@ function GemsStoreView({ store, embedded }: { store: GemsStoreData; embedded: bo
             </div>
           )}
         </div>
+      {/* 8. Exchange Success Modal */}
+      {redeemedPkg && renderDialogLayer(embedded, (
+        <div
+          className={`fixed inset-0 ${embedded ? "z-[100]" : "z-50"} flex items-center justify-center p-4 bg-black/80 animate-fade-in select-none`}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="gems-success-title"
+        >
+          <div className="m-dialog-panel relative w-full max-w-[340px] rounded-[24px] p-6 text-center text-white animate-scale-up">
+            <CoinPackArt src={redeemedPkg.coinSrc} boxClassName="relative mx-auto mb-3 block h-20 w-20" />
+            <h3 id="gems-success-title" className="text-lg font-black text-white">{t("gemsStore.confirm.successTitle")}</h3>
+            <p className="mt-1 text-xs text-zinc-400">{t("gemsStore.confirm.success", { amount: formatCreditAmount(redeemedPkg.credits) })}</p>
+            <div className="my-3 rounded-[var(--radius-card)] bg-[var(--surface-2)] p-3">
+              <span className="font-mono text-2xl font-black text-display-accent">+{formatCreditAmount(redeemedPkg.credits)}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setRedeemedPkg(null)}
+              className="button-dark-purple mt-2 h-11 w-full cursor-pointer text-sm font-extrabold active:scale-[0.98]"
+            >
+              {t("actions.ok")}
+            </button>
+          </div>
+        </div>
+      ))}
+
       {/* 7. Exchange Confirmation Modal */}
       {selectedPkg && renderDialogLayer(embedded, (
         <div className={`fixed inset-0 ${embedded ? "z-[100]" : "z-50"} flex items-center justify-center p-4 bg-black/80 animate-fade-in select-none`}>
@@ -264,9 +292,7 @@ function GemsStoreView({ store, embedded }: { store: GemsStoreData; embedded: bo
 
             {/* Header */}
             <div className="text-center pb-3">
-              <div className="relative mx-auto mb-2 h-14 w-14 sm:h-16 sm:w-16">
-                <DiamondGemIcon boxClassName="relative h-full w-full" sizes="64px" />
-              </div>
+              <CoinPackArt src={selectedPkg.coinSrc} boxClassName="relative mx-auto mb-2 block h-16 w-16 sm:h-20 sm:w-20" />
               <h3 className="text-lg font-black text-white">{t("gemsStore.confirm.title", { amount: formatCreditAmount(selectedPkg.credits) })}</h3>
               <p className="text-xs text-zinc-400 mt-0.5">
                 {t("gemsStore.confirm.subtitle", {
