@@ -42,9 +42,11 @@ export function TransactionsPageContent({
   onSelectKind,
   embedded = false,
   compact = false,
+  onDatePickerOpenChange,
 }: TransactionsPageContentProps) {
   const t = useT("transactions");
   const defaultRange = useMemo(() => getDefaultTransactionDateRange(), []);
+  const [datePickerOpen, setDatePickerOpen] = useState(false);
 
   const [draftFrom, setDraftFrom] = useState(defaultRange.from);
   const [draftTo, setDraftTo] = useState(defaultRange.to);
