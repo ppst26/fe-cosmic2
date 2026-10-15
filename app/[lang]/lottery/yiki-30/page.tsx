@@ -13,8 +13,8 @@ export default function Yiki30RoundListPage() {
   return (
     <LobbyDesktopPageShell
       activeCategoryId="lottery"
-      subHeader={{ title: t("hub.title"), backHref: "/lottery" }}
-      mainClassName="lottery-scroll-page w-full max-w-none mx-0 lg:max-w-none"
+      subHeader={{ title: t("markets.yiki30"), backHref: "/lottery" }}
+      mainClassName="lottery-scroll-page"
     >
       <LotteryMarketRoundsView marketSlug="yiki-30" />
     </LobbyDesktopPageShell>

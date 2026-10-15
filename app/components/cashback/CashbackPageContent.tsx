@@ -14,7 +14,6 @@ import {
   CashbackClaimRow,
   CashbackHighlightCard,
   CashbackInsightPeriodTabs,
-  CashbackPanelHeader,
   CashbackPanelShell,
   CashbackRulesTableSection,
   type CashbackInsightPeriodId,
@@ -108,8 +107,6 @@ function CashbackPanelsView({
       />
 
       <CashbackPanelShell embedded={embedded}>
-        <CashbackPanelHeader title={t(panel.titleKey)} subtitle={t(panel.subtitleKey)} />
-
         <CashbackClaimRow
           amountLabel={t("panel.claimableAmount")}
           amount={formatCashbackCurrency(panel.claimableThb)}

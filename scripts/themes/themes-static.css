@@ -153,14 +153,15 @@
   border-color: var(--t-active);
 }
 
-[data-theme]:not([data-theme="black-purple"]) .quick-nav-item-active {
-  background: color-mix(in srgb, var(--t-active) 12%, var(--card-solid)) !important;
-  border-color: color-mix(in srgb, var(--t-active) 45%, transparent) !important;
+/* เมนูด่วนใต้ header: ตัวที่ active = พื้นไล่สีธีม + ตัวอักษรขาว */
+[data-theme] .quick-nav-item-active {
+  background: linear-gradient(135deg, var(--t-ga, var(--primary-start)), var(--t-gb, var(--primary-end))) !important;
+  border-color: transparent !important;
 }
 
-[data-theme]:not([data-theme="black-purple"]) .quick-nav-item-active span,
-[data-theme]:not([data-theme="black-purple"]) .quick-nav-item-active svg {
-  color: var(--t-active) !important;
+[data-theme] .quick-nav-item-active span,
+[data-theme] .quick-nav-item-active svg {
+  color: #ffffff !important;
 }
 
 [data-theme]:not([data-theme="black-purple"]) .cosmic-line-tab[aria-selected="true"],
@@ -175,7 +176,7 @@
 
 /* การ์ด Hot payout picks ในธีมสว่าง = สีขาว (เดิมใช้พื้น --bg-app เทา) */
 [data-mode="light"] .hot-jackpot-card {
-  background: var(--card-solid);
+  background: linear-gradient(180deg, #ffffff 0%, #f3f3f6 55%, #dcdce3 100%);
 }
 
 /* พื้นด้านนอกของ drawer เมนูมือถือ = สีไล่ตามธีม (การ์ดข้างในคงสี surface เดิม) */
@@ -233,4 +234,73 @@
 }
 [data-mode="light"] .tx-history-table tbody td {
   border-top-color: var(--border-subtle);
+}
+
+/* ธีมสว่าง: modal / bottom sheet ไล่สีขาว → เทาอ่อน (premium) แทนขาวทึบ */
+[data-mode="light"] {
+  --cosmic-modal-surface-bg: linear-gradient(180deg, #ffffff 0%, #f4f4f7 38%, #e3e3e9 100%);
+}
+[data-mode="light"] :is(.m-dialog-panel, .cosmic-modal-shell, .cosmic-mobile-sheet, .bottom-sheet, .cosmic-bottom-sheet) {
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 -8px 40px rgb(0 0 0 / 0.18);
+}
+
+/* ธีมสว่าง: ปุ่มถอน (header) = พื้นขาว ตัวอักษร/ไอคอนสีธีม */
+[data-theme][data-mode="light"]:not([data-theme="black-purple"]) .header-withdraw-btn.btn-gold-outline {
+  background: #ffffff;
+  border-color: transparent;
+  color: var(--t-active, var(--primary-start));
+}
+[data-theme][data-mode="light"]:not([data-theme="black-purple"]) .header-withdraw-btn.btn-gold-outline .header-withdraw-btn__icon {
+  color: var(--t-active, var(--primary-start));
+}
+
+/* ธีมสว่าง: แถบเมนูหมวด (desktop) = พื้นขาว ตัวอักษรสีธีม */
+[data-theme][data-mode="light"]:not([data-theme="black-purple"]) .category-nav-desktop {
+  background: #ffffff;
+  border-top: 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+[data-theme][data-mode="light"]:not([data-theme="black-purple"]) .category-nav-desktop__item,
+[data-theme][data-mode="light"]:not([data-theme="black-purple"]) .category-nav-desktop__item:hover,
+[data-theme][data-mode="light"]:not([data-theme="black-purple"]) .category-nav-desktop__item.is-active {
+  color: var(--t-active, var(--primary-start));
+}
+[data-theme][data-mode="light"]:not([data-theme="black-purple"]) .category-nav-desktop__item:not(.is-active) .category-nav-desktop__label {
+  opacity: 0.8;
+}
+[data-theme][data-mode="light"]:not([data-theme="black-purple"]) .category-nav-desktop__item.is-active .category-nav-desktop__label {
+  font-weight: 600;
+}
+[data-theme][data-mode="light"]:not([data-theme="black-purple"]) .category-nav-desktop__glow {
+  background: radial-gradient(ellipse 85% 120% at 50% 100%, color-mix(in srgb, var(--t-active, var(--primary-start)) 18%, transparent) 0%, transparent 72%);
+}
+[data-theme][data-mode="light"]:not([data-theme="black-purple"]) .category-nav-desktop__indicator {
+  background: var(--t-active, var(--primary-start));
+  box-shadow: none;
+}
+[data-theme][data-mode="light"]:not([data-theme="black-purple"]) .category-nav-desktop__item.is-active .category-nav-desktop__icon img {
+  filter: none;
+}
+
+/* ธีมมืด: แถบเมนูหมวด (desktop) = เทา solid ไม่เปลี่ยนตามธีม */
+[data-theme][data-mode="dark"]:not([data-none]) .category-nav-desktop {
+  background: #26262c;
+  border-top: 0;
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+}
+[data-theme][data-mode="dark"]:not([data-none]) .category-nav-desktop__item {
+  color: rgb(255 255 255 / 0.72);
+}
+[data-theme][data-mode="dark"]:not([data-none]) .category-nav-desktop__item:hover,
+[data-theme][data-mode="dark"]:not([data-none]) .category-nav-desktop__item.is-active {
+  color: #ffffff;
+}
+[data-theme][data-mode="dark"]:not([data-none]) .category-nav-desktop__glow {
+  background: radial-gradient(ellipse 85% 120% at 50% 100%, rgb(255 255 255 / 0.16) 0%, transparent 72%);
+}
+[data-theme][data-mode="dark"]:not([data-none]) .category-nav-desktop__indicator {
+  background: #ffffff;
+  box-shadow: none;
 }

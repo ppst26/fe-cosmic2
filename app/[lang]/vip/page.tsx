@@ -5,7 +5,7 @@ import Link from "@/lib/i18n/navigation";
 import { useRouter } from "@/lib/i18n/navigation";
 import { ArrowLeft } from "lucide-react";
 import type { VipModalTabId } from "@/app/types/vip";
-import { HeaderBar, Footer, FloatingControls } from "@/components/layout";
+import { HeaderWithGameNav, Footer, FloatingControls, FeaturePageTitle } from "@/components/layout";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { ThemeCustomizerModal } from "@/components/ThemeCustomizerModal";
 import { VipPageContent } from "@/app/components/vip/VipPageContent";
@@ -26,7 +26,7 @@ function VipPageInner() {
 
   return (
     <div className="min-h-screen flex flex-col page text-white selection:bg-purple-600 selection:text-[#0d141d]">
-      <HeaderBar
+      <HeaderWithGameNav
         activeCat={activeCat}
         onSelectCat={setActiveCat}
         onOpenLogin={() => router.push("/")}
@@ -37,7 +37,7 @@ function VipPageInner() {
       />
 
       <div className="md:hidden w-full border-b border-white/[0.06] bg-[var(--bg-nav)] sticky top-[var(--mobile-chrome-height,56px)] z-30">
-        <div className="max-w-[var(--lobby-content-max)] mx-auto px-3 sm:px-4 lg:px-6 py-1 flex items-center gap-3">
+        <div className="feature-page-container px-3 py-1 sm:px-4 lg:px-6 flex items-center gap-3">
           <Link
             href="/"
             className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold text-zinc-300 hover:text-white bg-[var(--bg-surface-2)] hover:bg-[var(--surface-4)] transition-all border border-white/10 shrink-0"
@@ -56,7 +56,8 @@ function VipPageInner() {
         </div>
       </div>
 
-      <main className="vip-page-shell flex-1 w-full max-w-[var(--lobby-content-max)] mx-auto px-3 sm:px-4 lg:px-6 pt-2 sm:pt-4 pb-8 sm:pb-10">
+      <main className="vip-page-shell feature-page-container flex-1 px-3 pt-2 sm:px-4 sm:pt-4 pb-8 sm:pb-10">
+        <FeaturePageTitle className="hidden md:block">VIP / แร็งค์</FeaturePageTitle>
         <VipPageContent activeTab={activeTab} onSelectTab={handleSelectTab} />
       </main>
 

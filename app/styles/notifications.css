@@ -1,0 +1,53 @@
+/**
+ * ศูนย์แจ้งเตือน — desktop popover · mobile sheet
+ * popover อยู่ใน .theme-brand-surface ที่ override --text-* เป็นขาว → รีเซ็ต token ในกล่อง
+ */
+
+[data-mode="light"] .notification-popover,
+[data-mode="light"] .notification-mobile-sheet .notification-center-panel {
+  --notification-fg: #1a1a1f;
+  --notification-fg-muted: #5c5c66;
+  --notification-tab-track: #e8e8ed;
+  --notification-tab-active-bg: var(--t-gb, #3a3a44);
+  --notification-tab-active-fg: #f5f5f7;
+  --text-primary: #1a1a1f;
+  --text-secondary: #5c5c66;
+  --text-muted: #6e6e78;
+  --bg-surface: #ffffff;
+  color: var(--notification-fg);
+}
+
+[data-mode="light"] .theme-brand-surface .notification-popover.theme-dropdown {
+  background: var(--card-solid, #fff) !important;
+  border: 1px solid var(--border-default);
+  box-shadow: 0 14px 40px rgb(0 0 0 / 0.14);
+}
+
+[data-mode="light"] .notification-center-tabs {
+  background: var(--notification-tab-track, #e8e8ed) !important;
+}
+
+[data-mode="light"] .notification-center-tab {
+  color: var(--notification-fg-muted, #5c5c66) !important;
+  background: transparent !important;
+  background-image: none !important;
+}
+
+[data-mode="light"] .notification-center-tab:hover {
+  color: var(--notification-fg, #1a1a1f) !important;
+}
+
+[data-mode="light"] .notification-center-tab.is-selected {
+  background: var(--notification-tab-active-bg, #3a3a44) !important;
+  background-image: none !important;
+  color: var(--notification-tab-active-fg, #f5f5f7) !important;
+}
+
+[data-mode="light"] .notification-empty-state__message {
+  color: var(--notification-fg-muted, #5c5c66) !important;
+  font-weight: 500;
+}
+
+[data-mode="light"] .m-dialog-panel.notification-mobile-sheet {
+  color: var(--notification-fg, #1a1a1f);
+}

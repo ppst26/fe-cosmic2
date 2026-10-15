@@ -29,9 +29,31 @@
     "tabsAria": "Choose promotion type",
     "tabPromotions": "Promotions",
     "tabSpecial": "Special promotions",
+    "tabAll": "All promotions",
+    "tabMine": "My promotions",
     "optOutOn": "Promotions disabled",
     "optOutOff": "Promotions enabled",
     "optOutChange": "Change"
+  },
+  "mine": {
+    "sectionTitle": "My promotion status",
+    "listAria": "Claimed promotions",
+    "loading": "Loading your promotions…",
+    "loadError": "Could not load your promotions",
+    "emptyTitle": "No claimed promotions yet",
+    "emptyDesc": "Pick a promo from All promotions and claim it to track deposit and turnover here.",
+    "deposit": "Deposit",
+    "turnover": "Turnover",
+    "viewTerms": "View terms",
+    "claimedAt": "Claimed {at}",
+    "expiresAt": "Expires {at}",
+    "progressComplete": "Requirements met",
+    "progressRemaining": "{percent}% • {amount} left",
+    "status": {
+      "active": "Active",
+      "completed": "Completed",
+      "expired": "Expired"
+    }
   },
   "detail": {
     "title": "Promotion Details",
@@ -39,7 +61,16 @@
     "loading": "Loading details…",
     "close": "Close promotion details",
     "notFound": "Promotion details not found",
-    "notFoundDesc": "This promotion may have ended or failed to load"
+    "notFoundDesc": "This promotion may have ended or failed to load",
+    "claim": "Claim promo",
+    "claimed": "Claimed",
+    "claimLoginRequired": "Please sign in to claim this promotion",
+    "claimConfirmTitle": "Confirm claim",
+    "claimConfirmDesc": "Claim «{title}»?",
+    "claimConfirmAction": "Confirm",
+    "claimSubmitting": "Claiming…",
+    "claimFailed": "Could not claim promotion",
+    "claimSuccessTitle": "Promotion claimed"
   },
   "mobile": {
     "expires": "Ends {date}",

@@ -22,41 +22,8 @@ import {
 } from "@/lib/lottery/slipRange";
 import { signedMoneyValueClass } from "@/lib/semanticValue";
 import { cn } from "@/lib/utils";
-
-/** dropdown ตัวกรอง — native select จัดสไตล์ด้วย token ของธีม */
-function CosmicSelectField({
-  value,
-  onValueChange,
-  options,
-  triggerClassName,
-  ...rest
-}: {
-  value: string;
-  onValueChange: (value: string) => void;
-  options: { value: string; label: string }[];
-  triggerClassName?: string;
-  variant?: string;
-  "aria-label"?: string;
-}) {
-  return (
-    <select
-      value={value}
-      onChange={(event) => onValueChange(event.target.value)}
-      aria-label={rest["aria-label"]}
-      className={cn(
-        "glass-control min-h-10 rounded-[var(--radius-control,0.75rem)] px-3 text-sm text-[var(--text-primary)] outline-none",
-        triggerClassName,
-      )}
-    >
-      {options.map((option) => (
-        <option key={option.value} value={option.value}>
-          {option.label}
-        </option>
-      ))}
-    </select>
-  );
-}
 import { CosmicLineTabs } from "../ui/CosmicLineTabs";
+import { CosmicSelectField } from "../ui/CosmicSelectField";
 import { COSMIC_CHOICE_BTN } from "../ui/cosmicButtonClasses";
 import { ResourceGate } from "../ui/ResourceGate";
 import { EmptyState } from "../ui/StatusState";
@@ -225,7 +192,6 @@ export function LotterySlipsPageContent() {
         {/* dropdown กว้างครึ่งเดียว (แท็บกำลังดำเนินการมีแค่ "ตลาด" อยู่คอลัมน์ซ้าย) */}
         <div className="grid grid-cols-2 gap-2">
           <CosmicSelectField
-            variant="solid"
             value={params.market || ALL}
             onValueChange={(value) => setParams({ market: value === ALL ? "" : value })}
             options={marketOptions}
@@ -234,7 +200,6 @@ export function LotterySlipsPageContent() {
           />
           {scope === "history" ? (
             <CosmicSelectField
-              variant="solid"
               value={result || ALL}
               onValueChange={(value) => setParams({ result: value === ALL ? "" : value })}
               options={resultOptions}

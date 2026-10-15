@@ -1,0 +1,76 @@
+/**
+ * สไตล์เฉพาะ global-error — ไม่ import globals.css ทั้งก้อน (กัน Turbopack HMR หา link chunk ไม่เจอ)
+ */
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  display: flex;
+  min-height: 100dvh;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  color: #fafafa;
+  background: #09060e;
+  -webkit-font-smoothing: antialiased;
+}
+
+.global-error-card {
+  width: 100%;
+  max-width: 22rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(168, 85, 247, 0.22);
+  background: #130c1c;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+.global-error-card h1 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.global-error-card p {
+  margin: 0.75rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #a1a1aa;
+}
+
+.global-error-card button {
+  margin-top: 1.25rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #09060e;
+  cursor: pointer;
+  background: linear-gradient(135deg, #a855f7, #d946ef);
+  box-shadow: 0 4px 20px rgba(168, 85, 247, 0.35);
+}
+
+.global-error-card button:active {
+  transform: scale(0.98);
+}
+
+.global-error-code {
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  color: #71717a;
+}

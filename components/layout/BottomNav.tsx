@@ -29,8 +29,8 @@ const NAV_ITEMS: { id: NavId; label: string }[] = [
 
 function NavGoldIcon({ id, className }: { id: NavId; className?: string }) {
   return (
-    <span className={cn("relative h-5 w-5 shrink-0", className)} aria-hidden="true">
-      <Image src={BOTTOM_NAV_ICON[id]} alt="" fill sizes="20px" className="object-contain" />
+    <span className={cn("relative h-4 w-4 shrink-0", className)} aria-hidden="true">
+      <Image src={BOTTOM_NAV_ICON[id]} alt="" fill sizes="16px" className="object-contain" />
     </span>
   );
 }
@@ -51,7 +51,7 @@ function SideNavButton({
       type="button"
       onClick={onClick}
       className={cn(
-        "flex min-h-[44px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-0.5 pb-1.5 pt-1 transition-all duration-200 active:scale-95 border-0 cursor-pointer bg-transparent",
+        "flex min-h-[32px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-0.5 pb-0.5 pt-0.5 transition-all duration-200 active:scale-95 border-0 cursor-pointer bg-transparent",
         selected
           ? "text-zinc-300"
           : "text-zinc-500 hover:text-zinc-300",
@@ -60,7 +60,7 @@ function SideNavButton({
     >
       <span
         className={cn(
-          "flex flex-col items-center justify-center gap-1 rounded-xl px-2 py-1 transition-[transform,color,background-color] duration-200 ease-out",
+          "flex flex-col items-center justify-center gap-0.5 rounded-xl px-2 py-0.5 transition-[transform,color,background-color] duration-200 ease-out",
           selected && "m-pop-soft -translate-y-0.5 border-b-2 border-zinc-500 bg-[var(--bg-surface-2)] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]",
         )}
       >
@@ -81,12 +81,12 @@ function CenterMenuButton({
   onClick: () => void;
 }) {
   return (
-    <div className="relative flex flex-col items-center justify-end pb-1">
+    <div className="relative flex flex-col items-center justify-end pb-0.5">
       <button
         type="button"
         onClick={onClick}
         className={cn(
-          "m-glow-pulse relative z-20 -mt-6 flex h-[50px] w-[50px] items-center justify-center rounded-full border-0 cursor-pointer transition-transform active:scale-95",
+          "m-glow-pulse relative z-20 -mt-4 flex h-[38px] w-[38px] items-center justify-center rounded-full border-0 cursor-pointer transition-transform active:scale-95",
           "bg-[var(--surface-gold)]",
           "shadow-[var(--shadow-gold-strong),0_0_0_3px_var(--surface-0),inset_0_2px_4px_rgba(255,255,255,0.45)]",
           open && "ring-2 ring-[var(--border-gold)] ring-offset-2 ring-offset-[var(--surface-0)]",
@@ -96,10 +96,10 @@ function CenterMenuButton({
         aria-label={label}
       >
         <span
-          className="relative flex h-[38px] w-[38px] items-center justify-center rounded-full bg-gradient-to-br from-[var(--surface-4)] to-[var(--bg-nav)] shadow-inner"
+          className="relative flex h-[30px] w-[30px] items-center justify-center rounded-full bg-gradient-to-br from-[var(--surface-4)] to-[var(--bg-nav)] shadow-inner"
           aria-hidden="true"
         >
-          <span className="relative h-7 w-7">
+          <span className="relative h-5 w-5">
             <Image
               src={BOTTOM_NAV_ICON.menu}
               alt=""
@@ -165,8 +165,8 @@ export function BottomNav({
     }
   };
 
-  const barHeight = "calc(64px + env(safe-area-inset-bottom, 0px))";
-  const spacerHeight = "calc(80px + env(safe-area-inset-bottom, 0px))";
+  const barHeight = "calc(40px + env(safe-area-inset-bottom, 0px))";
+  const spacerHeight = "calc(48px + env(safe-area-inset-bottom, 0px))";
 
   return (
     <>
@@ -182,7 +182,7 @@ export function BottomNav({
           <div className="mobile-chrome-surface mobile-chrome-surface--bottom absolute inset-0" />
 
           <div
-            className="relative grid h-[64px] grid-cols-5 items-end"
+            className="relative grid h-[40px] grid-cols-5 items-end"
             style={{
               paddingBottom: "env(safe-area-inset-bottom, 0px)",
               paddingInline:

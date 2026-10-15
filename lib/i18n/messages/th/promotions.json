@@ -29,9 +29,31 @@
     "tabsAria": "เลือกประเภทโปรโมชั่น",
     "tabPromotions": "โปรโมชั่น",
     "tabSpecial": "โปรโมชั่นพิเศษ",
+    "tabAll": "โปรโมชั่นทั้งหมด",
+    "tabMine": "โปรโมชั่นของฉัน",
     "optOutOn": "ปิดรับโปรโมชั่น",
     "optOutOff": "เปิดรับโปรโมชั่น",
     "optOutChange": "เปลี่ยน"
+  },
+  "mine": {
+    "sectionTitle": "ข้อมูลโปรโมชั่นของฉัน",
+    "listAria": "รายการโปรโมชั่นที่รับแล้ว",
+    "loading": "กำลังโหลดโปรของคุณ…",
+    "loadError": "โหลดโปรของคุณไม่สำเร็จ",
+    "emptyTitle": "ยังไม่มีโปรที่รับแล้ว",
+    "emptyDesc": "เลือกโปรจากแท็บโปรโมชั่นทั้งหมด แล้วกดรับโปรเพื่อติดตามเงื่อนไขที่นี่",
+    "deposit": "ยอดฝาก",
+    "turnover": "ยอดเทิร์นโอเวอร์",
+    "viewTerms": "ดูเงื่อนไข",
+    "claimedAt": "รับเมื่อ {at}",
+    "expiresAt": "หมดอายุ {at}",
+    "progressComplete": "ครบเงื่อนไขแล้ว",
+    "progressRemaining": "{percent}% • เหลืออีก {amount}",
+    "status": {
+      "active": "กำลังใช้งาน",
+      "completed": "ครบเงื่อนไข",
+      "expired": "หมดอายุ"
+    }
   },
   "detail": {
     "title": "รายละเอียดโปรโมชั่น",
@@ -39,7 +61,16 @@
     "loading": "กำลังโหลดรายละเอียด…",
     "close": "ปิดรายละเอียดโปรโมชั่น",
     "notFound": "ไม่พบรายละเอียดโปรโมชั่น",
-    "notFoundDesc": "โปรโมชั่นนี้อาจหมดเวลาแล้ว หรือโหลดไม่สำเร็จ"
+    "notFoundDesc": "โปรโมชั่นนี้อาจหมดเวลาแล้ว หรือโหลดไม่สำเร็จ",
+    "claim": "รับโปร",
+    "claimed": "รับโปรแล้ว",
+    "claimLoginRequired": "กรุณาเข้าสู่ระบบก่อนรับโปรโมชั่น",
+    "claimConfirmTitle": "ยืนยันรับโปรโมชั่น",
+    "claimConfirmDesc": "ต้องการรับโปร «{title}» ใช่หรือไม่?",
+    "claimConfirmAction": "ยืนยันรับโปร",
+    "claimSubmitting": "กำลังรับโปร…",
+    "claimFailed": "รับโปรไม่สำเร็จ",
+    "claimSuccessTitle": "รับโปรสำเร็จ"
   },
   "mobile": {
     "expires": "หมดเขต {date}",

@@ -119,17 +119,24 @@ export const QuickActionCards: React.FC = () => {
             )}
           </p>
 
-          {/* Copy Link Input Container (Thrill Recessed Well) */}
-          <div className="flex h-10 items-center rounded-lg border-0 bg-[var(--bg-app)] px-3 max-w-sm">
+          {/* Copy Link Input Container */}
+          <div className="referral-link-well">
             <input
               type="text"
               readOnly
               value={referralLink}
-              className="w-full bg-transparent text-xs text-zinc-300 outline-none select-all"
+              placeholder={
+                isLoggedIn && overview.data
+                  ? undefined
+                  : "เข้าสู่ระบบเพื่อดูลิงก์แนะนำเพื่อน"
+              }
+              className="referral-link-well__input select-all"
             />
             <button
+              type="button"
               onClick={handleCopy}
-              className="ml-2 text-xs font-bold text-zinc-500 hover:text-zinc-400 transition-colors flex items-center gap-1 cursor-pointer flex-shrink-0"
+              disabled={!referralLink}
+              className="referral-link-well__action disabled:opacity-40 disabled:cursor-not-allowed"
             >
               {copied ? "คัดลอกแล้ว!" : "คัดลอก"}
               <svg

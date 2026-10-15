@@ -1,0 +1,177 @@
+/**
+ * shadcn/ui Select — cosmic-select-* (Radix) · ใช้ทุกหน้า (โพย, ธุรกรรม, cashback ฯลฯ)
+ */
+.cosmic-select-trigger {
+  display: inline-flex;
+  min-height: 2.5rem;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-control, 0.75rem);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  color: var(--text-primary);
+  background: var(--card-solid);
+  box-shadow: none;
+  cursor: pointer;
+  transition: none;
+}
+
+/* ไม่เปลี่ยนสีตอน hover / กด / เปิดรายการ — คงพื้นการ์ดเดิม */
+.cosmic-select-trigger:hover,
+.cosmic-select-trigger:active,
+.cosmic-select-trigger[data-state="open"] {
+  border-color: var(--border-default);
+  background: var(--card-solid);
+  color: var(--text-primary);
+  box-shadow: none;
+}
+
+.cosmic-select-trigger:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.cosmic-select-trigger__value {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cosmic-select-trigger__chevron {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  color: var(--icon-default);
+  opacity: 0.75;
+}
+
+.cosmic-select-content {
+  --cosmic-select-highlight: #ececf0;
+  --cosmic-select-checked-bg: #5a5a62;
+  --cosmic-select-checked-fg: #f7f7f8;
+  z-index: 95;
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  border: 1px solid var(--border-default);
+  background: var(--card-solid);
+  color: var(--text-primary);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.22);
+}
+
+.cosmic-select-content--popper {
+  width: var(--radix-select-trigger-width);
+  max-height: min(var(--radix-select-content-available-height), 16rem);
+}
+
+.cosmic-select-viewport {
+  padding: 0.25rem;
+}
+
+.cosmic-select-viewport--popper {
+  width: 100%;
+}
+
+.cosmic-select-item {
+  position: relative;
+  display: flex;
+  width: 100%;
+  cursor: default;
+  user-select: none;
+  align-items: center;
+  border-radius: calc(var(--radius-panel) - 4px);
+  padding: 0.5rem 0.625rem 0.5rem 1.75rem;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--text-primary);
+  outline: none;
+}
+
+.cosmic-select-item[data-highlighted] {
+  background: var(--cosmic-select-highlight);
+  color: var(--text-primary);
+}
+
+.cosmic-select-item[data-state="checked"] {
+  background: var(--cosmic-select-checked-bg);
+  color: var(--cosmic-select-checked-fg);
+  font-weight: 600;
+}
+
+.cosmic-select-item__indicator {
+  position: absolute;
+  left: 0.5rem;
+  display: inline-flex;
+  width: 0.875rem;
+  height: 0.875rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.cosmic-select-item__check {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+[data-mode="light"] .cosmic-select-content {
+  --cosmic-select-highlight: #e8e8ed;
+  --cosmic-select-checked-bg: #5a5a62;
+  --cosmic-select-checked-fg: #f7f7f8;
+  background: var(--card-solid, #fff);
+  border-color: var(--border-default);
+}
+
+[data-mode="dark"] .cosmic-select-trigger {
+  border-color: var(--border-default);
+  background: var(--inner-card-gray, var(--card-solid-2, var(--card-solid)));
+  color: var(--text-primary);
+}
+
+[data-mode="dark"] .cosmic-select-trigger:hover,
+[data-mode="dark"] .cosmic-select-trigger:active,
+[data-mode="dark"] .cosmic-select-trigger[data-state="open"] {
+  border-color: var(--border-default);
+  background: var(--inner-card-gray, var(--card-solid-2, var(--card-solid)));
+  color: var(--text-primary);
+}
+
+[data-mode="dark"] .cosmic-select-content {
+  --cosmic-select-highlight: color-mix(in srgb, var(--text-primary) 10%, var(--card-solid-2, var(--card-solid)));
+  --cosmic-select-checked-bg: #72727c;
+  --cosmic-select-checked-fg: #f6f6f8;
+  background: var(--card-solid-2, var(--card-solid));
+  border-color: var(--border-default);
+  color: var(--text-primary);
+}
+
+/* dropdown ปฏิทิน (portal) — โทนเทา ไม่ผูกสีธีม */
+.cosmic-select-content--calendar {
+  --cosmic-select-highlight: color-mix(in srgb, var(--text-primary) 10%, var(--card-solid-2, var(--card-solid)));
+  --cosmic-select-checked-bg: #72727c;
+  --cosmic-select-checked-fg: #f6f6f8;
+  background: var(--card-solid-2, var(--card-solid));
+  border-color: var(--border-default);
+  color: var(--text-primary);
+}
+
+[data-mode="dark"] .cosmic-select-content--calendar {
+  --cosmic-select-highlight: #56565f;
+  --cosmic-select-checked-bg: #9a9aa6;
+  --cosmic-select-checked-fg: #121218;
+  background: #3a3a44;
+  border-color: rgb(255 255 255 / 0.14);
+  color: #f2f2f6;
+}
+
+[data-mode="light"] .cosmic-select-content--calendar {
+  --cosmic-select-highlight: #e8e8ed;
+  --cosmic-select-checked-bg: #5a5a62;
+  --cosmic-select-checked-fg: #f7f7f8;
+  background: var(--card-solid, #fff);
+}

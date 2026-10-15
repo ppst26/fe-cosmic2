@@ -37,7 +37,6 @@ export default function ThaiGovernmentLotteryPlayPage() {
     <LotteryPlayPageShell
       title={t("markets.thaiGovernment")}
       backHref="/lottery/thai-government"
-      mainClassName="mx-auto max-w-[var(--content-max)] lg:mx-0 lg:max-w-none"
     >
       {({ onStepChange }) =>
         draw && !thaiBoard ? (

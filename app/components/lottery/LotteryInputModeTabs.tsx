@@ -41,20 +41,10 @@ export function LotteryInputModeTabs({
 
   return (
     <div
-      className="thai-lotto-mode-tabs thai-lotto-mode-tabs--slide m-line-slider grid grid-cols-2"
-      style={{
-        ["--tabs" as string]: modes.length,
-        ["--tab-index" as string]: Math.max(0, modes.findIndex((m) => m.id === activeMode)),
-        ["--line-ratio" as string]: 0.2,
-      }}
+      className="cosmic-segment-track lottery-input-mode-tabs grid grid-cols-2 gap-1"
       role="tablist"
       aria-label={t("inputMode.aria")}
     >
-      <span
-        aria-hidden="true"
-        className="m-line-slider__thumb bg-white/90"
-        style={{ bottom: -1, height: 2 }}
-      />
       {modes.map((mode, index) => {
         const isActive = mode.id === activeMode;
         return (
@@ -71,7 +61,9 @@ export function LotteryInputModeTabs({
             tabIndex={isActive ? 0 : -1}
             onClick={() => onChange(mode.id)}
             onKeyDown={(event) => handleKeyDown(event, index)}
-            className={`thai-lotto-mode-tabs__tab relative min-h-9${isActive ? " is-active" : ""}`}
+            className={`cosmic-segment-btn min-h-9 text-xs${
+              isActive ? " is-active" : " text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            }`}
           >
             {mode.label}
           </button>

@@ -1,0 +1,22 @@
+/* แนะนำเกมแตกดี — รูปเต็มความสูงการ์ด มุมตรง */
+.hot-jackpot-card {
+  overflow: hidden;
+}
+
+.hot-jackpot-card__cover {
+  border-radius: 0;
+}
+
+.hot-jackpot-card__cover img {
+  border-radius: 0 !important;
+}
+
+.hot-jackpot-track {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hot-jackpot-track {
+    scroll-behavior: auto;
+  }
+}

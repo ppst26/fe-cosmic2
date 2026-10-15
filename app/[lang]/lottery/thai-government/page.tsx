@@ -13,8 +13,8 @@ export default function ThaiGovernmentLotteryRoundsPage() {
   return (
     <LobbyDesktopPageShell
       activeCategoryId="lottery"
-      subHeader={{ title: t("hub.title"), backHref: "/lottery" }}
-      mainClassName="lottery-scroll-page w-full max-w-none mx-0 lg:max-w-none"
+      subHeader={{ title: t("markets.thaiGovernment"), backHref: "/lottery" }}
+      mainClassName="lottery-scroll-page"
     >
       <LotteryMarketRoundsView marketSlug="thai-government" />
     </LobbyDesktopPageShell>

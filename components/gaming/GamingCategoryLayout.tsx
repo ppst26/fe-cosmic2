@@ -83,7 +83,7 @@ export function GamingCategoryLayout({
 
       <div className="gaming-category-hero hidden md:flex" data-category={categoryId}>
         <h1 className="gaming-category-hero__title">
-          <span className="gaming-category-hero__th">{CATEGORY_TITLES[categoryId].th}</span>
+          <span className="gaming-category-hero__th lobby-hero-title">{CATEGORY_TITLES[categoryId].th}</span>
           <span className="gaming-category-hero__en">{CATEGORY_TITLES[categoryId].en}</span>
         </h1>
       </div>

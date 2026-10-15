@@ -1,0 +1,15 @@
+/* การ์ดแถบออนไลน์มากที่สุด — clip รูปในกรอบ media แถบ meta อยู่ใต้รูป */
+.most-online-card__media {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.most-online-card__meta {
+  min-height: 2.25rem;
+}
+
+@media (min-width: 640px) {
+  .most-online-card__meta {
+    min-height: 2.5rem;
+  }
+}

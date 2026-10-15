@@ -10,7 +10,7 @@ import {
   startOfDay,
 } from "@/app/lib/transactionDateUtils";
 import { CloseIcon } from "../ui/Icons";
-import { COSMIC_BTN_GLASS_PILL, COSMIC_BTN_PRIMARY } from "../ui/cosmicButtonClasses";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
 import { cn } from "@/lib/utils";
 import { useT } from "@/lib/i18n/I18nProvider";
 import { useLocale } from "@/lib/i18n/navigation";
@@ -87,10 +87,10 @@ export function TransactionDateRangeDialog({
       />
       <div className="tx-calendar-dialog m-dialog-panel relative z-[81] w-[min(92vw,360px)] p-4">
         <div className="mb-3 flex items-center justify-between gap-2">
-          <h2 className="text-sm font-medium text-[var(--text-primary)]">{t("calendar.title")}</h2>
+          <h2 className="text-sm font-medium">{t("calendar.title")}</h2>
           <button
             type="button"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[var(--icon-default)] hover:bg-white/[0.06]"
+            className="tx-calendar-dialog__close"
             aria-label={t("calendar.close")}
             onClick={() => onOpenChange(false)}
           >
@@ -99,35 +99,51 @@ export function TransactionDateRangeDialog({
         </div>
 
         <div className="mb-3 flex gap-2">
-          <select
-            className="min-w-0 flex-1 rounded-[var(--radius-panel)] border border-[var(--border-subtle)]/60 bg-[var(--inner-card-fill)] px-2 py-2 text-sm text-[var(--text-primary)]"
-            value={viewMonth.getMonth()}
-            onChange={(event) => {
-              const month = Number(event.target.value);
-              setViewMonth(new Date(viewMonth.getFullYear(), month, 1));
-            }}
-          >
-            {monthLabels.map((label, index) => (
-              <option key={label} value={index}>{label}</option>
-            ))}
-          </select>
-          <select
-            className="w-24 rounded-[var(--radius-panel)] border border-[var(--border-subtle)]/60 bg-[var(--inner-card-fill)] px-2 py-2 text-sm text-[var(--text-primary)]"
-            value={viewMonth.getFullYear()}
-            onChange={(event) => {
-              const year = Number(event.target.value);
-              setViewMonth(new Date(year, viewMonth.getMonth(), 1));
-            }}
-          >
-            {years.map((year) => (
-              <option key={year} value={year}>{year}</option>
-            ))}
-          </select>
+          <div className="min-w-0 flex-1">
+            <Select
+              value={String(viewMonth.getMonth())}
+              onValueChange={(value) => {
+                const month = Number(value);
+                setViewMonth(new Date(viewMonth.getFullYear(), month, 1));
+              }}
+            >
+              <SelectTrigger aria-label={t("calendar.title")}>
+                <SelectValue>{monthLabels[viewMonth.getMonth()]}</SelectValue>
+              </SelectTrigger>
+              <SelectContent className="cosmic-select-content--calendar z-[95]">
+                {monthLabels.map((label, index) => (
+                  <SelectItem key={label} value={String(index)}>
+                    {label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="w-[5.5rem] shrink-0">
+            <Select
+              value={String(viewMonth.getFullYear())}
+              onValueChange={(value) => {
+                const year = Number(value);
+                setViewMonth(new Date(year, viewMonth.getMonth(), 1));
+              }}
+            >
+              <SelectTrigger aria-label={t("calendar.title")}>
+                <SelectValue>{viewMonth.getFullYear()}</SelectValue>
+              </SelectTrigger>
+              <SelectContent className="cosmic-select-content--calendar z-[95]">
+                {years.map((year) => (
+                  <SelectItem key={year} value={String(year)}>
+                    {year}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
         </div>
 
         <div className="tx-calendar-grid mb-1">
           {weekdayLabels.map((day) => (
-            <span key={day} className="py-1 text-center text-xs font-medium text-[var(--text-muted)]">
+            <span key={day} className="py-1 text-center text-xs font-medium">
               {day}
             </span>
           ))}
@@ -166,7 +182,7 @@ export function TransactionDateRangeDialog({
           <button
             type="button"
             onClick={() => onOpenChange(false)}
-            className={`${COSMIC_BTN_GLASS_PILL} !min-h-11 w-full text-sm`}
+            className="tx-calendar-cancel !min-h-11 w-full text-sm"
           >
             {t("calendar.cancel")}
           </button>
@@ -174,7 +190,7 @@ export function TransactionDateRangeDialog({
             type="button"
             onClick={handleConfirm}
             disabled={!rangeStart}
-            className={`${COSMIC_BTN_PRIMARY} cosmic-cta-primary--sm !min-h-11 w-full text-sm disabled:opacity-70`}
+            className="tx-calendar-confirm !min-h-11 w-full rounded-[var(--radius-panel)] text-sm font-semibold disabled:opacity-70"
           >
             {t("calendar.confirm")}
           </button>

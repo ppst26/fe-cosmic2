@@ -352,13 +352,11 @@
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
-.cosmic-line-tab.is-active::after,
-.thai-lotto-mode-tabs__tab.is-active::after {
+.cosmic-line-tab.is-active::after {
   transform-origin: center;
   animation: m-line-grow var(--motion-base) var(--ease-out) both;
 }
-.cosmic-line-tablist--slide .cosmic-line-tab.is-active::after,
-.thai-lotto-mode-tabs--slide .thai-lotto-mode-tabs__tab.is-active::after {
+.cosmic-line-tablist--slide .cosmic-line-tab.is-active::after {
   display: none;
 }
 
@@ -418,4 +416,14 @@
   .menu-bar--a { width: 100%; }
   .menu-bar--b { width: 62%; }
   .menu-bar--c { width: 82%; }
+}
+
+/* OverlayPanel slideUp — มือถือเลื่อนขึ้นจากล่าง · ปิดเลื่อนลง (md+ ใช้ pop เดิม) */
+@media (max-width: 767.98px) {
+  .m-dialog-panel.m-sheet-up {
+    animation: m-sheet-in var(--motion-slow) var(--ease-out) both;
+  }
+  [data-presence="closed"] .m-dialog-panel.m-sheet-up {
+    animation: m-sheet-out var(--motion-out) var(--ease-in) both;
+  }
 }

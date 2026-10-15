@@ -44,14 +44,14 @@ export function LotteryLatestResultsTable({
           <MegaphoneMiniIcon />
           <h3
             id="lottery-results-title"
-            className="text-[18px] font-medium tracking-tight text-[var(--text-primary)] leading-[1.4] sm:text-[20px]"
+            className="text-[18px] font-semibold tracking-tight text-[var(--text-primary)] leading-[1.4] sm:text-[20px]"
           >
             {t("results.title")}
           </h3>
         </div>
         <Link
           href={resultsPageHref}
-          className="lottery-results-board__more-link shrink-0 text-xs font-medium text-[var(--text-secondary)] sm:text-sm"
+          className="lottery-results-board__more-link shrink-0 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] sm:text-sm"
         >
           {t("results.morePage")}
         </Link>
@@ -97,7 +97,7 @@ export function LotteryLatestResultsTable({
             results.map((row) => (
               <li
                 key={row.id}
-                className="lottery-results-board__row glass-card--soft grid grid-cols-[var(--lottery-results-board-cols)] items-center gap-x-2 m-0 px-[0.65rem] py-[0.45rem] sm:px-3 sm:py-2"
+                className="lottery-results-board__row grid grid-cols-[var(--lottery-results-board-cols)] items-center gap-x-2 m-0 px-[0.65rem] py-[0.45rem] sm:px-3 sm:py-2"
                 role="row"
               >
                 <div className="lottery-results-board__market flex min-w-0 items-center gap-2" role="cell">

@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "@/lib/i18n/navigation";
 import { ArrowLeft } from "lucide-react";
-import { HeaderBar, Footer, FloatingControls } from "@/components/layout";
+import { HeaderWithGameNav, Footer, FloatingControls, FeaturePageTitle } from "@/components/layout";
 import { Breadcrumb, type BreadcrumbItem } from "@/components/Breadcrumb";
 import { ThemeCustomizerModal } from "@/components/ThemeCustomizerModal";
 import { useAuthUI } from "@/context/AuthUIContext";
@@ -38,7 +38,7 @@ export function LoggedInStandaloneShell({
   const [isThemeModalOpen, setIsThemeModalOpen] = useState(false);
   return (
     <div className="min-h-screen flex flex-col page text-white selection:bg-purple-600 selection:text-[#0d141d]">
-      <HeaderBar
+      <HeaderWithGameNav
         activeCat={activeCat}
         onSelectCat={() => {}}
         onOpenLogin={openLogin}
@@ -49,7 +49,7 @@ export function LoggedInStandaloneShell({
       />
 
       <div className="sticky top-[var(--mobile-chrome-height,56px)] z-30 w-full md:hidden border-b border-white/[0.06] bg-[var(--bg-nav)]">
-        <div className="mx-auto flex max-w-[var(--lobby-content-max)] items-center gap-3 px-3 py-1 sm:px-4 lg:px-6">
+        <div className="feature-page-container flex items-center gap-3 px-3 py-1 sm:px-4 lg:px-6">
           {showBackButton ? (
             <Link
               href={backHref}
@@ -67,10 +67,8 @@ export function LoggedInStandaloneShell({
         </div>
       </div>
 
-      <main className="mx-auto w-full max-w-[var(--lobby-content-max)] flex-1 px-3 py-2 sm:px-4 sm:py-4 lg:px-6">
-        {hidePageTitle ? null : (
-          <h1 className="mb-4 text-xl font-semibold text-white sm:text-2xl">{title}</h1>
-        )}
+      <main className="feature-page-container flex-1 px-3 py-2 sm:px-4 sm:py-4 lg:px-6">
+        {hidePageTitle ? null : <FeaturePageTitle>{title}</FeaturePageTitle>}
         {children}
       </main>
 

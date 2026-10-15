@@ -140,12 +140,6 @@
   color: var(--text-primary);
 }
 
-.gaming-category-hero__th {
-  font-size: clamp(2.5rem, 4vw, 5rem);
-  font-weight: 600;
-  line-height: 1.15;
-}
-
 .gaming-category-hero__en {
   font-size: clamp(0.875rem, 1.4vw, 1.75rem);
   font-weight: 500;

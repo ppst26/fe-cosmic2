@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import "@/app/styles/lobby-side-panel.css";
 import { Target, Megaphone } from "lucide-react";
 import Image from "next/image";
 import Link from "@/lib/i18n/navigation";
@@ -23,9 +24,9 @@ export function LobbyActivitiesWidget({
 }) {
   return (
     <div
-      className={`rounded-md border-0 surface p-3 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] ${className}`}
+      className={`lobby-side-panel !rounded-none border-0 surface p-3 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] ${className}`}
     >
-        <div className="card-head -mx-3 -mt-3 mb-3 flex items-center justify-between px-3 py-2.5">
+        <div className="card-head -mx-3 -mt-3 mb-3 flex items-center justify-between px-3 py-2.5 !rounded-none">
           <div className="flex items-center gap-2">
             <Target className="h-4 w-4 text-zinc-400" aria-hidden="true" />
             <h3 className="text-sm font-bold tracking-wide text-white">
@@ -45,13 +46,13 @@ export function LobbyActivitiesWidget({
           {tournaments.slice(0, 4).map((act) => {
             const tile = (
               <>
-                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-md">
+                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-none">
                   <Image
                     src={act.imageSrc}
                     alt=""
                     fill
                     sizes="140px"
-                    className="object-cover transition-transform group-hover:scale-105"
+                    className="rounded-none object-cover transition-transform group-hover:scale-105"
                   />
                 </div>
                 <span className="mt-0.5 w-full truncate text-center text-[9px] font-semibold text-zinc-300 group-hover:text-white">
@@ -60,7 +61,7 @@ export function LobbyActivitiesWidget({
               </>
             );
             const tileClass =
-              "group flex flex-col items-center justify-center rounded-lg border-0 bg-[var(--bg-app)] p-1 transition-all hover:bg-[var(--bg-surface-2)] no-underline";
+              "group flex flex-col items-center justify-center rounded-none border-0 bg-[var(--bg-app)] p-1 transition-all hover:bg-[var(--bg-surface-2)] no-underline";
             return act.href ? (
               <Link key={act.id} href={act.href} className={tileClass}>
                 {tile}
@@ -86,9 +87,9 @@ export function LobbyPromotionsWidget({
 }) {
   return (
     <div
-      className={`rounded-md border-0 surface p-3 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] ${className}`}
+      className={`lobby-side-panel !rounded-none border-0 surface p-3 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] ${className}`}
     >
-        <div className="card-head -mx-3 -mt-3 mb-3 flex items-center justify-between px-3 py-2.5">
+        <div className="card-head -mx-3 -mt-3 mb-3 flex items-center justify-between px-3 py-2.5 !rounded-none">
           <div className="flex items-center gap-2">
             <Megaphone className="h-4 w-4 text-zinc-400" aria-hidden="true" />
             <h3 className="text-sm font-bold tracking-wide text-white">
@@ -108,11 +109,11 @@ export function LobbyPromotionsWidget({
             <Link
               key={promo.id}
               href={promo.href}
-              className="group flex items-center gap-2 rounded-xl border-0 bg-[var(--bg-app)] p-2 transition-all hover:bg-[var(--bg-surface-2)] no-underline"
+              className="group flex items-center gap-2 rounded-none border-0 bg-[var(--bg-app)] p-2 transition-all hover:bg-[var(--bg-surface-2)] no-underline"
             >
               {promo.bannerSrc ? (
-                <div className="relative h-10 w-16 shrink-0 overflow-hidden rounded-lg bg-[var(--bg-surface)]">
-                  <Image src={promo.bannerSrc} alt="" fill sizes="64px" className="object-cover" />
+                <div className="relative h-10 w-16 shrink-0 overflow-hidden rounded-none bg-[var(--bg-surface)]">
+                  <Image src={promo.bannerSrc} alt="" fill sizes="64px" className="rounded-none object-cover" />
                 </div>
               ) : null}
 

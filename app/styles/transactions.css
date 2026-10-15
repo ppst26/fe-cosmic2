@@ -195,11 +195,112 @@
   font-weight: 600;
 }
 
-.tx-calendar-dialog {
-  border: 0;
+/**
+ * Date range modal — โทนเทาทั้งกล่อง (ไม่ใช้ cosmic-modal / glass / สีธีม)
+ */
+.tx-calendar-dialog.m-dialog-panel {
+  border: 1px solid var(--tx-cal-shell-border);
   border-radius: var(--radius-panel);
-  background: var(--cosmic-modal-surface-bg);
-  box-shadow: none;
+  background: var(--tx-cal-shell-bg);
+  color: var(--tx-cal-fg);
+  box-shadow: 0 20px 52px rgb(0 0 0 / 0.48);
+}
+
+.tx-calendar-dialog {
+  --tx-cal-shell-bg: linear-gradient(180deg, #f8f8fa 0%, #ececf0 100%);
+  --tx-cal-shell-border: #d8d8de;
+  --tx-cal-fg: #1a1a1f;
+  --tx-cal-muted: #6b6b75;
+  --tx-cal-field-bg: #fff;
+  --tx-cal-field-border: #d0d0d8;
+  --tx-cal-day-bg: transparent;
+  --tx-cal-day-outside-fg: #9a9aa3;
+  --tx-cal-range-fill: #e3e3e8;
+  --tx-cal-range-fg: #1a1a1f;
+  --tx-cal-endpoint-fill: #5a5a62;
+  --tx-cal-endpoint-fg: #f7f7f8;
+}
+
+[data-mode="dark"] .tx-calendar-dialog {
+  --tx-cal-shell-bg: linear-gradient(180deg, #3e3e46 0%, #32323a 52%, #2a2a32 100%);
+  --tx-cal-shell-border: rgb(255 255 255 / 0.12);
+  --tx-cal-fg: #f2f2f6;
+  --tx-cal-muted: #b0b0ba;
+  --tx-cal-field-bg: #4a4a54;
+  --tx-cal-field-border: rgb(255 255 255 / 0.14);
+  --tx-cal-day-bg: #42424c;
+  --tx-cal-day-outside-fg: #8e8e98;
+  --tx-cal-range-fill: #56565f;
+  --tx-cal-range-fg: #f2f2f6;
+  --tx-cal-endpoint-fill: #9a9aa6;
+  --tx-cal-endpoint-fg: #121218;
+}
+
+[data-mode="light"] .tx-calendar-dialog {
+  --tx-cal-range-fill: #e3e3e8;
+  --tx-cal-range-fg: var(--text-primary);
+  --tx-cal-endpoint-fill: #5a5a62;
+  --tx-cal-endpoint-fg: #f7f7f8;
+}
+
+.tx-calendar-dialog__close {
+  display: inline-flex;
+  width: 2rem;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--tx-cal-muted);
+  cursor: pointer;
+}
+
+.tx-calendar-dialog__close:hover {
+  background: color-mix(in srgb, var(--tx-cal-fg) 8%, transparent);
+  color: var(--tx-cal-fg);
+}
+
+.tx-calendar-dialog .cosmic-select-trigger {
+  border-color: var(--tx-cal-field-border);
+  background: var(--tx-cal-field-bg);
+  color: var(--tx-cal-fg);
+}
+
+.tx-calendar-dialog .cosmic-select-trigger:hover,
+.tx-calendar-dialog .cosmic-select-trigger:active,
+.tx-calendar-dialog .cosmic-select-trigger[data-state="open"] {
+  border-color: var(--tx-cal-field-border);
+  background: var(--tx-cal-field-bg);
+  color: var(--tx-cal-fg);
+}
+
+.tx-calendar-dialog .tx-calendar-grid > span {
+  color: var(--tx-cal-muted);
+}
+
+[data-mode="dark"] .tx-calendar-dialog .tx-calendar-day:not(.is-outside):not(.is-in-range):not(.is-range-start) {
+  background: var(--tx-cal-day-bg);
+  color: var(--tx-cal-fg);
+}
+
+[data-mode="dark"] .tx-calendar-dialog .tx-calendar-day.is-outside {
+  background: color-mix(in srgb, #fff 5%, var(--tx-cal-day-bg));
+  color: var(--tx-cal-day-outside-fg);
+  opacity: 1;
+}
+
+.tx-calendar-dialog .tx-calendar-cancel {
+  border: 1px solid var(--tx-cal-field-border);
+  border-radius: var(--radius-panel);
+  background: transparent;
+  color: var(--tx-cal-fg);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tx-calendar-dialog .tx-calendar-cancel:hover {
+  background: color-mix(in srgb, var(--tx-cal-fg) 6%, transparent);
 }
 
 .tx-calendar-grid {
@@ -225,12 +326,29 @@
   opacity: 0.55;
 }
 
-.tx-calendar-day.is-in-range {
-  background: color-mix(in srgb, var(--accent-primary) 22%, transparent);
+.tx-calendar-dialog .tx-calendar-day.is-in-range {
+  background: var(--tx-cal-range-fill);
+  color: var(--tx-cal-range-fg);
 }
 
-.tx-calendar-day.is-range-start,
-.tx-calendar-day.is-range-end {
-  background: var(--action-solid);
-  color: var(--cta-gold-fg);
+.tx-calendar-dialog .tx-calendar-day.is-range-start,
+.tx-calendar-dialog .tx-calendar-day.is-range-end {
+  background: var(--tx-cal-endpoint-fill);
+  color: var(--tx-cal-endpoint-fg);
+}
+
+.tx-calendar-dialog .tx-calendar-confirm {
+  border: 0;
+  background: var(--tx-cal-endpoint-fill);
+  color: var(--tx-cal-endpoint-fg);
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.tx-calendar-dialog .tx-calendar-confirm:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.tx-calendar-dialog .tx-calendar-confirm:disabled {
+  cursor: not-allowed;
 }

@@ -1,0 +1,8 @@
+/* วิดเจ็ตข้างหน้าแรก — มุมตรง (ทับ --radius-card ของ .surface) */
+.lobby-side-panel {
+  border-radius: 0 !important;
+}
+
+.lobby-side-panel .card-head {
+  border-radius: 0 !important;
+}

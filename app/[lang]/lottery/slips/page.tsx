@@ -17,7 +17,7 @@ export default function LotterySlipsListPage() {
     <LobbyDesktopPageShell
       activeCategoryId="lottery"
       subHeader={{ title: t("slips.title"), backHref: "/lottery" }}
-      mainClassName="lottery-slips-page mx-auto max-w-[var(--content-max)] pb-8 lg:mx-0 lg:max-w-none"
+      mainClassName="lottery-slips-page pb-8"
     >
       <Suspense fallback={<LoadingState label={t("slips.loading")} />}>
         <LotterySlipsPageContent />

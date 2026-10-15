@@ -2,8 +2,9 @@
 
 import React from "react";
 import { Breadcrumb } from "@/components/Breadcrumb";
-import { HeaderBar } from "@/components/layout/HeaderBar";
+import { HeaderWithGameNav } from "@/components/layout/HeaderWithGameNav";
 import { Footer } from "@/components/layout/Footer";
+import { FeaturePageTitle } from "@/components/layout/FeaturePageTitle";
 import { useT } from "@/lib/i18n/I18nProvider";
 
 /** โครงหน้า /reward/* — HeaderBar + Breadcrumb + Footer แบบเดียวกับ gems-store */
@@ -24,9 +25,10 @@ export function RewardPageShell({
 
   return (
     <div className="min-h-screen page text-white flex flex-col selection:bg-purple-500 selection:text-[#0d141d]">
-      <HeaderBar />
-      <main className="flex-1 w-full max-w-[var(--lobby-content-max)] mx-auto px-3.5 sm:px-5 lg:px-6 py-1.5 sm:py-5">
-        <Breadcrumb items={items} />
+      <HeaderWithGameNav />
+      <main className="feature-page-container flex-1 px-3.5 py-1.5 sm:px-5 sm:py-5 lg:px-6">
+        <Breadcrumb items={items} className="mb-1" />
+        <FeaturePageTitle>{title}</FeaturePageTitle>
         {children}
       </main>
       <Footer />

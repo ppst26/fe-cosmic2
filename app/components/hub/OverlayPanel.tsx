@@ -17,6 +17,8 @@ interface OverlayPanelProps {
   /** z-index ของ backdrop */
   zClassName?: string;
   closeAriaLabel?: string;
+  /** มือถือ: panel เลื่อนขึ้นจากล่าง (bottom sheet) แทน pop */
+  slideUp?: boolean;
   children: React.ReactNode;
 }
 
@@ -32,6 +34,7 @@ export function OverlayPanel({
   panelClassName,
   zClassName = "z-[90]",
   closeAriaLabel,
+  slideUp = false,
   children,
 }: OverlayPanelProps) {
   const tc = useT("common");
@@ -67,6 +70,7 @@ export function OverlayPanel({
         aria-labelledby={titleId}
         aria-describedby={description ? descId : undefined}
         className={cn(
+          slideUp && "m-sheet-up",
           "m-dialog-panel relative flex max-h-[min(92dvh,720px)] min-h-[min(52dvh,420px)] w-full flex-col rounded-t-[24px] px-4 pb-[max(1.25rem,env(safe-area-inset-bottom,0px))] pt-4 text-white md:min-h-0 md:max-h-[min(90dvh,800px)] md:max-w-[440px] md:rounded-[24px] md:px-6 md:pb-6",
           panelClassName,
         )}
@@ -92,7 +96,9 @@ export function OverlayPanel({
             <X className="h-4 w-4" />
           </button>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain">{children}</div>
+        <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain px-0.5 pt-1 pb-0.5">
+          {children}
+        </div>
       </div>
     </div>
   );

@@ -20,6 +20,83 @@
   box-sizing: border-box;
 }
 
+/** คอนเทนเนอร์หน้าที่ไม่ใช่เกม — จำกัดความกว้างกลางจอ (ดู --feature-page-max) */
+.feature-page-container {
+  width: 100%;
+  max-width: var(--feature-page-max);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+/** หัวข้อหน้าฟีเจอร์ — จัดกลางใต้ CategoryNav */
+.feature-page-title {
+  margin: 0 0 1rem;
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-primary);
+  letter-spacing: 0.02em;
+}
+
+@media (min-width: 640px) {
+  .feature-page-title {
+    margin-bottom: 1.25rem;
+    font-size: 1.5rem;
+  }
+}
+
+/** หัวข้อใหญ่กลางจอ — หมวดเกม (gaming-category-hero) + หน้าหวย desktop */
+.lobby-hero-title {
+  margin: 0;
+  text-align: center;
+  color: var(--text-primary);
+  font-size: var(--lobby-hero-title-size, clamp(2.5rem, 4vw, 5rem));
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+}
+
+/** หัวข้อย่อย (เช่น โพยทั้งหมด) — ครึ่งขนาดหัวหมวดเกม */
+.lobby-hero-title--half {
+  --lobby-hero-title-size: clamp(1.25rem, 2vw, 2.5rem);
+  line-height: 1.2;
+}
+
+/** หัวข้อกลางหน้าหวย (เดสก์ท็อป) — LotteryRouteShell */
+.lottery-route-page-head {
+  width: 100%;
+  padding-block: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.lottery-route-page-head .feature-page-title.lobby-hero-title {
+  margin-bottom: 0;
+  font-size: var(--lobby-hero-title-size, clamp(2.5rem, 4vw, 5rem));
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+}
+
+.lottery-route-page-head .feature-page-title.lobby-hero-title--half {
+  line-height: 1.2;
+}
+
+main.lottery-slips-page .lottery-route-page-head {
+  padding-block: clamp(0.65rem, 1.25vw, 1rem);
+}
+
+@media (min-width: 768px) {
+  main.lottery-page-main--with-route-title .lottery-route-page-head h1.lobby-hero-title {
+    font-size: var(--lobby-hero-title-size, clamp(2.5rem, 4vw, 5rem));
+    line-height: 1.15;
+    font-weight: 600;
+  }
+
+  main.lottery-page-main--with-route-title .lottery-route-page-head h1.lobby-hero-title--half {
+    line-height: 1.2;
+  }
+}
+
 /** แถบหัวย่อย (ย้อนกลับ + ชื่อหน้า) — ใช้ร่วมกันทุกหน้า standalone */
 @media (max-width: 1023px) {
   .mobile-standalone-page .standalone-sub-header,
@@ -54,20 +131,11 @@
   }
 
   /**
-   * หวย step 3 แทงเลขเท่านั้น — ล็อกความสูง · scroll ในโซนโพย/แป้น
-   * hub · รายการรอบ (market-shell) · โพย — scroll ทั้งหน้า + footer ต่อท้าย
+   * หวย step 3 แทงเลข — จำกัดความสูงโซนเล่น (ไม่ล็อกทั้ง shell 100dvh เพราะมี footer ยาว)
    */
   .lobby-desktop-shell:has(
-    main.page-shell--feature.lottery-page-main:has(.thai-lotto-layout, .yiki-layout)
-  ) {
-    display: flex;
-    flex-direction: column;
-    height: 100dvh;
-    max-height: 100dvh;
-    overflow: hidden;
-  }
-
-  .lobby-desktop-shell:has(main.page-shell--feature.lottery-page-main:has(.thai-lotto-layout, .yiki-layout))
+      main.page-shell--feature.lottery-page-main:has(.thai-lotto-layout, .yiki-layout)
+    )
     :is(
       .lobby-desktop-shell__desk-body,
       .lobby-desktop-shell__center-container,
@@ -86,11 +154,6 @@
     min-width: 0;
   }
 
-  .lobby-desktop-shell:has(main.page-shell--feature.lottery-page-main:has(.thai-lotto-layout, .yiki-layout))
-    :is(.lobby-desktop-shell__header-band, .lobby-desktop-center > .lg\:hidden, .lobby-desktop-center--over-rail > .lg\:hidden) {
-    flex-shrink: 0;
-  }
-
   .lobby-desktop-center > main.page-shell--feature.lottery-page-main:has(.thai-lotto-layout, .yiki-layout),
   .lobby-desktop-center--over-rail > main.page-shell--feature.lottery-page-main:has(.thai-lotto-layout, .yiki-layout) {
     display: flex;
@@ -99,7 +162,7 @@
     min-height: 0;
     box-sizing: border-box;
     padding-bottom: var(--space-2);
-    overflow: hidden;
+    overflow: visible;
   }
 
   /* hub · step 2 · โพย — เลื่อนทั้งหน้า */

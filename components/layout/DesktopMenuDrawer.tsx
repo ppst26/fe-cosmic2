@@ -27,11 +27,9 @@ export interface DesktopMenuDrawerProps {
 const G1 = "var(--t-ga, var(--primary-start))";
 const G2 = "var(--t-gb, var(--primary-end))";
 const GRADIENT = `linear-gradient(135deg, ${G1}, ${G2})`;
-/** พื้นเมนู: ขาวไล่เป็นสีธีมจางๆ */
-const WASH = `linear-gradient(180deg, #ffffff 0%, color-mix(in srgb, ${G1} 18%, #ffffff) 100%)`;
-/** สีตัวอักษรบนพื้นขาว */
-const INK = "text-[#1b2230]";
-const CARD_BORDER = `1px solid color-mix(in srgb, ${G1} 28%, #ffffff)`;
+/** สีพื้น/การ์ด/ตัวอักษรของ drawer กำหนดใน surfaces.css (.drawer-aside) — ธีมสว่าง = ขาวไล่สีธีมจาง · ธีมมืด = ไล่เฉดเข้ม */
+const INK = "text-[var(--dr-ink)]";
+const CARD_BORDER = "1px solid var(--dr-card-border)";
 
 const baht = (n: number | undefined) =>
   `฿ ${(n ?? 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -116,8 +114,7 @@ export function DesktopMenuDrawer({
   return createPortal(
     <div data-presence={presence.state} className="fixed inset-0 z-[200] hidden select-none md:block m-fade">
       <aside
-        className={`relative flex h-full w-full flex-col overflow-y-auto px-6 py-4 ${INK}`}
-        style={{ background: WASH }}
+        className={`drawer-aside relative flex h-full w-full flex-col overflow-y-auto px-6 py-4 ${INK}`}
         aria-label="เมนูผู้ใช้"
       >
         {/* ส่วนหัว: avatar + ชื่อ */}
@@ -134,8 +131,8 @@ export function DesktopMenuDrawer({
           <div className="relative h-16 w-16 overflow-hidden rounded-full border-[3px] bg-[#ffffff]" style={{ borderColor: G1 }}>
             <Image src={avatarPresetImageUrl(avatarId, 160)} alt="" fill sizes="64px" className="object-cover" />
           </div>
-          <p className="mt-2 text-base font-extrabold text-[#1b2230]">{profile.data?.displayName ?? profile.data?.memberId}</p>
-          <p className="inline-flex items-center gap-1 text-xs font-bold text-[#4a5265]">
+          <p className="mt-2 text-base font-extrabold text-[var(--dr-ink)]">{profile.data?.displayName ?? profile.data?.memberId}</p>
+          <p className="inline-flex items-center gap-1 text-xs font-bold text-[var(--dr-muted)]">
             <Crown className="h-3.5 w-3.5" aria-hidden="true" />
             {profile.data?.memberId}
           </p>
@@ -160,7 +157,7 @@ export function DesktopMenuDrawer({
               onClose();
               onWithdraw();
             }}
-            className="flex h-12 cursor-pointer items-center justify-center rounded-full border-2 bg-[#ffffff] text-[15px] font-extrabold text-[#1b2230] transition-colors hover:bg-[#f4f4f6]"
+            className="flex h-12 cursor-pointer items-center justify-center rounded-full border-2 bg-[var(--dr-card-bg)] text-[15px] font-extrabold text-[var(--dr-ink)] transition-colors hover:bg-[var(--dr-hover)]"
             style={{ borderColor: G1 }}
           >
             ถอนเงิน
@@ -177,14 +174,14 @@ export function DesktopMenuDrawer({
               key={b.label}
               href={b.href}
               onClick={onClose}
-              className="flex items-center justify-between rounded-md bg-[#ffffff] px-3 py-2.5 text-[#1b2230] no-underline transition-colors hover:bg-[#f7f7f9]"
+              className="flex items-center justify-between rounded-md bg-[var(--dr-card-bg)] px-3 py-2.5 text-[var(--dr-ink)] no-underline transition-colors hover:bg-[var(--dr-hover)]"
               style={{ border: CARD_BORDER }}
             >
               <span className="min-w-0">
-                <span className="block text-xs font-semibold text-[#4a5265]">{b.label}</span>
+                <span className="block text-xs font-semibold text-[var(--dr-muted)]">{b.label}</span>
                 <span className="block text-base font-extrabold tabular-nums">{baht(b.value)}</span>
               </span>
-              <ChevronRight className="h-4 w-4 shrink-0 text-[#6b7385]" aria-hidden="true" />
+              <ChevronRight className="h-4 w-4 shrink-0 text-[var(--dr-muted)]" aria-hidden="true" />
             </Link>
           ))}
         </div>
@@ -205,13 +202,13 @@ export function DesktopMenuDrawer({
         </div>
 
         {/* กริดไอคอน 3×3 */}
-        <div className="mt-3 grid grid-cols-3 gap-y-1 rounded-md bg-[#ffffff] p-2" style={{ border: CARD_BORDER }}>
+        <div className="mt-3 grid grid-cols-3 gap-y-1 rounded-md bg-[var(--dr-card-bg)] p-2" style={{ border: CARD_BORDER }}>
           {grid.map((g) => (
             <button
               key={g.id}
               type="button"
               onClick={g.onClick}
-              className="flex cursor-pointer flex-col items-center gap-1 rounded-md border-0 bg-transparent p-1.5 text-center text-[#1b2230] transition-colors hover:bg-[#f4f4f6]"
+              className="flex cursor-pointer flex-col items-center gap-1 rounded-md border-0 bg-transparent p-1.5 text-center text-[var(--dr-ink)] transition-colors hover:bg-[var(--dr-hover)]"
             >
               {g.icon ? (
                 <span className="relative h-10 w-10">
@@ -233,7 +230,7 @@ export function DesktopMenuDrawer({
               onClose();
               openLogoutConfirm();
             }}
-            className="drawer-logout inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#ffffff] px-5 py-2 text-sm font-extrabold text-red-600 transition-colors hover:bg-[#fff1f1]"
+            className="drawer-logout inline-flex cursor-pointer items-center gap-2 rounded-full bg-[var(--dr-card-bg)] px-5 py-2 text-sm font-extrabold text-[var(--dr-danger)] transition-colors hover:bg-[var(--dr-hover)]"
             style={{ border: CARD_BORDER }}
           >
             <LogOut className="h-4 w-4" aria-hidden="true" />

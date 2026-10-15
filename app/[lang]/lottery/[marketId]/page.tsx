@@ -19,8 +19,11 @@ export default function LotteryMarketRoundsPage() {
   return (
     <LobbyDesktopPageShell
       activeCategoryId="lottery"
-      subHeader={{ title: t("hub.title"), backHref: "/lottery" }}
-      mainClassName="lottery-scroll-page w-full max-w-none mx-0 lg:max-w-none"
+      subHeader={{
+        title: entry ? t(entry.titleKey) : t("hub.title"),
+        backHref: "/lottery",
+      }}
+      mainClassName="lottery-scroll-page"
     >
       {entry ? (
         <LotteryMarketRoundsView marketSlug={marketId} />

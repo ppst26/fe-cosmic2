@@ -40,16 +40,13 @@ export function LotteryHubContent({
   return (
     <div className="lottery-hub flex min-w-0 flex-col gap-6 sm:gap-8">
       {showPageHeading ? (
-        <header className="lottery-hub__head flex min-w-0 items-start justify-between gap-3">
-          <div className="min-w-0">
-            <h2 className="text-lg font-medium tracking-tight text-[var(--text-primary)] sm:text-xl">
-              {t("hub.title")}
-            </h2>
-            <p className="mt-1 text-sm text-[var(--text-secondary)]">
+        <header className="lottery-hub__head relative flex min-w-0 items-start justify-between gap-3 md:min-h-8">
+          <div className="min-w-0 flex-1 md:text-center">
+            <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
               {t("hub.subtitle")}
             </p>
           </div>
-          <LotterySlipsEntryButton className="mt-0.5" />
+          <LotterySlipsEntryButton className="mt-0.5 shrink-0 md:absolute md:right-0 md:top-0 md:mt-0" />
         </header>
       ) : null}
 

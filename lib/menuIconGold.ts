@@ -33,8 +33,8 @@ export const NOTIFICATION_BELL_ICON = menuIconGold("notification.avif");
 
 /** แถบ quick nav ใต้ปุ่มฝาก/ถอน (HeaderQuickNav) */
 export const HEADER_QUICK_NAV_ICON = {
-  rank: menuIconGold("rank.avif"),
-  promotions: menuIconGold("promotion.avif"),
-  commission: menuIconGold("casino.avif"),
-  gemsStore: menuIconGold("diamond store.avif"),
+  rank: "/menu-icon/rank.avif",
+  promotions: "/menu-icon/promotion.avif",
+  commission: "/menu-icon/cashback.avif",
+  gemsStore: "/menu-icon/diamond.avif",
 } as const;

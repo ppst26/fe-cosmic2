@@ -2,7 +2,7 @@
 
 import React from "react";
 import { Breadcrumb } from "@/components/Breadcrumb";
-import { HeaderBar, Footer } from "@/components/layout";
+import { HeaderWithGameNav, Footer, FeaturePageTitle } from "@/components/layout";
 import { LuckyWheelPageContent } from "@/app/components/wheel/LuckyWheelPageContent";
 import { useAuthUI } from "@/context/AuthUIContext";
 import { useDeposit } from "@/context/DepositContext";
@@ -15,20 +15,22 @@ export default function LuckyWheelPage() {
 
   return (
     <div className="min-h-screen page text-white flex flex-col selection:bg-purple-500 selection:text-[#0d141d]">
-      <HeaderBar
+      <HeaderWithGameNav
         onOpenLogin={openLogin}
         onOpenRegister={openRegister}
         onOpenDeposit={openDeposit}
         onOpenWithdraw={openWithdraw}
       />
 
-      <main className="flex-1 w-full max-w-4xl mx-auto px-3.5 sm:px-5 py-1.5 sm:py-5">
+      <main className="feature-page-container flex-1 px-3.5 py-1.5 sm:px-5 sm:py-5">
         <Breadcrumb
+          className="mb-1 hidden md:block"
           items={[
             { label: "หน้าแรก", href: "/" },
             { label: t("wheel.title") },
           ]}
         />
+        <FeaturePageTitle className="hidden md:block">{t("wheel.title")}</FeaturePageTitle>
         <LuckyWheelPageContent />
       </main>
 

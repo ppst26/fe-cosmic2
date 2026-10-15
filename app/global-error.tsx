@@ -1,12 +1,11 @@
 "use client";
 
 import { useEffect } from "react";
-import { StatusState } from "@/app/components/ui/StatusState";
-import "./globals.css";
+import "./styles/global-error.css";
 
 /**
  * Error boundary สุดท้าย — root layout พัง (เช่น provider throw) แทนที่ทั้งเอกสาร
- * ไม่มี layout / font ของแอป จึงต้องมี <html> <body> และ CSS เอง · พื้นทึบ
+ * ไม่ import globals.css (มีแค่ใน layout) เพื่อไม่ให้ Turbopack โหลด chunk CSS ซ้ำตอน HMR
  */
 export default function GlobalError({
   error,
@@ -22,14 +21,14 @@ export default function GlobalError({
 
   return (
     <html lang="th" className="h-full antialiased">
-      <body className="flex min-h-dvh items-center justify-center bg-[#000000] px-4 text-white">
+      <body>
         <title>เกิดข้อผิดพลาด — CMB Neptune</title>
-        <StatusState
-          title="ระบบขัดข้องชั่วคราว"
-          description="ขออภัย เว็บไซต์โหลดไม่สำเร็จ ลองใหม่อีกครั้งในอีกสักครู่"
-          primaryAction={{ label: "ลองใหม่", onClick: retry }}
-          code={error.digest}
-        />
+        <section className="global-error-card" role="alert">
+          <h1>ระบบขัดข้องชั่วคราว</h1>
+          <p>ขออภัย เว็บไซต์โหลดไม่สำเร็จ ลองใหม่อีกครั้งในอีกสักครู่</p>
+          <button type="button" onClick={() => retry()}>ลองใหม่</button>
+          {error.digest ? <p className="global-error-code">รหัสอ้างอิง: {error.digest}</p> : null}
+        </section>
       </body>
     </html>
   );

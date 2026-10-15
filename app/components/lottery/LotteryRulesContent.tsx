@@ -40,7 +40,7 @@ export function LotteryRulesContent({ marketSlug }: { marketSlug: string }) {
       </section>
 
       <section className="thai-lotto-panel p-3 sm:p-4" aria-labelledby="lottery-rules-payout">
-        <h2 id="lottery-rules-payout" className="thai-lotto-panel__title m-0 mb-1 text-base font-medium">
+        <h2 id="lottery-rules-payout" className="thai-lotto-panel__title m-0 mb-1 text-base font-semibold">
           {t("rules.payoutHeading")}
         </h2>
         <ul className="m-0 list-none p-0">
@@ -58,7 +58,7 @@ export function LotteryRulesContent({ marketSlug }: { marketSlug: string }) {
 
       {rules.minBet !== null && rules.maxBet !== null ? (
         <section className="thai-lotto-panel p-3 sm:p-4" aria-labelledby="lottery-rules-limits">
-          <h2 id="lottery-rules-limits" className="thai-lotto-panel__title m-0 mb-1 text-base font-medium">
+          <h2 id="lottery-rules-limits" className="thai-lotto-panel__title m-0 mb-1 text-base font-semibold">
             {t("rules.limitsHeading")}
           </h2>
           <dl className="m-0">

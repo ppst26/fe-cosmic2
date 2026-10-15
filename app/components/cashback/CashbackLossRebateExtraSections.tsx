@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react";
 import type { LossRebateData } from "@/lib/api/cashback";
 import { useLossRebate } from "@/app/hooks/api/member";
+import { CosmicSelectField } from "../ui/CosmicSelectField";
 import { ResourceGate } from "../ui/ResourceGate";
 import { ChevronDownIcon } from "../ui/Icons";
 import { COSMIC_PANEL_GLASS } from "../ui/cosmicButtonClasses";
@@ -90,6 +91,15 @@ function LossRebateSections({
     [totalPages],
   );
 
+  const monthOptions = useMemo(
+    () =>
+      lossRebate.months.map((option) => ({
+        value: option.id,
+        label: formatMonthOption(option.id, option.label, locale),
+      })),
+    [lossRebate.months, locale],
+  );
+
   const handleMonthChange = (nextMonthId: string) => {
     setMonthId(nextMonthId);
     setHistoryPage(1);
@@ -104,17 +114,14 @@ function LossRebateSections({
           <h2 className="text-sm font-medium text-[var(--text-primary)] sm:text-base">
             {t("lossRebate.historyTitle")}
           </h2>
-          <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
-            <select
+          <div className="w-[min(100%,11rem)] shrink-0">
+            <CosmicSelectField
               aria-label={t("lossRebate.selectMonth")}
               value={monthId}
-              onChange={(e) => handleMonthChange(e.target.value)}
-              className="rounded-[var(--radius-panel)] border border-[var(--border-subtle)]/60 bg-[var(--inner-card-fill)] px-2 py-1.5 text-xs text-[var(--text-primary)]"
-            >
-              {lossRebate.months.map((option) => (
-                <option key={option.id} value={option.id}>{formatMonthOption(option.id, option.label, locale)}</option>
-              ))}
-            </select>
+              onValueChange={handleMonthChange}
+              options={monthOptions}
+              triggerClassName="!min-h-9 text-xs"
+            />
           </div>
         </div>
 

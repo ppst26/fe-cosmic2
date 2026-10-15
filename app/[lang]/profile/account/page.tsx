@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { HeaderBar, Footer, FloatingControls } from "@/components/layout";
+import { HeaderWithGameNav, Footer, FloatingControls } from "@/components/layout";
 import { ThemeCustomizerModal } from "@/components/ThemeCustomizerModal";
 import { useAuth } from "@/app/components/auth/AuthProvider";
 import { useAuthUI } from "@/context/AuthUIContext";
@@ -21,7 +21,7 @@ export default function ProfileAccountPage() {
 
   return (
     <div className="min-h-screen flex flex-col page text-white">
-      <HeaderBar
+      <HeaderWithGameNav
         onOpenLogin={openLogin}
         onOpenRegister={openRegister}
         onOpenTheme={() => setIsThemeModalOpen(true)}

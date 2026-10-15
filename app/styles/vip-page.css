@@ -346,3 +346,49 @@
     margin-top: auto;
   }
 }
+
+/* การ์ดแยกกัน (แท็บระดับของฉัน) — พื้นไล่สีธีมเต็ม ตัวอักษรสีอ่อน */
+
+.vip-card-stack .vip-panel-card {
+  border: 0;
+  box-shadow: none;
+  background: linear-gradient(135deg, var(--t-ga, var(--primary-start)), var(--t-gb, var(--primary-end)));
+  /* พื้นไล่สีธีมเต็ม — ตัวอักษรสีอ่อน */
+  --text-primary: #ffffff;
+  --text-secondary: rgb(255 255 255 / 0.88);
+  --text-muted: rgb(255 255 255 / 0.78);
+  --vip-level-up-percent: #ffffff;
+  --vip-level-up-icon: #ffffff;
+  --vip-level-up-label: #ffffff;
+  --vip-benefit-value: #ffffff;
+  --vip-benefit-value-muted: rgb(255 255 255 / 0.75);
+  --vip-benefit-value-success: #ffffff;
+  color: #ffffff;
+}
+
+.vip-card-stack .vip-panel-card::before,
+.vip-card-stack .vip-panel-card::after {
+  display: none;
+}
+
+/* ตัวอักษรในการ์ดสีธีม — ใช้สีหลัก/รองที่คอนทราสต์สูง */
+.vip-card-stack .vip-panel-card__title,
+.vip-card-stack .vip-my-level-benefits__label,
+.vip-card-stack .vip-level-up-card__label {
+  color: #ffffff;
+}
+
+.vip-card-stack .vip-panel-card p,
+.vip-card-stack .vip-panel-card span {
+  color: inherit;
+}
+
+.vip-card-stack .vip-panel-card :is(.text-zinc-400, .text-zinc-500, .text-zinc-300, .text-[var(--text-muted)]) {
+  color: rgb(255 255 255 / 0.85);
+}
+
+
+/* ไอคอน/ตัวเลขในการ์ดไล่สี + แถบ progress ที่ว่าง (track) ให้เห็นบนพื้นสี */
+.vip-card-stack .vip-panel-card svg {
+  color: #ffffff;
+}

@@ -213,3 +213,149 @@
     aspect-ratio: 5 / 1;
   }
 }
+
+/* โปรโมชั่นของฉัน — การ์ดความคืบหน้า (โทนม่วง Black-Purple) */
+
+.promo-mine-card {
+  height: 100%;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-2);
+  padding: 1rem 1rem 0.75rem;
+  box-shadow: var(--shadow-card);
+}
+
+.promo-mine-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.promo-mine-card__title {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.9375rem;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+.promo-mine-badge {
+  flex-shrink: 0;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.625rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+}
+
+.promo-mine-badge--active {
+  color: var(--brand-violet-200);
+  background: color-mix(in srgb, var(--Main-Primary) 18%, transparent);
+  border-color: color-mix(in srgb, var(--Main-Primary) 35%, transparent);
+}
+
+.promo-mine-badge--completed {
+  color: #86efac;
+  background: color-mix(in srgb, #22c55e 14%, transparent);
+  border-color: color-mix(in srgb, #22c55e 28%, transparent);
+}
+
+.promo-mine-badge--expired {
+  color: var(--text-secondary);
+  background: var(--surface-1);
+  border-color: var(--border-subtle);
+}
+
+.promo-mine-card__dates {
+  margin-top: 0.5rem;
+  font-size: 0.6875rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+@media (min-width: 640px) {
+  .promo-mine-card__dates {
+    font-size: 0.75rem;
+  }
+}
+
+.promo-mine-card__metrics {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.875rem;
+}
+
+.promo-mine-metric__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.promo-mine-metric__label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.promo-mine-metric__amount {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.promo-mine-progress-track {
+  margin-top: 0.375rem;
+  height: 0.375rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface-1) 85%, transparent);
+  border: 1px solid var(--border-subtle);
+}
+
+.promo-mine-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  transition: width 280ms ease;
+}
+
+.promo-mine-progress-fill--deposit {
+  background: linear-gradient(90deg, var(--brand-violet-500), var(--Main-Primary));
+}
+
+.promo-mine-progress-fill--turnover {
+  background: linear-gradient(90deg, var(--brand-violet-400), #d946ef);
+}
+
+.promo-mine-progress-fill.is-complete {
+  background: linear-gradient(90deg, #22c55e, #4ade80);
+}
+
+.promo-mine-metric__foot {
+  margin-top: 0.25rem;
+  font-size: 0.6875rem;
+  color: var(--text-secondary);
+}
+
+.promo-mine-card__terms {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.875rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--brand-violet-300);
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.promo-mine-card__terms:hover {
+  color: var(--text-primary);
+}

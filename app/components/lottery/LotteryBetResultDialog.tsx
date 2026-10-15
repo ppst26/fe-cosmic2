@@ -67,7 +67,7 @@ export function LotteryBetResultDialog({ state: stateProp, onClose }: LotteryBet
           >
             <X className="h-6 w-6" />
           </span>
-          <h2 id="lottery-bet-result-title" className="mt-3 text-lg font-medium">
+          <h2 id="lottery-bet-result-title" className="mt-3 text-lg font-semibold text-[var(--text-primary)]">
             {t("submit.failedTitle")}
           </h2>
           <p id="lottery-bet-result-desc" className="mt-1 text-sm text-[var(--text-secondary)]">

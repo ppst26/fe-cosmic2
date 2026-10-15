@@ -100,7 +100,11 @@ function CheckInView({ checkIn, embedded }: { checkIn: CheckInData; embedded: bo
                 <Calendar className="h-6 w-6" aria-hidden="true" />
               </div>
               <div className="min-w-0">
-                <h1 className="text-xl font-black tracking-wide text-white sm:text-2xl">{t("checkIn.title")}</h1>
+                <h1
+                  className={`text-xl font-black tracking-wide text-white sm:text-2xl${embedded ? "" : " md:hidden"}`}
+                >
+                  {t("checkIn.title")}
+                </h1>
                 <p className="mt-0.5 text-xs text-zinc-400 sm:text-[13px]">{t("checkIn.subtitle")}</p>
                 <p className="mt-1 text-xs font-medium text-zinc-300 sm:text-[13px]">
                   {t("checkIn.bonusBefore")}{" "}

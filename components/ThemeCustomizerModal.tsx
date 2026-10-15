@@ -94,7 +94,7 @@ export const ThemeCustomizerModal: React.FC<ThemeCustomizerModalProps> = ({ isOp
         <div className="flex items-center justify-between pb-4 border-b border-white/10">
           <div className="flex items-center gap-2">
             <Crown className="h-5 w-5 text-zinc-400" aria-hidden="true" />
-            <h2 className="text-xl font-extrabold text-white tracking-wide">Legend Pro Themes</h2>
+            <h2 className="text-xl font-extrabold text-white tracking-wide">Cosmic Theme</h2>
           </div>
           <button
             onClick={onClose}

@@ -8,11 +8,12 @@ import { usePathname, useRouter } from "@/lib/i18n/navigation";
 import {
   Search,
   Menu,
-  Eye,
-  EyeOff,
-  RotateCw,
   PlusCircle,
   ArrowUpRight,
+  Crown,
+  Gift,
+  Wallet,
+  Gem,
 } from "lucide-react";
 import { useAuth } from "@/app/components/auth/AuthProvider";
 import { useWallet } from "@/app/hooks/api/account";
@@ -20,7 +21,6 @@ import { useMenuUIOptional } from "@/context/MenuUIContext";
 import { MobileMenuDialog } from "@/components/MobileMenuDialog";
 import { useCouponUI } from "@/context/CouponUIContext";
 import { useAuthUI } from "@/context/AuthUIContext";
-import { HEADER_QUICK_NAV_ICON } from "@/lib/menuIconGold";
 import { useDeposit } from "@/context/DepositContext";
 import { useNotifications } from "@/app/components/notifications/NotificationProvider";
 import { NotificationBellButton } from "@/app/components/notifications/NotificationBellButton";
@@ -167,9 +167,7 @@ export function HeaderQuickNav({
             : "bg-[var(--surface-1)] text-zinc-300 hover:text-white hover:bg-[var(--surface-3)]"
         }`}
       >
-        <div className="relative h-5 w-5 sm:h-6 sm:w-6 shrink-0 transition-transform group-hover:scale-110">
-          <Image src={HEADER_QUICK_NAV_ICON.rank} alt="จัดอันดับ" fill className="object-contain" sizes="24px" />
-        </div>
+        <Crown aria-hidden="true" className="h-[18px] w-[18px] sm:h-5 sm:w-5 shrink-0 fill-current text-[var(--text-gold)] transition-transform group-hover:scale-110" strokeWidth={1.5} />
         <span className="mt-0.5 text-[clamp(9px,2.6vw,10.5px)] sm:text-[12px] font-bold text-white group-hover:text-[var(--text-gold)] whitespace-nowrap text-center leading-tight">
           จัดอันดับ
         </span>
@@ -184,9 +182,7 @@ export function HeaderQuickNav({
             : "bg-[var(--surface-1)] text-zinc-300 hover:text-white hover:bg-[var(--surface-3)]"
         }`}
       >
-        <div className="relative h-5 w-5 sm:h-6 sm:w-6 shrink-0 transition-transform group-hover:scale-110">
-          <Image src={HEADER_QUICK_NAV_ICON.promotions} alt="โปรโมชั่น" fill className="object-contain" sizes="24px" />
-        </div>
+        <Gift aria-hidden="true" className="h-[18px] w-[18px] sm:h-5 sm:w-5 shrink-0 fill-current text-[var(--text-gold)] transition-transform group-hover:scale-110" strokeWidth={1.5} />
         <span className="mt-0.5 text-[clamp(9px,2.6vw,10.5px)] sm:text-[12px] font-bold text-white group-hover:text-[var(--text-gold)] whitespace-nowrap text-center leading-tight">
           โปรโมชั่น
         </span>
@@ -201,9 +197,7 @@ export function HeaderQuickNav({
             : "bg-[var(--surface-1)] text-zinc-300 hover:text-white hover:bg-[var(--surface-3)]"
         }`}
       >
-        <div className="relative h-5 w-5 sm:h-6 sm:w-6 shrink-0 transition-transform group-hover:scale-110">
-          <Image src={HEADER_QUICK_NAV_ICON.commission} alt="คอมมิชชั่น" fill className="object-contain" sizes="24px" />
-        </div>
+        <Wallet aria-hidden="true" className="h-[18px] w-[18px] sm:h-5 sm:w-5 shrink-0 fill-current text-[var(--text-gold)] transition-transform group-hover:scale-110" strokeWidth={1.5} />
         <span className="mt-0.5 text-[clamp(9px,2.6vw,10.5px)] sm:text-[12px] font-bold text-white group-hover:text-[var(--text-gold)] whitespace-nowrap text-center leading-tight">
           คอมมิชชั่น
         </span>
@@ -218,9 +212,7 @@ export function HeaderQuickNav({
             : "bg-[var(--surface-1)] text-zinc-300 hover:text-white hover:bg-[var(--surface-3)]"
         }`}
       >
-        <div className="relative h-5 w-5 sm:h-6 sm:w-6 shrink-0 transition-transform group-hover:scale-110">
-          <Image src={HEADER_QUICK_NAV_ICON.gemsStore} alt="ร้านค้าเพชร" fill className="object-contain" sizes="24px" />
-        </div>
+        <Gem aria-hidden="true" className="h-[18px] w-[18px] sm:h-5 sm:w-5 shrink-0 fill-current text-[var(--text-gold)] transition-transform group-hover:scale-110" strokeWidth={1.5} />
         <span className="mt-0.5 text-[clamp(9px,2.6vw,10.5px)] sm:text-[12px] font-bold text-white group-hover:text-[var(--text-gold)] whitespace-nowrap text-center leading-tight">
           ร้านค้าเพชร
         </span>
@@ -276,10 +268,6 @@ export function Header({
   const { openLanguagePicker } = useLanguagePicker();
   const locale = useLocale();
   const wallet = useWallet();
-  const [isBalanceHidden, setIsBalanceHidden] = useState(false);
-  const toggleHideBalance = () => setIsBalanceHidden((v) => !v);
-  const refreshBalance = wallet.refresh;
-  const isRefreshingBalance = wallet.isRefreshing;
   const balanceAmount = wallet.data?.amount ?? 0;
   /** glass ไม่มี source จำนวนแจ้งเตือนที่ยังไม่อ่าน — 0 = ซ่อน badge */
   const unreadNotiCount = 0;
@@ -360,7 +348,7 @@ export function Header({
         >
         {!isLoggedIn ? (
           /* GUEST: ก่อนเข้าสู่ระบบ (Thrill Style: Borderless + Solid Dark + Black-Purple) */
-          <div className="border-0 bg-transparent px-3 py-2.5 flex items-center justify-between">
+          <div className="border-0 bg-transparent px-3 py-1 flex items-center justify-between">
             {/* Logo */}
             <CosmicLogoLink size="header" priority onClick={() => onSelectCat?.("home")} />
 
@@ -369,14 +357,14 @@ export function Header({
               <button
                 type="button"
                 onClick={openLoginFn}
-                className="button-dark-purple h-9 sm:h-10 px-3.5 sm:px-4 text-[13px] sm:text-[14px] cursor-pointer flex items-center justify-center"
+                className="header-auth-btn button-dark-purple cursor-pointer"
               >
                 เข้าสู่ระบบ
               </button>
               <button
                 type="button"
                 onClick={openRegisterFn}
-                className="btn-gold-outline h-9 sm:h-10 px-3 sm:px-3.5 text-[13px] sm:text-[14px] active:scale-95 transition-all cursor-pointer flex items-center justify-center"
+                className="header-auth-btn btn-gold-outline cursor-pointer transition-all active:scale-95"
               >
                 สมัครสมาชิก
               </button>
@@ -392,16 +380,16 @@ export function Header({
           </div>
         ) : (
           /* MEMBER: หลังเข้าสู่ระบบ (Black-Purple Solid Style) */
-          <div className="border-0 bg-transparent px-3 pt-3 pb-2">
+          <div className="border-0 bg-transparent px-3 pt-1 pb-1">
             {/* ด้านบน: โลโก้, เครดิตคงเหลือ, กระดิ่ง, เมนู */}
             <div className="flex items-center justify-between gap-2">
               {/* โลโก้ */}
-              <CosmicLogoLink size="header" priority onClick={() => onSelectCat?.("home")} />
+              <CosmicLogoLink size="header" priority onClick={() => onSelectCat?.("home")} className="[&_img]:!h-5" />
 
               {/* ขวา: เครดิตคงเหลือ, กระดิ่ง, เมนู */}
               <div className="flex items-center gap-1.5 sm:gap-2.5">
                 {/* กล่องเครดิตคงเหลือ Capsule */}
-                <div className="flex items-center gap-1.5 rounded-full border-0 bg-[var(--bg-surface)] px-3 sm:px-3.5 py-1.5">
+                <div className="flex items-center gap-1.5 rounded-full border-0 bg-[var(--bg-surface)] px-3 sm:px-3.5 py-0.5">
                   <div className="flex flex-col text-[11px] leading-tight min-w-[64px] sm:min-w-[82px]">
                     {/* แถวเครดิต (เครดิตคงเหลือ: 1,580.00) */}
                     <div className="flex items-center justify-between gap-2 pt-0.5">
@@ -433,7 +421,7 @@ export function Header({
             </div>
 
             {/* ด้านล่าง: ปุ่ม เติมเงิน, ปุ่ม ถอน (Black-Purple Solid Style) */}
-            <div className="header-wallet-actions grid grid-cols-2 gap-2 pt-3">
+            <div className="header-wallet-actions grid grid-cols-2 gap-1.5 pt-1">
               <button
                 type="button"
                 onClick={handleDeposit}
@@ -455,7 +443,7 @@ export function Header({
         </div>
 
         <div
-          className={`md:hidden w-full shrink-0 ${mobileChromeHeight === 0 ? (isLoggedIn ? "min-h-[6.75rem]" : "min-h-[3.25rem]") : ""}`}
+          className={`md:hidden w-full shrink-0 ${mobileChromeHeight === 0 ? (isLoggedIn ? "min-h-[4.25rem]" : "min-h-[2.5rem]") : ""}`}
           style={mobileChromeHeight > 0 ? { height: mobileChromeHeight } : undefined}
           aria-hidden
         />
@@ -512,14 +500,16 @@ export function Header({
                 /* GUEST: Before Login (Black-Purple Theme) */
                 <>
                   <button
+                    type="button"
                     onClick={openLoginFn}
-                    className="button-dark-purple h-11 px-6 text-[16px] cursor-pointer flex items-center justify-center"
+                    className="header-auth-btn button-dark-purple cursor-pointer"
                   >
                     เข้าสู่ระบบ
                   </button>
                   <button
+                    type="button"
                     onClick={openRegisterFn}
-                    className="h-11 btn-gold-outline px-6 text-[16px] cursor-pointer active:scale-95 transition-all flex items-center justify-center"
+                    className="header-auth-btn btn-gold-outline cursor-pointer transition-all active:scale-95"
                   >
                     สมัครสมาชิก
                   </button>
@@ -528,38 +518,15 @@ export function Header({
                 /* MEMBER: Logged In State (Black-Purple Theme) */
                 <>
                   {/* Credits Display Pill */}
-                  <div className="flex items-center h-11 px-4 rounded-full bg-[var(--bg-surface)] border-0 gap-3.5">
-                    {/* เครดิตคงเหลือ: 1,580.00 */}
+                  <div className="flex h-11 items-center rounded-full border-0 bg-[var(--bg-surface)] px-4">
                     <div className="flex flex-col text-left">
-                      <span className="text-[10px] text-zinc-400 leading-none">เครดิตคงเหลือ</span>
-                      <div className="flex items-center gap-1.5 mt-0.5">
-                        <span className="cosmic-value cosmic-value--emphasis text-[15px] font-black font-mono">
-                          {balanceAmount.toLocaleString("en-US", {
-                            minimumFractionDigits: 2,
-                            maximumFractionDigits: 2,
-                          })}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-1 border-l border-white/10 pl-2">
-                      <button
-                        onClick={toggleHideBalance}
-                        title={isBalanceHidden ? "แสดงยอด" : "ซ่อนยอด"}
-                        className="text-zinc-400 hover:text-white text-xs cursor-pointer p-0.5"
-                      >
-                        {isBalanceHidden ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                      </button>
-
-                      <button
-                        onClick={refreshBalance}
-                        title="รีเฟรชยอด"
-                        className={`text-zinc-400 hover:text-icon-accent text-xs cursor-pointer p-0.5 transition-transform ${
-                          isRefreshingBalance ? "animate-spin text-icon-accent" : ""
-                        }`}
-                      >
-                        <RotateCw className="w-3.5 h-3.5" />
-                      </button>
+                      <span className="text-[10px] leading-none text-zinc-400">เครดิตคงเหลือ</span>
+                      <span className="cosmic-value cosmic-value--emphasis mt-0.5 font-mono text-[15px] font-black">
+                        {balanceAmount.toLocaleString("en-US", {
+                          minimumFractionDigits: 2,
+                          maximumFractionDigits: 2,
+                        })}
+                      </span>
                     </div>
                   </div>
 
@@ -577,9 +544,9 @@ export function Header({
                   <button
                     onClick={handleWithdraw}
                     style={{ width: "9rem", minWidth: "9rem", height: "2.75rem", minHeight: "2.75rem", boxSizing: "border-box" }}
-                    className="btn-gold-outline px-4 text-[16px] cursor-pointer active:scale-95 transition-all flex items-center justify-center gap-1.5"
+                    className="btn-gold-outline header-withdraw-btn px-4 text-[16px] cursor-pointer active:scale-95 transition-all flex items-center justify-center gap-1.5"
                   >
-                    <ArrowUpRight className="w-5 h-5 text-[var(--text-gold)]" />
+                    <ArrowUpRight className="w-5 h-5 text-[var(--text-gold)] header-withdraw-btn__icon" />
                     <span>ถอน</span>
                   </button>
 
@@ -590,7 +557,7 @@ export function Header({
                       onClick={() => setIsDesktopUserMenuOpen(!isDesktopUserMenuOpen)}
                       aria-label="เมนูผู้ใช้"
                       aria-expanded={isDesktopUserMenuOpen}
-                      className="group grid h-12 w-12 cursor-pointer place-items-center rounded-2xl border-0 bg-[var(--bg-surface)] transition-all hover:bg-[var(--bg-surface-2)] active:scale-95"
+                      className="group grid h-12 w-12 cursor-pointer place-items-center rounded-2xl border-0 bg-transparent transition-all hover:bg-white/10 active:scale-95"
                     >
                       <AnimatedMenuIcon open={isDesktopUserMenuOpen} />
                     </button>

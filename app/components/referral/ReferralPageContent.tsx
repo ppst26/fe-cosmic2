@@ -173,12 +173,12 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
         <div className="relative z-10 pt-1">
           <span className="text-xs font-bold text-zinc-400 block mb-1.5">{t("link.title")}</span>
 
-          <div className="flex items-center gap-2 rounded-2xl bg-[color-mix(in_srgb,var(--bg-app)_90%,transparent)] p-1.5 border border-white/[0.06] focus-within:border-purple-500/50 transition-colors">
+          <div className="referral-link-well referral-link-well--loose focus-within:border-[color-mix(in_srgb,var(--focus-ring)_45%,var(--border-subtle))] transition-colors">
             <input
               type="text"
               readOnly
               value={referralLink}
-              className="flex-1 bg-transparent px-2.5 text-xs sm:text-[13px] text-zinc-200 font-mono outline-none truncate select-all"
+              className="referral-link-well__input px-2.5 sm:text-[13px] font-mono truncate select-all"
             />
 
             <button

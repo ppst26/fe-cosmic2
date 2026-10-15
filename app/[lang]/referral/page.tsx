@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { Breadcrumb } from "@/components/Breadcrumb";
-import { HeaderBar, Footer, FloatingControls } from "@/components/layout";
+import { HeaderWithGameNav, Footer, FloatingControls, FeaturePageTitle } from "@/components/layout";
 import { ThemeCustomizerModal } from "@/components/ThemeCustomizerModal";
 import { useAuthUI } from "@/context/AuthUIContext";
 import { useDeposit } from "@/context/DepositContext";
@@ -17,7 +17,7 @@ export default function ReferralPage() {
 
   return (
     <div className="min-h-screen flex flex-col page text-white">
-      <HeaderBar
+      <HeaderWithGameNav
         onOpenLogin={openLogin}
         onOpenRegister={openRegister}
         onOpenTheme={() => setIsThemeModalOpen(true)}
@@ -25,14 +25,16 @@ export default function ReferralPage() {
         onOpenWithdraw={openWithdraw}
       />
 
-      <main className="flex-1 w-full max-w-[var(--lobby-content-max)] mx-auto px-3.5 sm:px-5 lg:px-6 py-1.5 sm:py-5 space-y-4">
+      <main className="feature-page-container flex-1 px-3.5 py-1.5 sm:px-5 sm:py-5 lg:px-6 space-y-4">
         <Breadcrumb
+          className="mb-1"
           items={[
             { label: "กิจกรรม", href: "/" },
             { label: "แชร์รับรายได้", href: "/referral" },
             { label: t("pageTitle") },
           ]}
         />
+        <FeaturePageTitle>{t("pageTitle")}</FeaturePageTitle>
 
         <ReferralPageContent />
       </main>

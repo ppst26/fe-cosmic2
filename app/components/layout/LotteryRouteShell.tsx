@@ -2,8 +2,8 @@
 
 import React, { useState } from "react";
 import Link from "@/lib/i18n/navigation";
-import { ArrowLeft, ClipboardList } from "lucide-react";
-import { HeaderBar, Footer, FloatingControls } from "@/components/layout";
+import { ArrowLeft } from "lucide-react";
+import { HeaderBar, Footer, FloatingControls, FeaturePageTitle } from "@/components/layout";
 import { LoginModal } from "@/components/LoginModal";
 import { WalletModal } from "@/components/WalletModal";
 import { ThemeCustomizerModal } from "@/components/ThemeCustomizerModal";
@@ -35,10 +35,11 @@ export function LotteryRouteShell({
   }>({ isOpen: false, tab: "deposit-withdraw", subTab: "deposit" });
 
   const isLotteryShell = activeCategoryId === "lottery" || activeCategoryId === "lotto";
+  const isSlipsPage = mainClassName?.includes("lottery-slips-page");
   const isScrollableLotteryPage =
     mainClassName?.includes("lottery-scroll-page") ||
     mainClassName?.includes("lottery-hub-page") ||
-    mainClassName?.includes("lottery-slips-page");
+    isSlipsPage;
 
   return (
     <div className="lobby-desktop-shell min-h-screen flex flex-col page text-white selection:bg-purple-600 selection:text-[#0d141d]">
@@ -68,29 +69,23 @@ export function LotteryRouteShell({
 
       {/* 2. Breadcrumb & SubHeader Bar */}
       <div className="md:hidden w-full border-b border-white/[0.06] bg-[var(--bg-nav)] sticky top-[var(--mobile-chrome-height,56px)] md:top-[64px] z-30">
-        <div className="max-w-[var(--lobby-content-max)] mx-auto px-3 sm:px-4 lg:px-6 py-2 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
-            {subHeader?.backHref && (
+        <div className="max-w-[var(--lobby-content-max)] mx-auto flex items-center gap-2 px-3 py-2 sm:gap-3 sm:px-4 lg:px-6">
+          <div className="flex min-w-0 flex-1 items-center gap-2">
+            {subHeader?.backHref ? (
               <Link
                 href={subHeader.backHref}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold text-zinc-300 hover:text-white bg-[var(--bg-surface-2)] hover:bg-[var(--surface-4)] transition-all border border-white/10 shrink-0"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/14 bg-[var(--bg-surface-2)] px-2.5 py-1.5 text-xs font-semibold text-[var(--text-primary)] transition-all hover:border-white/22 hover:bg-[var(--surface-4)]"
                 aria-label="กลับ"
               >
-                <ArrowLeft className="w-3.5 h-3.5" />
+                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 <span className="hidden sm:inline">ย้อนกลับ</span>
               </Link>
-            )}
-
-          </div>
-
-          <div className="flex items-center gap-2">
-            <Link
-              href="/lottery/slips"
-              className="px-3 py-1 rounded-full text-xs font-bold text-[#0d141d] hover:text-white bg-purple-500/10 hover:bg-purple-400 border border-purple-500/30 transition-all shrink-0"
-            >
-              <ClipboardList className="mr-1 inline-block h-3.5 w-3.5 align-[-2px]" aria-hidden="true" />
-              โพยของฉัน
-            </Link>
+            ) : null}
+            {subHeader?.title ? (
+              <h1 className="m-0 min-w-0 truncate text-sm font-semibold leading-snug text-[var(--text-primary)] sm:text-base">
+                {subHeader.title}
+              </h1>
+            ) : null}
           </div>
         </div>
       </div>
@@ -106,6 +101,7 @@ export function LotteryRouteShell({
                     className={cn(
                       "page-shell page-shell--feature mx-auto flex w-full min-h-0 min-w-0 max-w-[var(--lobby-content-max)] flex-col overflow-x-clip px-2 sm:px-4 lg:px-6",
                       isLotteryShell ? "lottery-page-main pt-0" : "pt-4 py-4 sm:py-6",
+                      isLotteryShell && subHeader?.title && "lottery-page-main--with-route-title",
                       isLotteryShell
                         ? hideBottomNav
                           ? "pb-4"
@@ -118,6 +114,28 @@ export function LotteryRouteShell({
                       mainClassName,
                     )}
                   >
+                    {subHeader?.title ? (
+                      <header className="lottery-route-page-head relative mb-3 hidden shrink-0 md:mb-4 md:block">
+                        {subHeader.backHref ? (
+                          <Link
+                            href={subHeader.backHref}
+                            className="lottery-route-page-head__back absolute left-0 top-1/2 inline-flex -translate-y-1/2 items-center gap-1.5 rounded-lg border border-white/14 bg-[var(--bg-surface-2)] px-2.5 py-1.5 text-xs font-semibold text-[var(--text-primary)] no-underline transition-colors hover:border-white/22 hover:bg-[var(--surface-4)]"
+                            aria-label="กลับ"
+                          >
+                            <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
+                            <span>ย้อนกลับ</span>
+                          </Link>
+                        ) : null}
+                        <FeaturePageTitle
+                          className={cn(
+                            "lobby-hero-title px-12 sm:px-16",
+                            isSlipsPage && "lobby-hero-title--half",
+                          )}
+                        >
+                          {subHeader.title}
+                        </FeaturePageTitle>
+                      </header>
+                    ) : null}
                     {children}
                   </main>
                 </div>

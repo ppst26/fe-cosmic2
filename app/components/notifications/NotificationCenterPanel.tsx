@@ -18,9 +18,9 @@ export function NotificationCenterPanel() {
   const t = useT("common");
 
   return (
-    <div className="flex min-h-0 flex-col">
+    <div className="notification-center-panel flex min-h-0 flex-col">
       <div
-        className="grid grid-cols-3 gap-1 rounded-full bg-[var(--bg-nav)] p-1"
+        className="notification-center-tabs grid grid-cols-3 gap-1 rounded-full p-1"
         role="tablist"
         aria-label={t("notifications.tabsLabel")}
       >
@@ -33,10 +33,10 @@ export function NotificationCenterPanel() {
               role="tab"
               aria-selected={selected}
               className={cn(
-                "min-h-9 cursor-pointer rounded-full border-0 px-1 py-2 text-xs font-bold transition-colors sm:text-[13px]",
+                "notification-center-tab min-h-9 cursor-pointer rounded-full border-0 px-1 py-2 text-xs font-bold transition-colors sm:text-[13px]",
                 selected
-                  ? "bg-[var(--brand-violet-600)] text-white"
-                  : "bg-transparent text-zinc-400 hover:text-white",
+                  ? "is-selected bg-[linear-gradient(135deg,var(--t-ga,var(--primary-start)),var(--t-gb,var(--primary-end)))] text-[#ffffff]"
+                  : "bg-transparent text-[var(--text-secondary)]",
               )}
               onClick={() => setActiveTab(tab.id)}
             >

@@ -1,19 +1,27 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "@/lib/i18n/navigation";
 import { Play } from "lucide-react";
 import { useT } from "@/lib/i18n/I18nProvider";
+import { useCarouselAutoplay } from "@/app/hooks/useCarouselAutoplay";
+import "@/app/styles/hot-jackpot.css";
 import {
   HOT_JACKPOT_RECOMMEND_ITEMS,
+  HOT_JACKPOT_RANDOM_POOL,
   type HotJackpotRecommendItem,
+  type HotJackpotPoolGame,
 } from "@/app/data/hotJackpotRecommendData";
+import { buildGamePlayHref } from "@/lib/gamePlayPaths";
 
 const amountFormatter = new Intl.NumberFormat("en-US", {
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
 });
+
+const HOT_JACKPOT_AUTOPLAY_MS = 4500;
+const HOT_JACKPOT_CARD_GAP_PX = 12;
 
 /** ตัวเลขแจ็คพอตขยับช้า ๆ ต่อการ์ด */
 function useFluctuatingJackpot(base: number, id: string): number {
@@ -30,19 +38,20 @@ function useFluctuatingJackpot(base: number, id: string): number {
   return value;
 }
 
-function JackpotCard({ item }: { item: HotJackpotRecommendItem }) {
+function JackpotCard({ item, className = "" }: { item: HotJackpotRecommendItem; className?: string }) {
   const t = useT("home");
   const jackpot = useFluctuatingJackpot(item.jackpotBase, item.id);
 
   return (
     <Link
       href={item.href}
-      className="hot-jackpot-card group flex min-w-[min(100%,280px)] max-w-[320px] shrink-0 snap-start items-center gap-3 rounded-md border border-[var(--t-ga,var(--primary-start))] bg-[radial-gradient(ellipse_90%_80%_at_50%_100%,color-mix(in_srgb,var(--t-ga,var(--primary-start))_38%,transparent),transparent_75%)] bg-[color:var(--bg-surface)] p-3 transition hover:border-[var(--t-gb,var(--primary-end))] hover:brightness-105 no-underline"
+      data-hot-jackpot-card
+      className={`hot-jackpot-card group flex h-[4.75rem] w-[min(100%,17.5rem)] shrink-0 snap-start items-stretch gap-0 rounded-none border border-[var(--t-ga,var(--primary-start))] bg-[radial-gradient(ellipse_90%_80%_at_50%_100%,color-mix(in_srgb,var(--t-ga,var(--primary-start))_38%,transparent),transparent_75%)] bg-[color:var(--bg-surface)] p-0 transition hover:border-[var(--t-gb,var(--primary-end))] hover:brightness-105 no-underline sm:h-20 sm:w-72 ${className}`}
     >
-      <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-[var(--bg-surface)]">
-        <Image src={item.coverSrc} alt="" fill sizes="56px" className="object-cover" />
+      <div className="hot-jackpot-card__cover relative h-full w-[4.75rem] shrink-0 bg-[var(--bg-nav)] sm:w-20">
+        <Image src={item.coverSrc} alt="" fill sizes="80px" className="object-cover object-center" />
       </div>
-      <div className="min-w-0 flex-1">
+      <div className="flex min-w-0 flex-1 flex-col justify-center px-2.5 py-1.5 sm:px-3">
         <h4 className="truncate text-sm font-bold text-white">{item.gameTitle}</h4>
         <p className="truncate text-[10px] font-mono text-zinc-500">{item.playerMasked}</p>
         <p className="mt-0.5 text-[10px] font-medium text-zinc-400">{t("hotJackpot.amountLabel")}</p>
@@ -51,7 +60,7 @@ function JackpotCard({ item }: { item: HotJackpotRecommendItem }) {
         </p>
       </div>
       <span
-        className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,var(--t-ga,var(--primary-start)),var(--t-gb,var(--primary-end)))] text-[#ffffff] shadow-[0_2px_8px_rgba(0,0,0,0.35)] transition group-hover:scale-105"
+        className="my-auto mr-2 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,var(--t-ga,var(--primary-start)),var(--t-gb,var(--primary-end)))] text-[#ffffff] shadow-[0_2px_8px_rgba(0,0,0,0.35)] transition group-hover:scale-105 sm:mr-2.5 sm:h-10 sm:w-10"
         aria-hidden="true"
       >
         <Play className="h-4 w-4 fill-current pl-0.5" />
@@ -60,9 +69,73 @@ function JackpotCard({ item }: { item: HotJackpotRecommendItem }) {
   );
 }
 
-/** แถบแนะนำเกมแตกดี — ใช้บนหน้าแรก (HomePageClient · GameLobbySection) */
+const randomMask = () => `*****${Math.floor(100 + Math.random() * 9900)}*****`;
+const randomBetween = (min: number, max: number) => min + Math.random() * (max - min);
+
+function poolToItem(game: HotJackpotPoolGame): HotJackpotRecommendItem {
+  return {
+    id: `hot-jackpot-random-${game.id}`,
+    gameTitle: game.title,
+    provider: game.provider,
+    href: buildGamePlayHref({ id: game.id, title: game.title, provider: game.provider }),
+    coverSrc: game.coverSrc,
+    playerMasked: randomMask(),
+    jackpotBase: Math.round(randomBetween(game.jackpotMin, game.jackpotMax) * 100) / 100,
+  };
+}
+
+/**
+ * การ์ดสุ่มเกมแตกดี — เริ่มจากเกมแรกในพูล (กัน hydration mismatch) แล้วสุ่มเกมใหม่ทุก ~8 วินาที
+ */
+function RandomJackpotCard() {
+  const [item, setItem] = useState<HotJackpotRecommendItem>(() => {
+    const first = HOT_JACKPOT_RANDOM_POOL[0];
+    return { ...poolToItem(first), playerMasked: "*****2468*****", jackpotBase: first.jackpotMin };
+  });
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setItem((prev) => {
+        const fixedTitles = new Set(HOT_JACKPOT_RECOMMEND_ITEMS.map((i) => i.gameTitle));
+        const candidates = HOT_JACKPOT_RANDOM_POOL.filter(
+          (g) => g.title !== prev.gameTitle && !fixedTitles.has(g.title),
+        );
+        const next = candidates[Math.floor(Math.random() * candidates.length)];
+        return next ? poolToItem(next) : prev;
+      });
+    }, 8000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  return <JackpotCard key={item.id} item={item} className="animate-fade-in" />;
+}
+
+/** แถบแนะนำเกมแตกดี — carousel เลื่อนอัตโนมัติ */
 export function HotJackpotRecommend({ className = "" }: { className?: string }) {
   const t = useT("home");
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  const advanceCarousel = useCallback(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    const first = el.querySelector<HTMLElement>("[data-hot-jackpot-card]");
+    if (!first) return;
+
+    const step = first.offsetWidth + HOT_JACKPOT_CARD_GAP_PX;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    if (maxScroll <= 0) return;
+
+    if (el.scrollLeft >= maxScroll - 6) {
+      el.scrollTo({ left: 0, behavior: "smooth" });
+      return;
+    }
+    el.scrollBy({ left: step, behavior: "smooth" });
+  }, []);
+
+  useCarouselAutoplay(true, advanceCarousel, {
+    intervalMs: HOT_JACKPOT_AUTOPLAY_MS,
+    rootRef: trackRef,
+  });
 
   return (
     <section className={`w-full ${className}`} aria-labelledby="hot-jackpot-recommend-title">
@@ -79,11 +152,13 @@ export function HotJackpotRecommend({ className = "" }: { className?: string }) 
         aria-hidden="true"
       />
       <div
+        ref={trackRef}
         className="hot-jackpot-track -mx-1 mt-3 flex gap-3 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden snap-x snap-mandatory"
       >
         {HOT_JACKPOT_RECOMMEND_ITEMS.map((item) => (
           <JackpotCard key={item.id} item={item} />
         ))}
+        <RandomJackpotCard />
       </div>
     </section>
   );

@@ -134,8 +134,8 @@ export function LotteryMarketShell({ activeEntry, roundCount, children }: Lotter
             <h1
               className={cn(
                 "lottery-market-banner__title m-0 text-[var(--text-primary)]",
-                "max-lg:text-xl max-lg:font-medium max-lg:leading-tight",
-                "lg:text-base lg:font-medium lg:leading-snug",
+                "max-lg:text-xl max-lg:font-semibold max-lg:leading-tight",
+                "lg:text-base lg:font-semibold lg:leading-snug",
               )}
               style={{ fontFamily: "var(--font-heading)" }}
             >

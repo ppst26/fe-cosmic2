@@ -3,7 +3,8 @@
 import React from "react";
 import Image from "next/image";
 import Link from "@/lib/i18n/navigation";
-import { Zap, Users, Play, Flame } from "lucide-react";
+import { Zap, Users, Flame } from "lucide-react";
+import "@/app/styles/most-online.css";
 import { useT } from "@/lib/i18n/I18nProvider";
 import { useFluctuatingOnlineCount } from "@/app/hooks/useFluctuatingOnlineCount";
 import type { MostOnlineLobbyItem } from "@/app/types/lobby";
@@ -46,54 +47,36 @@ export function MostOnlineSection({ items, className = "" }: MostOnlineSectionPr
       </div>
 
       {/* 2. Card Grid */}
-      <ScrollRow gridClassName="grid-cols-2 md:grid-cols-2 gap-1.5 sm:gap-3.5">
+      <ScrollRow desktopFillCols={6} gridClassName="grid-cols-2 md:grid-cols-2 gap-1.5 sm:gap-3.5">
         {items.map((item) => {
           return (
           <Link
             key={item.id}
             href={item.href}
             aria-label={`${item.brandName} — ${item.tagline}`}
-            className="game-media-thumb group relative flex flex-col bg-[var(--bg-surface)] border-0 cursor-pointer transition-all duration-300 transform hover:-translate-y-1 hover:bg-[var(--bg-surface-2)] shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_30px_-4px_rgba(0,0,0,0.65)] select-none no-underline"
+            className="most-online-card game-media-thumb group relative flex w-full min-w-0 flex-col overflow-hidden border-0 bg-[var(--bg-surface)] cursor-pointer transition-all duration-300 transform hover:-translate-y-1 hover:bg-[var(--bg-surface-2)] shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_30px_-4px_rgba(0,0,0,0.65)] select-none no-underline"
           >
-            {/* Upper Visual — thumbnail ค่ายสล็อต/คาสิโน */}
-            <div className="relative w-full aspect-[16/10] overflow-hidden bg-[var(--bg-nav)] p-1.5 sm:p-3.5 flex flex-col justify-between">
+            {/* Thumbnail — clip ในกรอบนี้เท่านั้น ไม่ล้ำลงแถบออนไลน์ */}
+            <div className="most-online-card__media relative aspect-[3/4] w-full shrink-0 bg-[var(--bg-nav)]">
               <Image
                 src={item.coverSrc}
                 alt=""
                 fill
-                sizes="(max-width: 767px) 50vw, 33vw"
-                className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
+                sizes="(max-width: 1023px) 50vw, 16vw"
+                className="object-cover object-center"
               />
-              <div
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/55"
-                aria-hidden="true"
-              />
-
-              {/* Top Row: ป้าย "HOT" (ไม่แปะชื่อบนรูปแล้ว) */}
-              <div className="relative z-10 flex items-start justify-end gap-1.5">
-                {item.showHot ? (
-                  <div className="flex-shrink-0 px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-[#ef4444] text-white text-[9px] sm:text-[11px] font-black tracking-wider flex items-center gap-0.5 sm:gap-1 shadow-none">
-                    <Flame className="h-2.5 w-2.5 sm:h-3 sm:w-3" aria-hidden="true" />
-                    <span>HOT</span>
-                  </div>
-                ) : null}
-              </div>
-
-              <div className="relative z-10 flex-1" aria-hidden="true" />
-
-              {/* Hover Quick Play Overlay */}
-              <div className="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-20">
-                <span
-                  className="flex h-9 w-9 items-center justify-center rounded-lg border-0 bg-[var(--bg-surface-2)] pl-0.5 text-zinc-300 shadow-none transition-transform group-hover:scale-105"
-                  aria-hidden="true"
+              {item.showHot ? (
+                <div
+                  className="absolute top-1.5 right-1.5 z-10 flex shrink-0 items-center gap-0.5 rounded-full bg-[#ef4444] px-1.5 py-0.5 text-[9px] font-black tracking-wider text-white sm:top-2 sm:right-2 sm:gap-1 sm:px-2.5 sm:py-1 sm:text-[11px]"
                 >
-                  <Play className="w-3.5 h-3.5 fill-[#0d141d]" />
-                </span>
-              </div>
+                  <Flame className="h-2.5 w-2.5 sm:h-3 sm:w-3" aria-hidden="true" />
+                  <span>HOT</span>
+                </div>
+              ) : null}
             </div>
 
-            {/* Bottom Row / Footer Strip: Exactly like the example image */}
-            <div className="flex items-center justify-between gap-1 px-2 sm:px-3.5 py-1.5 sm:py-2.5 bg-[var(--bg-nav)] border-t border-white/[0.04]">
+            {/* แถบออนไลน์ — อยู่ใต้รูปเท่านั้น */}
+            <div className="most-online-card__meta relative z-[2] flex shrink-0 items-center justify-between gap-1 border-t border-white/[0.06] bg-[var(--bg-nav)] px-2 py-1.5 sm:px-3.5 sm:py-2.5">
               {/* Left: Online Status */}
               <div className="flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-[13px] font-bold text-[#ef4444]">
                 <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#ef4444] animate-pulse" />

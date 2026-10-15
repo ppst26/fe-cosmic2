@@ -16,7 +16,7 @@ export default function Yiki30PlayPage() {
     <LotteryPlayPageShell
       title={t("markets.yiki30")}
       backHref="/lottery/yiki-30"
-      mainClassName="yiki-page-main mx-auto max-w-[var(--content-max)] pb-0 lg:mx-0 lg:max-w-none lg:pb-4 lg:pt-0"
+      mainClassName="yiki-page-main pb-0 lg:pb-4 lg:pt-0"
     >
       {({ onStepChange }) => (
         <LotteryYikiPlayBoard

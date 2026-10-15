@@ -49,10 +49,10 @@
   --glow-purple: rgba(58, 82, 168, 0.2);
   --accent-blue: #2458ff;
   --accent-purple: #243a85;
-  /* พื้นหลังหน้า: navy เกือบดำ + radial เทาเข้มตรงกลาง */
+  /* fallback drawer — โทน ambient ล่าง (ย่อจาก page-background.css) */
   --page-ambient:
-    radial-gradient(ellipse 90% 60% at 50% 42%, rgba(50, 56, 70, 0.5) 0%, rgba(34, 39, 52, 0.28) 42%, transparent 78%),
-    linear-gradient(180deg, #060916 0%, #05080f 55%, #04060c 100%);
+    radial-gradient(ellipse 125% 88% at 50% 102%, color-mix(in srgb, var(--primary-end) 22%, transparent) 0%, transparent 64%),
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-app) 78%, var(--bg-nav)) 0%, var(--bg-app) 100%);
   --surface-ambient: linear-gradient(var(--card-solid), var(--card-solid));
 
   /* Primary action (ปุ่มหลัก) */
@@ -359,6 +359,10 @@
   --content-max: 1200px;
   /** หน้าแรก lobby — main grid, ticker, category nav, footer (กว้างกว่า --content-max เล็กน้อย) */
   --lobby-content-max: 1680px;
+  /** แถบหมวดเกม desktop — track กลางจอ (≈1190px) */
+  --category-nav-track-max: 74.375rem;
+  /** หน้าฟีเจอร์ — กว้างเท่าแถบ category nav */
+  --feature-page-max: var(--category-nav-track-max);
   --nav-height: 68px;
   --nav-float-offset: 0px;
   --nav-safe: env(safe-area-inset-bottom, 0px);

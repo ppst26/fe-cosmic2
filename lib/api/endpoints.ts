@@ -73,4 +73,17 @@ export const ENDPOINTS = {
   fetchLotterySlip: { method: "GET", path: "/api/lottery/slips/:slipId", auth: true, client: "fetchLotterySlip" },
   fetchPromotionsCatalog: { method: "GET", path: "/api/promotions", auth: false, client: "fetchPromotionsCatalog" },
   fetchPromotionDetail: { method: "GET", path: "/api/promotions/:id", auth: false, client: "fetchPromotionDetail" },
+  fetchPromotionClaimStatus: {
+    method: "GET",
+    path: "/api/promotions/:id/claim",
+    auth: true,
+    client: "fetchPromotionClaimStatus",
+  },
+  submitPromotionClaim: {
+    method: "POST",
+    path: "/api/promotions/:id/claim",
+    auth: true,
+    client: "submitPromotionClaim",
+  },
+  fetchMyPromotions: { method: "GET", path: "/api/promotions/mine", auth: true, client: "fetchMyPromotions" },
 } as const satisfies Record<string, EndpointDef>;

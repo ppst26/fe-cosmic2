@@ -34,17 +34,18 @@ export function VipMyLevelPanel({ player }: { player: VipPlayerState }) {
         </p>
       ) : null}
 
-      <div className="w-full pt-2">
+      {/* การ์ดแยกกัน — พื้นไล่สีธีม ตัวอักษรสีอ่อน */}
+      <div className="vip-card-stack mt-2 flex w-full flex-col gap-3">
         <VipMyLevelBenefitsCard player={player} />
+
+        <VipRankLevelUpCard
+          player={player}
+          focusRankId={player.currentRankId}
+          mode="current"
+        />
+
+        <VipMaintainRankPanel activeRankId={player.currentRankId} />
       </div>
-
-      <VipRankLevelUpCard
-        player={player}
-        focusRankId={player.currentRankId}
-        mode="current"
-      />
-
-      <VipMaintainRankPanel activeRankId={player.currentRankId} />
     </div>
   );
 }

@@ -94,8 +94,8 @@ body {
     @apply font-sans;
   }
 
-  /* Cosmicbet typography — design.md §4 */
-  h1 {
+  /* Cosmicbet typography — design.md §4 (ยกเว้น .lobby-hero-title หน้าหมวดเกม/หวย) */
+  h1:where(:not(.lobby-hero-title)) {
     @apply text-2xl font-medium leading-tight text-text-primary md:text-3xl lg:text-4xl;
   }
 

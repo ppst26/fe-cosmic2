@@ -385,7 +385,7 @@ export function WalletModal({
                   ["--tab-index" as string]: activeActionTab === "deposit" ? 0 : 1,
                 }}
               >
-                <span aria-hidden="true" className="m-line-slider__thumb bg-[var(--brand-violet-500)]" />
+                <span aria-hidden="true" className="m-line-slider__thumb bg-[var(--t-active,var(--primary-start))]" />
                 <button
                   type="button"
                   onClick={() => {
@@ -477,7 +477,7 @@ export function WalletModal({
                     {t("withdraw.amountLabel")}
                   </span>
 
-                  <div className="inline-flex items-baseline justify-center gap-1.5 sm:gap-2">
+                  <div className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-[color-mix(in_srgb,var(--t-active,var(--primary-start))_45%,transparent)] bg-[color-mix(in_srgb,var(--t-active,var(--primary-start))_14%,var(--bg-surface))] px-3 py-2 sm:gap-2">
                     <span className="text-2xl sm:text-3xl font-black text-display-accent">
                       ฿
                     </span>
@@ -488,7 +488,7 @@ export function WalletModal({
                       maxLength={MONEY_AMOUNT_MAX_DIGITS}
                       onChange={(e) => handleWithdrawInput(e.target.value)}
                       aria-label={t("withdraw.amountLabel")}
-                      className="text-4xl sm:text-5xl font-black text-white font-mono tracking-tight bg-transparent text-center w-48 sm:w-56 focus:outline-none border-b-2 border-transparent focus:border-purple-500/50"
+                      className="text-4xl sm:text-5xl font-black text-white font-mono tracking-tight bg-transparent text-center w-48 sm:w-56 focus:outline-none border-0"
                     />
                   </div>
                 </div>
@@ -520,8 +520,8 @@ export function WalletModal({
                           onClick={() => applyWithdrawAmount(value)}
                           className={`flex-1 py-2 rounded-full text-xs font-black transition-all cursor-pointer border-0 ${
                             isActive
-                              ? "bg-white text-black shadow-sm"
-                              : "bg-[var(--bg-surface)] text-zinc-300 hover:bg-[var(--bg-surface-2)] hover:text-white"
+                              ? "bg-[linear-gradient(135deg,var(--t-ga,var(--primary-start)),var(--t-gb,var(--primary-end)))] text-[#ffffff]"
+                              : "bg-[color-mix(in_srgb,var(--t-active,var(--primary-start))_18%,var(--bg-surface))] text-[var(--text-primary)] hover:brightness-95"
                           }`}
                         >
                           {formatWithdrawAmount(value)}
@@ -622,8 +622,8 @@ export function WalletModal({
                           }}
                           className={`py-2 px-1 rounded-xl text-xs font-black transition-all cursor-pointer border-0 ${
                             isActive
-                              ? "bg-[var(--brand-violet-400)] text-[var(--cta-gold-fg)]"
-                              : "bg-[var(--bg-nav)] text-zinc-300 hover:bg-[var(--bg-surface-2)]"
+                              ? "bg-[linear-gradient(135deg,var(--t-ga,var(--primary-start)),var(--t-gb,var(--primary-end)))] text-[#ffffff]"
+                              : "bg-[color-mix(in_srgb,var(--t-active,var(--primary-start))_18%,var(--bg-surface))] text-[var(--text-primary)] hover:brightness-95"
                           }`}
                         >
                           ฿{formatDepositAmount(value)}
@@ -644,7 +644,7 @@ export function WalletModal({
                       onChange={(e) => handleDepositInput(e.target.value)}
                       aria-label={t("deposit.bank.amountLabel")}
                       placeholder={t("deposit.bank.amountLabel")}
-                      className="w-full h-11 pl-9 pr-3 rounded-xl bg-[var(--bg-nav)] border-0 text-white font-mono font-bold text-sm focus:outline-none focus:ring-1 focus:ring-[var(--brand-violet-400)]"
+                      className="w-full h-11 pl-9 pr-3 rounded-xl bg-[color-mix(in_srgb,var(--t-active,var(--primary-start))_14%,var(--bg-surface))] border border-[color-mix(in_srgb,var(--t-active,var(--primary-start))_45%,transparent)] text-white font-mono font-bold text-sm focus:outline-none focus:ring-1 focus:ring-[var(--t-active,var(--primary-start))]"
                     />
                   </div>
                 </div>

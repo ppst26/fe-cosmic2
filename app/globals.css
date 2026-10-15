@@ -124,20 +124,24 @@ html {
 }
 
 body {
-  background-color: var(--bg-page);
   color: var(--text-primary);
   font-family: var(--font-noto-sans-thai), var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   overflow-x: clip;
 }
 
-/* พื้นหลังหน้า — layer fixed แยก (ไม่ใช้ background-attachment: fixed ที่ repaint ทุกครั้งที่เลื่อน) */
-body::before {
+/* พื้นหลังหน้า — 2 layer fixed (ฐาน + ambient ใหญ่ — page-background.css) */
+body::before,
+body::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: var(--page-ambient);
   pointer-events: none;
+}
+
+body::after {
+  transform: scale(1.22);
+  transform-origin: 50% 88%;
 }
 
 /* เว้นล่างให้เนื้อหาไม่โดน GlobalBottomNav (fixed) บนมือถือ */

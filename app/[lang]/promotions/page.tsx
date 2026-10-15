@@ -13,7 +13,6 @@ export default function PromotionsPage() {
       title={t("title")}
       breadcrumbLabel={t("title")}
       breadcrumbItems={[{ label: t("breadcrumbHome"), href: "/" }, { label: t("title") }]}
-      hidePageTitle
       showBackButton={false}
       activeCat="home"
     >

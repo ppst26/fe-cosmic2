@@ -115,7 +115,7 @@ export function GameLobbySection({ content }: GameLobbySectionProps) {
 
   return (
     <section className="md:hidden w-full bg-[color-mix(in_srgb,var(--bg-app)_5%,transparent)]0 text-white select-none">
-      <div className="mx-auto flex w-full max-w-[var(--lobby-content-max)] items-start gap-1.5 sm:gap-2 px-2 sm:px-3 pb-4 pt-1 md:gap-4 md:px-6">
+      <div className="mx-auto flex w-full max-w-[var(--lobby-content-max)] items-start gap-3.5 sm:gap-4 px-2.5 sm:px-3 pb-4 pt-1 md:gap-4 md:px-6">
         {/* Sidebar (Sticky) */}
         <aside
           className={[
@@ -185,7 +185,7 @@ export function GameLobbySection({ content }: GameLobbySectionProps) {
         </aside>
 
         {/* Content */}
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-1 pl-1 sm:pl-1.5">
           {!drilldownCategory && (
             <div className="mb-4 space-y-4">
               {/* มือถือซ่อนการ์ด HOT PROMO / QUEST / ชวนเพื่อน และกิจกรรมที่น่าสนใจ */}

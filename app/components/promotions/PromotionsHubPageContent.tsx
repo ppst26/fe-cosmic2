@@ -3,26 +3,17 @@
 import React, { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "@/lib/i18n/navigation";
-import { BellOff, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import type { PromoHubHero, PromoHubMobileListItem } from "@/app/types/promotions";
 import { ErrorState, LoadingState } from "@/app/components/ui/StatusState";
 import { PromotionsCatalogProvider, usePromotionsCatalog } from "./PromotionsCatalogProvider";
 import { promotionDetailHref } from "./promotionDetailHref";
+import { MyPromotionsPanel } from "./MyPromotionsPanel";
 import { useT } from "@/lib/i18n/I18nProvider";
 
-type PromoHubPrimaryTab = "promotions" | "special";
+type PromoHubRootTab = "all" | "mine";
 
-/** โปรทั่วไป vs โปรพิเศษ (มีหมวด privilege) */
-function matchesPromoHubPrimaryTab(
-  item: PromoHubMobileListItem,
-  tab: PromoHubPrimaryTab,
-): boolean {
-  const isPrivilege = item.mobileCategories.includes("privilege");
-  if (tab === "special") return isPrivilege;
-  return item.mobileCategories.some((c) => c === "daily" || c === "new-member") || !isPrivilege;
-}
-
-/** เนื้อหาหน้า /promotions — layout ตาม hub มือถือ (แท็บคู่ · การ์ดแนวนอน) */
+/** เนื้อหาหน้า /promotions — แท็บทั้งหมด / ของฉัน + รายการโปร */
 export function PromotionsHubPageContent() {
   return (
     <PromotionsCatalogProvider>
@@ -34,14 +25,10 @@ export function PromotionsHubPageContent() {
 function PromotionsHubInner() {
   const t = useT("promotions");
   const { catalog, loading, error, reload } = usePromotionsCatalog();
-  const [primaryTab, setPrimaryTab] = useState<PromoHubPrimaryTab>("promotions");
-  const [promoOptOut, setPromoOptOut] = useState(true);
+  const [rootTab, setRootTab] = useState<PromoHubRootTab>("all");
 
   const mobileList = catalog?.mobileList;
-  const items = useMemo(
-    () => (mobileList ?? []).filter((item) => matchesPromoHubPrimaryTab(item, primaryTab)),
-    [mobileList, primaryTab],
-  );
+  const items = useMemo(() => mobileList ?? [], [mobileList]);
 
   if (loading) return <LoadingState label={t("loading")} />;
   if (!catalog) {
@@ -56,73 +43,62 @@ function PromotionsHubInner() {
 
   return (
     <div className="promo-hub mx-auto w-full max-w-[760px] space-y-3 sm:space-y-3.5 lg:max-w-none">
-      <HeroBanner hero={catalog.hero} />
-
       <div className="space-y-3 sm:space-y-3.5 lg:flex lg:justify-center lg:space-y-0">
-      <div className="promo-hub-tabs lg:w-[420px]" role="tablist" aria-label={t("hub.tabsAria")}>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={primaryTab === "promotions"}
-          onClick={() => setPrimaryTab("promotions")}
-          className={`promo-hub-tabs__btn ${
-            primaryTab === "promotions" ? "promo-hub-tabs__btn--active" : "promo-hub-tabs__btn--inactive"
-          }`}
-        >
-          {t("hub.tabPromotions")}
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={primaryTab === "special"}
-          onClick={() => setPrimaryTab("special")}
-          className={`promo-hub-tabs__btn ${
-            primaryTab === "special" ? "promo-hub-tabs__btn--active" : "promo-hub-tabs__btn--inactive"
-          }`}
-        >
-          {t("hub.tabSpecial")}
-        </button>
+        <div className="promo-hub-tabs lg:w-[420px]" role="tablist" aria-label={t("hub.tabsAria")}>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={rootTab === "all"}
+            onClick={() => setRootTab("all")}
+            className={`promo-hub-tabs__btn ${
+              rootTab === "all" ? "promo-hub-tabs__btn--active" : "promo-hub-tabs__btn--inactive"
+            }`}
+          >
+            {t("hub.tabAll")}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={rootTab === "mine"}
+            onClick={() => setRootTab("mine")}
+            className={`promo-hub-tabs__btn ${
+              rootTab === "mine" ? "promo-hub-tabs__btn--active" : "promo-hub-tabs__btn--inactive"
+            }`}
+          >
+            {t("hub.tabMine")}
+          </button>
+        </div>
       </div>
 
-      <div className="promo-hub-optout lg:hidden!">
-        <span className="promo-hub-optout__label">
-          <BellOff className="promo-hub-optout__icon h-4 w-4 shrink-0" aria-hidden="true" />
-          <span className="truncate">
-            {promoOptOut ? t("hub.optOutOn") : t("hub.optOutOff")}
-          </span>
-        </span>
-        <button
-          type="button"
-          className="promo-hub-optout__change"
-          onClick={() => setPromoOptOut((v) => !v)}
-        >
-          {t("hub.optOutChange")}
-        </button>
-      </div>
-
-      </div>
-
-      {items.length === 0 ? (
-        <p className="py-10 text-center text-sm text-zinc-400">{t("empty.category")}</p>
+      {rootTab === "mine" ? (
+        <MyPromotionsPanel />
       ) : (
         <>
-          <ul className="m-0 list-none space-y-2.5 p-0 lg:hidden" aria-label={t("hub.promotionsListAria")}>
-            {items.map((item) => (
-              <li key={item.id}>
-                <PromoHubRowCard item={item} />
-              </li>
-            ))}
-          </ul>
-          <ul
-            className="m-0 hidden list-none grid-cols-3 gap-4 p-0 lg:grid xl:grid-cols-4"
-            aria-label={t("hub.promotionsListAria")}
-          >
-            {items.map((item) => (
-              <li key={item.id} className="min-w-0">
-                <PromoHubGridCard item={item} />
-              </li>
-            ))}
-          </ul>
+          <HeroBanner hero={catalog.hero} />
+
+          {items.length === 0 ? (
+            <p className="py-10 text-center text-sm text-zinc-400">{t("empty.category")}</p>
+          ) : (
+            <>
+              <ul className="m-0 list-none space-y-2.5 p-0 lg:hidden" aria-label={t("hub.promotionsListAria")}>
+                {items.map((item) => (
+                  <li key={item.id}>
+                    <PromoHubRowCard item={item} />
+                  </li>
+                ))}
+              </ul>
+              <ul
+                className="m-0 hidden list-none grid-cols-3 gap-4 p-0 lg:grid xl:grid-cols-4"
+                aria-label={t("hub.promotionsListAria")}
+              >
+                {items.map((item) => (
+                  <li key={item.id} className="min-w-0">
+                    <PromoHubGridCard item={item} />
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </>
       )}
     </div>

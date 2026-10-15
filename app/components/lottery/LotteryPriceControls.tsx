@@ -38,7 +38,7 @@ export function LotteryPriceControls({
 }: LotteryPriceControlsProps) {
   const t = useT("lottery");
   return (
-    <div className="lottery-price-controls flex flex-col gap-3" aria-label={t("price.aria")}>
+    <div className="lottery-price-controls flex flex-col" aria-label={t("price.aria")}>
       <div className="lottery-price-controls__toolbar grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2">
         <label className="lottery-price-controls__checkbox inline-flex min-w-0 items-center gap-2 text-[var(--text-secondary)]">
           <input
@@ -67,7 +67,7 @@ export function LotteryPriceControls({
       </div>
 
       <div
-        className="lottery-price-controls__chips grid grid-cols-5 gap-2"
+        className="lottery-price-controls__chips grid grid-cols-5"
         role="group"
         aria-label={t("price.chipsAria")}
       >

@@ -13,7 +13,7 @@ main.page-shell.lottery-page-main {
   background: var(--lottery-page-bg);
 }
 
-:is(.lottery-market-shell, .thai-lotto-layout, .yiki-layout, .yiki-page-main) {
+:is(.lottery-market-shell, .yiki-page-main) {
   --lottery-page-bg: var(--bg-app);
   --lottery-surface-outer: var(--bg-nav);
   --lottery-surface-inner: var(--inner-card-gray);
@@ -34,6 +34,242 @@ main.page-shell.lottery-page-main {
   --lottery-grid-cell-radius: var(--radius-card);
 }
 
+/*
+ * หน้าแทง (รัฐบาล · ยี่กี) — พื้นเทา neutral คงที่ ไม่ตาม ThemeCustomizer
+ * การ์ดหัวงวด · โพยซ้าย · แผงกรอกเลขขวา ใช้ --lottery-surface-inner
+ */
+.thai-lotto-layout,
+.yiki-layout {
+  --lottery-page-bg: #0a0a0a;
+  --lottery-surface-outer: #1a1a1a;
+  --lottery-surface-inner: #202020;
+  --lottery-surface-raised: #282828;
+  --surface-solid-outer: #1a1a1a;
+  --surface-solid-inner: #202020;
+  --inner-card-fill: #202020;
+  --inner-card-fill-hover: #282828;
+  --lottery-glass-fill: #202020;
+  --lottery-glass-fill-hover: #282828;
+  --lottery-glass-border: transparent;
+  --lottery-panel-outline: rgb(255 255 255 / 0.1);
+  --lottery-control-border: rgb(255 255 255 / 0.14);
+  --lottery-control-border-strong: rgb(255 255 255 / 0.2);
+  --lottery-grid-cell-radius: var(--radius-card);
+}
+
+/* พื้นหลัง main ตอนอยู่หน้าแทง (โหมดมืด) */
+main.page-shell.lottery-page-main:has(.thai-lotto-layout),
+main.page-shell.lottery-page-main:has(.yiki-layout) {
+  --lottery-page-bg: #0a0a0a;
+}
+
+/*
+ * ธีมสว่าง — หน้าแทง: พื้น = --bg-app · แผง = token การ์ดของธีม
+ * โทนการ์ดผสม --t-active (สี 1 ของ header/footer) เล็กน้อย
+ */
+[data-mode="light"] .thai-lotto-layout,
+[data-mode="light"] .yiki-layout {
+  --lottery-page-bg: var(--bg-app);
+  --lottery-surface-outer: var(--bg-surface-2);
+  --lottery-surface-inner: color-mix(
+    in srgb,
+    var(--inner-card-gray) 90%,
+    var(--t-active) 10%
+  );
+  --lottery-surface-raised: var(--surface-active);
+  --surface-solid-outer: var(--bg-surface-2);
+  --surface-solid-inner: var(--lottery-surface-inner);
+  --inner-card-fill: var(--lottery-surface-inner);
+  --inner-card-fill-hover: var(--surface-active);
+  --lottery-glass-fill: var(--inner-card-gray);
+  --lottery-glass-fill-hover: var(--surface-active);
+  --lottery-panel-outline: var(--inner-card-gray-border);
+  --lottery-control-border: var(--border-subtle);
+  --lottery-control-border-strong: var(--border-default);
+}
+
+[data-mode="light"] main.page-shell.lottery-page-main:has(.thai-lotto-layout),
+[data-mode="light"] main.page-shell.lottery-page-main:has(.yiki-layout) {
+  --lottery-page-bg: var(--bg-app);
+}
+
+/* การ์ดหัวงวด — พื้นสี 1 ของธีม (เข้ม) ทั้งโหมดสว่าง/มืด */
+:is(.thai-lotto-layout, .yiki-layout) :is(.thai-lotto-draw, a.thai-lotto-draw) {
+  border-color: color-mix(in srgb, var(--t-active-text) 14%, var(--t-active));
+  background: var(--t-active);
+  color: var(--t-active-text);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    0 6px 20px color-mix(in srgb, var(--t-active) 36%, transparent);
+}
+
+:is(.thai-lotto-layout, .yiki-layout) .thai-lotto-draw__title {
+  color: var(--t-active-text);
+}
+
+:is(.thai-lotto-layout, .yiki-layout) .thai-lotto-draw__meta {
+  color: color-mix(in srgb, var(--t-active-text) 72%, transparent);
+}
+
+:is(.thai-lotto-layout, .yiki-layout) .thai-lotto-draw__close-label {
+  color: color-mix(in srgb, var(--t-active-text) 58%, transparent);
+}
+
+[data-mode="light"] :is(.thai-lotto-layout, .yiki-layout) .cosmic-segment-btn {
+  color: var(--text-secondary);
+}
+
+[data-mode="light"] :is(.thai-lotto-layout, .yiki-layout) .cosmic-segment-btn.is-active {
+  border-color: var(--t-active);
+  background: var(--t-active);
+  color: var(--t-active-text);
+  box-shadow: none;
+}
+
+[data-mode="light"] :is(.thai-lotto-layout, .yiki-layout) .thai-lotto-type-chip.is-active,
+[data-mode="light"] :is(.thai-lotto-layout, .yiki-layout) .yiki-type-chip.is-active {
+  border-color: var(--t-active);
+  background: var(--t-active);
+  color: var(--t-active-text);
+  box-shadow: none;
+}
+
+[data-mode="light"] :is(.thai-lotto-layout, .yiki-layout) .thai-lotto-type-chip.is-active .thai-lotto-type-chip__rate,
+[data-mode="light"] :is(.thai-lotto-layout, .yiki-layout) .yiki-type-chip.is-active .yiki-type-chip__rate {
+  color: color-mix(in srgb, var(--t-active-text) 76%, transparent);
+}
+
+[data-mode="light"] :is(.thai-lotto-layout, .yiki-layout) .lottery-slip-toolbar {
+  background: var(--t-active);
+}
+
+[data-mode="light"] :is(.thai-lotto-layout, .yiki-layout) .lottery-slip-toolbar__divider {
+  background: color-mix(in srgb, var(--t-active-text) 28%, transparent);
+}
+
+[data-mode="light"] :is(.thai-lotto-layout, .yiki-layout) .lottery-slip-toolbar__btn {
+  color: color-mix(in srgb, var(--t-active-text) 88%, transparent);
+}
+
+[data-mode="light"] :is(.thai-lotto-layout, .yiki-layout) .lottery-slip-toolbar__btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--t-active-text) 14%, transparent);
+  color: var(--t-active-text);
+}
+
+/* หน้าแทง — token คอนทราสต์โพย · ช่องแสดงเลข */
+:is(.thai-lotto-layout, .yiki-layout) {
+  --lottery-slot-bg: color-mix(in srgb, var(--t-active) 32%, var(--lottery-surface-inner));
+  --lottery-slot-filled-bg: color-mix(in srgb, var(--t-active) 90%, #050608);
+  --lottery-slot-fg: var(--t-active-text);
+  --lottery-slip-row-bg: color-mix(in srgb, var(--lottery-surface-raised) 48%, var(--lottery-surface-inner));
+  --lottery-slip-row-border: color-mix(in srgb, var(--t-active) 18%, var(--lottery-control-border));
+  --lottery-play-number-fg: #f2f5fc;
+}
+
+[data-mode="light"] :is(.thai-lotto-layout, .yiki-layout) {
+  --lottery-slip-row-bg: color-mix(in srgb, var(--t-active) 11%, var(--inner-card-gray));
+  --lottery-slip-row-border: color-mix(in srgb, var(--t-active) 22%, var(--border-default));
+  --lottery-play-number-fg: color-mix(in srgb, var(--t-active) 78%, #0a0c12);
+  --lottery-slip-rate-fg: #8a5a00;
+}
+
+/* โหมดสว่าง — หน้าแทง: ไม่ครอบกล่องใหญ่ · แผงโปร่ง · ไม่มีเงา */
+[data-mode="light"] .lottery-page-main :is(.thai-lotto-layout, .yiki-layout).surface-solid-outer {
+  background: transparent;
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+[data-mode="light"] :is(.thai-lotto-layout, .yiki-layout) :is(.thai-lotto-panel, .lottery-panel) {
+  border-color: transparent;
+  background: transparent;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+/* โพยซ้าย + แผงกรอกเลขขวา — การ์ดแยกฝั่ง (ไม่ใช่กล่องครอบทั้งเลย์เอาต์) */
+[data-mode="light"] :is(.thai-lotto-layout, .yiki-layout) :is(
+  .thai-lotto-layout__slip .lottery-bet-slip,
+  .yiki-layout__slip .lottery-bet-slip,
+  .thai-lotto-layout__slip .lottery-price-step-card,
+  .yiki-layout__slip .lottery-price-step-card,
+  .thai-lotto-panel.thai-lotto-layout__input,
+  .thai-lotto-panel.yiki-layout__input
+) {
+  border: 1px solid var(--lottery-panel-outline);
+  border-radius: var(--radius-panel);
+  background: var(--lottery-surface-inner);
+  background-color: var(--lottery-surface-inner);
+  box-shadow: none;
+}
+
+[data-mode="light"] :is(.thai-lotto-layout, .yiki-layout) :is(.thai-lotto-draw, a.thai-lotto-draw) {
+  box-shadow: none;
+}
+
+@media (max-width: 1023px) {
+  [data-mode="light"] .lottery-page-main .thai-lotto-layout__input-dock,
+  [data-mode="light"] .lottery-page-main .lottery-bet-slip__dock {
+    background: transparent;
+    box-shadow: none;
+  }
+}
+
+[data-mode="light"] :is(.thai-lotto-layout, .yiki-layout) .lottery-price-step-card__dock {
+  background: transparent;
+  box-shadow: none;
+  border-top-color: var(--lottery-panel-outline);
+}
+
+[data-mode="light"] .lottery-hub-market-card,
+[data-mode="light"] .lottery-hub-market-card.surface-solid-inner,
+[data-mode="light"] .lottery-market-sidebar__item.glass-card--soft,
+[data-mode="light"] .lottery-market-shell .lottery-market-banner {
+  box-shadow: none;
+}
+
+/* ข้อความรองบนพื้นหวยเข้ม — โหมดมืดเท่านั้น */
+[data-mode="dark"] :is(.lottery-page-main, .lottery-market-shell, .thai-lotto-layout, .yiki-layout, .yiki-page-main),
+[data-mode="dark"] .lottery-hub,
+:root:not([data-mode="light"]) :is(.lottery-page-main, .lottery-market-shell, .thai-lotto-layout, .yiki-layout, .yiki-page-main),
+:root:not([data-mode="light"]) .lottery-hub {
+  --text-secondary: #c9cedc;
+  --text-muted: #96a0b6;
+}
+
+/*
+ * การ์ดรายการหวย (hub + step 2 sidebar) — พื้นเข้ม + ตัวอักษรอ่อน (ไม่เปลี่ยนพื้นหน้า)
+ */
+.lottery-hub,
+.lottery-market-shell {
+  --lottery-hub-card-bg: color-mix(
+    in srgb,
+    var(--inner-card-gray) 86%,
+    var(--t-active, var(--accent-primary)) 14%
+  );
+  --lottery-hub-card-border: var(--inner-card-gray-border, rgb(255 255 255 / 0.1));
+  --lottery-hub-card-text: var(--text-primary);
+  --lottery-hub-card-text-secondary: var(--text-secondary);
+  --lottery-hub-card-text-muted: var(--text-muted);
+}
+
+/* โหมดสว่าง — การ์ด hub/step2 = สี 1 ของธีม (เดียวกับการ์ดหัวงวด) */
+[data-mode="light"] .lottery-hub,
+[data-mode="light"] .lottery-market-shell {
+  --lottery-hub-card-bg: var(--t-active);
+  --lottery-hub-card-border: color-mix(in srgb, var(--t-active-text) 14%, var(--t-active));
+  --lottery-hub-card-text: var(--t-active-text);
+  --lottery-hub-card-text-secondary: color-mix(in srgb, var(--t-active-text) 72%, transparent);
+  --lottery-hub-card-text-muted: color-mix(in srgb, var(--t-active-text) 58%, transparent);
+}
+
+:is(.lottery-page-main, .lottery-market-shell, .thai-lotto-layout, .yiki-layout, .yiki-page-main) .glass-pill {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
 .thai-lotto-layout,
 .yiki-layout {
   padding: var(--space-3);
@@ -46,6 +282,44 @@ main.page-shell.lottery-page-main {
   .thai-lotto-layout,
   .yiki-layout {
     padding: var(--space-4);
+  }
+}
+
+/* เดสก์ท็อป — จำกัดความกว้างเท่า lobby เกม (--lobby-content-max จาก LotteryRouteShell) */
+@media (min-width: 1024px) {
+  main.page-shell.page-shell--feature.lottery-page-main {
+    width: 100%;
+    max-width: var(--lobby-content-max);
+    margin-inline: auto;
+    box-sizing: border-box;
+  }
+
+  /* หัวข้อกลางจาก LotteryRouteShell — ซ่อนหัวซ้ำในเนื้อหา */
+  main.lottery-page-main--with-route-title .lottery-market-banner__title,
+  main.lottery-page-main--with-route-title .thai-lotto-draw__title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  main.lottery-page-main--with-route-title .lottery-market-banner {
+    justify-content: center;
+    text-align: center;
+  }
+
+  main.lottery-page-main--with-route-title .lottery-market-banner__body {
+    flex: 0 1 auto;
+    text-align: center;
+  }
+
+  main.lottery-page-main--with-route-title .lottery-market-round-count {
+    text-align: center;
   }
 }
 
@@ -87,9 +361,10 @@ main.page-shell.lottery-page-main {
   .lottery-page-main .thai-lotto-layout,
   .lottery-page-main .yiki-layout {
     flex: 1 1 auto;
-    min-height: 0;
-    height: 100%;
-    max-height: 100%;
+    width: 100%;
+    min-height: min(58dvh, 36rem);
+    max-height: min(62dvh, calc(100dvh - 12rem));
+    overflow: hidden;
     padding-inline: var(--lottery-mobile-inset);
     padding-block: var(--space-2);
     border-radius: 0;
@@ -177,10 +452,26 @@ main.page-shell.lottery-page-main {
 }
 
 .lottery-market-sidebar__item.glass-card--soft {
-  border: 0;
+  border: 1px solid var(--lottery-hub-card-border);
+  background-color: var(--lottery-hub-card-bg);
+  color: var(--lottery-hub-card-text);
   box-shadow: none;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
+  transition:
+    filter var(--motion-fast) ease,
+    border-color var(--motion-fast) ease,
+    background-color var(--motion-fast) ease;
+}
+
+.lottery-market-sidebar__item .lottery-market-sidebar__title {
+  color: var(--lottery-hub-card-text);
+  font-weight: 600;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.45);
+}
+
+.lottery-market-sidebar__item .lottery-market-sidebar__meta {
+  color: var(--lottery-hub-card-text-secondary);
 }
 
 /* รูปประเภทหวย — พื้นหลังซ้ายขยายล้น · ข้อความอยู่ขวา (LotteryMarketSidebarLink) */
@@ -192,10 +483,10 @@ main.page-shell.lottery-page-main {
   pointer-events: none;
   background: linear-gradient(
     95deg,
-    rgb(0 0 0 / 0.08) 0%,
-    color-mix(in srgb, var(--surface-solid-inner) 35%, transparent) 38%,
-    color-mix(in srgb, var(--glass-fill) 92%, transparent) 58%,
-    var(--glass-fill) 100%
+    color-mix(in srgb, var(--accent-primary, #a855f7) 10%, rgb(0 0 0 / 0.35)) 0%,
+    color-mix(in srgb, var(--lottery-hub-card-bg) 42%, transparent) 38%,
+    color-mix(in srgb, var(--lottery-hub-card-bg) 94%, transparent) 52%,
+    var(--lottery-hub-card-bg) 100%
   );
 }
 
@@ -270,24 +561,76 @@ main.page-shell.lottery-page-main {
  * รูปซ้ายล้น · gradient ทับ · ข้อความขวา — พื้น surface-solid ตามธีม black-purple
  */
 .lottery-hub-market-card {
-  border: 0;
+  border: 1px solid var(--lottery-hub-card-border);
+  background-color: var(--lottery-hub-card-bg);
+  color: var(--lottery-hub-card-text);
   transition:
     filter var(--motion-fast) ease,
-    background-color var(--motion-fast) ease;
+    background-color var(--motion-fast) ease,
+    border-color var(--motion-fast) ease;
 }
 
 .lottery-hub-market-card:hover {
   filter: brightness(1.05);
 }
 
-.lottery-feature-card__title,
-.lottery-type-card__title {
-  line-height: 1.25;
-  color: var(--text-primary);
+.lottery-hub-market-card .lottery-feature-card__title,
+.lottery-hub-market-card .lottery-type-card__title {
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--lottery-hub-card-text);
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.55);
 }
 
-.lottery-type-card__closed {
-  color: var(--text-secondary);
+.lottery-hub-market-card .lottery-type-card__closed {
+  color: var(--lottery-hub-card-text-secondary);
+}
+
+[data-mode="light"] .lottery-hub-market-card .lottery-feature-card__title,
+[data-mode="light"] .lottery-hub-market-card .lottery-type-card__title {
+  color: var(--lottery-hub-card-text);
+  font-weight: 700;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+}
+
+[data-mode="light"] .lottery-hub-market-card.surface-solid-inner,
+[data-mode="light"] .lottery-market-sidebar__item.glass-card--soft {
+  background-color: var(--lottery-hub-card-bg);
+  border-color: var(--lottery-hub-card-border);
+  color: var(--lottery-hub-card-text);
+}
+
+[data-mode="light"] .lottery-market-sidebar__item .lottery-market-sidebar__title {
+  color: var(--lottery-hub-card-text);
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+}
+
+[data-mode="light"] .lottery-market-sidebar__item .lottery-market-sidebar__meta {
+  color: var(--lottery-hub-card-text-secondary);
+}
+
+[data-mode="light"] .lottery-hub-market-card--has-art::before,
+[data-mode="light"] .lottery-market-sidebar__item--has-art::before {
+  background: linear-gradient(
+    95deg,
+    color-mix(in srgb, var(--accent-primary, #a855f7) 10%, rgb(0 0 0 / 0.35)) 0%,
+    color-mix(in srgb, var(--lottery-hub-card-bg) 42%, transparent) 38%,
+    color-mix(in srgb, var(--lottery-hub-card-bg) 94%, transparent) 52%,
+    var(--lottery-hub-card-bg) 100%
+  );
+}
+
+[data-mode="light"] .lottery-market-shell .lottery-market-banner {
+  background: var(--lottery-hub-card-bg);
+  border-color: var(--lottery-hub-card-border);
+}
+
+[data-mode="light"] .lottery-market-shell .lottery-market-banner__title {
+  color: var(--lottery-hub-card-text);
+}
+
+[data-mode="light"] .lottery-market-shell .lottery-market-banner__rules {
+  color: var(--lottery-hub-card-text-secondary);
 }
 
 .lottery-countdown {
@@ -304,9 +647,9 @@ main.page-shell.lottery-page-main {
 }
 
 .lottery-hub-market-card--type .lottery-hub-market-card__art-gap {
-  flex-basis: 44%;
-  min-width: 4.25rem;
-  max-width: 48%;
+  flex-basis: 34%;
+  min-width: 3.25rem;
+  max-width: 38%;
 }
 
 .lottery-hub-market-card--has-art::before {
@@ -317,10 +660,10 @@ main.page-shell.lottery-page-main {
   pointer-events: none;
   background: linear-gradient(
     95deg,
-    rgb(0 0 0 / 0.08) 0%,
-    color-mix(in srgb, var(--surface-solid-inner) 32%, transparent) 40%,
-    color-mix(in srgb, var(--surface-solid-inner) 88%, transparent) 58%,
-    var(--surface-solid-inner) 100%
+    color-mix(in srgb, var(--accent-primary, #a855f7) 10%, rgb(0 0 0 / 0.35)) 0%,
+    color-mix(in srgb, var(--lottery-hub-card-bg) 42%, transparent) 38%,
+    color-mix(in srgb, var(--lottery-hub-card-bg) 94%, transparent) 52%,
+    var(--lottery-hub-card-bg) 100%
   );
 }
 
@@ -369,8 +712,18 @@ main.page-shell.lottery-page-main {
 .lottery-hub-market-card--type .lottery-type-card__title {
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   overflow: hidden;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+@media (min-width: 640px) {
+  .lottery-hub-market-card--type .lottery-type-card__title {
+    font-size: 0.875rem;
+    -webkit-line-clamp: 2;
+  }
 }
 
 .lottery-hub-market-card.is-closed .lottery-countdown,
@@ -379,6 +732,20 @@ main.page-shell.lottery-page-main {
 }
 
 /* แบนเนอร์หัวตลาด (มือถือ) — รูป bg ซ้ายล้น · ข้อความขวา */
+.lottery-market-shell .lottery-market-banner {
+  border: 1px solid var(--lottery-hub-card-border);
+  background: var(--lottery-hub-card-bg);
+  color: var(--lottery-hub-card-text);
+}
+
+.lottery-market-shell .lottery-market-banner__title {
+  color: var(--lottery-hub-card-text);
+}
+
+.lottery-market-shell .lottery-market-banner__rules {
+  color: var(--lottery-hub-card-text-secondary);
+}
+
 @media (max-width: 1023px) {
   .lottery-market-banner--has-art::before {
     content: "";
@@ -388,10 +755,10 @@ main.page-shell.lottery-page-main {
     pointer-events: none;
     background: linear-gradient(
       95deg,
-      rgb(0 0 0 / 0.06) 0%,
-      color-mix(in srgb, var(--surface-solid-inner) 30%, transparent) 36%,
-      color-mix(in srgb, var(--surface-solid-inner) 88%, transparent) 52%,
-      var(--surface-solid-inner) 100%
+      color-mix(in srgb, var(--accent-primary, #a855f7) 10%, rgb(0 0 0 / 0.35)) 0%,
+      color-mix(in srgb, var(--lottery-hub-card-bg) 42%, transparent) 38%,
+      color-mix(in srgb, var(--lottery-hub-card-bg) 94%, transparent) 52%,
+      var(--lottery-hub-card-bg) 100%
     );
   }
 
@@ -440,25 +807,42 @@ main.page-shell.lottery-page-main {
   text-align: left;
 }
 
-@media (max-width: 1023px) {
-  .lottery-market-sidebar__item.glass-card--soft.is-active {
-    background: color-mix(in srgb, var(--action-solid) 22%, var(--glass-fill));
-    box-shadow: var(--glass-shadow);
-  }
-}
-
 .lottery-market-sidebar__item.glass-card--soft:hover:not(.is-active) {
-  background: var(--glass-fill-subtle);
-  box-shadow: none;
+  filter: brightness(1.05);
 }
 
 .lottery-market-sidebar__item.glass-card--soft.is-active {
-  background: var(--glass-fill);
-  box-shadow: var(--glass-shadow);
+  border-color: color-mix(
+    in srgb,
+    var(--accent-primary, var(--Main-Primary, #a855f7)) 38%,
+    var(--lottery-hub-card-border)
+  );
+  background: color-mix(
+    in srgb,
+    var(--lottery-hub-card-bg) 80%,
+    var(--accent-primary, var(--Main-Primary, #a855f7)) 20%
+  );
+  box-shadow: none;
 }
 
 .lottery-market-sidebar__item.is-closed .lottery-market-sidebar__meta {
   color: var(--text-muted);
+}
+
+.lottery-market-shell .lottery-play-round-card {
+  border: 1px solid var(--lottery-hub-card-border);
+  border-radius: var(--radius-panel);
+  background: var(--lottery-hub-card-bg);
+  color: var(--lottery-hub-card-text);
+}
+
+.lottery-market-shell .lottery-play-round-card__title {
+  color: var(--lottery-hub-card-text);
+}
+
+.lottery-market-shell .lottery-play-round-card__opens {
+  background: color-mix(in srgb, var(--lottery-hub-card-bg) 72%, #000);
+  color: var(--lottery-hub-card-text-secondary);
 }
 
 .lottery-play-round-card {
@@ -475,6 +859,14 @@ main.page-shell.lottery-page-main {
     padding: var(--space-4);
     gap: var(--space-4);
   }
+}
+
+.lottery-market-shell .lottery-play-round-card--open {
+  background: color-mix(
+    in srgb,
+    var(--lottery-hub-card-bg) 78%,
+    var(--accent-primary, var(--Main-Primary, #a855f7)) 22%
+  );
 }
 
 .lottery-play-round-card--open {
@@ -528,6 +920,23 @@ main.page-shell.lottery-page-main {
   list-style: none;
 }
 
+.lottery-market-shell .lottery-play-round-grid__cell {
+  border: 1px solid var(--lottery-hub-card-border);
+  border-radius: var(--radius-card);
+  background: var(--lottery-hub-card-bg);
+  color: var(--lottery-hub-card-text);
+  text-decoration: none;
+  transition:
+    background var(--motion-fast) ease,
+    border-color var(--motion-fast) ease,
+    transform var(--motion-fast) ease;
+}
+
+.lottery-market-shell .lottery-play-round-grid__round,
+.lottery-market-shell .lottery-play-round-grid__time {
+  color: var(--lottery-hub-card-text-secondary);
+}
+
 .lottery-play-round-grid__cell {
   border: 0;
   border-radius: var(--radius-card);
@@ -541,6 +950,15 @@ main.page-shell.lottery-page-main {
 
 .lottery-play-round-grid__cell.is-playable {
   cursor: pointer;
+}
+
+.lottery-market-shell .lottery-play-round-grid__cell.is-playable:hover {
+  filter: brightness(1.06);
+  border-color: color-mix(
+    in srgb,
+    var(--accent-primary, var(--Main-Primary, #a855f7)) 32%,
+    var(--lottery-hub-card-border)
+  );
 }
 
 .lottery-play-round-grid__cell.is-playable:hover {
@@ -616,6 +1034,89 @@ main.page-shell.lottery-page-main {
   flex-direction: column;
 }
 
+/* โพยซ้าย + แผงกรอกขวา — จำกัดความสูง · scroll เนื้อหาในการ์ด (เมาส์ hover บนการ์ด) */
+:is(.thai-lotto-layout:not(.thai-lotto-layout--price), .yiki-layout:not(.yiki-layout--price)) {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.lottery-page-main > :is(.thai-lotto-layout:not(.thai-lotto-layout--price), .yiki-layout:not(.yiki-layout--price)) {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: min(58dvh, 36rem);
+  max-height: min(62dvh, calc(100dvh - 12rem));
+  overflow: hidden;
+}
+
+/* ขั้นใส่ราคา — ความสูงการ์ดคงที่ · scroll รายการในการ์ด */
+.lottery-page-main > :is(.thai-lotto-layout.thai-lotto-layout--price, .yiki-layout.yiki-layout--price) {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: min(58dvh, 36rem);
+  max-height: min(62dvh, calc(100dvh - 12rem));
+  overflow: hidden;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.lottery-page-main :is(.thai-lotto-layout--price, .yiki-layout--price) .thai-lotto-layout__slip,
+.lottery-page-main :is(.thai-lotto-layout--price, .yiki-layout--price) .yiki-layout__slip {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: 100%;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
+.lottery-page-main :is(.thai-lotto-layout--price, .yiki-layout--price) .lottery-price-step-card.thai-lotto-panel {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 100%;
+  height: auto;
+}
+
+.lottery-page-main .thai-lotto-layout__slip,
+.lottery-page-main .yiki-layout__slip {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.lottery-page-main .thai-lotto-layout__slip :is(.lottery-bet-slip, .lottery-price-step-card),
+.lottery-page-main .yiki-layout__slip :is(.lottery-bet-slip, .lottery-price-step-card) {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.lottery-page-main .thai-lotto-panel.thai-lotto-layout__input,
+.lottery-page-main .thai-lotto-panel.yiki-layout__input {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.lottery-page-main .lottery-bet-slip__body,
+.lottery-page-main .thai-lotto-layout__input-body,
+.lottery-page-main .yiki-layout__input-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.lottery-page-main .lottery-bet-slip__body .lottery-bet-slip__list {
+  flex: 0 0 auto;
+  overflow: visible;
+  max-height: none;
+}
+
 @media (min-width: 1024px) {
   .lottery-page-main .thai-lotto-layout,
   .lottery-page-main .yiki-layout {
@@ -640,7 +1141,8 @@ main.page-shell.lottery-page-main {
   .thai-lotto-layout__slip,
   .thai-lotto-layout__input {
     min-height: 0;
-    max-height: none;
+    height: 100%;
+    max-height: 100%;
     overflow: hidden;
   }
 
@@ -666,16 +1168,23 @@ main.page-shell.lottery-page-main {
 }
 
 .lottery-price-step-card.thai-lotto-panel {
-  gap: 0;
+  box-sizing: border-box;
+  gap: var(--space-2);
   padding: var(--space-2);
   min-height: 0;
+  height: 100%;
   max-height: min(40rem, calc(100dvh - 7.5rem));
   overflow: hidden;
 }
 
+:is(.thai-lotto-layout--price, .yiki-layout--price) .thai-lotto-layout__slip .lottery-price-step-card,
+:is(.thai-lotto-layout--price, .yiki-layout--price) .yiki-layout__slip .lottery-price-step-card {
+  min-height: 0;
+}
+
 @media (max-width: 1023px) {
-  .lottery-price-step-card.thai-lotto-panel {
-    max-height: calc(100dvh - 6.5rem - var(--nav-safe));
+  .lottery-page-main .lottery-price-step-card.thai-lotto-panel {
+    max-height: 100%;
   }
 }
 
@@ -700,11 +1209,19 @@ main.page-shell.lottery-page-main {
   bottom: 0;
   z-index: 2;
   flex-shrink: 0;
-  margin-top: var(--space-2);
+  margin-top: 0;
   padding-top: var(--space-2);
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--lottery-panel-outline);
   background: var(--surface-solid-inner);
-  box-shadow: 0 -10px 28px rgb(0 0 0 / 0.28);
+  box-shadow: 0 -8px 20px rgb(0 0 0 / 0.22);
+}
+
+.lottery-price-controls {
+  gap: var(--space-2);
+}
+
+.lottery-price-controls__chips {
+  gap: var(--space-1);
 }
 
 /* โพยขั้นใส่ราคา — ใช้ร่วมทุกประเภทหวย */
@@ -713,14 +1230,80 @@ main.page-shell.lottery-page-main {
 }
 
 :is(.lottery-price-slip__group-head, .lottery-bet-slip__group-head) {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.2rem;
+  min-width: 0;
   border-radius: calc(var(--radius-panel) - 14px);
   background: color-mix(in srgb, var(--surface-solid-outer) 82%, #000);
   color: var(--text-primary);
+  line-height: 1.15;
+  white-space: nowrap;
 }
 
-:is(.lottery-price-slip__group-head, .lottery-bet-slip__group-head) span:last-child {
+:is(.lottery-price-slip__group-head, .lottery-bet-slip__group-head) > span:first-child {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+:is(.lottery-price-slip__group-head, .lottery-bet-slip__group-head) > span:last-child {
+  flex: 0 0 auto;
+  font-size: 0.5625rem;
+  font-weight: 500;
+  line-height: 1.1;
+  white-space: nowrap;
   color: #ffe66d;
   font-variant-numeric: tabular-nums;
+}
+
+/* โพยขั้นเลือกเลข — หัวกลุ่มไม่มีแถบพื้น · แถวแยกชัด */
+:is(.thai-lotto-layout, .yiki-layout) :is(.lottery-bet-slip__group-head, .lottery-price-slip__group-head) {
+  background: transparent;
+  color: var(--text-primary);
+}
+
+:is(.thai-lotto-layout, .yiki-layout) :is(.lottery-bet-slip__group-head, .lottery-price-slip__group-head) > span:first-child {
+  color: var(--t-active);
+  font-weight: 700;
+}
+
+[data-mode="light"] :is(.thai-lotto-layout, .yiki-layout) :is(.lottery-bet-slip__group-head, .lottery-price-slip__group-head) > span:last-child {
+  color: var(--lottery-slip-rate-fg, #8a5a00);
+  font-weight: 600;
+}
+
+:is(.thai-lotto-layout, .yiki-layout) .lottery-bet-slip__row {
+  border: 1px solid var(--lottery-slip-row-border);
+  background: var(--lottery-slip-row-bg);
+}
+
+:is(.thai-lotto-layout, .yiki-layout) .lottery-bet-slip__number {
+  color: var(--lottery-play-number-fg);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+[data-mode="light"] :is(.thai-lotto-layout, .yiki-layout) .lottery-bet-slip__rate {
+  color: var(--lottery-slip-rate-fg, #8a5a00);
+  font-size: 0.625rem;
+  font-weight: 700;
+}
+
+[data-mode="light"] :is(.thai-lotto-layout, .yiki-layout) .lottery-bet-slip__remove {
+  color: var(--text-secondary);
+}
+
+[data-mode="light"] :is(.thai-lotto-layout, .yiki-layout) .lottery-bet-slip__remove:hover {
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--t-active) 10%, var(--inner-card-gray));
 }
 
 .lottery-price-slip__rows {
@@ -733,8 +1316,14 @@ main.page-shell.lottery-page-main {
   cursor: pointer;
 }
 
-.lottery-price-row.is-selected {
-  background: var(--lottery-glass-fill-hover, var(--surface-solid-inner));
+:is(.thai-lotto-layout, .yiki-layout) .lottery-price-row {
+  border: 1px solid var(--lottery-slip-row-border);
+  background: var(--lottery-slip-row-bg);
+}
+
+:is(.thai-lotto-layout, .yiki-layout) .lottery-price-row.is-selected {
+  border-color: color-mix(in srgb, var(--t-active) 28%, var(--lottery-slip-row-border));
+  background: color-mix(in srgb, var(--t-active) 12%, var(--lottery-slip-row-bg));
 }
 
 .lottery-price-row__number {
@@ -753,6 +1342,22 @@ main.page-shell.lottery-page-main {
 .lottery-price-row__rate {
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
+}
+
+:is(.thai-lotto-layout, .yiki-layout) .lottery-price-row__rate {
+  color: #ffe66d;
+  font-size: 0.625rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+[data-mode="light"] :is(.thai-lotto-layout, .yiki-layout) .lottery-price-row__rate {
+  color: var(--lottery-slip-rate-fg, #8a5a00);
+}
+
+:is(.thai-lotto-layout, .yiki-layout) .lottery-price-row__amount.thai-lotto-amount:focus-within {
+  border-color: color-mix(in srgb, var(--success, #41d995) 55%, var(--t-active));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--success, #41d995) 35%, transparent);
 }
 
 .lottery-price-row__amount .thai-lotto-amount__input {
@@ -792,37 +1397,58 @@ main.page-shell.lottery-page-main {
 }
 
 .lottery-price-chip {
-  border: 1px dashed color-mix(in srgb, var(--text-primary) 28%, transparent);
+  border: 1px solid rgb(255 255 255 / 0.14);
   border-radius: var(--radius-panel);
   background: var(--lottery-glass-fill);
   color: var(--text-primary);
+  opacity: 1;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background var(--motion-fast) ease,
+    border-color var(--motion-fast) ease,
+    color var(--motion-fast) ease,
+    box-shadow var(--motion-fast) ease;
 }
 
 .lottery-price-chip.is-active {
-  border-style: solid;
   border-color: transparent;
   background: var(--cta-white-bg);
   color: var(--cta-white-fg);
+  box-shadow:
+    0 4px 14px rgb(0 0 0 / 0.2),
+    inset 0 1px 0 rgb(255 255 255 / 0.35);
 }
 
 .lottery-price-chip--5:not(.is-active) {
-  background: color-mix(in srgb, #38bdf8 14%, var(--surface-solid-inner));
+  border-color: rgb(56 189 248 / 0.45);
+  background: #0369a1;
+  color: #f0f9ff;
 }
 
 .lottery-price-chip--10:not(.is-active) {
-  background: color-mix(in srgb, #22c55e 12%, var(--surface-solid-inner));
+  border-color: rgb(34 197 94 / 0.45);
+  background: #15803d;
+  color: #f0fdf4;
 }
 
 .lottery-price-chip--20:not(.is-active) {
-  background: color-mix(in srgb, #d99a08 14%, var(--surface-solid-inner));
+  border-color: rgb(217 154 8 / 0.5);
+  background: #b45309;
+  color: #fffbeb;
 }
 
 .lottery-price-chip--50:not(.is-active) {
-  background: color-mix(in srgb, #f97316 12%, var(--surface-solid-inner));
+  border-color: rgb(249 115 22 / 0.5);
+  background: #c2410c;
+  color: #fff7ed;
 }
 
 .lottery-price-chip--100:not(.is-active) {
-  background: color-mix(in srgb, var(--purple-400) 12%, var(--surface-solid-inner));
+  border-color: rgb(168 85 247 / 0.45);
+  background: #7e22ce;
+  color: #faf5ff;
 }
 
 .lottery-price-controls__back {
@@ -849,6 +1475,7 @@ main.page-shell.lottery-page-main {
 
 .thai-lotto-panel__title {
   color: var(--text-primary);
+  font-weight: 600;
 }
 
 .thai-lotto-panel__meta {
@@ -856,13 +1483,20 @@ main.page-shell.lottery-page-main {
 }
 
 /* หัวงวด */
-.thai-lotto-draw {
+.thai-lotto-draw,
+a.thai-lotto-draw {
   border: 1px solid var(--lottery-panel-outline);
   border-radius: var(--radius-panel);
   background: var(--lottery-surface-inner, var(--inner-card-fill));
+  color: var(--text-primary);
+  text-decoration: none;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.05),
     0 0 0 1px rgb(0 0 0 / 0.35);
+}
+
+.thai-lotto-draw__title {
+  color: var(--text-primary);
 }
 
 .thai-lotto-draw__meta {
@@ -931,10 +1565,14 @@ main.page-shell.lottery-page-main {
 }
 
 .thai-lotto-type-chip__label {
+  font-size: 0.875rem;
+  font-weight: 600;
   line-height: 1.25;
 }
 
 .thai-lotto-type-chip__rate {
+  font-size: 0.6875rem;
+  font-weight: 500;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
@@ -997,6 +1635,26 @@ main.page-shell.lottery-page-main {
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--border-active) 35%, transparent);
 }
 
+/* หน้าแทง — ช่องแสดงเลขพื้นเข้ม (สีธีม) */
+:is(.thai-lotto-layout, .yiki-layout) .thai-lotto-slot {
+  background: var(--lottery-slot-bg);
+  border-color: color-mix(in srgb, var(--t-active) 26%, var(--lottery-control-border));
+}
+
+:is(.thai-lotto-layout, .yiki-layout) .thai-lotto-slot.is-filled {
+  background: var(--lottery-slot-filled-bg);
+  color: var(--lottery-slot-fg);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+:is(.thai-lotto-layout, .yiki-layout) .thai-lotto-slot.is-next {
+  border-color: color-mix(in srgb, var(--success, #41d995) 55%, var(--t-active));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--success, #41d995) 40%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--t-active) 20%, transparent);
+}
+
 .thai-lotto-pad__key {
   border: 1px solid var(--lottery-control-border-strong);
   border-radius: calc(var(--radius-panel) - 8px);
@@ -1027,53 +1685,6 @@ main.page-shell.lottery-page-main {
 .thai-lotto-pad__key:disabled {
   opacity: 0.45;
   cursor: not-allowed;
-}
-
-/* แท็บวิธีใส่เลข — ขีดเส้นใต้ แยกจาก segment จำนวนหลักด้านบน */
-.thai-lotto-mode-tabs {
-  border: 1px solid var(--lottery-panel-outline);
-  border-radius: calc(var(--radius-panel) - 6px);
-  padding: 0.125rem;
-  background: var(--lottery-surface-outer);
-}
-
-.thai-lotto-mode-tabs__tab {
-  color: var(--text-muted);
-  border: 1px solid transparent;
-  border-radius: calc(var(--radius-panel) - 8px);
-  transition:
-    color var(--motion-fast) ease,
-    border-color var(--motion-fast) ease,
-    background var(--motion-fast) ease;
-}
-
-.thai-lotto-mode-tabs__tab:hover:not(.is-active) {
-  color: var(--text-primary);
-  border-color: var(--lottery-control-border);
-  background: var(--lottery-surface-inner);
-}
-
-.thai-lotto-mode-tabs__tab.is-active {
-  color: var(--text-primary);
-  border-color: var(--lottery-control-border-strong);
-  background: var(--lottery-surface-raised);
-}
-
-.thai-lotto-mode-tabs__tab.is-active::after {
-  content: "";
-  position: absolute;
-  right: 18%;
-  bottom: 0.2rem;
-  left: 18%;
-  height: 2px;
-  border-radius: var(--radius-pill);
-  background: rgb(255 255 255 / 0.92);
-}
-
-.thai-lotto-mode-tabs__tab:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: -2px;
-  border-radius: calc(var(--radius-panel) - 12px);
 }
 
 /* แผงเลข */
@@ -1222,6 +1833,36 @@ main.page-shell.lottery-page-main {
   color: var(--text-muted);
 }
 
+/* หน้าแทง — ช่องราคา (หลัง .thai-lotto-amount พื้นกลาง) */
+:is(.thai-lotto-layout, .yiki-layout) .lottery-price-row__amount.thai-lotto-amount {
+  border: 1px solid color-mix(in srgb, var(--t-active) 30%, var(--lottery-control-border));
+  background: color-mix(in srgb, var(--t-active) 88%, #050608);
+}
+
+:is(.thai-lotto-layout, .yiki-layout) .lottery-price-row__amount .thai-lotto-amount__input {
+  color: var(--t-active-text);
+  font-weight: 700;
+}
+
+:is(.thai-lotto-layout, .yiki-layout) .lottery-price-row__tag {
+  border: 1px solid color-mix(in srgb, var(--t-active) 22%, var(--lottery-control-border));
+  background: color-mix(in srgb, var(--t-active) 10%, var(--lottery-surface-inner));
+  color: var(--t-active);
+  font-weight: 600;
+}
+
+[data-mode="light"] :is(.thai-lotto-layout, .yiki-layout) .lottery-price-row__number {
+  color: var(--lottery-play-number-fg);
+  font-weight: 700;
+}
+
+[data-mode="light"] :is(.thai-lotto-layout, .yiki-layout) .lottery-price-controls__back {
+  border: 1px solid var(--border-default);
+  background: var(--card-solid);
+  color: var(--t-active);
+  font-weight: 600;
+}
+
 .lottery-bet-slip__empty {
   display: grid;
   place-items: center;
@@ -1235,15 +1876,14 @@ main.page-shell.lottery-page-main {
 .lottery-bet-slip__list {
   display: flex;
   flex-direction: column;
-  flex: 1 1 auto;
+  flex: 0 0 auto;
   min-height: 0;
   gap: var(--space-2);
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  overflow: visible;
 }
 
 :is(.yiki-layout__slip, .thai-lotto-layout__slip) .lottery-bet-slip__list {
-  flex: 1 1 auto;
+  flex: 0 0 auto;
   min-height: 0;
 }
 
@@ -1254,8 +1894,9 @@ main.page-shell.lottery-page-main {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-3);
     align-content: start;
-    flex: 1 1 0;
+    flex: 0 0 auto;
     max-height: none;
+    overflow: visible;
   }
 
   .lottery-bet-slip__group {
@@ -1286,17 +1927,6 @@ main.page-shell.lottery-page-main {
   }
 }
 
-.lottery-bet-slip__group-head {
-  border-radius: calc(var(--radius-panel) - 14px);
-  background: color-mix(in srgb, var(--surface-solid-outer) 82%, #000);
-  color: var(--text-secondary);
-}
-
-.lottery-bet-slip__group-head span:last-child {
-  color: #ffe66d;
-  font-variant-numeric: tabular-nums;
-}
-
 .lottery-bet-slip__rows {
   list-style: none;
 }
@@ -1316,6 +1946,10 @@ main.page-shell.lottery-page-main {
 }
 
 .lottery-bet-slip__rate {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 0.5625rem;
+  line-height: 1.1;
   color: #ffe66d;
   font-variant-numeric: tabular-nums;
 }
@@ -1366,7 +2000,7 @@ main.page-shell.lottery-page-main {
   .thai-lotto-toggle__thumb,
   .thai-lotto-slot,
   .thai-lotto-pad__key,
-  .thai-lotto-mode-tabs__tab,
+  .lottery-input-mode-tabs .cosmic-segment-btn,
   .thai-lotto-hundreds__btn,
   .thai-lotto-grid__btn,
   .lottery-bet-slip__remove {
@@ -1420,10 +2054,14 @@ main.page-shell.lottery-page-main {
 }
 
 .yiki-type-chip__label {
+  font-size: 0.8125rem;
+  font-weight: 600;
   line-height: 1.2;
 }
 
 .yiki-type-chip__rate {
+  font-size: 0.6875rem;
+  font-weight: 500;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -1786,6 +2424,95 @@ main.page-shell.lottery-page-main.lottery-slips-page {
   width: 100%;
 }
 
+/* สรุปโพย — โหมดสว่าง: การ์ด · pill ราคา · ยอดรวม contrast ชัด */
+[data-mode="light"] .lottery-slip-summary__head {
+  border-bottom-color: var(--border-subtle);
+}
+
+[data-mode="light"] .lottery-slip-summary__meta {
+  color: var(--text-secondary);
+}
+
+[data-mode="light"] .lottery-slip-summary__slip-id {
+  color: var(--lottery-slip-rate-fg, #8a5a00);
+  font-weight: 600;
+}
+
+[data-mode="light"] .lottery-slip-summary__status {
+  color: var(--semantic-success, #15803d);
+  font-weight: 600;
+}
+
+[data-mode="light"] .lottery-slip-summary__note {
+  color: var(--text-muted);
+}
+
+[data-mode="light"] .lottery-slip-summary__group {
+  border: 1px solid var(--inner-card-gray-border, var(--border-default));
+  background: var(--inner-card-gray, var(--card-solid));
+}
+
+[data-mode="light"] .lottery-slip-summary__group-head {
+  color: var(--t-active-text);
+  background: var(--t-active);
+  background-image: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--t-active-text) 16%, transparent);
+}
+
+[data-mode="light"] .lottery-slip-summary__group-title {
+  font-weight: 700;
+}
+
+[data-mode="light"] .lottery-slip-summary__group-count {
+  color: color-mix(in srgb, var(--t-active-text) 76%, transparent);
+  font-weight: 600;
+}
+
+[data-mode="light"] .lottery-slip-summary__row {
+  border-bottom-color: var(--border-subtle);
+}
+
+[data-mode="light"] .lottery-slip-summary__number {
+  color: color-mix(in srgb, var(--t-active) 78%, #0a0c12);
+  font-weight: 700;
+}
+
+[data-mode="light"] .lottery-slip-summary__pill {
+  border: 1px solid var(--border-default);
+  background: var(--card-solid);
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+[data-mode="light"] .lottery-slip-summary__pill--stake {
+  border-color: color-mix(in srgb, var(--t-active) 32%, var(--border-default));
+  background: color-mix(in srgb, var(--t-active) 88%, #050608);
+  color: var(--t-active-text);
+  font-weight: 700;
+}
+
+[data-mode="light"] .lottery-slip-summary__totals {
+  border: 1px solid var(--inner-card-gray-border, var(--border-default));
+  background: var(--inner-card-gray, var(--card-solid));
+}
+
+[data-mode="light"] .lottery-slip-summary__total-label {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+[data-mode="light"] .lottery-slip-summary__total-value {
+  color: color-mix(in srgb, var(--t-active) 72%, #0a0c12);
+  font-weight: 700;
+}
+
+[data-mode="light"] .lottery-slip-summary__actions .lottery-price-controls__back {
+  border: 1px solid var(--border-default);
+  background: var(--card-solid);
+  color: var(--t-active);
+  font-weight: 600;
+}
+
 /* รายการโพยทั้งหมด — /lottery/slips */
 .lottery-slips-list {
   list-style: none;
@@ -1799,6 +2526,31 @@ main.page-shell.lottery-page-main.lottery-slips-page {
 
 .lottery-slips-list__id {
   color: #ffe66d;
+}
+
+[data-mode="light"] .lottery-slips-list__id {
+  color: var(--t-gb);
+  font-weight: 700;
+}
+
+/* ช่วงวันที่โพย — chip เทา / เทาเข้ม */
+[data-mode="light"] .lottery-slips-page .cosmic-choice-btn {
+  border: 1px solid var(--border-default);
+  background: color-mix(in srgb, var(--text-muted) 10%, var(--card-solid));
+  color: var(--text-secondary);
+  box-shadow: none;
+}
+
+[data-mode="light"] .lottery-slips-page .cosmic-choice-btn:hover:not(.is-active) {
+  background: color-mix(in srgb, var(--text-muted) 18%, var(--card-solid));
+  color: var(--text-primary);
+}
+
+[data-mode="light"] .lottery-slips-page .cosmic-choice-btn.is-active {
+  border-color: color-mix(in srgb, var(--t-gb) 55%, var(--border-default));
+  background: color-mix(in srgb, var(--t-gb) 92%, #0a0a0a);
+  color: #f5f5f5;
+  box-shadow: none;
 }
 
 .lottery-slips-list__status {
@@ -1832,50 +2584,67 @@ main.page-shell.lottery-page-main.lottery-slips-page {
 
 .lottery-results-board__header-cell {
   line-height: 1.3;
+  font-size: 0.75rem;
+  font-weight: 600;
   color: var(--text-secondary);
 }
 
-.lottery-results-board__row {
+.lottery-hub .lottery-results-board__row {
+  border: 1px solid var(--lottery-hub-card-border);
   border-radius: var(--radius-panel);
-  transition: filter var(--motion-fast) ease;
+  background-color: var(--lottery-hub-card-bg);
+  color: var(--lottery-hub-card-text);
+  transition:
+    filter var(--motion-fast) ease,
+    border-color var(--motion-fast) ease;
 }
 
-.lottery-results-board__row.glass-card--soft {
-  box-shadow: none;
-}
-
-.lottery-results-board__row.glass-card--soft:hover {
+.lottery-hub .lottery-results-board__row:hover {
   filter: brightness(1.05);
-  box-shadow: none;
+  border-color: color-mix(
+    in srgb,
+    var(--accent-primary, var(--Main-Primary, #a855f7)) 28%,
+    var(--lottery-hub-card-border)
+  );
 }
 
-.lottery-results-board__market-name {
-  line-height: 1.2;
-  color: var(--text-primary);
+.lottery-hub .lottery-results-board__market-name {
+  line-height: 1.25;
+  font-weight: 600;
+  color: var(--lottery-hub-card-text);
 }
 
-.lottery-results-board__prize-label {
-  line-height: 1;
-  color: var(--text-secondary);
+.lottery-hub .lottery-results-board__prize-label {
+  line-height: 1.15;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--lottery-hub-card-text-secondary);
 }
 
 .lottery-results-board__prize-value {
-  line-height: 1;
-  letter-spacing: 0.03em;
-  color: #ffe66d;
+  line-height: 1.1;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ffdf5c;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.45);
 }
 
-.lottery-results-board__date-text {
-  line-height: 1.2;
-  color: var(--text-secondary);
+.lottery-hub .lottery-results-board__date-text {
+  line-height: 1.25;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--lottery-hub-card-text-secondary);
 }
 
-.lottery-results-board__empty {
+.lottery-hub .lottery-results-board__empty {
   padding: 2rem 1rem;
+  border: 1px solid var(--lottery-hub-card-border);
   border-radius: var(--radius-panel);
   text-align: center;
-  color: var(--text-muted);
-  background: var(--glass-fill-subtle);
+  color: var(--lottery-hub-card-text-muted);
+  background: var(--lottery-hub-card-bg);
 }
 
 @media (min-width: 640px) {
@@ -1898,6 +2667,10 @@ main.page-shell.lottery-page-main.lottery-slips-page {
   .lottery-results-board__prize {
     position: relative;
     gap: 0;
+  }
+
+  .lottery-results-board__prize-value {
+    font-size: 1rem;
   }
 }
 
