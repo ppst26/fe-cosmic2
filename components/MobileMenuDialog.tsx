@@ -58,7 +58,7 @@ type MobileMenuListItem = {
 };
 
 const MOBILE_MENU_VERTICAL_ROW_CLASS =
-  "m-pop m-press group flex w-full min-h-11 items-center gap-2.5 rounded-lg border border-white/[0.06] bg-[var(--surface-2)] px-2.5 py-2 text-left transition-colors hover:border-[color-mix(in_srgb,var(--accent-primary)_35%,transparent)] hover:bg-[var(--surface-3)] cursor-pointer";
+  "m-pop m-press group flex w-full min-h-9 items-center gap-2 rounded-lg border border-white/[0.06] bg-[var(--surface-2)] px-2.5 py-1 text-left transition-colors hover:border-[color-mix(in_srgb,var(--accent-primary)_35%,transparent)] hover:bg-[var(--surface-3)] cursor-pointer";
 
 /** แถวเมนูบนใน MobileMenuDialog — แยกไฟล์ระดับโมดูลเพื่อลดปัญหา HMR อ้างตัวแปรที่ถูกลบ */
 function MobileMenuVerticalRow({
@@ -73,13 +73,13 @@ function MobileMenuVerticalRow({
   const title = item.title ?? item.label ?? "";
   const iconBox = item.icon
     ? (
-        <div className="relative h-8 w-8 shrink-0 transition-transform duration-200 group-hover:scale-110 sm:h-9 sm:w-9">
-          <Image src={item.icon} alt="" fill sizes="40px" className="object-contain" />
+        <div className="relative h-6 w-6 shrink-0 transition-transform duration-200 group-hover:scale-110 sm:h-7 sm:w-7">
+          <Image src={item.icon} alt="" fill sizes="28px" className="object-contain" />
         </div>
       )
     : (
         <span className="text-zinc-400 transition-transform duration-200 group-hover:scale-110">
-          {item.Icon ? <item.Icon className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" /> : null}
+          {item.Icon ? <item.Icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" /> : null}
         </span>
       );
 
@@ -92,17 +92,17 @@ function MobileMenuVerticalRow({
         </span>
         {item.tag ? (
           <span
-            className="menu-row-tag inline-flex shrink-0 items-center rounded-md px-2 py-0.5 text-[10px] font-semibold leading-tight"
+            className="menu-row-tag inline-flex shrink-0 items-center rounded-md px-1.5 py-px text-[10px] font-semibold leading-tight"
           >
             {item.tag}
           </span>
         ) : null}
       </div>
       <span
-        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/[0.06] bg-[var(--surface-1)] text-zinc-500 transition-colors group-hover:border-[color-mix(in_srgb,var(--accent-primary)_40%,transparent)] group-hover:text-[var(--accent-primary)]"
+        className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-white/[0.06] bg-[var(--surface-1)] text-zinc-500 transition-colors group-hover:border-[color-mix(in_srgb,var(--accent-primary)_40%,transparent)] group-hover:text-[var(--accent-primary)]"
         aria-hidden="true"
       >
-        <ChevronRight className="h-4 w-4" strokeWidth={2.5} />
+        <ChevronRight className="h-3.5 w-3.5" strokeWidth={2.5} />
       </span>
     </>
   );
@@ -414,7 +414,7 @@ export function MobileMenuDialog({
 
         {/* Member Status Pill if Logged In */}
         {isLoggedIn && (
-          <div className="mb-3 flex items-center justify-between rounded-xl border-0 bg-[var(--bg-surface)] p-2.5">
+          <div className="mb-2 flex items-center justify-between rounded-xl border-0 bg-[var(--bg-surface)] px-2.5 py-1.5">
             <div
               onClick={() => {
                 onClose();
@@ -422,12 +422,12 @@ export function MobileMenuDialog({
               }}
               className="flex cursor-pointer items-center gap-2.5 transition-opacity hover:opacity-85"
             >
-              <div className="relative h-8 w-8 shrink-0">
+              <div className="relative h-6 w-6 shrink-0">
                 <Image
                   src={menuIconGold("profile.avif")}
                   alt=""
                   fill
-                  sizes="32px"
+                  sizes="24px"
                   className="object-contain"
                 />
               </div>
@@ -450,7 +450,7 @@ export function MobileMenuDialog({
           </div>
         )}
 
-        <div className="mb-3.5 flex flex-col gap-1.5">
+        <div className="mb-3 flex flex-col gap-1">
           {verticalListItems.map((item, idx) => (
             <MobileMenuVerticalRow key={item.id} item={item} animIndex={idx} onClose={onClose} />
           ))}

@@ -14,6 +14,7 @@ import { QuickActionCards } from "./QuickActionCards";
 import { HotJackpotRecommend } from "./HotJackpotRecommend";
 import { LobbyActivitiesWidget } from "./JackpotSidebar";
 import { LobbyProviderDrilldown } from "./LobbyProviderDrilldown";
+import { LobbyCategorySidebar } from "./LobbyCategorySidebar";
 import type { GamingCategoryId } from "@/lib/gamingCategories";
 import { LOBBY_CATEGORY_ICON } from "@/lib/menuIconGold";
 
@@ -115,77 +116,12 @@ export function GameLobbySection({ content }: GameLobbySectionProps) {
 
   return (
     <section className="md:hidden w-full bg-[color-mix(in_srgb,var(--bg-app)_5%,transparent)]0 text-white select-none">
-      <div className="mx-auto flex w-full max-w-[var(--lobby-content-max)] items-start gap-3.5 sm:gap-4 px-2.5 sm:px-3 pb-4 pt-1 md:gap-4 md:px-6">
-        {/* Sidebar (Sticky) */}
-        <aside
-          className={[
-            "shrink-0 sticky top-[calc(var(--mobile-chrome-height,56px)+8px)] z-30 self-start transition-all duration-300 max-h-[calc(100dvh-var(--mobile-chrome-height,56px)-96px)] overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden",
-            "w-[66px] min-[390px]:w-[72px] sm:w-[86px]",
-            "md:w-[92px]",
-          ].join(" ")}
-        >
-          <nav className="space-y-1 sm:space-y-2" aria-label={t("categoryNav.ariaLabel")}>
-            {CATEGORIES_DATA.map((cat) => {
-              const active = activeCategory === cat.id;
-              const label = t(cat.labelKey);
-              const btnClass = ["tab-btn tab-btn--sidebar no-underline", active ? "active" : ""].join(" ");
-
-              const content = (
-                <>
-                    <div className="icon relative h-6 w-6 sm:h-8 sm:w-8 shrink-0">
-                      <Image
-                        src={LOBBY_CATEGORY_ICON[cat.id]}
-                        alt=""
-                        fill
-                        className={[
-                          "object-contain transition-all",
-                          active ? "" : "opacity-85 group-hover:opacity-100",
-                        ].join(" ")}
-                      />
-                    </div>
-                    <span
-                        className={[
-                          "label",
-                          "mt-0.5 block text-[10.5px] sm:text-[12px] md:text-[13px] font-semibold leading-none whitespace-nowrap",
-                          active ? "" : "text-white/90",
-                        ].join(" ")}
-                      >
-                        {label}
-                      </span>
-                </>
-              );
-
-              // ทุกหมวดนอกจาก home เปลี่ยน route ไปหน้าหมวด (ไม่ drilldown ในหน้าเดิมแล้ว)
-              if (cat.id !== "home") {
-                return (
-                  <Link
-                    key={cat.id}
-                    href={cat.href}
-                    className={btnClass}
-                    aria-current={active ? "page" : undefined}
-                  >
-                    {content}
-                  </Link>
-                );
-              }
-
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => selectCategory(cat.id)}
-                  className={btnClass}
-                  aria-pressed={active}
-                >
-                  {content}
-                </button>
-              );
-            })}
-          </nav>
-        </aside>
+      <div className="mx-auto flex w-full max-w-[var(--lobby-content-max)] items-start gap-1.5 sm:gap-2 px-2 sm:px-4 py-2 sm:py-4">
+        {/* Sidebar หมวด — คอมโพเนนต์เดียวกับหน้าหมวดเกม (ขนาด/ตำแหน่งเท่ากัน ไม่ขยับตอนสลับหน้า) */}
+        <LobbyCategorySidebar />
 
         {/* Content */}
-        <div className="min-w-0 flex-1 pl-1 sm:pl-1.5">
+        <div className="min-w-0 flex-1">
           {!drilldownCategory && (
             <div className="mb-4 space-y-4">
               {/* มือถือซ่อนการ์ด HOT PROMO / QUEST / ชวนเพื่อน และกิจกรรมที่น่าสนใจ */}

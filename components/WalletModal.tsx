@@ -22,6 +22,7 @@ import { usePendingTransaction } from "@/context/PendingTransactionContext";
 import { useRouter } from "@/lib/i18n/navigation";
 import { useT } from "@/lib/i18n/I18nProvider";
 import { ResourceGate } from "@/app/components/ui/ResourceGate";
+import { WalletMyPromotions } from "@/app/components/promotions/WalletMyPromotions";
 import { MONEY_AMOUNT_MAX_DIGITS, sanitizeMoneyAmount } from "@/lib/fieldInput";
 import {
   formatDepositAmount,
@@ -840,7 +841,7 @@ export function WalletModal({
 
         {/* ========================================================= */}
         {/* TAB 2: โปรโมชั่น (Turnover & Bonus Progress)              */}
-        {/* ยังเป็นข้อมูลคงที่ — glass ไม่มี API/hook เงื่อนไขเทิร์น    */}
+        {/* ข้อมูลจาก useMyPromotions (โปรที่รับแล้ว · ยอดฝาก/เทิร์น)  */}
         {/* ========================================================= */}
         {activeMainTab === "promo" && (
           <div key="tab-promo" className="wallet-modal-stack m-fade-up flex-1">
@@ -853,37 +854,8 @@ export function WalletModal({
               </div>
             </div>
 
-            <div className="wallet-surface-card space-y-3 border-0 bg-[var(--bg-surface)]">
-              <div className="flex items-center justify-between text-xs font-bold">
-                <span className="text-white">-</span>
-                <span className="text-zinc-300 font-semibold">เติมครั้งแรก</span>
-              </div>
-
-              <div className="space-y-2 pt-1 text-xs">
-                <div className="flex items-center justify-between font-bold">
-                  <span className="text-white font-semibold">เงื่อนไขที่ 1</span>
-                </div>
-
-                <div className="flex items-center justify-between text-zinc-400">
-                  <span>ยอดเทิร์นที่ต้องทำ</span>
-                  <span className="font-mono font-bold text-white">฿0</span>
-                </div>
-
-                <div className="flex items-center justify-between text-zinc-400">
-                  <span className="text-zinc-300 font-bold">ยอดเทิร์นปัจจุบัน</span>
-                  <span className="cosmic-value cosmic-value--info font-mono font-bold">฿0 / ฿0</span>
-                </div>
-
-                <div className="flex items-center justify-between text-zinc-400">
-                  <span>ต้องทำเทิร์นอีก</span>
-                  <span className="font-mono font-bold text-white">฿0</span>
-                </div>
-              </div>
-
-              <div className="pt-2 text-center text-[10px] text-zinc-400 font-medium">
-                &gt;&gt;หมายเหตุ : นับเป็นจำนวนครั้งที่เดิมพัน&lt;&lt;
-              </div>
-            </div>
+            {/* โปรโมชั่นของฉัน — ข้อมูลเดียวกับ /promotions (GET /api/promotions/mine) */}
+            <WalletMyPromotions />
 
             <div className="pt-2 mt-auto">
               <button

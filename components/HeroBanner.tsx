@@ -15,8 +15,13 @@ interface HeroSectionProps {
 export function HeroSection({ items }: HeroSectionProps) {
   const t = useT("home");
   const slides = items
-    .filter((item) => item.bannerSrc)
-    .map((item) => ({ src: item.bannerSrc as string, alt: item.title, href: item.href }));
+    .filter((item) => item.bannerSrc || item.bannerSrcMobile)
+    .map((item) => ({
+      desktopSrc: item.bannerSrc ?? item.bannerSrcMobile!,
+      mobileSrc: item.bannerSrcMobile ?? item.bannerSrc!,
+      alt: item.title,
+      href: item.href,
+    }));
   const [active, setActive] = useState(0);
 
   const goTo = (index: number) => {
@@ -44,7 +49,7 @@ export function HeroSection({ items }: HeroSectionProps) {
         <div className="game-media-thumb relative aspect-[5/2] w-full border-0 bg-[var(--bg-surface)] shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]">
           {slides.map((slide, index) => (
             <div
-              key={`${slide.src}-${index}`}
+              key={`${slide.mobileSrc}-mobile-${index}`}
               className={[
                 "absolute inset-0 transition-all duration-500 ease-out",
                 index === active
@@ -55,7 +60,7 @@ export function HeroSection({ items }: HeroSectionProps) {
               ].join(" ")}
             >
               <Image
-                src={slide.src}
+                src={slide.mobileSrc}
                 alt={slide.alt}
                 fill
                 priority={index === 0}
@@ -90,7 +95,7 @@ export function HeroSection({ items }: HeroSectionProps) {
         <div className="relative h-[clamp(320px,29vw,560px)] w-full overflow-hidden bg-[var(--bg-app)]">
           {slides.map((slide, index) => (
             <div
-              key={`${slide.src}-desktop-${index}`}
+              key={`${slide.desktopSrc}-desktop-${index}`}
               className={[
                 "absolute inset-0 transition-all duration-700 ease-out",
                 index === active
@@ -101,7 +106,7 @@ export function HeroSection({ items }: HeroSectionProps) {
               ].join(" ")}
             >
               <Image
-                src={slide.src}
+                src={slide.desktopSrc}
                 alt={slide.alt}
                 fill
                 priority={index === 0}

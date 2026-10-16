@@ -167,7 +167,7 @@ export function HeaderQuickNav({
             : "bg-[var(--surface-1)] text-zinc-300 hover:text-white hover:bg-[var(--surface-3)]"
         }`}
       >
-        <Crown aria-hidden="true" className="h-[18px] w-[18px] sm:h-5 sm:w-5 shrink-0 fill-current text-[var(--text-gold)] transition-transform group-hover:scale-110" strokeWidth={1.5} />
+        <Crown aria-hidden="true" className="h-[18px] w-[18px] sm:h-5 sm:w-5 shrink-0 text-[var(--text-gold)] transition-transform group-hover:scale-110" strokeWidth={2.2} />
         <span className="mt-0.5 text-[clamp(9px,2.6vw,10.5px)] sm:text-[12px] font-bold text-white group-hover:text-[var(--text-gold)] whitespace-nowrap text-center leading-tight">
           จัดอันดับ
         </span>
@@ -182,7 +182,7 @@ export function HeaderQuickNav({
             : "bg-[var(--surface-1)] text-zinc-300 hover:text-white hover:bg-[var(--surface-3)]"
         }`}
       >
-        <Gift aria-hidden="true" className="h-[18px] w-[18px] sm:h-5 sm:w-5 shrink-0 fill-current text-[var(--text-gold)] transition-transform group-hover:scale-110" strokeWidth={1.5} />
+        <Gift aria-hidden="true" className="h-[18px] w-[18px] sm:h-5 sm:w-5 shrink-0 text-[var(--text-gold)] transition-transform group-hover:scale-110" strokeWidth={2.2} />
         <span className="mt-0.5 text-[clamp(9px,2.6vw,10.5px)] sm:text-[12px] font-bold text-white group-hover:text-[var(--text-gold)] whitespace-nowrap text-center leading-tight">
           โปรโมชั่น
         </span>
@@ -197,7 +197,7 @@ export function HeaderQuickNav({
             : "bg-[var(--surface-1)] text-zinc-300 hover:text-white hover:bg-[var(--surface-3)]"
         }`}
       >
-        <Wallet aria-hidden="true" className="h-[18px] w-[18px] sm:h-5 sm:w-5 shrink-0 fill-current text-[var(--text-gold)] transition-transform group-hover:scale-110" strokeWidth={1.5} />
+        <Wallet aria-hidden="true" className="h-[18px] w-[18px] sm:h-5 sm:w-5 shrink-0 text-[var(--text-gold)] transition-transform group-hover:scale-110" strokeWidth={2.2} />
         <span className="mt-0.5 text-[clamp(9px,2.6vw,10.5px)] sm:text-[12px] font-bold text-white group-hover:text-[var(--text-gold)] whitespace-nowrap text-center leading-tight">
           คอมมิชชั่น
         </span>
@@ -212,7 +212,7 @@ export function HeaderQuickNav({
             : "bg-[var(--surface-1)] text-zinc-300 hover:text-white hover:bg-[var(--surface-3)]"
         }`}
       >
-        <Gem aria-hidden="true" className="h-[18px] w-[18px] sm:h-5 sm:w-5 shrink-0 fill-current text-[var(--text-gold)] transition-transform group-hover:scale-110" strokeWidth={1.5} />
+        <Gem aria-hidden="true" className="h-[18px] w-[18px] sm:h-5 sm:w-5 shrink-0 text-[var(--text-gold)] transition-transform group-hover:scale-110" strokeWidth={2.2} />
         <span className="mt-0.5 text-[clamp(9px,2.6vw,10.5px)] sm:text-[12px] font-bold text-white group-hover:text-[var(--text-gold)] whitespace-nowrap text-center leading-tight">
           ร้านค้าเพชร
         </span>
@@ -335,7 +335,7 @@ export function Header({
   };
 
   return (
-    <header className="relative z-40 w-full shrink-0 select-none">
+    <header className="relative z-40 w-full shrink-0 select-none md:sticky md:top-0">
       {/* ========================================================= */}
       {/* 1. MOBILE HEADER (md:hidden) */}
       {/* ========================================================= */}

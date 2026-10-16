@@ -2,7 +2,7 @@
 
 .category-nav-desktop {
   position: sticky;
-  top: 0;
+  top: 82px; /* ใต้ header desktop (h-[82px]) — header + nav ค้างบนจอพร้อมกัน */
   z-index: 30;
   background: var(--surface-0);
   border-top: 1px solid var(--border-gold-soft);

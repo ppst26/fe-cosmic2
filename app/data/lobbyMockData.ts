@@ -61,49 +61,45 @@ export const CATEGORIES_DATA: CategoryItem[] = [
 export { CATEGORY_MENU_ICON_SRC as CATEGORY_3D_ICONS } from "@/app/data/menuIconAssets";
 
 /**
- * แบนเนอร์โปรโมหน้าแรก — public/HomeProBanner (เรียงตาม PROMO_CAROUSEL_DATA 4 ใบแรก)
+ * แบนเนอร์ hero หน้าแรก / หมวดเกม — HeroBanner (มือถือ + desktop)
+ * public/HomeProBanner/HomeProBanner*.webp (desktop — แทน banner-*.avif เมื่อยังไม่มีไฟล์)
  */
-export const HOME_PRO_BANNER_ASSETS = [
+export const HOME_HERO_BANNER_SRCS = [
   "/HomeProBanner/HomeProBanner1.webp",
   "/HomeProBanner/HomeProBanner2.webp",
   "/HomeProBanner/HomeProBanner3.webp",
-  "/HomeProBanner/HomeProBanner4.webp",
 ] as const;
+
+/** แบนเนอร์ hero มือถือ — HeroBanner (aspect 5:2) */
+export const HOME_HERO_BANNER_MOBILE_SRCS = [
+  "/HomeProBanner/Mbanner-1.avif",
+  "/HomeProBanner/Mbanner-2.avif",
+  "/HomeProBanner/Mbanner-3.png",
+] as const;
+
+/** @deprecated ใช้ HOME_HERO_BANNER_SRCS — คง alias ให้ import เดิมไม่พัง */
+export const HOME_PRO_BANNER_ASSETS = HOME_HERO_BANNER_SRCS;
 
 /** แบนเนอร์ Welcome Pack หน้าแรก */
-export const MAIN_HOME_BANNER_SRC = "/HomeProBanner/MainHomeBannner.webp";
+export const MAIN_HOME_BANNER_SRC = HOME_HERO_BANNER_SRCS[0];
 
-/** แบนเนอร์ carousel บนสุดมือถือ — WelcomeBanner (public/HomeProBanner) */
-export const WELCOME_BANNER_MOBILE_ASSETS = [
-  "/HomeProBanner/welcome1.avif",
-  "/HomeProBanner/welcome2.avif",
-] as const;
+/** แบนเนอร์ carousel บนสุดมือถือ */
+export const WELCOME_BANNER_MOBILE_ASSETS = HOME_HERO_BANNER_MOBILE_SRCS;
 
 /**
- * สไลด์ Welcome Hero — WelcomeBanner carousel มือถือ (HomeLobbyPage lg:hidden)
- * ถูกเรียกใช้ผ่าน fetchHomeBanners() → loadLobbyContent() → WelcomeBanner
+ * สไลด์ Welcome — fetchHomeBanners().welcomeSlides (รูปมือถือ)
  */
-export const WELCOME_BANNER_SLIDES: WelcomeBannerSlide[] = [
-  {
-    id: "welcome-mobile-1",
-    bannerSrc: WELCOME_BANNER_MOBILE_ASSETS[0],
-    title: "แบนเนอร์ต้อนรับ",
+export const WELCOME_BANNER_SLIDES: WelcomeBannerSlide[] = HOME_HERO_BANNER_MOBILE_SRCS.map(
+  (bannerSrc, index) => ({
+    id: `welcome-hero-${index + 1}`,
+    bannerSrc,
+    title: index === 0 ? "แบนเนอร์ต้อนรับ" : "แบนเนอร์โปรโมชัน",
     subtitle: "",
-  },
-  {
-    id: "welcome-mobile-2",
-    bannerSrc: WELCOME_BANNER_MOBILE_ASSETS[1],
-    title: "แบนเนอร์โปรโมชัน",
-    subtitle: "",
-  },
-];
+  }),
+);
 
-/** รูป PromoCarousel มือถือ (ใต้ประกาศ) — public/HomeProBanner ProBan11–33 */
-export const HOME_PROMO_CAROUSEL_BANNER_SRCS = [
-  "/HomeProBanner/ProBan11.avif",
-  "/HomeProBanner/ProBan22.avif",
-  "/HomeProBanner/ProBan33.avif",
-] as const;
+/** รูป PromoCarousel / sidebar โปร — ชุดเดียวกับ hero */
+export const HOME_PROMO_CAROUSEL_BANNER_SRCS = HOME_HERO_BANNER_SRCS;
 
 /**
  * ข้อมูลจำลองสำหรับ Promotional Carousel แบนเนอร์โปรโมชัน
@@ -116,6 +112,7 @@ export const PROMO_CAROUSEL_DATA: PromoItem[] = [
     subtitle: "Easy start & more rewards",
     href: "/promotions/loyalty-v2",
     bannerSrc: HOME_PROMO_CAROUSEL_BANNER_SRCS[0],
+    bannerSrcMobile: HOME_HERO_BANNER_MOBILE_SRCS[0],
   },
   {
     id: "promo-gift-cards",
@@ -123,6 +120,7 @@ export const PROMO_CAROUSEL_DATA: PromoItem[] = [
     subtitle: "Buy Gift Cards",
     href: "/promotions/gift-cards",
     bannerSrc: HOME_PROMO_CAROUSEL_BANNER_SRCS[1],
+    bannerSrcMobile: HOME_HERO_BANNER_MOBILE_SRCS[1],
   },
   {
     id: "promo-vip-cashback",
@@ -130,32 +128,22 @@ export const PROMO_CAROUSEL_DATA: PromoItem[] = [
     subtitle: "Up to 25% weekly rebate",
     href: "/promotions/cashback",
     bannerSrc: HOME_PROMO_CAROUSEL_BANNER_SRCS[2],
+    bannerSrcMobile: HOME_HERO_BANNER_MOBILE_SRCS[2],
   },
 ];
 
-/** ขนาดจริง ProBan*.avif — ใช้คำนวณอัตราส่วนใน HomeDesktopPeekCarousel */
-export const HOME_DESKTOP_PEEK_BANNER_SIZE = {
-  width: 800,
-  height: 342,
-} as const;
-
-/** แบนเนอร์ peek carousel บน desktop lobby — public/HomeProBanner ProBan*.avif */
-export const HOME_DESKTOP_PEEK_BANNER_SRCS = [
-  "/HomeProBanner/ProBan00.avif",
-  "/HomeProBanner/ProBan11.avif",
-  "/HomeProBanner/ProBan22.avif",
-  "/HomeProBanner/ProBan33.avif",
-] as const;
+/** แบนเนอร์ peek — hero desktop (HeroBanner อ่าน banners.peek ก่อน promoCarousel) */
+export const HOME_DESKTOP_PEEK_BANNER_SRCS = HOME_HERO_BANNER_SRCS;
 
 /**
- * สไลด์ HomeDesktopPeekCarousel — 4 ใบแรกของ PROMO + รูป ProBan
- * ถูกเรียกใช้ใน HomeLobbyPage.tsx (แถบใต้ header desktop)
+ * สไลด์ hero carousel — HomePageClient / GamingCategoryLayout → HeroSection
  */
 export const HOME_DESKTOP_PEEK_CAROUSEL_DATA: PromoItem[] =
   HOME_DESKTOP_PEEK_BANNER_SRCS.map((bannerSrc, index) => {
+    const bannerSrcMobile = HOME_HERO_BANNER_MOBILE_SRCS[index];
     const promo = PROMO_CAROUSEL_DATA[index];
     if (promo) {
-      return { ...promo, bannerSrc };
+      return { ...promo, bannerSrc, bannerSrcMobile };
     }
     return {
       id: `peek-proban-${index}`,
@@ -163,6 +151,7 @@ export const HOME_DESKTOP_PEEK_CAROUSEL_DATA: PromoItem[] =
       subtitle: "",
       href: "#",
       bannerSrc,
+      bannerSrcMobile,
     };
   });
 

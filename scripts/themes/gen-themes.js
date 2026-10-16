@@ -235,7 +235,7 @@ const ts = `/**
  * รายการธีม (สร้างจาก scripts/themes/gen-themes.js — อย่าแก้มือ) — colors/bgColor ใช้วาดการ์ดตัวอย่างใน ThemeCustomizerModal
  * ค่า token จริงอยู่ใน app/styles/themes.css
  */
-export const DEFAULT_THEME = "black-purple";
+export const DEFAULT_THEME = "mr-bond";
 export const THEME_STORAGE_KEY = "themeColor";
 
 export interface ThemeOption {
