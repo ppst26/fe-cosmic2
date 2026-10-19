@@ -61,21 +61,17 @@ export const CATEGORIES_DATA: CategoryItem[] = [
 export { CATEGORY_MENU_ICON_SRC as CATEGORY_3D_ICONS } from "@/app/data/menuIconAssets";
 
 /**
- * แบนเนอร์ hero หน้าแรก / หมวดเกม — HeroBanner (มือถือ + desktop)
- * public/HomeProBanner/HomeProBanner*.webp (desktop — แทน banner-*.avif เมื่อยังไม่มีไฟล์)
+ * แบนเนอร์ hero — public/HomeProBanner/banner-*.avif
+ * desktop: HeroBanner md+ · mobile: aspect 5:2 (ชุดรูปเดียวกัน)
  */
 export const HOME_HERO_BANNER_SRCS = [
-  "/HomeProBanner/HomeProBanner1.webp",
-  "/HomeProBanner/HomeProBanner2.webp",
-  "/HomeProBanner/HomeProBanner3.webp",
+  "/HomeProBanner/banner-1.avif",
+  "/HomeProBanner/banner-2.avif",
+  "/HomeProBanner/banner-3.avif",
 ] as const;
 
-/** แบนเนอร์ hero มือถือ — HeroBanner (aspect 5:2) */
-export const HOME_HERO_BANNER_MOBILE_SRCS = [
-  "/HomeProBanner/Mbanner-1.avif",
-  "/HomeProBanner/Mbanner-2.avif",
-  "/HomeProBanner/Mbanner-3.png",
-] as const;
+/** มือถือใช้ไฟล์เดียวกับ desktop (เดิม Mbanner-* เปลี่ยนชื่อเป็น banner-*) */
+export const HOME_HERO_BANNER_MOBILE_SRCS = HOME_HERO_BANNER_SRCS;
 
 /** @deprecated ใช้ HOME_HERO_BANNER_SRCS — คง alias ให้ import เดิมไม่พัง */
 export const HOME_PRO_BANNER_ASSETS = HOME_HERO_BANNER_SRCS;
