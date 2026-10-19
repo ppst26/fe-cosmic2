@@ -58,15 +58,18 @@ function HallOfFameTable({
         <div className="col-span-5 sm:col-span-2 text-right">{isLatestWinner ? "Payout" : "Multiple"}</div>
       </div>
 
-      {/* Rows */}
-      <div className="space-y-2 sm:space-y-2.5 mt-1">
+      {/* Rows — min-height คงที่ กัน CLS ตอนสุ่มอัปเดต */}
+      <div
+        className="hof-table__rows mt-1 space-y-2 sm:space-y-2.5"
+        style={{ "--hof-row-count": HALL_OF_FAME_ROW_LIMIT } as React.CSSProperties}
+      >
         {rows.length === 0 ? (
           <p className="rounded-full bg-[var(--bg-surface)] px-4 py-6 text-center text-sm text-zinc-500">{emptyLabel}</p>
         ) : (
           rows.map((row) => (
             <div
               key={row.id}
-              className="group grid grid-cols-12 items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-full bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-2)] border-0 transition-all duration-300 transform hover:-translate-y-0.5 shadow-[0_4px_18px_rgba(0,0,0,0.35)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.5)]"
+              className="hof-table__row group grid min-h-11 grid-cols-12 items-center gap-2 rounded-full border-0 bg-[var(--bg-surface)] px-4 py-2.5 shadow-[0_4px_18px_rgba(0,0,0,0.35)] transition-colors duration-300 sm:min-h-[3.25rem] sm:px-5 sm:py-3 hover:bg-[var(--bg-surface-2)]"
             >
               {/* Col 1: Game thumb + name */}
               <div className="col-span-4 flex items-center gap-2.5 min-w-0">
@@ -132,18 +135,23 @@ export function HallOfFame({ datasets, className = "" }: HallOfFameProps) {
   }));
 
   useEffect(() => {
+    /** แทนที่แถวสุ่ม 1 แถว — ไม่ prepend (ลดการขยับทั้งลิสต์) */
     const tick = () => {
       if (document.hidden) return;
-      setRowsByTab((prev) => ({
-        "latest-winner": [
-          createHallOfFameRow("latest-winner", prev["latest-winner"][0]),
-          ...prev["latest-winner"],
-        ].slice(0, HALL_OF_FAME_ROW_LIMIT),
-        "top-win-multiple": [
-          createHallOfFameRow("top-win-multiple", prev["top-win-multiple"][0]),
-          ...prev["top-win-multiple"],
-        ].slice(0, HALL_OF_FAME_ROW_LIMIT),
-      }));
+      setRowsByTab((prev) => {
+        const rotateTab = (tab: HallOfFameTabId): HallOfFameRow[] => {
+          const rows = prev[tab];
+          if (rows.length === 0) return rows;
+          const index = Math.floor(Math.random() * rows.length);
+          const next = rows.slice();
+          next[index] = createHallOfFameRow(tab, rows[index]);
+          return next;
+        };
+        return {
+          "latest-winner": rotateTab("latest-winner"),
+          "top-win-multiple": rotateTab("top-win-multiple"),
+        };
+      });
     };
     const id = setInterval(tick, HALL_OF_FAME_TICK_MS);
     return () => clearInterval(id);

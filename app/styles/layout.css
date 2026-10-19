@@ -11,6 +11,45 @@
   color: var(--text-primary);
 }
 
+/**
+ * Footer หน้า lobby — มือถือ: ดึงพื้นแดงลงชิด bottom nav (ยกเลิกช่องว่างจาก body padding-bottom)
+ * desktop: padding ล่างพอดีกับ copyright
+ */
+@media (max-width: 1023px) {
+  body:not(.bottom-nav-suppressed) .site-footer {
+    margin-bottom: calc(-1 * (88px + env(safe-area-inset-bottom, 0px)));
+    padding-bottom: calc(0.75rem + 48px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/** Hall of Fame — ความสูงลิสต์คงที่ตามจำนวนแถว (สุ่มอัปเดตแบบ in-place) */
+.hof-table__rows {
+  min-height: calc(
+    var(--hof-row-count, 5) * 2.75rem + (var(--hof-row-count, 5) - 1) * 0.5rem
+  );
+}
+
+@media (min-width: 640px) {
+  .hof-table__rows {
+    min-height: calc(
+      var(--hof-row-count, 5) * 3.25rem + (var(--hof-row-count, 5) - 1) * 0.625rem
+    );
+  }
+}
+
+.hof-table__row {
+  animation: hof-row-in 320ms ease-out;
+}
+
+@keyframes hof-row-in {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 /** เนื้อหาหน้า standalone — gutter แนวนอนเท่า .page-shell / หน้าแรก */
 .mobile-standalone-main {
   width: 100%;
@@ -656,4 +695,8 @@ main.lottery-slips-page .lottery-route-page-head {
   box-shadow: 0 2px 12px rgb(0 0 0 / 0.16);
 }
 
-
+/* หน้าฟีเจอร์ใน FeatureChromeShell — wrapper เดิมของหน้า (min-h-screen) ไม่ต้องบังคับสูงเต็มจอซ้ำ ให้ยืดพอดีช่องระหว่าง header กับ footer */
+.feature-chrome-body > .min-h-screen {
+  min-height: 0;
+  flex: 1 1 auto;
+}

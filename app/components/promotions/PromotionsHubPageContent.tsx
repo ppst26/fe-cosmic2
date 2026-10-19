@@ -114,7 +114,7 @@ function HeroBanner({ hero }: { hero: PromoHubHero }) {
     >
       <div className="promo-hub-hero__media">
         <Image
-          src="/assets/promo-hero-banner.jpg"
+          src="/assets/promo-hero-banner.webp"
           alt=""
           fill
           priority

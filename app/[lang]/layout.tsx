@@ -4,6 +4,7 @@ import { lang } from "next/root-params";
 import { notFound } from "next/navigation";
 import "@/app/globals.css";
 import { AppProviders } from "@/components/AppProviders";
+import { FeatureChromeShell } from "@/components/layout/FeatureChromeShell";
 import { LOCALES, hasLocale } from "@/lib/i18n/config";
 import { localeFontClass } from "@/lib/i18n/fonts";
 import { MessagesBoundary } from "@/lib/i18n/MessagesBoundary";
@@ -24,11 +25,13 @@ const notoSansThai = Noto_Sans_Thai({
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
+  preload: false,
   subsets: ["latin"],
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
+  preload: false,
   subsets: ["latin"],
 });
 
@@ -84,7 +87,9 @@ export default async function RootLayout({
       </head>
       <body className="min-h-full flex flex-col bg-[var(--bg-app)] text-[var(--text-primary)]">
         <MessagesBoundary namespaces={NAMESPACES}>
-          <AppProviders>{children}</AppProviders>
+          <AppProviders>
+            <FeatureChromeShell>{children}</FeatureChromeShell>
+          </AppProviders>
         </MessagesBoundary>
       </body>
     </html>

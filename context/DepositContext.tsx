@@ -1,10 +1,14 @@
 "use client";
 
 import React, { createContext, useContext, useState, useMemo, useCallback, useEffect } from "react";
-import { WalletModal } from "@/components/WalletModal";
+import dynamic from "next/dynamic";
+import { useEverOpen } from "@/lib/useEverOpen";
 import { useAuth } from "@/app/components/auth/AuthProvider";
 import { useOverlayLayer } from "@/app/hooks/useOverlayLayer";
 import { useAuthUI } from "@/context/AuthUIContext";
+
+/** WalletModal หนัก (900+ บรรทัด + แท็บโปร/ประวัติ) — โหลด chunk ตอนเปิดครั้งแรกเท่านั้น */
+const WalletModal = dynamic(() => import("@/components/WalletModal").then((m) => m.WalletModal));
 
 type WalletMainTab = "deposit-withdraw" | "promo" | "history";
 type WalletActionSubTab = "deposit" | "withdraw";
@@ -102,6 +106,8 @@ export function DepositProvider({ children }: { children: React.ReactNode }) {
   const mainTab: WalletMainTab = layerOpen ? "deposit-withdraw" : localTab;
   const actionSubTab: WalletActionSubTab = withdraw.isOpen ? "withdraw" : "deposit";
 
+  const walletMounted = useEverOpen(modalOpen);
+
   const value = useMemo(
     () => ({
       openDeposit,
@@ -118,6 +124,7 @@ export function DepositProvider({ children }: { children: React.ReactNode }) {
   return (
     <DepositContext.Provider value={value}>
       {children}
+      {walletMounted ? (
       <WalletModal
         isOpen={modalOpen}
         onClose={closeDeposit}
@@ -125,6 +132,7 @@ export function DepositProvider({ children }: { children: React.ReactNode }) {
         initialSubTab={actionSubTab}
         initialHistorySubTab={historySubTab}
       />
+      ) : null}
     </DepositContext.Provider>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { useInFeatureChrome } from "./FeatureChromeContext";
 import React from "react";
 import Image from "next/image";
 import { Lock } from "lucide-react";
@@ -26,7 +27,7 @@ const BANK_LOGO_FILES = [
   "UOBT.webp",
 ] as const;
 
-export const Footer: React.FC = () => {
+const FooterImpl: React.FC = () => {
 
   const licenses = [
     "PAGCOR LICENSE",
@@ -38,7 +39,7 @@ export const Footer: React.FC = () => {
   ];
 
   return (
-    <footer className="theme-brand-surface theme-footer-brand w-full bg-[var(--bg-app)] border-t border-white/[0.04] pt-12 pb-16 text-zinc-400 text-xs">
+    <footer className="site-footer theme-brand-surface theme-footer-brand w-full border-t border-white/[0.04] bg-[var(--bg-app)] pt-12 pb-0 text-xs text-zinc-400 lg:pb-8">
       <div className="max-w-[var(--lobby-content-max)] mx-auto px-4 lg:px-6">
         {/* Brand & Description Grid */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/[0.06]">
@@ -109,10 +110,13 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Copyright */}
-        <div className="pt-6 text-center text-zinc-500 text-[11px]">
+        <div className="pt-4 text-center text-zinc-500 text-[11px] md:pt-6">
           <p>© 2026 CMB Neptune. All rights reserved. Powered by CTMX Platform.</p>
         </div>
       </div>
     </footer>
   );
 };
+
+/** อยู่ใน FeatureChromeShell แล้ว = shell วาด Footer ให้ครั้งเดียว · ไม่วาดซ้ำจากหน้า */
+export const Footer: React.FC = () => (useInFeatureChrome() ? null : <FooterImpl />);

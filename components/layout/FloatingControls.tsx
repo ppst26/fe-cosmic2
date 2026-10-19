@@ -5,13 +5,14 @@ import { Crown, Zap, Palette, MessageCircle } from "lucide-react";
 import { useAuth } from "@/app/components/auth/AuthProvider";
 import { useLogoutConfirm } from "@/app/hooks/useLogoutConfirm";
 import { useAuthUI } from "@/context/AuthUIContext";
+import { useInFeatureChrome } from "./FeatureChromeContext";
 
 interface FloatingControlsProps {
   onOpenTheme: () => void;
   onOpenChat: () => void;
 }
 
-export const FloatingControls: React.FC<FloatingControlsProps> = ({
+const FloatingControlsImpl: React.FC<FloatingControlsProps> = ({
   onOpenTheme,
   onOpenChat,
 }) => {
@@ -92,3 +93,7 @@ export const FloatingControls: React.FC<FloatingControlsProps> = ({
     </div>
   );
 };
+
+/** อยู่ใน FeatureChromeShell แล้ว = shell วาดปุ่มลอยให้ครั้งเดียว · ไม่วาดซ้ำจากหน้า */
+export const FloatingControls: React.FC<FloatingControlsProps> = (props) =>
+  useInFeatureChrome() ? null : <FloatingControlsImpl {...props} />;
