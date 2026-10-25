@@ -346,54 +346,24 @@ export function Header({
           className="theme-brand-surface mobile-chrome-surface mobile-chrome-surface--top fixed inset-x-0 top-0 z-40"
           style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}
         >
-        {!isLoggedIn ? (
-          /* GUEST: ก่อนเข้าสู่ระบบ (Thrill Style: Borderless + Solid Dark + Black-Purple) */
-          <div className="border-0 bg-transparent px-3 py-1 flex items-center justify-between">
-            {/* Logo */}
-            <CosmicLogoLink size="header" priority onClick={() => onSelectCat?.("home")} />
+        {/* โลโก้อยู่ที่เดียวทั้งสองสถานะ — guest ↔ member ไม่ remount รูป (กัน LCP/กระพริบตอน session resolve) */}
+        <div className={isLoggedIn ? "border-0 bg-transparent px-3 pt-1 pb-1" : "border-0 bg-transparent px-3 py-1"}>
+          <div className={`flex items-center justify-between${isLoggedIn ? " gap-2" : ""}`}>
+            <CosmicLogoLink
+              size="header"
+              priority
+              onClick={() => onSelectCat?.("home")}
+              className={isLoggedIn ? "[&_img]:!h-5" : undefined}
+            />
 
-            {/* Buttons: เข้าสู่ระบบ / สมัครสมาชิก / เมนู Slideover (Black-Purple Solid Style) */}
-            <div className="header-guest-actions flex items-center gap-1.5 sm:gap-2">
-              <button
-                type="button"
-                onClick={openLoginFn}
-                className="header-auth-btn button-dark-purple cursor-pointer"
-              >
-                เข้าสู่ระบบ
-              </button>
-              <button
-                type="button"
-                onClick={openRegisterFn}
-                className="header-auth-btn btn-gold-outline cursor-pointer transition-all active:scale-95"
-              >
-                สมัครสมาชิก
-              </button>
-              <button
-                type="button"
-                aria-label="เมนู"
-                onClick={openMobileMenu}
-                className="grid h-8 w-8 place-items-center cursor-pointer active:scale-95 transition-transform"
-              >
-                <Menu className="h-[22px] w-[22px] text-white" strokeWidth={2.5} />
-              </button>
-            </div>
-          </div>
-        ) : (
-          /* MEMBER: หลังเข้าสู่ระบบ (Black-Purple Solid Style) */
-          <div className="border-0 bg-transparent px-3 pt-1 pb-1">
-            {/* ด้านบน: โลโก้, เครดิตคงเหลือ, กระดิ่ง, เมนู */}
-            <div className="flex items-center justify-between gap-2">
-              {/* โลโก้ */}
-              <CosmicLogoLink size="header" priority onClick={() => onSelectCat?.("home")} className="[&_img]:!h-5" />
-
-              {/* ขวา: เครดิตคงเหลือ, กระดิ่ง, เมนู */}
+            {isLoggedIn ? (
               <div className="flex items-center gap-1.5 sm:gap-2.5">
                 {/* กล่องเครดิตคงเหลือ Capsule */}
                 <div className="flex items-center gap-1.5 rounded-full border-0 bg-[var(--bg-surface)] px-3 sm:px-3.5 py-0.5">
                   <div className="flex flex-col text-[11px] leading-tight min-w-[64px] sm:min-w-[82px]">
                     {/* แถวเครดิต (เครดิตคงเหลือ: 1,580.00) */}
                     <div className="flex items-center justify-between gap-2 pt-0.5">
-                      <span className="font-bold text-white/80">เครดิต</span>
+                      <Wallet className="h-3.5 w-3.5 shrink-0 text-white/80" strokeWidth={2.2} aria-label="เครดิต" role="img" />
                       <span className="cosmic-value cosmic-value--emphasis font-semibold font-mono text-[12px]">
                         {balanceAmount.toLocaleString("en-US", {
                           minimumFractionDigits: 2,
@@ -418,9 +388,34 @@ export function Header({
                   <Menu className="h-[22px] w-[22px] text-white" strokeWidth={2.5} />
                 </button>
               </div>
+            ) : (
+            <div className="header-guest-actions flex items-center gap-1.5 sm:gap-2">
+              <button
+                type="button"
+                onClick={openLoginFn}
+                className="header-auth-btn button-dark-purple cursor-pointer"
+              >
+                เข้าสู่ระบบ
+              </button>
+              <button
+                type="button"
+                onClick={openRegisterFn}
+                className="header-auth-btn btn-gold-outline cursor-pointer transition-all active:scale-95"
+              >
+                สมัครสมาชิก
+              </button>
+              <button
+                type="button"
+                aria-label="เมนู"
+                onClick={openMobileMenu}
+                className="grid h-8 w-8 place-items-center cursor-pointer active:scale-95 transition-transform"
+              >
+                <Menu className="h-[22px] w-[22px] text-white" strokeWidth={2.5} />
+              </button>
             </div>
+            )}
           </div>
-        )}
+        </div>
         </div>
 
         <div

@@ -10,22 +10,22 @@ export function menuIconGold(filename: string): string {
 
 /** ไอคอนแท็บหมวด lobby (sidebar มือถือ + CategoryNav) — ชื่อไฟล์ต้องตรงกับในโฟลเดอร์ */
 export const LOBBY_CATEGORY_ICON: Record<CategoryId, string> = {
-  home: menuIconGold("home.avif"),
-  casino: menuIconGold("casino.avif"),
-  slots: "/menu-icon/slot.avif",
-  fishing: menuIconGold("fish.avif"),
-  sports: menuIconGold("sport.avif"),
-  lottery: menuIconGold("lotto.avif"),
-  cards: menuIconGold("card.avif"),
+  home: "/menu-icon/home.webp",
+  casino: "/menu-icon/casino.webp",
+  slots: "/menu-icon/slot.webp",
+  fishing: "/menu-icon/fish.webp",
+  sports: "/menu-icon/sport.webp",
+  lottery: "/menu-icon/lotto.webp",
+  cards: "/menu-icon/card.webp",
 };
 
 /** Bottom nav มือถือ — ฝาก · ถอน · เมนู · คืนยอด · ติดต่อ */
 export const BOTTOM_NAV_ICON = {
-  deposit: menuIconGold("promotion.avif"),
-  withdraw: menuIconGold("card.avif"),
-  menu: menuIconGold("home.avif"),
-  cashback: menuIconGold("wheels.avif"),
-  contact: menuIconGold("profile.avif"),
+  deposit: "/menu-icon/promotion.webp",
+  withdraw: "/menu-icon/card.webp",
+  menu: "/menu-icon/home.webp",
+  cashback: "/menu-icon/wheel.webp",
+  contact: "/menu-icon/profile.webp",
 } as const;
 
 /** ปุ่มกระดิ่งแจ้งเตือน (Header) */
@@ -33,8 +33,8 @@ export const NOTIFICATION_BELL_ICON = menuIconGold("notification.avif");
 
 /** แถบ quick nav ใต้ปุ่มฝาก/ถอน (HeaderQuickNav) */
 export const HEADER_QUICK_NAV_ICON = {
-  rank: "/menu-icon/rank.avif",
-  promotions: "/menu-icon/promotion.avif",
-  commission: "/menu-icon/cashback.avif",
-  gemsStore: "/menu-icon/diamond.avif",
+  rank: "/menu-icon/vip.webp",
+  promotions: "/menu-icon/promotion.webp",
+  commission: "/menu-icon/cashback.webp",
+  gemsStore: "/menu-icon/diamond.webp",
 } as const;

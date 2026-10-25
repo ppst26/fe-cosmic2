@@ -31,6 +31,8 @@ interface LotteryMarketIconProps {
   /** fallback เมื่อไม่มีรูป */
   fallbackLabel?: string;
   fallbackTone?: LotteryFlagTone;
+  /** ไอคอนบนสุดของหน้า (LCP) — โหลดทันทีแทน lazy */
+  priority?: boolean;
 }
 
 /**
@@ -44,6 +46,7 @@ export function LotteryMarketIcon({
   className,
   fallbackLabel = "?",
   fallbackTone = "th",
+  priority = false,
 }: LotteryMarketIconProps) {
   const resolvedSrc = srcProp ?? (marketSlug ? getLotteryIconSrc(marketSlug) : undefined);
 
@@ -77,6 +80,7 @@ export function LotteryMarketIcon({
         height={px}
         className="h-full w-full object-contain"
         sizes={`${px}px`}
+        {...(priority ? { loading: "eager" as const, fetchPriority: "high" as const } : {})}
       />
     </span>
   );

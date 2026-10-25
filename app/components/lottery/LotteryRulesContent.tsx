@@ -33,6 +33,7 @@ export function LotteryRulesContent({ marketSlug }: { marketSlug: string }) {
         <LotteryMarketIcon
           marketSlug={rules.slug}
           size="lg"
+          priority
           fallbackLabel={rules.flagLabel}
           fallbackTone={rules.flagTone}
         />

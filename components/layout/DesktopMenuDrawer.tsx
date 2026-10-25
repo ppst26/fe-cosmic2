@@ -13,7 +13,6 @@ import { useLogoutConfirm } from "@/app/hooks/useLogoutConfirm";
 import { useLanguagePicker } from "@/app/components/i18n/LanguagePickerProvider";
 import { LocaleFlag } from "@/app/components/i18n/LocaleFlag";
 import { AVATAR_PRESETS, avatarPresetImageUrl } from "@/app/data/avatarPresets";
-import { menuIconGold } from "@/lib/menuIconGold";
 
 export interface DesktopMenuDrawerProps {
   isOpen: boolean;
@@ -76,30 +75,30 @@ export function DesktopMenuDrawer({
     "group flex w-full min-h-12 cursor-pointer items-center gap-3 rounded-md border-0 px-3 py-2 text-left text-[#ffffff] shadow-sm transition hover:brightness-110";
 
   const rows: { id: string; label: string; icon: string; onClick: () => void }[] = [
-    { id: "vip", label: "ระดับสมาชิก VIP", icon: menuIconGold("rank.avif"), onClick: () => go("/vip") },
-    { id: "commission", label: "รายได้คอมมิชชั่น", icon: menuIconGold("casino.avif"), onClick: () => go("/cashback") },
-    { id: "referral", label: "แนะนำเพื่อน", icon: menuIconGold("refferal.avif"), onClick: () => go("/referral") },
+    { id: "vip", label: "ระดับสมาชิก VIP", icon: "/menu-icon/vip.webp", onClick: () => go("/vip") },
+    { id: "commission", label: "รายได้คอมมิชชั่น", icon: "/menu-icon/casino.webp", onClick: () => go("/cashback") },
+    { id: "referral", label: "แนะนำเพื่อน", icon: "/menu-icon/refferal.webp", onClick: () => go("/referral") },
     {
       id: "coupon",
       label: "คูปอง",
-      icon: menuIconGold("coupon.avif"),
+      icon: "/menu-icon/coupon.webp",
       onClick: () => {
         onClose();
         onOpenCoupon();
       },
     },
-    { id: "bonus", label: "โบนัสพิเศษ", icon: menuIconGold("promotion.avif"), onClick: () => go("/promotions") },
+    { id: "bonus", label: "โบนัสพิเศษ", icon: "/menu-icon/promotion.webp", onClick: () => go("/promotions") },
   ];
 
   const grid: { id: string; label: string; icon?: string; onClick: () => void }[] = [
-    { id: "promo", label: "โปรโมชั่น", icon: menuIconGold("promotion.avif"), onClick: () => go("/promotions") },
-    { id: "event", label: "กิจกรรม", icon: "/menu-icon/event.avif", onClick: () => go("/event") },
-    { id: "history", label: "ประวัติ", icon: menuIconGold("card.avif"), onClick: () => go("/transactions") },
-    { id: "profile", label: "โปรไฟล์", icon: menuIconGold("rank.avif"), onClick: () => go("/profile/account") },
-    { id: "cashback", label: "คืนยอด", icon: menuIconGold("casino.avif"), onClick: () => go("/cashback") },
-    { id: "checkin", label: "เช็คอิน", icon: menuIconGold("checkin.avif"), onClick: () => go("/missions/check-in") },
-    { id: "gems", label: "ร้านค้า Gems", icon: menuIconGold("diamond store.avif"), onClick: () => go("/gems-store") },
-    { id: "wheel", label: "วงล้อ", icon: menuIconGold("wheels.avif"), onClick: () => go("/wheel") },
+    { id: "promo", label: "โปรโมชั่น", icon: "/menu-icon/promotion.webp", onClick: () => go("/promotions") },
+    { id: "event", label: "กิจกรรม", icon: "/menu-icon/event.webp", onClick: () => go("/event") },
+    { id: "history", label: "ประวัติ", icon: "/menu-icon/card.webp", onClick: () => go("/transactions") },
+    { id: "profile", label: "โปรไฟล์", icon: "/menu-icon/vip.webp", onClick: () => go("/profile/account") },
+    { id: "cashback", label: "คืนยอด", icon: "/menu-icon/casino.webp", onClick: () => go("/cashback") },
+    { id: "checkin", label: "เช็คอิน", icon: "/menu-icon/checkin.webp", onClick: () => go("/missions/check-in") },
+    { id: "gems", label: "ร้านค้า Gems", icon: "/menu-icon/diamond.webp", onClick: () => go("/gems-store") },
+    { id: "wheel", label: "วงล้อ", icon: "/menu-icon/wheel.webp", onClick: () => go("/wheel") },
     {
       id: "lang",
       label: "ภาษา",

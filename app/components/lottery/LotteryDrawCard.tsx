@@ -37,6 +37,7 @@ export function LotteryDrawCard({
       <LotteryMarketIcon
         marketSlug={marketSlug}
         size="lg"
+        priority
         fallbackLabel={flagLabel}
         fallbackTone={flagTone}
       />

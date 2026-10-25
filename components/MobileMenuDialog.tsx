@@ -158,7 +158,7 @@ export function MobileMenuDialog({
     {
       id: "vip",
       title: "ระดับสมาชิก VIP",
-      icon: menuIconGold("rank.avif"),
+      icon: "/menu-icon/vip.webp",
       Icon: Crown,
       tag: "VIP",
       href: "/vip",
@@ -170,7 +170,7 @@ export function MobileMenuDialog({
     {
       id: "commission",
       title: "รายได้คอมมิชชั่น",
-      icon: menuIconGold("casino.avif"),
+      icon: "/menu-icon/casino.webp",
       Icon: Coins,
       tag: "0.8%",
       href: "/cashback",
@@ -182,7 +182,7 @@ export function MobileMenuDialog({
     {
       id: "referral",
       title: "แนะนำเพื่อน",
-      icon: menuIconGold("refferal.avif"),
+      icon: "/menu-icon/refferal.webp",
       Icon: Users,
       tag: "รับ 10%",
       href: "/referral",
@@ -194,7 +194,7 @@ export function MobileMenuDialog({
     {
       id: "coupon",
       title: "คูปอง",
-      icon: menuIconGold("coupon.avif"),
+      icon: "/menu-icon/coupon.webp",
       Icon: Ticket,
       tag: "โค้ดฟรี",
       action: () => {
@@ -209,7 +209,7 @@ export function MobileMenuDialog({
     {
       id: "shop",
       title: "ร้านค้าเพชร",
-      icon: menuIconGold("diamond store.avif"),
+      icon: "/menu-icon/diamond.webp",
       Icon: Gem,
       tag: "HOT",
       href: "/gems-store",
@@ -225,7 +225,7 @@ export function MobileMenuDialog({
     {
       id: "promo",
       label: "โปรโมชั่น",
-      icon: menuIconGold("promotion.avif"),
+      icon: "/menu-icon/promotion.webp",
       Icon: Gift,
       href: "/promotions",
       action: () => {
@@ -236,7 +236,7 @@ export function MobileMenuDialog({
     {
       id: "activities",
       label: "กิจกรรม",
-      icon: "/menu-icon/event.avif",
+      icon: "/menu-icon/event.webp",
       Icon: Package,
       href: "/event",
       action: () => {
@@ -247,7 +247,7 @@ export function MobileMenuDialog({
     {
       id: "history",
       label: "ประวัติ",
-      icon: menuIconGold("card.avif"),
+      icon: "/menu-icon/card.webp",
       Icon: ClipboardList,
       href: "/transactions",
       action: () => {
@@ -268,7 +268,7 @@ export function MobileMenuDialog({
     {
       id: "checkin",
       label: "เช็คอิน",
-      icon: menuIconGold("checkin.avif"),
+      icon: "/menu-icon/checkin.webp",
       Icon: CalendarDays,
       href: "/missions/check-in",
       action: () => {
@@ -287,7 +287,7 @@ export function MobileMenuDialog({
       id: "wheel",
       label: "วงล้อ",
       Icon: FerrisWheel,
-      icon: menuIconGold("wheels.avif"),
+      icon: "/menu-icon/wheel.webp",
       href: "/wheel",
       action: () => {
         onClose();
@@ -424,7 +424,7 @@ export function MobileMenuDialog({
             >
               <div className="relative h-6 w-6 shrink-0">
                 <Image
-                  src={menuIconGold("profile.avif")}
+                  src={"/menu-icon/profile.webp"}
                   alt=""
                   fill
                   sizes="24px"

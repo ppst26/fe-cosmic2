@@ -34,6 +34,7 @@ export function YikiRoundStrip({
       <LotteryMarketIcon
         marketSlug={marketSlug}
         size="sm"
+        priority
         fallbackLabel={flagLabel}
         fallbackTone={flagTone}
       />

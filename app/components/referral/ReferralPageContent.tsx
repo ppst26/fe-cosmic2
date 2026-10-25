@@ -178,7 +178,7 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
 
           <div className="relative w-28 h-28 sm:w-32 sm:h-32 shrink-0 -mr-2 -mt-2">
             <Image
-              src="/menu-icon/referral.avif"
+              src="/menu-icon/refferal.webp"
               alt={t("promo.ariaLabel")}
               fill
               priority

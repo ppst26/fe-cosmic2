@@ -34,7 +34,7 @@ export const QuickActionCards: React.FC = () => {
         <div className="pointer-events-none absolute left-1/2 -top-9 z-10 -translate-x-1/2 sm:-top-11">
           <div className="relative h-28 w-28 shrink-0 transition-transform duration-300 group-hover:scale-105 sm:h-32 sm:w-32">
             <Image
-              src="/menu-icon/promotion.avif"
+              src="/menu-icon/promotion.webp"
               alt="โปรโมชั่น"
               fill
               className="object-contain"
@@ -62,7 +62,7 @@ export const QuickActionCards: React.FC = () => {
         <div className="pointer-events-none absolute left-1/2 -top-9 z-10 -translate-x-1/2 sm:-top-11">
           <div className="relative h-28 w-28 shrink-0 transition-transform duration-300 group-hover:scale-105 sm:h-32 sm:w-32">
             <Image
-              src="/menu-icon/event.avif"
+              src="/menu-icon/event.webp"
               alt="กิจกรรม"
               fill
               className="object-contain"
@@ -89,7 +89,7 @@ export const QuickActionCards: React.FC = () => {
           <div className="flex items-center gap-2">
             <div className="relative w-6 h-6 shrink-0">
               <Image
-                src="/menu-icon/referral.avif"
+                src="/menu-icon/refferal.webp"
                 alt="แนะนำเพื่อน"
                 fill
                 className="object-contain"
@@ -158,7 +158,7 @@ export const QuickActionCards: React.FC = () => {
 
         {/* รูป 3D ลอยล้นขอบบนของการ์ด (ไม่ถูกครอบ) */}
         <div className="pointer-events-none absolute -top-9 right-3 z-10 h-32 w-32 animate-float sm:-top-11 sm:right-6 sm:h-40 sm:w-40">
-          <Image src={"/menu-icon/referral.avif"} alt="" fill sizes="160px" className="object-contain" />
+          <Image src={"/menu-icon/refferal.webp"} alt="" fill sizes="160px" className="object-contain" />
         </div>
       </div>
     </div>
