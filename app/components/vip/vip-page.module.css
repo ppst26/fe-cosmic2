@@ -289,6 +289,7 @@
 
 /* ── tabs (แคปซูลเดียว · แท็บละเท่ากัน · active ใช้สีปุ่มหลักของ black-purple) ── */
 .tabs {
+  position: relative;
   display: flex;
   width: 100%;
   overflow: hidden;
@@ -299,6 +300,7 @@
 
 .tab {
   position: relative;
+  z-index: 1;
   display: flex;
   flex: 1 1 0;
   min-width: 0;
@@ -313,7 +315,7 @@
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
-  transition: color 0.2s, background-color 0.2s;
+  transition: color 0.2s;
 }
 
 .tab.tabActive::before,
@@ -339,7 +341,21 @@
 
 .tabActive {
   color: #fff;
+}
+
+/* พื้นแท็บที่เลือก — เลื่อนไปหาแท็บใหม่ */
+.tabThumb {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 12px;
   background: var(--action-solid);
+  transition: transform var(--motion-slow) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabThumb {
+    transition: none;
+  }
 }
 
 .tab:not(.tabActive):hover {
