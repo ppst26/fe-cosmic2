@@ -1,15 +1,18 @@
 import type { MessageKey } from "@/lib/i18n/messages";
 
-/** ชื่อแรงค์ VIP — ลำดับจากต่ำไปสูง (วิดีโอใน public/rank) */
+/** รหัสแรงค์ VIP 0–10 — ลำดับจากต่ำไปสูง (ตรารูป webp ใน public/rank) */
 export type VipRankId =
-  | "base"
-  | "bronze"
-  | "silver"
-  | "gold"
-  | "platinum"
-  | "emerald"
-  | "diamond"
-  | "obsidian";
+  | "vip0"
+  | "vip1"
+  | "vip2"
+  | "vip3"
+  | "vip4"
+  | "vip5"
+  | "vip6"
+  | "vip7"
+  | "vip8"
+  | "vip9"
+  | "vip10";
 
 export type VipModalTabId = "my-level" | "rank" | "benefits";
 
@@ -30,8 +33,17 @@ export interface VipMission {
 export interface VipRankTier {
   id: VipRankId;
   label: string;
+  /** เลข VIP ที่แสดงใน UI — จาก API / ตารางแรงค์ */
+  vipLevel: number;
   expRequired: number;
   accent: string;
+}
+
+/** เป้าเลื่อนระดับจาก API (แท็บระดับของฉัน) */
+export interface VipLevelUpTarget {
+  vipLevel: number;
+  depositTarget: number;
+  turnoverTarget: number;
 }
 
 /** แถวในตารางเปรียบเทียบสิทธิประโยชน์ */
@@ -53,6 +65,8 @@ export interface VipBenefitRow {
 export interface VipPlayerState {
   currentRankId: VipRankId;
   nextRankId: VipRankId | null;
+  /** เป้าเลื่อนระดับ — จาก GET /api/vip/player (แท็บระดับของฉัน) */
+  levelUpTarget?: VipLevelUpTarget | null;
   /** ยอดฝากสะสมเลื่อนระดับ (mock) */
   depositProgress: number;
   /** ยอดเทิร์นโอเวอร์สะสม — ใช้กับแถบ progress หลัก */
