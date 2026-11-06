@@ -35,6 +35,8 @@ export function LotteryRouteShell({
   }>({ isOpen: false, tab: "deposit-withdraw", subTab: "deposit" });
 
   const isLotteryShell = activeCategoryId === "lottery" || activeCategoryId === "lotto";
+  /** หน้าหมวดหวย (/lottery) — ใส่ bg รูปหมวดแบบเดียวกับหมวดเกม */
+  const isLotteryHub = Boolean(mainClassName?.includes("lottery-hub-page"));
   const isSlipsPage = mainClassName?.includes("lottery-slips-page");
   const isScrollableLotteryPage =
     mainClassName?.includes("lottery-scroll-page") ||
@@ -91,7 +93,10 @@ export function LotteryRouteShell({
       </div>
       </div>
 
-      <div className="lobby-desktop-shell__desk-body flex min-h-0 flex-1 flex-col">
+      <div
+        className={cn("lobby-desktop-shell__desk-body flex min-h-0 flex-1 flex-col", isLotteryHub && "category-bg-page")}
+        data-category={isLotteryHub ? "lottery" : undefined}
+      >
         <div className="lobby-desktop-shell__center-container flex min-h-0 flex-1 flex-col">
           <div className="lobby-desktop-shell__frame lobby-desktop-shell__frame--dex flex min-h-0 flex-1 flex-col">
             <div className="lobby-desktop-main flex min-h-0 flex-1 flex-col">

@@ -52,7 +52,7 @@ export function GamingCategoryBody({
   const heroItems = banners.peek.length > 0 ? banners.peek : banners.promoCarousel;
 
   return (
-    <>
+    <div className="category-bg-page" data-category={categoryId}>
       {/* มือถือ: layout เหมือนหน้าแรก — hero banner + marquee (ไม่มีพื้นที่ว่างสำหรับ bg) */}
       <div className="md:hidden">
         <HeroSection items={heroItems} />
@@ -75,6 +75,6 @@ export function GamingCategoryBody({
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 }
