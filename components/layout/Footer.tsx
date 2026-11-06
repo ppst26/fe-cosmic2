@@ -111,7 +111,7 @@ const FooterImpl: React.FC = () => {
 
         {/* Copyright */}
         <div className="pt-4 text-center text-zinc-500 text-[11px] md:pt-6">
-          <p>© 2026 CMB Neptune. All rights reserved. Powered by CTMX Platform.</p>
+          <p>© 2026 cosmicbet. All rights reserved.</p>
         </div>
       </div>
     </footer>
