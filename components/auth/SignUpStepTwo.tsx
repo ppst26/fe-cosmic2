@@ -16,7 +16,7 @@ import {
 
 const labelClass = "block text-xs font-semibold text-zinc-300 mb-1.5";
 const fieldClass =
-  "flex items-center min-h-11 px-3.5 bg-[var(--bg-app)] border-0 rounded-xl focus-within:ring-2 focus-within:ring-purple-500/50 transition-all w-full";
+  "flex items-center min-h-12 px-3.5 bg-[var(--bg-app)] border-0 rounded-2xl focus-within:ring-2 focus-within:ring-purple-500/50 transition-all w-full";
 const inputClass =
   "w-full bg-transparent text-sm text-white placeholder-zinc-500 outline-none";
 
@@ -194,14 +194,14 @@ export function SignUpStepTwo({
         <button
           type="button"
           onClick={onBack}
-          className="h-11 rounded-xl bg-[var(--bg-app)] text-sm font-bold text-zinc-300 hover:bg-[var(--bg-surface-2)] hover:text-white transition cursor-pointer border-0"
+          className="h-12 rounded-full bg-[var(--bg-app)] text-sm font-bold text-zinc-300 hover:bg-[var(--bg-surface-2)] hover:text-white transition cursor-pointer border-0"
         >
           ย้อนกลับ
         </button>
         <button
           type="submit"
           disabled={isSubmitting}
-          className="button-dark-purple h-11 text-sm cursor-pointer flex items-center justify-center"
+          className="button-dark-purple h-12 !rounded-full text-sm cursor-pointer flex items-center justify-center"
         >
           {isSubmitting ? "กำลังสมัคร..." : "สมัครสมาชิก"}
         </button>

@@ -2,7 +2,7 @@
 
 import { usePresence } from "@/lib/usePresence";
 import React, { useEffect, useId, useState } from "react";
-import { ChevronRight, Eye, EyeOff, Lock, Phone } from "lucide-react";
+import { Eye, EyeOff, Lock, Phone } from "lucide-react";
 import { useAuth } from "@/app/components/auth/AuthProvider";
 import { useSignUpOptions } from "@/app/hooks/api/member";
 import { ResourceGate } from "@/app/components/ui/ResourceGate";
@@ -39,7 +39,7 @@ const EMPTY_STEP_TWO: SignUpStepTwoData = {
 
 const labelClass = "block text-xs font-semibold text-zinc-300 mb-1.5";
 const fieldClass =
-  "flex items-center h-11 px-3.5 bg-[var(--bg-app)] border-0 rounded-xl focus-within:ring-2 focus-within:ring-purple-500/50 transition-all";
+  "flex items-center h-12 px-3.5 bg-[var(--bg-app)] border-0 rounded-2xl focus-within:ring-2 focus-within:ring-purple-500/50 transition-all";
 const inputClass =
   "w-full bg-transparent text-sm text-white placeholder-zinc-500 outline-none";
 
@@ -196,9 +196,9 @@ export function SignUpModal({ isOpen, onClose, onLoginClick }: SignUpModalProps)
   };
 
   return (
-    <div data-presence={presence.state} className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 animate-fade-in">
+    <div data-presence={presence.state} className="fixed inset-0 z-50 flex items-end justify-center bg-black/80 animate-fade-in md:items-center md:p-4">
       <div
-        className="m-dialog-panel relative w-full max-w-[440px] max-h-[min(92dvh,720px)] flex flex-col border-0 rounded-[24px] sm:rounded-[28px] shadow-[0_25px_60px_rgba(0,0,0,0.85)] overflow-hidden"
+        className="m-dialog-panel relative w-full max-w-[740px] max-h-[min(92dvh,720px)] flex flex-col md:flex-row border-0 rounded-t-[24px] md:rounded-[28px] shadow-[0_25px_60px_rgba(0,0,0,0.85)] overflow-hidden"
       >
         <button
           type="button"
@@ -212,19 +212,16 @@ export function SignUpModal({ isOpen, onClose, onLoginClick }: SignUpModalProps)
           ✕
         </button>
 
-        {step === 1 && (
-          <div className="relative shrink-0 overflow-hidden px-6 pt-8 pb-4 bg-gradient-to-b from-[#0a1024]/50 to-[var(--bg-surface)]">
-            <CosmicLogo size="hero" className="mb-2 max-w-[10rem]" />
-            <p className="text-sm font-bold text-zinc-300">ยินดีต้อนรับ</p>
-            <p className="mt-0.5 text-xs text-zinc-400">เริ่มต้นความสนุกในแบบคุณ</p>
-          </div>
-        )}
+        {/* แบนเนอร์สมัครสมาชิก (มือถือ: ด้านบน 1200:491) */}
+        <div className="relative aspect-[1200/491] w-full shrink-0 overflow-hidden md:hidden" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/signup/banner.webp" alt="" width={960} height={393} decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+        </div>
 
-        <div className="flex-1 overflow-y-auto px-6 sm:px-8 pb-6 pt-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="min-w-0 flex-1 overflow-y-auto px-4 sm:px-5 md:px-8 pb-6 pt-4 md:py-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {step === 1 ? (
             <form className="space-y-3.5" onSubmit={handleStepOneSubmit}>
-              <h3 className="text-lg font-extrabold text-white text-center">สมัครสมาชิก</h3>
-              <p className="text-center text-xs text-zinc-400 -mt-1 mb-2">ขั้นตอน 1 จาก 2</p>
+              <h3 className="text-2xl font-medium text-white">สมัครสมาชิก</h3>
 
               <SignUpField
                 id="signup-phone"
@@ -289,10 +286,9 @@ export function SignUpModal({ isOpen, onClose, onLoginClick }: SignUpModalProps)
 
               <button
                 type="submit"
-                className="button-dark-purple w-full h-11 mt-2 text-sm cursor-pointer flex items-center justify-center gap-2"
+                className="button-dark-purple w-full h-12 mt-2 text-sm cursor-pointer flex items-center justify-center gap-2 !rounded-full"
               >
                 <span>ถัดไป</span>
-                <ChevronRight className="h-5 w-5" />
               </button>
 
               <p className="text-center text-xs text-zinc-400 pt-1">
@@ -321,6 +317,12 @@ export function SignUpModal({ isOpen, onClose, onLoginClick }: SignUpModalProps)
               isSubmitting={isSubmitting}
             />
           )}
+        </div>
+
+        {/* แบนเนอร์แนวตั้ง (desktop: ด้านขวา) */}
+        <div className="relative hidden w-[280px] shrink-0 self-stretch overflow-hidden md:block" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/signup/banner-tall.webp" alt="" width={640} height={1137} decoding="async" className="absolute inset-0 h-full w-full object-cover" />
         </div>
 
         <SignUpPickerSheet
