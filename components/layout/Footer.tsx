@@ -39,7 +39,7 @@ const FooterImpl: React.FC = () => {
   ];
 
   return (
-    <footer className="site-footer theme-brand-surface theme-footer-brand w-full border-t border-white/[0.04] bg-[var(--bg-app)] pt-12 pb-0 text-xs text-zinc-400 lg:pb-8">
+    <footer className="site-footer theme-brand-surface theme-footer-brand w-full bg-[var(--bg-app)] pt-12 pb-0 text-xs text-zinc-400 lg:pb-8">
       <div className="max-w-[var(--lobby-content-max)] mx-auto px-4 lg:px-6">
         {/* Brand & Description Grid */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/[0.06]">
