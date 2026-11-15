@@ -4,6 +4,7 @@ import {
   fetchLotteryCatalog,
   fetchLotteryHub,
   fetchLotteryPlayRounds,
+  fetchLotteryResults,
   fetchThaiLottoBoard,
   fetchYikiBoard,
   lotteryCatalogSnapshot,
@@ -42,3 +43,6 @@ export const useYikiBoard = () =>
   useApi(["yiki-board"], fetchYikiBoard, { swr: { fallbackData: yikiBoardSnapshot() } });
 export const useThaiLottoBoard = () =>
   useApi(["thai-lotto-board"], fetchThaiLottoBoard, { swr: { fallbackData: thaiLottoBoardSnapshot() } });
+
+/** ผลรางวัลของวันที่ระบุ (YYYY-MM-DD) — key ตามวันที่ จึงเลื่อนวันกลับมาใช้ cache เดิมได้ */
+export const useLotteryResults = (date: string) => useApi(["lottery-results", date], () => fetchLotteryResults(date));
