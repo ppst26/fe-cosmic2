@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Link from "@/lib/i18n/navigation";
 import { Network } from "lucide-react";
 import { useT } from "@/lib/i18n/I18nProvider";
 import { HOME_PROVIDER_LOGO_MARQUEE } from "@/app/data/homeProviderLogosData";
@@ -20,12 +19,6 @@ export function ProvidersSection() {
           </div>
           <h2 className="text-lg font-bold text-white sm:text-xl">Providers</h2>
         </div>
-        <Link
-          href="/slots"
-          className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-zinc-300 transition-colors hover:bg-white/10 hover:text-white sm:text-sm"
-        >
-          View All
-        </Link>
       </div>
 
       {logos.length === 0 ? (

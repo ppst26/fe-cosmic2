@@ -16,7 +16,7 @@ export function ProviderLogoMarquee({ items }: ProviderLogoMarqueeProps) {
 
   const renderGroup = (groupKey: string, ariaHidden?: boolean) => (
     <div
-      className="provider-logo-marquee__group flex shrink-0 items-center gap-3 px-2 sm:gap-5 sm:px-3"
+      className="provider-logo-marquee__group flex shrink-0 items-center gap-12 px-6 sm:gap-[4.5rem] sm:px-9"
       aria-hidden={ariaHidden || undefined}
     >
       {items.map((item) => (

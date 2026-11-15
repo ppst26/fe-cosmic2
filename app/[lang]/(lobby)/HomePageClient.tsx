@@ -20,8 +20,8 @@ import { useT } from "@/lib/i18n/I18nProvider";
 import type { LobbyContent } from "@/lib/api/lobby";
 
 /** viewAllHref ของ glass บางส่วนชี้ /games ซึ่งยังไม่มีหน้าใน black-purple — ไม่แสดงลิงก์ในกรณีนี้ */
-function viewAllLink(href: string): string | null {
-  return href.startsWith("/games") ? null : href;
+function viewAllLink(href: string | undefined): string | null {
+  return !href || href.startsWith("/games") ? null : href;
 }
 
 /**
