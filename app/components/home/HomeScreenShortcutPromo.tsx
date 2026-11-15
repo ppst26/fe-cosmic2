@@ -11,7 +11,7 @@ import { useT } from "@/lib/i18n/I18nProvider";
 import type { MessageKey } from "@/lib/i18n/messages";
 
 /** โลโก้กลมในวง glow — public/cmb-rounded.avif */
-const HOME_A2HS_ROUND_LOGO_SRC = "/cmb-rounded.avif";
+const HOME_A2HS_ROUND_LOGO_SRC = "/cosmic-dark.png";
 
 type InstallPlatform = "android" | "ios";
 
@@ -154,14 +154,13 @@ export function HomeScreenShortcutPromo({ className }: { className?: string }) {
           </div>
         </div>
 
-        <div className="relative size-24 shrink-0" aria-hidden="true">
-          <div className="absolute inset-0 rounded-full bg-[var(--brand-violet-500)]/25 blur-xl" />
+        <div className="relative w-28 shrink-0" aria-hidden="true">
           <Image
             src={HOME_A2HS_ROUND_LOGO_SRC}
             alt=""
-            width={136}
-            height={136}
-            className="relative size-full object-contain"
+            width={600}
+            height={116}
+            className="relative h-auto w-full object-contain"
           />
         </div>
       </div>

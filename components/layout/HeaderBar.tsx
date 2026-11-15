@@ -343,7 +343,7 @@ export function Header({
         {/* fixed: โลโก้ + ยอด (ฝาก/ถอนอยู่ที่ BottomNav) */}
         <div
           ref={mobileChromeRef}
-          className="theme-brand-surface mobile-chrome-surface mobile-chrome-surface--top fixed inset-x-0 top-0 z-40"
+          className="theme-brand-surface mobile-chrome-surface mobile-chrome-surface--top fixed inset-x-0 top-[var(--pwa-banner-h,0px)] z-40"
           style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}
         >
         {/* โลโก้อยู่ที่เดียวทั้งสองสถานะ — guest ↔ member ไม่ remount รูป (กัน LCP/กระพริบตอน session resolve) */}

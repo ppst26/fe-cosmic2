@@ -20,7 +20,7 @@
 [data-mode="light"] .theme-brand-surface .notification-popover.theme-dropdown {
   background: var(--card-solid, #fff) !important;
   border: 1px solid var(--border-default);
-  box-shadow: 0 14px 40px rgb(0 0 0 / 0.14);
+  box-shadow: none;
 }
 
 [data-mode="light"] .notification-center-tabs {

@@ -8,6 +8,7 @@ import { FeatureChromeShell } from "@/components/layout/FeatureChromeShell";
 import { LOCALES, hasLocale } from "@/lib/i18n/config";
 import { localeFontClass } from "@/lib/i18n/fonts";
 import { MessagesBoundary } from "@/lib/i18n/MessagesBoundary";
+import { PwaInstallBanner } from "@/app/components/pwa/PwaInstallBanner";
 import { NAMESPACES } from "@/lib/i18n/messages";
 import { getT } from "@/lib/i18n/server";
 import { DEFAULT_THEME, LIGHT_THEME_KEYS, THEME_KEYS, THEME_STORAGE_KEY } from "@/lib/themes";
@@ -88,6 +89,7 @@ export default async function RootLayout({
       <body className="min-h-full flex flex-col bg-[var(--bg-app)] text-[var(--text-primary)]">
         <MessagesBoundary namespaces={NAMESPACES}>
           <AppProviders>
+            <PwaInstallBanner />
             <FeatureChromeShell>{children}</FeatureChromeShell>
           </AppProviders>
         </MessagesBoundary>

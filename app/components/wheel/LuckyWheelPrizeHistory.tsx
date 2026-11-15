@@ -1,98 +1,104 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo } from "react";
 import { Clock } from "lucide-react";
 import { useWheel } from "@/app/hooks/api/member";
-import type { WheelPrizeHistoryRow } from "@/app/types/reward";
+import type { WheelPrizeHistoryRow, WheelSpinMethod } from "@/app/types/reward";
+import { WHEEL_LIST_MAX_ROWS } from "@/lib/domain/wheelList";
+import { valueClass, type ValueRole } from "@/lib/semanticValue";
+import { cn } from "@/lib/utils";
 import { useT } from "@/lib/i18n/I18nProvider";
 
 interface LuckyWheelPrizeHistoryProps {
   extraRows?: WheelPrizeHistoryRow[];
+  /** desktop — คอลัมน์แคบข้างวงล้อ */
+  variant?: "default" | "sidebar";
 }
 
-export function LuckyWheelPrizeHistory({ extraRows = [] }: LuckyWheelPrizeHistoryProps) {
+/**
+ * ตารางประวัติการหมุนของฉัน — โครงเดียวกับตารางผู้ได้รับรางวัล (ความสูงเท่ากัน เห็น 5 แถว)
+ * แสดงสูงสุด WHEEL_LIST_MAX_ROWS แถว · เกิน 5 แถวเลื่อนในกรอบเมื่อเมาส์ชี้ · ไม่แบ่งหน้า
+ * สไตล์: app/styles/lucky-wheel.css (.wheel-winners / .wheel-history)
+ */
+export function LuckyWheelPrizeHistory({ extraRows = [], variant = "default" }: LuckyWheelPrizeHistoryProps) {
   const t = useT("rewards");
-  /** shares the SWR cache with LuckyWheelPageContent */
-  const wheel = useWheel().data;
-  const [page, setPage] = useState(1);
-
-  const prizeHistory = wheel?.prizeHistory;
-  const historyPageSize = wheel?.historyPageSize ?? 1;
-  const allRows = useMemo(() => [...extraRows, ...(prizeHistory ?? [])], [extraRows, prizeHistory]);
-  const totalPages = Math.max(
-    1,
-    Math.min(wheel?.historyTotalPages ?? 1, Math.ceil(allRows.length / historyPageSize)),
+  /** ใช้ cache เดียวกับ LuckyWheelPageContent (SWR) */
+  const prizeHistory = useWheel().data?.prizeHistory;
+  const rows = useMemo(
+    () => [...extraRows, ...(prizeHistory ?? [])].slice(0, WHEEL_LIST_MAX_ROWS),
+    [extraRows, prizeHistory],
   );
-  const safePage = Math.min(page, totalPages);
-  const sliceStart = (safePage - 1) * historyPageSize;
-  const pageRows = allRows.slice(sliceStart, sliceStart + historyPageSize);
 
   return (
     <section
-      className="flex h-full min-h-0 flex-col rounded-2xl border border-white/[0.06] surface p-4 shadow-sm"
+      className={cn("wheel-winners wheel-history", variant === "sidebar" && "wheel-winners--sidebar")}
       aria-labelledby="wheel-history-title"
     >
-      <header className="flex items-center justify-between pb-3.5">
-        <div className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-purple-500/20 text-purple-400">
-            <Clock className="h-4 w-4" />
-          </span>
-          <h2 id="wheel-history-title" className="text-sm font-extrabold text-white">
-            {t("wheel.history.title")}
-          </h2>
-        </div>
+      <header className="wheel-winners__head">
+        <span className="wheel-winners__head-icon" aria-hidden="true">
+          <ClockIcon className="h-6 w-6" />
+        </span>
+        <h2 id="wheel-history-title" className="wheel-winners__title">
+          {t("wheel.history.title")}
+        </h2>
       </header>
 
-      <div className="flex flex-1 flex-col gap-2 min-h-0">
-        {pageRows.map((row) => (
-          <div
-            key={row.id}
-            className="flex items-center justify-between rounded-xl border border-white/[0.04] bg-[var(--bg-surface)] px-3.5 py-3 text-xs transition-colors hover:bg-[var(--bg-surface-2)]"
-          >
-            <span className="w-24 shrink-0 text-zinc-400 text-xs tabular-nums">{row.atLabel}</span>
-            <div className="flex flex-1 items-center justify-center gap-1.5 font-bold text-white">
-              <GemIcon className="h-3.5 w-3.5" />
-              <span>{row.amount} {row.prizeName}</span>
-            </div>
-            <div className="flex w-20 shrink-0 items-center justify-end gap-1 text-zinc-400 text-xs">
-              <GemIcon className="h-3 w-3 opacity-70" />
-              <span>{row.method === "gems" ? t("wheel.history.usedGems") : t("wheel.history.usedTicket")}</span>
-            </div>
-          </div>
-        ))}
-      </div>
+      <div className="wheel-winners__panel wheel-winners__panel--solo">
+        <div className="wheel-winners__bar">
+          <Clock size={18} className="wheel-winners__bar-icon" aria-hidden="true" />
+          <span>{t("wheel.history.latest")}</span>
+        </div>
 
-      <footer className="flex items-center justify-end gap-3 pt-3.5">
-        <button
-          type="button"
-          className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-sm text-white/80 transition-all hover:bg-white/20 disabled:opacity-30 cursor-pointer border-0"
-          aria-label={t("wheel.history.prevPage")}
-          disabled={safePage <= 1}
-          onClick={() => setPage((p) => Math.max(1, p - 1))}
-        >
-          &lsaquo;
-        </button>
-        <span className="text-xs tabular-nums text-zinc-300 font-bold">
-          {safePage} / {totalPages}
-        </span>
-        <button
-          type="button"
-          className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-sm text-white/80 transition-all hover:bg-white/20 disabled:opacity-30 cursor-pointer border-0"
-          aria-label={t("wheel.history.nextPage")}
-          disabled={safePage >= totalPages}
-          onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-        >
-          &rsaquo;
-        </button>
-      </footer>
+        <ul className="wheel-winners__list">
+          {rows.map((row) => (
+            <li key={row.id} className="wheel-winners__row wheel-history__row">
+              <div className="wheel-history__main">
+                <span className={valueClass("reward", "wheel-history__prize")}>
+                  <span className="wheel-history__prize-icon" aria-hidden="true">
+                    <DiamondSmallIcon />
+                  </span>
+                  {row.amount} {row.prizeName}
+                </span>
+                <span className="wheel-history__time">{row.atLabel}</span>
+              </div>
+              <span className={valueClass(wheelSpinCostRole(row.method), "wheel-history__cost")}>
+                <DiamondOutlineSmallIcon />
+                {row.method === "gems" ? t("wheel.history.usedGems") : t("wheel.history.usedTicket")}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
 
-function GemIcon({ className }: { className?: string }) {
+/** สีค่าใช้จ่าย — ใช้เพชรแดงอ่อน (ลด) · ใช้ตั๋ว neutral */
+function wheelSpinCostRole(method: WheelSpinMethod): ValueRole {
+  return method === "gems" ? "danger" : "neutral";
+}
+
+function ClockIcon({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 16 16" className={className} fill="currentColor" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className} aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function DiamondSmallIcon() {
+  return (
+    <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0 text-white" fill="currentColor" aria-hidden="true">
       <path d="M8 2 13 7 10 14 6 14 3 7Z" />
+    </svg>
+  );
+}
+
+function DiamondOutlineSmallIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-3.5 w-3.5 shrink-0 text-white/70" aria-hidden="true">
+      <path d="M12 4 19 10 15 20 9 20 5 10Z" strokeLinejoin="round" />
     </svg>
   );
 }

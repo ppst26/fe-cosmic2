@@ -1,73 +1,91 @@
 "use client";
 
-import React from "react";
-import { Users } from "lucide-react";
+import React, { useState } from "react";
+import Image from "next/image";
+import { Award, Trophy } from "lucide-react";
 import { useWheel } from "@/app/hooks/api/member";
+import type { WheelPrizeKind } from "@/app/types/reward";
+import { WHEEL_LIST_MAX_ROWS } from "@/lib/domain/wheelList";
+import { WHEEL_PRIZE_ICON_SRC } from "@/lib/domain/wheelPrizeIcon";
+import { cn } from "@/lib/utils";
 import { useT } from "@/lib/i18n/I18nProvider";
 
-export function LuckyWheelLiveWinners() {
+/** แท็บตามชนิดรางวัล — รางวัลมีแค่เพชร / เครดิต */
+const WINNER_TABS: readonly WheelPrizeKind[] = ["gems", "credit"];
+
+/**
+ * ตารางผู้ได้รับรางวัล — แท็บแบบโฟลเดอร์ (เพชร / เครดิต) + แถวการ์ด เลขปิดบัง · รางวัล
+ * ข้อมูลทั้งหมดมาจาก useWheel().liveWinners (GET /api/wheel) — ไม่มีรายการ hardcode ในคอมโพเนนต์
+ * สไตล์อยู่ใน app/styles/lucky-wheel.css (.wheel-winners)
+ */
+export function LuckyWheelLiveWinners({ variant = "default" }: { variant?: "default" | "sidebar" }) {
   const t = useT("rewards");
-  /** shares the SWR cache with LuckyWheelPageContent; empty list until data arrives */
-  const liveWinners = useWheel().data?.liveWinners ?? [];
+  const [tab, setTab] = useState<WheelPrizeKind>("gems");
+  /** ใช้ cache เดียวกับ LuckyWheelPageContent (SWR) — ยังไม่มีข้อมูลแสดงรายการว่าง */
+  const winners = (useWheel().data?.liveWinners ?? [])
+    .filter((w) => w.prizeKind === tab)
+    .slice(0, WHEEL_LIST_MAX_ROWS);
+
   return (
     <section
-      className="flex h-full min-h-0 flex-col rounded-2xl border border-white/[0.06] surface p-4 shadow-sm"
+      className={cn("wheel-winners", variant === "sidebar" && "wheel-winners--sidebar")}
       aria-labelledby="wheel-live-title"
     >
-      <header className="flex items-center justify-between pb-3.5">
-        <div className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-purple-500/20 text-purple-400">
-            <Users className="h-4 w-4" />
-          </span>
-          <h2 id="wheel-live-title" className="text-sm font-extrabold text-white">
-            {t("wheel.liveWinners.title")}
-          </h2>
-        </div>
-        <div className="flex items-center gap-1.5 rounded-full border border-rose-500/40 bg-rose-500/10 px-2.5 py-0.5 text-xs font-bold text-rose-400">
-          <span className="h-1.5 w-1.5 rounded-full bg-rose-400 animate-pulse" />
-          <span>LIVE</span>
-        </div>
+      <header className="wheel-winners__head">
+        <span className="wheel-winners__head-icon" aria-hidden="true">
+          <Award size={28} strokeWidth={1.75} />
+        </span>
+        <h2 id="wheel-live-title" className="wheel-winners__title">
+          {t("wheel.liveWinners.heading")}
+        </h2>
       </header>
 
-      <div className="flex flex-1 flex-col gap-2 min-h-0">
-        {liveWinners.map((entry) => (
-          <div
-            key={entry.id}
-            className="flex items-center justify-between rounded-xl border border-white/[0.04] bg-[var(--bg-surface)] px-3.5 py-3 text-xs transition-colors hover:bg-[var(--bg-surface-2)]"
+      <div className="wheel-winners__tabs" role="tablist" aria-label={t("wheel.liveWinners.heading")}>
+        {WINNER_TABS.map((kind) => (
+          <button
+            key={kind}
+            type="button"
+            role="tab"
+            aria-selected={tab === kind}
+            className="wheel-winners__tab"
+            onClick={() => setTab(kind)}
           >
-            <div className="flex w-24 shrink-0 items-center gap-2">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs font-bold text-white/90">
-                {entry.avatarLetter}
-              </span>
-              <span className="truncate font-bold text-white/90 text-xs sm:text-[13px]">
-                {entry.maskedName}
-              </span>
-            </div>
-
-            <div className="flex flex-1 items-center justify-center gap-1.5 font-bold text-white">
-              <GemIcon className="h-3.5 w-3.5" />
-              <span>
-                {t("wheel.liveWinners.received")}{" "}
-                <span className="text-purple-300">
-                  {t("wheel.liveWinners.gemsAmount", { amount: entry.gemsAmount.toFixed(2) })}
-                </span>
-              </span>
-            </div>
-
-            <span className="w-20 shrink-0 text-right text-xs text-zinc-400 tabular-nums">
-              {entry.timeLabel}
-            </span>
-          </div>
+            {t(`wheel.prizeKind.${kind}`)}
+          </button>
         ))}
       </div>
-    </section>
-  );
-}
 
-function GemIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 16 16" className={className} fill="currentColor" aria-hidden="true">
-      <path d="M8 2 13 7 10 14 6 14 3 7Z" />
-    </svg>
+      <div className="wheel-winners__panel" role="tabpanel">
+        <div className="wheel-winners__bar">
+          <Trophy size={18} className="wheel-winners__bar-icon" aria-hidden="true" />
+          <span>{tab === "gems" ? t("wheel.liveWinners.latestGems") : t("wheel.liveWinners.latestCredit")}</span>
+        </div>
+
+        <ul className="wheel-winners__list">
+          {winners.map((w) => (
+            <li key={w.id} className="wheel-winners__row">
+              <div className="wheel-winners__who">
+                <span className="wheel-winners__handle">{w.handle}</span>
+                <span className="wheel-winners__phone">{w.maskedPhone}</span>
+              </div>
+              <div className="wheel-winners__prize">
+                <span className="wheel-winners__prize-visual">
+                  <Image
+                    src={w.prizeImageSrc ?? WHEEL_PRIZE_ICON_SRC[w.prizeKind]}
+                    alt=""
+                    width={44}
+                    height={44}
+                    className="wheel-winners__prize-img"
+                  />
+                </span>
+                <span className="wheel-winners__prize-name">
+                  {w.amount} {t(`wheel.prizeKind.${w.prizeKind}`)}
+                </span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }

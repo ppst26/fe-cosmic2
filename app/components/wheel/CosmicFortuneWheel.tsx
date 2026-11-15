@@ -11,14 +11,12 @@ import {
   wheelThemeCssVars,
 } from "@/lib/domain/wheelTheme";
 import { cn } from "@/lib/utils";
-import { useT } from "@/lib/i18n/I18nProvider";
+import { WheelRays } from "./WheelRays";
 
 interface CosmicFortuneWheelProps {
   segments: WheelSegment[];
   rotationDeg: number;
   spinning: boolean;
-  onCenterClick?: () => void;
-  centerDisabled?: boolean;
   /** ธีมจาก API (GET /api/wheel -> theme) — ไม่ส่ง = ดีไซน์เริ่มต้น */
   theme?: WheelTheme;
 }
@@ -46,11 +44,8 @@ export function CosmicFortuneWheel({
   segments,
   rotationDeg,
   spinning,
-  onCenterClick,
-  centerDisabled,
   theme,
 }: CosmicFortuneWheelProps) {
-  const tr = useT("rewards");
   const uid = useId().replace(/:/g, "");
   const hubGradId = `wheelHub-${uid}`;
   const cx = 200;
@@ -71,6 +66,7 @@ export function CosmicFortuneWheel({
       )}
       style={wheelThemeCssVars(theme)}
     >
+      <WheelRays theme={theme} />
       {th.pointerImageUrl ? (
         // eslint-disable-next-line @next/next/no-img-element -- remote image from API
         <img src={th.pointerImageUrl} alt="" className="lucky-wheel__pointer-img" draggable={false} />
@@ -184,12 +180,10 @@ export function CosmicFortuneWheel({
         <img src={th.frameImageUrl} alt="" className="lucky-wheel__frame-img" draggable={false} />
       ) : null}
 
-      <button
-        type="button"
+      {/* โลโก้กลางวง — ตกแต่งอย่างเดียว กดไม่ได้ · หมุนจากปุ่มด้านล่างเท่านั้น */}
+      <div
         className="lucky-wheel__hub-btn"
-        disabled={centerDisabled || spinning}
-        onClick={onCenterClick}
-        aria-label={tr("wheel.spinAria")}
+        aria-hidden="true"
         style={/[^\x20-\x7e]/.test(th.hubLabel) ? { letterSpacing: 0 } : undefined}
       >
         {th.hubLogoUrl ? (
@@ -198,7 +192,7 @@ export function CosmicFortuneWheel({
         ) : (
           th.hubLabel
         )}
-      </button>
+      </div>
     </div>
   );
 }
