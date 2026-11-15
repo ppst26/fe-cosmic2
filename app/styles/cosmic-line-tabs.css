@@ -99,7 +99,6 @@
 
 .cosmic-line-tab.is-active {
   color: var(--brand-violet-200);
-  text-shadow: 0 0 16px rgba(106, 85, 255, 0.42);
 }
 
 .cosmic-line-tab.is-active::after {
@@ -111,7 +110,7 @@
   height: 2.5px;
   border-radius: 999px;
   background: var(--line-tab-neon-gradient);
-  box-shadow: var(--line-tab-neon-glow);
+  box-shadow: none;
   content: "";
 }
 
@@ -129,7 +128,7 @@
   height: 2.5px;
   border-radius: 999px;
   background: var(--line-tab-neon-gradient);
-  box-shadow: var(--line-tab-neon-glow);
+  box-shadow: none;
   transform: translateX(calc(var(--tab-index, 0) * 100%));
   transition: transform var(--motion-base, 240ms) var(--ease-out, ease-out);
   pointer-events: none;

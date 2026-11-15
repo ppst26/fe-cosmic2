@@ -70,7 +70,7 @@
   --solid-dark-border: rgba(120, 96, 230, 0.35);
   --solid-dark-text: #ffffff;
 
-  --primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 0 8px var(--primary-glow-purple), 0 0 18px var(--primary-glow-blue);
+  --primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
 
   --gradient-brand: linear-gradient(135deg, #1b2d6b 0%, #243a85 55%, #2f4aa0 100%);
   --gradient-promo: linear-gradient(120deg, #14204f 0%, #243a85 55%, #2f4aa0 100%);
@@ -78,8 +78,8 @@
   --gradient-ambient-purple: radial-gradient(circle, rgba(58, 82, 168, 0.28) 0%, rgba(58, 82, 168, 0) 68%);
 
   --shadow-float: none;
-  --shadow-purple: 0 0 20px rgba(58, 82, 168, 0.2);
-  --shadow-purple-strong: 0 0 32px rgba(58, 82, 168, 0.28);
+  --shadow-purple: none;
+  --shadow-purple-strong: none;
 
   --radius-xs: 8px;
   --radius-sm: 10px;
@@ -263,7 +263,7 @@
   --accent-muted: var(--border-active);
   --line-tab-track: rgb(255 255 255 / 0.1);
   --line-tab-neon-gradient: linear-gradient(90deg, #243a85 0%, #3a52a8 50%, #5f78c8 100%);
-  --line-tab-neon-glow: var(--shadow-gold);
+  --line-tab-neon-glow: none;
   --vip-progress-gradient: linear-gradient(
     90deg,
     #f9c93c 0%,
@@ -315,7 +315,7 @@
   --cta-primary-highlight: transparent;
   --cta-primary-fg: var(--primary-text);
   --cta-primary-box-shadow: var(--primary-shadow);
-  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 10px rgba(74, 31, 196, 0.5), 0 0 22px rgba(19, 131, 184, 0.24);
+  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28);
   --cta-primary-box-shadow-active: var(--primary-shadow);
   --cta-primary-inset-top: transparent;
   --cta-primary-inset-bottom: transparent;

@@ -65,7 +65,7 @@ export function CheckInMilestoneTrack({ milestones, streakDays, onSelect }: Chec
                 <div
                   className={`grid h-11 w-11 place-items-center rounded-full border transition-all ${
                     isActiveTarget
-                      ? "border-[var(--gold-400)]/50 bg-[var(--surface-3)] shadow-[0_0_16px_rgba(249,201,60,0.2)]"
+                      ? "border-[var(--gold-400)]/50 bg-[var(--surface-3)] "
                       : reached
                         ? "border-emerald-500/40 bg-[var(--surface-3)] text-emerald-400"
                         : "border-white/[0.06] bg-[var(--surface-1)] text-zinc-600"

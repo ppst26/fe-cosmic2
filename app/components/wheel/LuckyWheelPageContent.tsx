@@ -110,7 +110,7 @@ function LuckyWheelPlay({ wheel, embedded }: { wheel: WheelData; embedded: boole
         <div className="flex items-center gap-2">
           <Link
             href="/gems-store"
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-purple-500/30 bg-[#141414]/90 px-3 text-white shadow-[0_0_12px_rgba(249,201,60,0.15)] transition-all hover:border-purple-400/60 hover:bg-[#1b1b1b] active:scale-95"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-purple-500/30 bg-[#141414]/90 px-3 text-white transition-all hover:border-purple-400/60 hover:bg-[#1b1b1b] active:scale-95"
             aria-label={t("wheel.gemsBalanceAria")}
           >
             <GoldGemIcon className="h-3.5 w-3.5 shrink-0 text-sky-400" />
@@ -120,7 +120,7 @@ function LuckyWheelPlay({ wheel, embedded }: { wheel: WheelData; embedded: boole
           </Link>
 
           <div
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-purple-500/30 bg-[#141414]/90 px-3 text-white shadow-[0_0_12px_rgba(249,201,60,0.15)]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-purple-500/30 bg-[#141414]/90 px-3 text-white"
             aria-label={t("wheel.ticketsAria")}
           >
             <GoldTicketIcon className="h-3.5 w-3.5 shrink-0 text-purple-400" />
@@ -142,7 +142,7 @@ function LuckyWheelPlay({ wheel, embedded }: { wheel: WheelData; embedded: boole
 
           <div className="mt-2 flex items-center justify-center gap-1.5" aria-hidden="true">
             <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
-            <span className="h-1.5 w-1.5 rounded-full bg-[#f9c93c] shadow-[0_0_6px_rgba(249,201,60,0.8)]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#f9c93c]" />
           </div>
         </div>
 
@@ -158,7 +158,7 @@ function LuckyWheelPlay({ wheel, embedded }: { wheel: WheelData; embedded: boole
             onClick={() => setSpinMethod("gems")}
             className={`rounded-xl px-5 py-2 text-xs font-bold sm:text-sm transition-all cursor-pointer border-0 ${
               spinMethod === "gems"
-                ? "border border-[#f9c93c] bg-gradient-to-r from-[#f9c93c]/40 to-[#f9c93c]/30 text-purple-200 shadow-[0_0_14px_rgba(249,201,60,0.35)]"
+                ? "border border-[#f9c93c] bg-gradient-to-r from-[#f9c93c]/40 to-[#f9c93c]/30 text-purple-200 "
                 : "text-white/60 hover:text-white bg-transparent"
             }`}
           >
@@ -171,7 +171,7 @@ function LuckyWheelPlay({ wheel, embedded }: { wheel: WheelData; embedded: boole
             onClick={() => setSpinMethod("ticket")}
             className={`rounded-xl px-5 py-2 text-xs font-bold sm:text-sm transition-all cursor-pointer border-0 ${
               spinMethod === "ticket"
-                ? "border border-[#f9c93c] bg-gradient-to-r from-[#f9c93c]/40 to-[#f9c93c]/30 text-purple-200 shadow-[0_0_14px_rgba(249,201,60,0.35)]"
+                ? "border border-[#f9c93c] bg-gradient-to-r from-[#f9c93c]/40 to-[#f9c93c]/30 text-purple-200 "
                 : "text-white/60 hover:text-white bg-transparent"
             }`}
           >

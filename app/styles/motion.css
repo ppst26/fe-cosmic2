@@ -71,8 +71,8 @@
 }
 
 @keyframes m-glow-pulse {
-  0%, 100% { box-shadow: 0 0 10px var(--cta-primary-glow); }
-  50% { box-shadow: 0 0 22px var(--cta-primary-glow-strong); }
+  0%, 100% { box-shadow: none; }
+  50% { box-shadow: none; }
 }
 
 @keyframes m-bell-ring {

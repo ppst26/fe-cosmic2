@@ -41,7 +41,7 @@
   --card-head-bg: var(--chrome-bg);
   --cta-secondary-border: var(--t-icon);
   --cta-secondary-border-hover: color-mix(in srgb, var(--t-icon) 80%, white);
-  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 10px color-mix(in srgb, var(--t-ps) 50%, transparent);
+  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28);
   --t-accent: #ffd600;
   --primary-start: var(--t-ps);
   --primary-mid: color-mix(in srgb, var(--t-ps) 50%, var(--t-pe));
@@ -64,8 +64,8 @@
   --brand-violet-500: var(--t-pe);
   --brand-violet-600: color-mix(in srgb, var(--t-pe) 70%, black);
   --glow-purple: color-mix(in srgb, var(--t-accent) 20%, transparent);
-  --shadow-purple: 0 0 20px color-mix(in srgb, var(--t-accent) 20%, transparent);
-  --shadow-purple-strong: 0 0 32px color-mix(in srgb, var(--t-accent) 28%, transparent);
+  --shadow-purple: none;
+  --shadow-purple-strong: none;
   --gradient-brand: linear-gradient(135deg, var(--t-ga) 0%, var(--t-gb) 100%);
   --gradient-promo: linear-gradient(120deg, var(--t-ga) 0%, var(--t-gb) 100%);
   --line-tab-neon-gradient: linear-gradient(90deg, var(--t-active), var(--t-active));
@@ -120,7 +120,7 @@
   --card-head-bg: var(--chrome-bg);
   --cta-secondary-border: var(--t-icon);
   --cta-secondary-border-hover: color-mix(in srgb, var(--t-icon) 80%, white);
-  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 10px color-mix(in srgb, var(--t-ps) 50%, transparent);
+  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28);
   --t-accent: #ff7ac3;
   --primary-start: var(--t-ps);
   --primary-mid: color-mix(in srgb, var(--t-ps) 50%, var(--t-pe));
@@ -143,8 +143,8 @@
   --brand-violet-500: var(--t-pe);
   --brand-violet-600: color-mix(in srgb, var(--t-pe) 70%, black);
   --glow-purple: color-mix(in srgb, var(--t-accent) 20%, transparent);
-  --shadow-purple: 0 0 20px color-mix(in srgb, var(--t-accent) 20%, transparent);
-  --shadow-purple-strong: 0 0 32px color-mix(in srgb, var(--t-accent) 28%, transparent);
+  --shadow-purple: none;
+  --shadow-purple-strong: none;
   --gradient-brand: linear-gradient(135deg, var(--t-ga) 0%, var(--t-gb) 100%);
   --gradient-promo: linear-gradient(120deg, var(--t-ga) 0%, var(--t-gb) 100%);
   --line-tab-neon-gradient: linear-gradient(90deg, var(--t-active), var(--t-active));
@@ -199,7 +199,7 @@
   --card-head-bg: var(--chrome-bg);
   --cta-secondary-border: var(--t-icon);
   --cta-secondary-border-hover: color-mix(in srgb, var(--t-icon) 80%, white);
-  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 10px color-mix(in srgb, var(--t-ps) 50%, transparent);
+  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28);
   --t-accent: #51b0ff;
   --primary-start: var(--t-ps);
   --primary-mid: color-mix(in srgb, var(--t-ps) 50%, var(--t-pe));
@@ -222,8 +222,8 @@
   --brand-violet-500: var(--t-pe);
   --brand-violet-600: color-mix(in srgb, var(--t-pe) 70%, black);
   --glow-purple: color-mix(in srgb, var(--t-accent) 20%, transparent);
-  --shadow-purple: 0 0 20px color-mix(in srgb, var(--t-accent) 20%, transparent);
-  --shadow-purple-strong: 0 0 32px color-mix(in srgb, var(--t-accent) 28%, transparent);
+  --shadow-purple: none;
+  --shadow-purple-strong: none;
   --gradient-brand: linear-gradient(135deg, var(--t-ga) 0%, var(--t-gb) 100%);
   --gradient-promo: linear-gradient(120deg, var(--t-ga) 0%, var(--t-gb) 100%);
   --line-tab-neon-gradient: linear-gradient(90deg, var(--t-active), var(--t-active));
@@ -278,7 +278,7 @@
   --card-head-bg: var(--chrome-bg);
   --cta-secondary-border: var(--t-icon);
   --cta-secondary-border-hover: color-mix(in srgb, var(--t-icon) 80%, white);
-  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 10px color-mix(in srgb, var(--t-ps) 50%, transparent);
+  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28);
   --t-accent: #df6709;
   --primary-start: var(--t-ps);
   --primary-mid: color-mix(in srgb, var(--t-ps) 50%, var(--t-pe));
@@ -301,8 +301,8 @@
   --brand-violet-500: var(--t-pe);
   --brand-violet-600: color-mix(in srgb, var(--t-pe) 70%, black);
   --glow-purple: color-mix(in srgb, var(--t-accent) 20%, transparent);
-  --shadow-purple: 0 0 20px color-mix(in srgb, var(--t-accent) 20%, transparent);
-  --shadow-purple-strong: 0 0 32px color-mix(in srgb, var(--t-accent) 28%, transparent);
+  --shadow-purple: none;
+  --shadow-purple-strong: none;
   --gradient-brand: linear-gradient(135deg, var(--t-ga) 0%, var(--t-gb) 100%);
   --gradient-promo: linear-gradient(120deg, var(--t-ga) 0%, var(--t-gb) 100%);
   --line-tab-neon-gradient: linear-gradient(90deg, var(--t-active), var(--t-active));
@@ -357,7 +357,7 @@
   --card-head-bg: var(--chrome-bg);
   --cta-secondary-border: var(--t-icon);
   --cta-secondary-border-hover: color-mix(in srgb, var(--t-icon) 80%, white);
-  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 10px color-mix(in srgb, var(--t-ps) 50%, transparent);
+  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28);
   --t-accent: #fef1cf;
   --primary-start: var(--t-ps);
   --primary-mid: color-mix(in srgb, var(--t-ps) 50%, var(--t-pe));
@@ -380,8 +380,8 @@
   --brand-violet-500: var(--t-pe);
   --brand-violet-600: color-mix(in srgb, var(--t-pe) 70%, black);
   --glow-purple: color-mix(in srgb, var(--t-accent) 20%, transparent);
-  --shadow-purple: 0 0 20px color-mix(in srgb, var(--t-accent) 20%, transparent);
-  --shadow-purple-strong: 0 0 32px color-mix(in srgb, var(--t-accent) 28%, transparent);
+  --shadow-purple: none;
+  --shadow-purple-strong: none;
   --gradient-brand: linear-gradient(135deg, var(--t-ga) 0%, var(--t-gb) 100%);
   --gradient-promo: linear-gradient(120deg, var(--t-ga) 0%, var(--t-gb) 100%);
   --line-tab-neon-gradient: linear-gradient(90deg, var(--t-active), var(--t-active));
@@ -436,7 +436,7 @@
   --card-head-bg: var(--chrome-bg);
   --cta-secondary-border: var(--t-icon);
   --cta-secondary-border-hover: color-mix(in srgb, var(--t-icon) 80%, white);
-  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 10px color-mix(in srgb, var(--t-ps) 50%, transparent);
+  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28);
   --t-accent: #e6e6e6;
   --primary-start: var(--t-ps);
   --primary-mid: color-mix(in srgb, var(--t-ps) 50%, var(--t-pe));
@@ -459,8 +459,8 @@
   --brand-violet-500: var(--t-pe);
   --brand-violet-600: color-mix(in srgb, var(--t-pe) 70%, black);
   --glow-purple: color-mix(in srgb, var(--t-accent) 20%, transparent);
-  --shadow-purple: 0 0 20px color-mix(in srgb, var(--t-accent) 20%, transparent);
-  --shadow-purple-strong: 0 0 32px color-mix(in srgb, var(--t-accent) 28%, transparent);
+  --shadow-purple: none;
+  --shadow-purple-strong: none;
   --gradient-brand: linear-gradient(135deg, var(--t-ga) 0%, var(--t-gb) 100%);
   --gradient-promo: linear-gradient(120deg, var(--t-ga) 0%, var(--t-gb) 100%);
   --line-tab-neon-gradient: linear-gradient(90deg, var(--t-active), var(--t-active));
@@ -578,7 +578,7 @@
   --card-head-bg: var(--chrome-bg);
   --cta-secondary-border: var(--t-icon);
   --cta-secondary-border-hover: color-mix(in srgb, var(--t-icon) 80%, white);
-  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 10px color-mix(in srgb, var(--t-ps) 50%, transparent);
+  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28);
   --t-accent: #d9202e;
   --primary-start: var(--t-ps);
   --primary-mid: color-mix(in srgb, var(--t-ps) 50%, var(--t-pe));
@@ -601,8 +601,8 @@
   --brand-violet-500: var(--t-pe);
   --brand-violet-600: color-mix(in srgb, var(--t-pe) 70%, black);
   --glow-purple: color-mix(in srgb, var(--t-accent) 20%, transparent);
-  --shadow-purple: 0 0 20px color-mix(in srgb, var(--t-accent) 20%, transparent);
-  --shadow-purple-strong: 0 0 32px color-mix(in srgb, var(--t-accent) 28%, transparent);
+  --shadow-purple: none;
+  --shadow-purple-strong: none;
   --gradient-brand: linear-gradient(135deg, var(--t-ga) 0%, var(--t-gb) 100%);
   --gradient-promo: linear-gradient(120deg, var(--t-ga) 0%, var(--t-gb) 100%);
   --line-tab-neon-gradient: linear-gradient(90deg, var(--t-active), var(--t-active));
@@ -720,7 +720,7 @@
   --card-head-bg: var(--chrome-bg);
   --cta-secondary-border: var(--t-icon);
   --cta-secondary-border-hover: color-mix(in srgb, var(--t-icon) 80%, white);
-  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 10px color-mix(in srgb, var(--t-ps) 50%, transparent);
+  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28);
   --t-accent: #0078ab;
   --primary-start: var(--t-ps);
   --primary-mid: color-mix(in srgb, var(--t-ps) 50%, var(--t-pe));
@@ -743,8 +743,8 @@
   --brand-violet-500: var(--t-pe);
   --brand-violet-600: color-mix(in srgb, var(--t-pe) 70%, black);
   --glow-purple: color-mix(in srgb, var(--t-accent) 20%, transparent);
-  --shadow-purple: 0 0 20px color-mix(in srgb, var(--t-accent) 20%, transparent);
-  --shadow-purple-strong: 0 0 32px color-mix(in srgb, var(--t-accent) 28%, transparent);
+  --shadow-purple: none;
+  --shadow-purple-strong: none;
   --gradient-brand: linear-gradient(135deg, var(--t-ga) 0%, var(--t-gb) 100%);
   --gradient-promo: linear-gradient(120deg, var(--t-ga) 0%, var(--t-gb) 100%);
   --line-tab-neon-gradient: linear-gradient(90deg, var(--t-active), var(--t-active));
@@ -862,7 +862,7 @@
   --card-head-bg: var(--chrome-bg);
   --cta-secondary-border: var(--t-icon);
   --cta-secondary-border-hover: color-mix(in srgb, var(--t-icon) 80%, white);
-  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 10px color-mix(in srgb, var(--t-ps) 50%, transparent);
+  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28);
   --t-accent: #10943e;
   --primary-start: var(--t-ps);
   --primary-mid: color-mix(in srgb, var(--t-ps) 50%, var(--t-pe));
@@ -885,8 +885,8 @@
   --brand-violet-500: var(--t-pe);
   --brand-violet-600: color-mix(in srgb, var(--t-pe) 70%, black);
   --glow-purple: color-mix(in srgb, var(--t-accent) 20%, transparent);
-  --shadow-purple: 0 0 20px color-mix(in srgb, var(--t-accent) 20%, transparent);
-  --shadow-purple-strong: 0 0 32px color-mix(in srgb, var(--t-accent) 28%, transparent);
+  --shadow-purple: none;
+  --shadow-purple-strong: none;
   --gradient-brand: linear-gradient(135deg, var(--t-ga) 0%, var(--t-gb) 100%);
   --gradient-promo: linear-gradient(120deg, var(--t-ga) 0%, var(--t-gb) 100%);
   --line-tab-neon-gradient: linear-gradient(90deg, var(--t-active), var(--t-active));
@@ -1004,7 +1004,7 @@
   --card-head-bg: var(--chrome-bg);
   --cta-secondary-border: var(--t-icon);
   --cta-secondary-border-hover: color-mix(in srgb, var(--t-icon) 80%, white);
-  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 10px color-mix(in srgb, var(--t-ps) 50%, transparent);
+  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28);
   --t-accent: #741a61;
   --primary-start: var(--t-ps);
   --primary-mid: color-mix(in srgb, var(--t-ps) 50%, var(--t-pe));
@@ -1027,8 +1027,8 @@
   --brand-violet-500: var(--t-pe);
   --brand-violet-600: color-mix(in srgb, var(--t-pe) 70%, black);
   --glow-purple: color-mix(in srgb, var(--t-accent) 20%, transparent);
-  --shadow-purple: 0 0 20px color-mix(in srgb, var(--t-accent) 20%, transparent);
-  --shadow-purple-strong: 0 0 32px color-mix(in srgb, var(--t-accent) 28%, transparent);
+  --shadow-purple: none;
+  --shadow-purple-strong: none;
   --gradient-brand: linear-gradient(135deg, var(--t-ga) 0%, var(--t-gb) 100%);
   --gradient-promo: linear-gradient(120deg, var(--t-ga) 0%, var(--t-gb) 100%);
   --line-tab-neon-gradient: linear-gradient(90deg, var(--t-active), var(--t-active));
@@ -1146,7 +1146,7 @@
   --card-head-bg: var(--chrome-bg);
   --cta-secondary-border: var(--t-icon);
   --cta-secondary-border-hover: color-mix(in srgb, var(--t-icon) 80%, white);
-  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 10px color-mix(in srgb, var(--t-ps) 50%, transparent);
+  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28);
   --t-accent: #2f5fc4;
   --primary-start: var(--t-ps);
   --primary-mid: color-mix(in srgb, var(--t-ps) 50%, var(--t-pe));
@@ -1169,8 +1169,8 @@
   --brand-violet-500: var(--t-pe);
   --brand-violet-600: color-mix(in srgb, var(--t-pe) 70%, black);
   --glow-purple: color-mix(in srgb, var(--t-accent) 20%, transparent);
-  --shadow-purple: 0 0 20px color-mix(in srgb, var(--t-accent) 20%, transparent);
-  --shadow-purple-strong: 0 0 32px color-mix(in srgb, var(--t-accent) 28%, transparent);
+  --shadow-purple: none;
+  --shadow-purple-strong: none;
   --gradient-brand: linear-gradient(135deg, var(--t-ga) 0%, var(--t-gb) 100%);
   --gradient-promo: linear-gradient(120deg, var(--t-ga) 0%, var(--t-gb) 100%);
   --line-tab-neon-gradient: linear-gradient(90deg, var(--t-active), var(--t-active));

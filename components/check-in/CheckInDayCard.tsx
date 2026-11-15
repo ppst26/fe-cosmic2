@@ -25,7 +25,7 @@ export function CheckInDayCard({ item, onClaim }: CheckInDayCardProps) {
   const canClaim = item.isToday && !isDone;
 
   const shellClass = canClaim
-    ? "bg-[var(--surface-2)] ring-2 ring-[var(--gold-400)]/55 shadow-[0_0_20px_rgba(249,201,60,0.12)]"
+    ? "bg-[var(--surface-2)] ring-2 ring-[var(--gold-400)]/55 "
     : isDone
       ? "bg-[var(--surface-1)] opacity-90"
       : "bg-[var(--surface-2)]";

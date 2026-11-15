@@ -76,7 +76,7 @@
 
 .theme-secondary-button:hover {
   background: var(--surface-4);
-  box-shadow: 0 0 12px rgba(255, 194, 62, 0.12);
+  box-shadow: none;
 }
 
 .theme-surface-purple-panel {

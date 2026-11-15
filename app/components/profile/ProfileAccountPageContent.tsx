@@ -111,7 +111,7 @@ export function ProfileAccountPageContent({ embedded = false }: { embedded?: boo
           >
             {t("account.tabs.personal")}
             {activeTab === "info" && (
-              <span className="absolute bottom-0 inset-x-6 sm:inset-x-12 h-[2.5px] bg-purple-400 rounded-full shadow-[0_0_12px_rgba(171,76,255,0.8)]" />
+              <span className="absolute bottom-0 inset-x-6 sm:inset-x-12 h-[2.5px] bg-purple-400 rounded-full" />
             )}
           </button>
 
@@ -124,7 +124,7 @@ export function ProfileAccountPageContent({ embedded = false }: { embedded?: boo
           >
             {t("account.tabs.bank")}
             {activeTab === "bank" && (
-              <span className="absolute bottom-0 inset-x-6 sm:inset-x-12 h-[2.5px] bg-purple-400 rounded-full shadow-[0_0_12px_rgba(171,76,255,0.8)]" />
+              <span className="absolute bottom-0 inset-x-6 sm:inset-x-12 h-[2.5px] bg-purple-400 rounded-full" />
             )}
           </button>
         </div>
