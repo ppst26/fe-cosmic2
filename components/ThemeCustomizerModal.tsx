@@ -85,7 +85,6 @@ export const ThemeCustomizerModal: React.FC<ThemeCustomizerModalProps> = ({ isOp
   if (!presence.render) return null;
 
   const darkThemes = THEMES.filter((t) => t.isDark);
-  const lightThemes = THEMES.filter((t) => !t.isDark);
 
   return (
     <div data-presence={presence.state} className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 animate-fade-in">
@@ -106,7 +105,6 @@ export const ThemeCustomizerModal: React.FC<ThemeCustomizerModalProps> = ({ isOp
         </div>
 
         <ThemeGrid title="Dark Themes (ธีมมืด)" themes={darkThemes} activeTheme={theme} onSelect={pick} />
-        <ThemeGrid title="Light Themes (ธีมสว่าง)" themes={lightThemes} activeTheme={theme} onSelect={pick} />
 
         <div className="mt-6 pt-4 border-t border-white/10 text-center">
           <p className="text-xs text-zinc-400 font-medium">
