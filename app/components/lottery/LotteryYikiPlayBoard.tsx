@@ -56,6 +56,7 @@ export function LotteryYikiPlayBoard({
     return (
       <EmptyState
         className="mt-4"
+        variant="card"
         title={t("board.roundNotFoundTitle")}
         description={t("board.roundNotFoundNext")}
       />

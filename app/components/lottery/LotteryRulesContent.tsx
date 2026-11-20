@@ -31,6 +31,7 @@ export function LotteryRulesContent({ marketSlug }: { marketSlug: string }) {
     return (
       <EmptyState
         className="mt-4"
+        variant="card"
         title={t("market.notFoundTitle")}
         description={t("market.notFoundDescription")}
         primaryAction={{ label: t("market.viewAll"), href: "/lottery" }}

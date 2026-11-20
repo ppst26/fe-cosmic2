@@ -7,22 +7,13 @@ import {
   fetchLotteryResults,
   fetchThaiLottoBoard,
   fetchYikiBoard,
-  lotteryCatalogSnapshot,
-  lotteryHubSnapshot,
-  thaiLottoBoardSnapshot,
-  yikiBoardSnapshot,
 } from "@/lib/api/lotteryContent";
 import { useApi, usePrefetchApi, type PrefetchTarget } from "@/app/hooks/useApi";
 import { LOTTERY_CATALOG_ENTRIES } from "@/app/data/lotteryCatalogMockData";
 
-/**
- * เนื้อหาหวย (สาธารณะ) — แคตตาล็อก · hub · รอบเปิดรับ · กระดานแทง
- * ข้อมูลคงที่ใส่ fallbackData เพื่อให้ HTML จาก server มีเนื้อหาครบ (LCP ไม่ต้องรอ hydrate + fetch) · SWR ยัง revalidate ตามปกติ
- */
-export const useLotteryCatalog = () =>
-  useApi(["lottery-catalog"], fetchLotteryCatalog, { swr: { fallbackData: lotteryCatalogSnapshot() } });
-export const useLotteryHub = () =>
-  useApi(["lottery-hub"], fetchLotteryHub, { swr: { fallbackData: lotteryHubSnapshot() } });
+/** เนื้อหาหวย (สาธารณะ) — แคตตาล็อก · hub · รอบเปิดรับ · กระดานแทง */
+export const useLotteryCatalog = () => useApi(["lottery-catalog"], fetchLotteryCatalog);
+export const useLotteryHub = () => useApi(["lottery-hub"], fetchLotteryHub);
 /** รอบของตลาด — อิงเวลาปัจจุบัน ดึงฝั่ง client เท่านั้น (ไม่มี SSR snapshot คนละเวลา) */
 export const useLotteryPlayRounds = (slug: string) =>
   useApi(["lottery-rounds", slug], () => fetchLotteryPlayRounds(slug));
@@ -39,10 +30,8 @@ const LOTTERY_ROUNDS_TARGETS: readonly PrefetchTarget[] = [
 /** อุ่น cache รอบของตลาดอื่น + กระดานแทงตอนว่าง — กดเปลี่ยนตลาด / กดรอบแล้วเห็นเนื้อหาทันที ไม่ขึ้นสถานะโหลด */
 export const usePrefetchLotteryRounds = () => usePrefetchApi(LOTTERY_ROUNDS_TARGETS);
 
-export const useYikiBoard = () =>
-  useApi(["yiki-board"], fetchYikiBoard, { swr: { fallbackData: yikiBoardSnapshot() } });
-export const useThaiLottoBoard = () =>
-  useApi(["thai-lotto-board"], fetchThaiLottoBoard, { swr: { fallbackData: thaiLottoBoardSnapshot() } });
+export const useYikiBoard = () => useApi(["yiki-board"], fetchYikiBoard);
+export const useThaiLottoBoard = () => useApi(["thai-lotto-board"], fetchThaiLottoBoard);
 
 /** ผลรางวัลของวันที่ระบุ (YYYY-MM-DD) — key ตามวันที่ จึงเลื่อนวันกลับมาใช้ cache เดิมได้ */
 export const useLotteryResults = (date: string) => useApi(["lottery-results", date], () => fetchLotteryResults(date));

@@ -18,7 +18,7 @@ export default function LotteryRulesPage() {
     <LobbyDesktopPageShell
       activeCategoryId="lottery"
       subHeader={{ title: t("market.rules"), backHref: marketSlug ? `/lottery/${marketSlug}` : "/lottery" }}
-      mainClassName="lottery-rules-page px-2 pb-8 pt-3 sm:px-2.5 lg:px-0"
+      mainClassName="mx-auto max-w-[var(--content-max)] px-2 pb-8 pt-3 sm:px-2.5 lg:mx-0 lg:max-w-none lg:px-0"
     >
       <LotteryRulesContent marketSlug={marketSlug} />
     </LobbyDesktopPageShell>

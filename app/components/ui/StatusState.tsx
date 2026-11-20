@@ -39,6 +39,8 @@ export function StatusState({
   className,
 }: {
   icon?: ReactNode;
+  /** card = การ์ดรอบเนื้อหา · plain — black-purple วาดเป็นการ์ดเสมอ (รับ prop ให้ API ตรงกับ glass) */
+  variant?: "card" | "plain";
   title: string;
   description?: string;
   primaryAction?: StatusAction;

@@ -3,7 +3,6 @@
 import React from "react";
 import { useSelectedLayoutSegments } from "next/navigation";
 import { LobbyDesktopPageShell } from "@/app/components/layout/LobbyDesktopPageShell";
-import { getLotteryCatalogEntry } from "@/app/data/lotteryCatalogMockData";
 import { useT } from "@/lib/i18n/I18nProvider";
 import { LotteryMarketRoundsView } from "./LotteryMarketRoundsView";
 
@@ -22,13 +21,11 @@ export function LotteryMarketsLayout({ children }: { children: React.ReactNode }
 
   if (!marketSlug) return <>{children}</>;
 
-  const entry = getLotteryCatalogEntry(marketSlug);
-
   return (
     <LobbyDesktopPageShell
       activeCategoryId="lottery"
-      subHeader={{ title: entry ? t(entry.titleKey) : t("hub.title"), backHref: "/lottery" }}
-      mainClassName="lottery-scroll-page"
+      subHeader={{ title: t("hub.title"), backHref: "/lottery" }}
+      mainClassName="w-full max-w-none mx-0 lg:max-w-none"
     >
       <LotteryMarketRoundsView marketSlug={marketSlug} />
       {children}

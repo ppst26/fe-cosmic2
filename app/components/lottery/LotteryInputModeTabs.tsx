@@ -41,7 +41,7 @@ export function LotteryInputModeTabs({
 
   return (
     <div
-      className="cosmic-segment-track lottery-input-mode-tabs grid grid-cols-2 gap-1"
+      className="thai-lotto-mode-tabs grid grid-cols-2"
       role="tablist"
       aria-label={t("inputMode.aria")}
     >
@@ -61,9 +61,7 @@ export function LotteryInputModeTabs({
             tabIndex={isActive ? 0 : -1}
             onClick={() => onChange(mode.id)}
             onKeyDown={(event) => handleKeyDown(event, index)}
-            className={`cosmic-segment-btn min-h-9 text-xs${
-              isActive ? " is-active" : " text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-            }`}
+            className={`thai-lotto-mode-tabs__tab relative min-h-9${isActive ? " is-active" : ""}`}
           >
             {mode.label}
           </button>

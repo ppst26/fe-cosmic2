@@ -17,12 +17,6 @@ function lotteryCatalogMock() {
   return LOTTERY_CATALOG_ENTRIES;
 }
 
-/**
- * ข้อมูลแคตตาล็อกแบบ sync — ใช้เป็น fallbackData ของ SWR ให้ SSR วาดเนื้อหาครบตั้งแต่ HTML แรก (ไม่รอ hydrate แล้วค่อยดึง)
- * ต่อ backend: ให้ server component ดึงแล้วส่งเป็น fallbackData แทน
- */
-export const lotteryCatalogSnapshot = lotteryCatalogMock;
-
 /** รูปข้อมูลที่ backend ต้องส่ง — GET /api/lottery/catalog (ตอนนี้อนุมานจาก mock) */
 export type LotteryCatalogData = ReturnType<typeof lotteryCatalogMock>;
 
@@ -41,9 +35,6 @@ function lotteryHubMock() {
     latest: LOTTERY_LATEST_RESULTS,
   };
 }
-
-/** snapshot แบบ sync ของ hub — ดู lotteryCatalogSnapshot */
-export const lotteryHubSnapshot = lotteryHubMock;
 
 /** รูปข้อมูลที่ backend ต้องส่ง — GET /api/lottery/hub (ตอนนี้อนุมานจาก mock) */
 export type LotteryHubData = ReturnType<typeof lotteryHubMock>;
@@ -90,9 +81,6 @@ function yikiBoardMock() {
   return { groups: YIKI_GROUPS, betTypes: YIKI_BET_TYPES, settlement: YIKI_SETTLEMENT_TYPES };
 }
 
-/** snapshot แบบ sync ของกระดานยี่กี — ดู lotteryCatalogSnapshot */
-export const yikiBoardSnapshot = yikiBoardMock;
-
 /** รูปข้อมูลที่ backend ต้องส่ง — GET /api/lottery/yiki/board (ตอนนี้อนุมานจาก mock) */
 export type YikiBoardData = ReturnType<typeof yikiBoardMock>;
 
@@ -111,9 +99,6 @@ function thaiLottoBoardMock() {
     lastResult: THAI_LOTTO_LAST_RESULT,
   };
 }
-
-/** snapshot แบบ sync ของกระดานหวยไทย — ดู lotteryCatalogSnapshot */
-export const thaiLottoBoardSnapshot = thaiLottoBoardMock;
 
 /** รูปข้อมูลที่ backend ต้องส่ง — GET /api/lottery/thai/board (ตอนนี้อนุมานจาก mock) */
 export type ThaiLottoBoardData = ReturnType<typeof thaiLottoBoardMock>;

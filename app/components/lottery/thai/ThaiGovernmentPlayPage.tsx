@@ -1,13 +1,12 @@
 "use client";
 
 import React, { useMemo } from "react";
-import { EmptyState } from "@/app/components/ui/StatusState";
 import { useParams } from "next/navigation";
 import { LotteryPlayPageShell } from "@/app/components/lottery/LotteryPlayPageShell";
 import { ThaiLottoBetBoard } from "@/app/components/lottery/thai/ThaiLottoBetBoard";
 import { LotteryBetResultDialog } from "@/app/components/lottery/LotteryBetResultDialog";
 import { useThaiLottoBoard } from "@/app/hooks/api/lottery";
-import { LoadingState } from "@/app/components/ui/StatusState";
+import { EmptyState, LoadingState } from "@/app/components/ui/StatusState";
 import { getThaiLottoDrawByRoundId } from "@/app/data/lotteryRoundsMockData";
 import { useThaiGovernmentBetSubmit } from "@/app/hooks/useLotteryBetSubmit";
 import { useLotteryI18n } from "@/app/components/lottery/useLotteryI18n";
@@ -37,6 +36,7 @@ export function ThaiGovernmentPlayPage() {
     <LotteryPlayPageShell
       title={t("markets.thaiGovernment")}
       backHref="/lottery/thai-government"
+      mainClassName="mx-auto max-w-[var(--content-max)] lg:mx-0 lg:max-w-none"
     >
       {({ onStepChange }) =>
         draw && !thaiBoard ? (
@@ -57,6 +57,7 @@ export function ThaiGovernmentPlayPage() {
         ) : (
           <EmptyState
             className="mt-4"
+            variant="card"
             title={t("board.roundNotFoundTitle")}
             description={t("board.roundNotFoundOther")}
             primaryAction={{ label: t("board.viewAllRounds"), href: "/lottery/thai-government" }}

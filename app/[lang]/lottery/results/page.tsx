@@ -15,7 +15,7 @@ export default function LotteryResultsRoutePage() {
     <LobbyDesktopPageShell
       activeCategoryId="lottery"
       subHeader={{ title: t("resultsPage.title"), backHref: "/lottery" }}
-      mainClassName="lottery-scroll-page lottery-results-page pb-8"
+      mainClassName="lottery-results-page mx-auto max-w-[var(--content-max)] pb-8 lg:mx-0 lg:max-w-none"
     >
       <LotteryResultsPage />
     </LobbyDesktopPageShell>

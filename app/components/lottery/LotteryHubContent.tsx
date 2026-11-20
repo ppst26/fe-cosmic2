@@ -8,6 +8,7 @@ import type {
 } from "@/app/types/lottery";
 import { useLotteryHub } from "@/app/hooks/api/lottery";
 import { lotteryHrefToSlug } from "@/app/data/lotteryIconAssets";
+import { gameCardEnterListKey, GameCardStaggerShell } from "@/app/lib/gameCardEnterMotion";
 import { LotteryHubMarketLink } from "./LotteryHubMarketLink";
 import { LotteryLatestResultsTable } from "./LotteryLatestResultsTable";
 import { LotterySlipsEntryButton } from "./LotterySlipsEntryButton";
@@ -36,26 +37,32 @@ export function LotteryHubContent({
   const resolvedFeatured = featured ?? hub.data?.featured ?? [];
   const resolvedGridItems = gridItems ?? hub.data?.grid ?? [];
   const resolvedResults = results ?? hub.data?.latest ?? [];
+  /** ยังไม่มีข้อมูล — จองพื้นที่การ์ดไว้ ไม่ให้เนื้อหาด้านล่างกระโดด (CLS) */
+  const pending = !hub.data && !featured && !gridItems;
 
   return (
     <div className="lottery-hub flex min-w-0 flex-col gap-6 sm:gap-8">
       {showPageHeading ? (
-        <header className="lottery-hub__head relative flex min-w-0 items-start justify-between gap-3 md:min-h-8">
-          <div className="min-w-0 flex-1 md:text-center">
-            <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+        <header className="lottery-hub__head flex min-w-0 items-start justify-between gap-3">
+          <div className="min-w-0">
+            <h2 className="text-lg font-medium tracking-tight text-[var(--text-primary)] sm:text-xl">
+              {t("hub.title")}
+            </h2>
+            <p className="mt-1 text-sm text-[var(--text-secondary)]">
               {t("hub.subtitle")}
             </p>
           </div>
-          <LotterySlipsEntryButton className="mt-0.5 shrink-0 md:absolute md:right-0 md:top-0 md:mt-0" />
+          <LotterySlipsEntryButton className="mt-0.5" />
         </header>
       ) : null}
 
-      <section className="lottery-hub__featured" aria-label={t("hub.featuredAria")}>
+      <section className={`lottery-hub__featured${pending ? " min-h-[21rem] sm:min-h-[7.5rem]" : ""}`} aria-label={t("hub.featuredAria")}>
         <div
-          className="m-stagger lottery-feature-grid grid grid-cols-1 gap-3 sm:grid-cols-3"
+          key={gameCardEnterListKey(resolvedFeatured.map((item) => item.id))}
+          className="lottery-feature-grid grid grid-cols-1 gap-3 sm:grid-cols-3"
         >
-          {resolvedFeatured.map((item) => (
-            <div key={item.id} className="min-w-0">
+          {resolvedFeatured.map((item, index) => (
+            <GameCardStaggerShell key={item.id} index={index} className="min-w-0">
               <LotteryHubMarketLink
                 href={item.href}
                 marketSlug={lotteryHrefToSlug(item.href)}
@@ -65,17 +72,18 @@ export function LotteryHubContent({
                 fallbackLabel={item.visual === "thai-gov" ? "TH" : "YK"}
                 fallbackTone={item.visual === "thai-gov" ? "th" : "gold"}
               />
-            </div>
+            </GameCardStaggerShell>
           ))}
         </div>
       </section>
 
-      <section className="lottery-hub__markets min-w-0" aria-label={t("hub.allMarketsAria")}>
+      <section className={`lottery-hub__markets min-w-0${pending ? " min-h-[32rem] md:min-h-[14rem] lg:min-h-[6rem]" : ""}`} aria-label={t("hub.allMarketsAria")}>
         <div
-          className="m-stagger lottery-type-grid grid grid-cols-2 gap-2 md:grid-cols-3 md:gap-3 lg:grid-cols-6"
+          key={gameCardEnterListKey(resolvedGridItems.map((item) => item.id))}
+          className="lottery-type-grid grid grid-cols-2 gap-2 md:grid-cols-3 md:gap-3 lg:grid-cols-6"
         >
-          {resolvedGridItems.map((item) => (
-            <div key={item.id} className="min-w-0">
+          {resolvedGridItems.map((item, index) => (
+            <GameCardStaggerShell key={item.id} index={index} className="min-w-0">
               <LotteryHubMarketLink
                 href={item.href}
                 marketSlug={lotteryHrefToSlug(item.href)}
@@ -86,12 +94,12 @@ export function LotteryHubContent({
                 fallbackLabel={item.flagLabel}
                 fallbackTone={item.flagTone}
               />
-            </div>
+            </GameCardStaggerShell>
           ))}
         </div>
       </section>
 
-      <LotteryLatestResultsTable results={resolvedResults} />
+      {pending ? null : <LotteryLatestResultsTable results={resolvedResults} />}
     </div>
   );
 }

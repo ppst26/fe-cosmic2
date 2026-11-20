@@ -8,7 +8,7 @@ export function generateStaticParams() {
   return [];
 }
 
-/** Step 3 — แทงหวย yiki-15 */
-export default function Play() {
+/** Step 3 — แทงหวยยี่กี 15 นาที */
+export default function Yiki15PlayPage() {
   return <LotteryYikiPlayPage marketSlug="yiki-15" />;
 }

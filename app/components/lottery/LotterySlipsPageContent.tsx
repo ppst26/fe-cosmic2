@@ -11,7 +11,7 @@ import { useLotterySlipFirstPage, usePrefetchLotterySlipTab, type LotterySlipFil
 import { useUrlParams } from "@/app/hooks/useUrlParams";
 import { fetchLotterySlipPage } from "@/lib/lottery/fetchLotterySlip";
 import { lotteryPlayMarketMeta } from "@/lib/lottery/resolvePlayRound";
-import { SLIP_HISTORY_DAYS } from "@/lib/lottery/slipFilters";
+import { SLIP_HISTORY_DAYS, slipHistoryCutoff } from "@/lib/lottery/slipFilters";
 import {
   SLIP_RANGE_IDS,
   formatDateOnly,
@@ -27,14 +27,18 @@ import { CosmicSelectField } from "../ui/CosmicSelectField";
 import { COSMIC_CHOICE_BTN } from "../ui/cosmicButtonClasses";
 import { ResourceGate } from "../ui/ResourceGate";
 import { EmptyState } from "../ui/StatusState";
-import { TransactionDateRangeDialog } from "../transactions/TransactionDateRangeDialog";
+import { TabPanelTransition } from "../ui/TabPanelTransition";
+import dynamic from "next/dynamic";
 import { LotterySlipCard, formatSignedBaht } from "./LotterySlipCard";
 import { formatBaht } from "./lotteryUtils";
 import { useLotteryI18n } from "./useLotteryI18n";
 
+const TransactionDateRangeDialog = dynamic(() => import("../transactions/TransactionDateRangeDialog").then((m) => m.TransactionDateRangeDialog), { ssr: false });
+
 const DEFAULTS = { tab: "pending", market: "", result: "", range: "30d", from: "", to: "" } as const;
 type ParamKey = keyof typeof DEFAULTS;
 
+const TAB_ORDER = ["pending", "history"] as const;
 const RESULTS: readonly LotterySlipResult[] = ["won", "lost", "void"];
 const PAGE_SIZE = 20;
 /** ค่าของตัวเลือก "ทั้งหมด" ใน dropdown — Select ของ Radix ใช้ค่าว่าง "" เป็นตัวเลือกไม่ได้ (จะแสดงช่องว่าง) · ใน URL/state ยังเป็น "" */
@@ -170,6 +174,10 @@ export function LotterySlipsPageContent() {
     custom: t("slips.filters.custom"),
   };
 
+  const pickerBounds = useMemo(() => {
+    const min = slipHistoryCutoff(now);
+    return { min: new Date(min.getFullYear(), min.getMonth(), min.getDate()), max: now };
+  }, [now]);
   const customFrom = parseDateOnly(params.from) ?? new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
   const customTo = parseDateOnly(params.to) ?? now;
 
@@ -192,6 +200,7 @@ export function LotterySlipsPageContent() {
         {/* dropdown กว้างครึ่งเดียว (แท็บกำลังดำเนินการมีแค่ "ตลาด" อยู่คอลัมน์ซ้าย) */}
         <div className="grid grid-cols-2 gap-2">
           <CosmicSelectField
+            variant="solid"
             value={params.market || ALL}
             onValueChange={(value) => setParams({ market: value === ALL ? "" : value })}
             options={marketOptions}
@@ -200,6 +209,7 @@ export function LotterySlipsPageContent() {
           />
           {scope === "history" ? (
             <CosmicSelectField
+              variant="solid"
               value={result || ALL}
               onValueChange={(value) => setParams({ result: value === ALL ? "" : value })}
               options={resultOptions}
@@ -233,7 +243,7 @@ export function LotterySlipsPageContent() {
         ) : null}
       </div>
 
-      <div key={scope}>
+      <TabPanelTransition tabKey={scope} order={TAB_ORDER}>
         <ResourceGate resource={first} loadingLabel={t("slips.loading")} errorTitle={t("slips.loadError")}>
           {(data) => (
             <div className="flex flex-col gap-3">
@@ -258,17 +268,20 @@ export function LotterySlipsPageContent() {
               {slips.length === 0 ? (
                 filtersActive ? (
                   <EmptyState
+                    variant="card"
                     title={t("slips.emptyFiltered")}
                     primaryAction={{ label: t("slips.clearFilters"), onClick: clearFilters }}
                   />
                 ) : scope === "pending" ? (
                   <EmptyState
+                    variant="card"
                     title={t("slips.emptyPending.title")}
                     description={t("slips.emptyPending.description")}
                     primaryAction={{ label: t("slips.goPlay"), href: "/lottery" }}
                   />
                 ) : (
                   <EmptyState
+                    variant="card"
                     title={t("slips.emptyHistory.title")}
                     description={t("slips.emptyHistory.description", { days: SLIP_HISTORY_DAYS })}
                   />
@@ -309,12 +322,14 @@ export function LotterySlipsPageContent() {
             </div>
           )}
         </ResourceGate>
-      </div>
+      </TabPanelTransition>
 
       <TransactionDateRangeDialog
         open={pickerOpen}
         from={customFrom}
         to={customTo}
+        minDate={pickerBounds.min}
+        maxDate={pickerBounds.max}
         onOpenChange={setPickerOpen}
         onConfirm={(from, to) => setParams({ range: "custom", from: formatDateOnly(from), to: formatDateOnly(to) })}
       />

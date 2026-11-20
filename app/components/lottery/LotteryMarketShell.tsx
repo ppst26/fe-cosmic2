@@ -148,8 +148,8 @@ export function LotteryMarketShell({ activeEntry, roundCount, children }: Lotter
             <h1
               className={cn(
                 "lottery-market-banner__title m-0 text-[var(--text-primary)]",
-                "max-lg:text-xl max-lg:font-semibold max-lg:leading-tight",
-                "lg:text-base lg:font-semibold lg:leading-snug",
+                "max-lg:text-xl max-lg:font-medium max-lg:leading-tight",
+                "lg:text-base lg:font-medium lg:leading-snug",
               )}
               style={{ fontFamily: "var(--font-heading)" }}
             >
@@ -204,7 +204,7 @@ function LotteryMarketSidebarLink({
     <Link
       href={entry.roundsHref}
       className={cn(
-        "lottery-market-sidebar__item glass-card--soft",
+        "lottery-market-sidebar__item",
         "relative flex min-h-[4.35rem] items-center justify-end overflow-hidden rounded-[var(--radius-panel)]",
         "no-underline text-inherit transition-[background,box-shadow] duration-[var(--motion-fast)] ease-linear",
         "px-2 py-2 lg:min-h-[3.5rem] lg:px-3 lg:py-2.5",

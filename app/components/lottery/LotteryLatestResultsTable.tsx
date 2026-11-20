@@ -44,14 +44,14 @@ export function LotteryLatestResultsTable({
           <MegaphoneMiniIcon />
           <h3
             id="lottery-results-title"
-            className="text-[18px] font-semibold tracking-tight text-[var(--text-primary)] leading-[1.4] sm:text-[20px]"
+            className="text-[18px] font-medium tracking-tight text-[var(--text-primary)] leading-[1.4] sm:text-[20px]"
           >
             {t("results.title")}
           </h3>
         </div>
         <Link
           href={resultsPageHref}
-          className="lottery-results-board__more-link shrink-0 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] sm:text-sm"
+          className="lottery-results-board__more-link shrink-0 text-xs font-medium text-[var(--text-secondary)] sm:text-sm"
         >
           {t("results.morePage")}
         </Link>

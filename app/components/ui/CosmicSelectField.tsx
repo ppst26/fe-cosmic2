@@ -24,6 +24,8 @@ export function CosmicSelectField({
   triggerClassName?: string;
   contentClassName?: string;
   "aria-label"?: string;
+  /** คงไว้เพื่อ compat กับ glass — ไม่มีผลต่อสไตล์ */
+  variant?: "glass" | "solid";
 }) {
   return (
     <Select value={value} onValueChange={onValueChange}>

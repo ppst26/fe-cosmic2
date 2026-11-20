@@ -310,7 +310,7 @@ export function LotteryResultsPage() {
 
       {!results.data ? (
         results.error ? (
-          <EmptyState title={t("resultsPage.loadError")} />
+          <EmptyState variant="card" title={t("resultsPage.loadError")} description="" />
         ) : (
           <LoadingState label={t("resultsPage.loading")} />
         )

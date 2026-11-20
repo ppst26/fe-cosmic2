@@ -52,7 +52,7 @@ export default function LotterySlipSummaryPage() {
     <LobbyDesktopPageShell
       activeCategoryId="lottery"
       subHeader={{ title: t("slips.summaryTitle"), backHref: "/lottery/slips" }}
-      mainClassName="lottery-slips-page pb-8"
+      mainClassName="lottery-slips-page mx-auto max-w-[var(--content-max)] pb-8 lg:mx-0 lg:max-w-none"
     >
       {loading ? (
         <LoadingState label={t("slips.loading")} />
@@ -61,6 +61,7 @@ export default function LotterySlipSummaryPage() {
       ) : (
         <EmptyState
           className="mt-4"
+          variant="card"
           title={t("slips.notFoundTitle")}
           description={t("slips.notFoundDescription")}
           primaryAction={{ label: t("slips.viewAll"), href: "/lottery/slips" }}

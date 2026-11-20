@@ -46,7 +46,7 @@ export function LotteryHubMarketLink({
     <Link
       href={href}
       className={cn(
-        "lottery-hub-market-card surface-solid-inner relative flex w-full items-center overflow-hidden rounded-[var(--radius-panel)] text-inherit no-underline",
+        "lottery-hub-market-card relative flex items-center justify-end overflow-hidden rounded-[var(--radius-panel)] text-inherit no-underline",
         iconSrc && "lottery-hub-market-card--has-art",
         isFeature
           ? "lottery-feature-card lottery-hub-market-card--feature min-h-[5.5rem] px-3 py-3 sm:px-4"
@@ -62,7 +62,6 @@ export function LotteryHubMarketLink({
             fill
             sizes={isFeature ? "(max-width: 640px) 9rem, 7rem" : "(max-width: 640px) 6.5rem, 5rem"}
             className="lottery-hub-market-card__bg-img"
-            {...(isFeature ? { loading: "eager" as const, fetchPriority: "high" as const } : {})}
           />
         </span>
       ) : (
@@ -75,13 +74,9 @@ export function LotteryHubMarketLink({
         />
       )}
 
-      {iconSrc ? (
-        <span className="lottery-hub-market-card__art-gap relative z-[1] shrink-0" aria-hidden />
-      ) : null}
-
       <span
         className={cn(
-          "lottery-hub-market-card__text relative z-[1] flex min-w-0 flex-1 flex-col gap-[0.2rem]",
+          "lottery-hub-market-card__text relative z-[1] flex min-w-0 flex-col gap-[0.2rem]",
           iconSrc ? "items-end text-right" : "items-start text-left",
         )}
       >
