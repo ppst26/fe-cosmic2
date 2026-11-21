@@ -34,6 +34,9 @@
   /* พื้นไทล์ active ต้องต่างจากไทล์อื่นชัดเจน: ใช้สี active ของธีม (ธีมเริ่มต้นไม่มี --t-active → ม่วงของแบรนด์) */
   --depth-active-bg: linear-gradient(180deg, color-mix(in srgb, var(--t-active, #6a4de6) 86%, #fff), var(--t-active, #6a4de6));
   --depth-active-fg: var(--t-active-text, #ffffff);
+  /* พื้นหัวหัวข้อ section: ไล่ซ้าย→ขวา จากสีเข้ม (สี chrome ของธีมผสมดำ) ค่อย ๆ เฟดโปร่งใสกลืนกับพื้นหลัง */
+  --section-bar-from: color-mix(in srgb, color-mix(in srgb, var(--t-ga, var(--depth-accent)) 78%, var(--depth-accent)) 82%, #000);
+  --section-bar-bg: linear-gradient(90deg, var(--section-bar-from) 0%, color-mix(in srgb, var(--section-bar-from) 55%, transparent) 45%, transparent 100%);
   --shadow-nav: 0 -4px 16px -6px rgb(0 0 0 / 0.5);
   /* ไทล์ในพื้นที่ที่เลื่อนได้ (sidebar / แถบหมวด): ring + glow สั้น ไม่ให้โดน overflow ตัด */
   --shadow-tile-active-sm: var(--bevel-top), 0 0 0 1px var(--depth-accent), var(--shadow-edge-tile), 0 5px 10px -6px color-mix(in srgb, var(--depth-accent) 60%, transparent);
@@ -114,6 +117,7 @@ aside:has(> nav > .tab-btn--sidebar) {
 
 /* ── หัวการ์ด/แถวเกม: highlight บน + เส้นล่างสีธีมจาง ── */
 .card-head {
+  background: var(--section-bar-bg);
   box-shadow: var(--bevel-top), inset 0 -1px 0 color-mix(in srgb, var(--depth-accent) 25%, transparent);
 }
 
