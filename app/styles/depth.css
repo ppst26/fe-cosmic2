@@ -31,6 +31,9 @@
   --shadow-card-hover: var(--bevel-top), 0 0 0 1px color-mix(in srgb, var(--depth-accent) 45%, transparent), 0 12px 26px -10px rgb(0 0 0 / 0.7);
   --shadow-tile: var(--bevel-top), var(--depth-outline), var(--shadow-edge-tile);
   --shadow-tile-active: var(--bevel-top), 0 0 0 1px var(--depth-accent), var(--shadow-edge-tile), 0 8px 24px -10px color-mix(in srgb, var(--depth-accent) 65%, transparent);
+  /* พื้นไทล์ active ต้องต่างจากไทล์อื่นชัดเจน: ใช้สี active ของธีม (ธีมเริ่มต้นไม่มี --t-active → ม่วงของแบรนด์) */
+  --depth-active-bg: linear-gradient(180deg, color-mix(in srgb, var(--t-active, #6a4de6) 86%, #fff), var(--t-active, #6a4de6));
+  --depth-active-fg: var(--t-active-text, #ffffff);
   --shadow-nav: 0 -4px 16px -6px rgb(0 0 0 / 0.5);
   /* ไทล์ในพื้นที่ที่เลื่อนได้ (sidebar / แถบหมวด): ring + glow สั้น ไม่ให้โดน overflow ตัด */
   --shadow-tile-active-sm: var(--bevel-top), 0 0 0 1px var(--depth-accent), var(--shadow-edge-tile), 0 5px 10px -6px color-mix(in srgb, var(--depth-accent) 60%, transparent);
@@ -57,7 +60,13 @@
 }
 
 .tab-btn--sidebar.active {
+  background: var(--depth-active-bg);
   box-shadow: var(--shadow-tile-active-sm);
+}
+
+.tab-btn--sidebar.active .label,
+.tab-btn--sidebar.active .icon {
+  color: var(--depth-active-fg);
 }
 
 /* sidebar หมวดเกมมือถือ: aside มี overflow-y:auto (ตัดวงแหวนขอบไทล์) → เว้น padding 4px แล้วดึง margin -4px กลับ
