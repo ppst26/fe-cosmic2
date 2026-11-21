@@ -46,7 +46,7 @@ function HallOfFameTable({
 
   return (
     <section className="min-w-0" aria-label={title}>
-      <h5 className="px-1 text-sm font-extrabold tracking-wide text-[var(--t-active,var(--primary-start))] sm:text-[15px]">
+      <h5 className="px-1 text-sm font-extrabold tracking-wide text-[color-mix(in_srgb,var(--t-active,color-mix(in_srgb,var(--primary-start)_45%,#fff))_72%,#fff)] sm:text-[15px]">
         {title}
       </h5>
 

@@ -48,12 +48,12 @@ function JackpotCard({ item, className = "" }: { item: HotJackpotRecommendItem; 
         <Image src={item.coverSrc} alt="" fill sizes="96px" className="object-cover object-center" />
       </div>
       <div className="hot-jackpot-card__body flex min-h-0 min-w-0 flex-1 flex-col justify-center gap-0.5 px-2 py-2 sm:gap-1 sm:px-3 sm:py-2.5">
-        <h4 className="truncate text-xs font-bold leading-tight text-[var(--t-active,var(--primary-start))] sm:text-sm">
+        <h4 className="truncate text-xs font-bold leading-tight text-[color-mix(in_srgb,var(--t-active,color-mix(in_srgb,var(--primary-start)_45%,#fff))_72%,#fff)] sm:text-sm">
           {item.gameTitle}
         </h4>
         <p className="truncate text-[10px] font-mono leading-tight text-[var(--text-muted)]">{item.playerMasked}</p>
         <p className="text-[10px] font-medium leading-tight text-[var(--text-secondary)]">{t("hotJackpot.amountLabel")}</p>
-        <p className="text-sm font-extrabold leading-none tabular-nums tracking-tight text-[var(--t-active,var(--primary-start))] sm:text-base">
+        <p className="text-sm font-extrabold leading-none tabular-nums tracking-tight text-[color-mix(in_srgb,var(--t-active,color-mix(in_srgb,var(--primary-start)_45%,#fff))_72%,#fff)] sm:text-base">
           {amountFormatter.format(jackpot)}
         </p>
       </div>

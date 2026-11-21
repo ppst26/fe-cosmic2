@@ -78,14 +78,14 @@ export function MostOnlineSection({ items, className = "" }: MostOnlineSectionPr
             {/* แถบออนไลน์ — อยู่ใต้รูปเท่านั้น */}
             <div className="most-online-card__meta relative z-[2] flex shrink-0 items-center justify-between gap-1 border-t border-white/[0.06] bg-[var(--bg-nav)] px-2 py-1.5 sm:px-3.5 sm:py-2.5">
               {/* Left: Online Status */}
-              <div className="flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-[13px] font-bold text-[#ef4444]">
+              <div className="flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-[13px] font-bold text-[#ffd6d6]">
                 <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#ef4444] animate-pulse" />
                 <span>ออนไลน์</span>
               </div>
 
               {/* Right: User Count Pill */}
-              <div className="flex items-center gap-1 text-[10px] sm:text-[13px] font-extrabold text-[#ef4444] bg-[#ef4444]/10 px-1.5 sm:px-2 py-0.5 rounded-full">
-                <Users className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#ef4444]" />
+              <div className="flex items-center gap-1 text-[10px] sm:text-[13px] font-extrabold text-[#ffd6d6] bg-[#ef4444]/10 px-1.5 sm:px-2 py-0.5 rounded-full">
+                <Users className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#ffd6d6]" />
                 <MostOnlineCount item={item} />
               </div>
             </div>
