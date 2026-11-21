@@ -1,12 +1,10 @@
 "use client";
 
 import React, { Suspense, useState } from "react";
-import Link from "@/lib/i18n/navigation";
 import { useRouter } from "@/lib/i18n/navigation";
-import { ArrowLeft } from "lucide-react";
 import type { VipModalTabId } from "@/app/types/vip";
 import { HeaderWithGameNav, Footer, FloatingControls } from "@/components/layout";
-import { Breadcrumb } from "@/components/Breadcrumb";
+import { PageSubHeader } from "@/components/layout/PageSubHeader";
 import { ThemeCustomizerModal } from "@/components/ThemeCustomizerModal";
 import { VipPageContent } from "@/app/components/vip/VipPageContent";
 import { parseVipPageTab, VIP_PAGE_TAB_QUERY_KEY } from "@/lib/vipRoutes";
@@ -36,25 +34,7 @@ function VipPageInner() {
         onOpenWithdraw={() => {}}
       />
 
-      <div className="md:hidden w-full border-b border-white/[0.06] bg-[var(--bg-nav)] sticky top-[var(--mobile-chrome-height,56px)] z-30">
-        <div className="feature-page-container px-3 py-1 sm:px-4 lg:px-6 flex items-center gap-3">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold text-zinc-300 hover:text-white bg-[var(--bg-surface-2)] hover:bg-[var(--surface-4)] transition-all border border-white/10 shrink-0"
-            aria-label="กลับ"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">ย้อนกลับ</span>
-          </Link>
-          <Breadcrumb
-            items={[
-              { label: "หน้าหลัก", href: "/" },
-              { label: "VIP / แร็งค์" },
-            ]}
-            className="py-0"
-          />
-        </div>
-      </div>
+      <PageSubHeader title="VIP" backHref="/" className="md:hidden" />
 
       <main className="vip-page-shell feature-page-container flex-1 pt-4 pb-8 sm:pb-10 px-[var(--layout-inline-gutter)]">
         <VipPageContent activeTab={activeTab} onSelectTab={handleSelectTab} />

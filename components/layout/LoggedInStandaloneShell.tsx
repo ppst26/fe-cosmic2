@@ -1,10 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "@/lib/i18n/navigation";
-import { ArrowLeft } from "lucide-react";
 import { HeaderWithGameNav, Footer, FloatingControls, FeaturePageTitle } from "@/components/layout";
-import { Breadcrumb, type BreadcrumbItem } from "@/components/Breadcrumb";
+import type { BreadcrumbItem } from "@/components/Breadcrumb";
+import { PageSubHeader } from "@/components/layout/PageSubHeader";
 import { ThemeCustomizerModal } from "@/components/ThemeCustomizerModal";
 import { useAuthUI } from "@/context/AuthUIContext";
 import { useDeposit } from "@/context/DepositContext";
@@ -16,6 +15,7 @@ export interface LoggedInStandaloneShellProps {
   activeCat?: string;
   /** ซ่อน h1 ในหน้า — ใช้หัวข้อในเนื้อหาแทน */
   hidePageTitle?: boolean;
+  /** deprecated — แถบหัวหน้าย่อยแบบ glass แสดงปุ่มย้อนกลับเสมอ */
   showBackButton?: boolean;
   children: React.ReactNode;
 }
@@ -25,12 +25,9 @@ export interface LoggedInStandaloneShellProps {
  */
 export function LoggedInStandaloneShell({
   title,
-  breadcrumbLabel,
-  breadcrumbItems,
   backHref = "/",
   activeCat = "home",
   hidePageTitle = false,
-  showBackButton = true,
   children,
 }: LoggedInStandaloneShellProps) {
   const { openLogin, openRegister } = useAuthUI();
@@ -48,27 +45,11 @@ export function LoggedInStandaloneShell({
         onOpenWithdraw={openWithdraw}
       />
 
-      <div className="sticky top-[var(--mobile-chrome-height,56px)] z-30 w-full md:hidden border-b border-white/[0.06] bg-[var(--bg-nav)]">
-        <div className="feature-page-container flex items-center gap-3 px-3 py-1 sm:px-4 lg:px-6">
-          {showBackButton ? (
-            <Link
-              href={backHref}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border-0 bg-transparent px-1 py-1 text-xs font-semibold text-zinc-300 transition-colors hover:text-white"
-              aria-label="กลับ"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">กลับ</span>
-            </Link>
-          ) : null}
-          <Breadcrumb
-            className="min-w-0 flex-1 py-0"
-            items={breadcrumbItems ?? [{ label: "หน้าแรก", href: "/" }, { label: breadcrumbLabel }]}
-          />
-        </div>
-      </div>
+      {/* มือถือ: แถบหัวหน้าย่อยแบบ glass (ปุ่มย้อนกลับวงกลม + ชื่อหน้ากึ่งกลาง) */}
+      <PageSubHeader title={title} backHref={backHref} className="md:hidden" />
 
       <main className="feature-page-container flex-1 px-3 py-2 sm:px-4 sm:py-4 lg:px-6">
-        {hidePageTitle ? null : <FeaturePageTitle>{title}</FeaturePageTitle>}
+        {hidePageTitle ? null : <FeaturePageTitle className="hidden md:block">{title}</FeaturePageTitle>}
         {children}
       </main>
 

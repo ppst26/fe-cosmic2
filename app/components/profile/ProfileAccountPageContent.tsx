@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "@/lib/i18n/navigation";
 import { Copy, Check, Edit3, ChevronRight, Landmark, Share2, Crown } from "lucide-react";
-import { Breadcrumb } from "@/components/Breadcrumb";
+import { PageSubHeader } from "@/components/layout/PageSubHeader";
 import { HubNavLink } from "@/app/components/hub/HubNavLink";
 import { useToast } from "@/context/ToastContext";
 import { useProfile } from "@/app/hooks/api/account";
@@ -92,12 +92,7 @@ export function ProfileAccountPageContent({ embedded = false }: { embedded?: boo
   return (
     <div className="space-y-4">
       {!embedded && (
-        <Breadcrumb
-          items={[
-            { label: "หน้าหลัก", href: "/" },
-            { label: activeTab === "info" ? t("account.tabs.personal") : t("account.tabs.bank") },
-          ]}
-        />
+        <PageSubHeader title={t("account.title")} backHref="/" className="-mx-3.5 -mt-3 sm:-mx-5 sm:-mt-5 md:hidden" />
       )}
 
         {/* Top Segmented Tabs: [ข้อมูลส่วนตัว]  [บัญชีธนาคาร] */}

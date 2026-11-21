@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Breadcrumb } from "@/components/Breadcrumb";
+import { PageSubHeader } from "@/components/layout/PageSubHeader";
 import { HeaderWithGameNav, Footer, FloatingControls, FeaturePageTitle } from "@/components/layout";
 import { ThemeCustomizerModal } from "@/components/ThemeCustomizerModal";
 import { useAuthUI } from "@/context/AuthUIContext";
@@ -26,15 +26,8 @@ export default function ReferralPage() {
       />
 
       <main className="feature-page-container flex-1 px-3.5 py-1.5 sm:px-5 sm:py-5 lg:px-6 space-y-4">
-        <Breadcrumb
-          className="mb-1"
-          items={[
-            { label: "กิจกรรม", href: "/" },
-            { label: "แชร์รับรายได้", href: "/referral" },
-            { label: t("pageTitle") },
-          ]}
-        />
-        <FeaturePageTitle>{t("pageTitle")}</FeaturePageTitle>
+        <PageSubHeader title={t("pageTitle")} backHref="/" className="-mx-3.5 -mt-1.5 mb-3 sm:-mx-5 sm:-mt-5 md:hidden" />
+        <FeaturePageTitle className="hidden md:block">{t("pageTitle")}</FeaturePageTitle>
 
         <ReferralPageContent />
       </main>
