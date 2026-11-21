@@ -265,7 +265,7 @@ function GemsStoreView({ store, embedded }: { store: GemsStoreData; embedded: bo
       {/* 8. Exchange Success Modal */}
       {redeemedPkg && renderDialogLayer(embedded, (
         <div
-          className={`fixed inset-0 ${embedded ? "z-[100]" : "z-50"} flex items-center justify-center p-4 bg-black/80 animate-fade-in select-none`}
+          className={`fixed inset-0 ${"z-[100]"} flex items-center justify-center p-4 bg-black/80 animate-fade-in select-none`}
           role="dialog"
           aria-modal="true"
           aria-labelledby="gems-success-title"
@@ -290,7 +290,7 @@ function GemsStoreView({ store, embedded }: { store: GemsStoreData; embedded: bo
 
       {/* 7. Exchange Confirmation Modal */}
       {selectedPkg && renderDialogLayer(embedded, (
-        <div className={`fixed inset-0 ${embedded ? "z-[100]" : "z-50"} flex items-center justify-center p-4 bg-black/80 animate-fade-in select-none`}>
+        <div className={`fixed inset-0 ${"z-[100]"} flex items-center justify-center p-4 bg-black/80 animate-fade-in select-none`}>
           <div className="m-dialog-panel relative w-full max-w-[360px] rounded-[24px] p-5 text-white sm:p-6 animate-scale-up">
             {/* Close Button */}
             <button

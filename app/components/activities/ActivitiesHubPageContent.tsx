@@ -107,7 +107,7 @@ function ActivityDetailModal({ item, onClose }: { item: ActivityHubItem; onClose
   const tiers = item.detailKind === "turn-tier" ? (item.tiersByCategory?.[category] ?? []) : [];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 animate-fade-in">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/75 animate-fade-in">
       <div className="m-dialog-panel relative w-full max-w-md max-h-[90vh] overflow-y-auto rounded-[24px] border-0 p-5 text-white sm:p-6">
         <button
           type="button"

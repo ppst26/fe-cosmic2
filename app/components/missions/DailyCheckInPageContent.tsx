@@ -207,7 +207,7 @@ function CheckInView({ checkIn, embedded }: { checkIn: CheckInData; embedded: bo
 
       {claimSuccessCredits !== null && renderDialogLayer(embedded, (
         <div
-          className={`fixed inset-0 ${embedded ? "z-[100]" : "z-50"} flex animate-fade-in items-center justify-center bg-black/75 p-4 select-none`}
+          className={`fixed inset-0 ${"z-[100]"} flex animate-fade-in items-center justify-center bg-black/75 p-4 select-none`}
           role="dialog"
           aria-modal="true"
           aria-labelledby="checkin-success-title"
@@ -237,7 +237,7 @@ function CheckInView({ checkIn, embedded }: { checkIn: CheckInData; embedded: bo
 
       {activeMilestone && renderDialogLayer(embedded, (
         <div
-          className={`fixed inset-0 ${embedded ? "z-[100]" : "z-50"} flex animate-fade-in items-center justify-center bg-black/75 p-4 select-none`}
+          className={`fixed inset-0 ${"z-[100]"} flex animate-fade-in items-center justify-center bg-black/75 p-4 select-none`}
           role="dialog"
           aria-modal="true"
           aria-labelledby="checkin-milestone-title"

@@ -74,7 +74,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
   };
 
   return (
-    <div data-presence={presence.state} className="fixed inset-0 z-50 flex items-end justify-center bg-black/80 animate-fade-in md:items-center md:p-4">
+    <div data-presence={presence.state} className="fixed inset-0 z-[105] flex items-end justify-center bg-black/80 animate-fade-in md:items-center md:p-4">
       <div className="m-dialog-panel relative w-full max-w-[440px] border-0 rounded-t-[24px] md:rounded-[28px] shadow-[0_25px_60px_rgba(0,0,0,0.85)] px-5 pb-6 pt-14 sm:px-8">
         {/* Close Button */}
         <button

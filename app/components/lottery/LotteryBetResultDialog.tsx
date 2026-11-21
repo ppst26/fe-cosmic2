@@ -39,7 +39,7 @@ export function LotteryBetResultDialog({ state: stateProp, onClose }: LotteryBet
   return (
     <div
       data-presence={presence.state}
-      className="cosmic-dialog-overlay animate-fade-in fixed inset-0 z-[80] flex items-center justify-center bg-black/60 p-3"
+      className="cosmic-dialog-overlay animate-fade-in fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-3"
       role="presentation"
       onClick={onClose}
     >

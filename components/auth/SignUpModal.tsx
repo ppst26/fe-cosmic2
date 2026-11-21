@@ -196,7 +196,7 @@ export function SignUpModal({ isOpen, onClose, onLoginClick }: SignUpModalProps)
   };
 
   return (
-    <div data-presence={presence.state} className="fixed inset-0 z-50 flex items-end justify-center bg-black/80 animate-fade-in md:items-center md:p-4">
+    <div data-presence={presence.state} className="fixed inset-0 z-[105] flex items-end justify-center bg-black/80 animate-fade-in md:items-center md:p-4">
       <div
         className="m-dialog-panel relative w-full max-w-[740px] max-h-[min(92dvh,720px)] flex flex-col md:flex-row border-0 rounded-t-[24px] md:rounded-[28px] shadow-[0_25px_60px_rgba(0,0,0,0.85)] overflow-hidden"
       >
