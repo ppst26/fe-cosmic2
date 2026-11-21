@@ -4,9 +4,9 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { CosmicLogoLink } from "@/components/brand/CosmicLogo";
 import Link from "@/lib/i18n/navigation";
-import { usePathname, useRouter } from "@/lib/i18n/navigation";
+import { usePathname } from "@/lib/i18n/navigation";
 import {
-  Search,
+  User,
   Menu,
   PlusCircle,
   ArrowUpRight,
@@ -104,11 +104,11 @@ export function VipCrownIcon({ className = "w-5 h-5 text-icon-accent" }: { class
 /* Header Quick Navigation Component (Thrill Borderless + Solid Surface)     */
 /* ========================================================================= */
 
-type QuickNavTab = "search" | "rank" | "promo" | "commission" | "shop" | null;
+type QuickNavTab = "profile" | "rank" | "promo" | "commission" | "shop" | null;
 
 function resolveQuickNavTab(pathname: string | null): QuickNavTab {
   if (!pathname) return null;
-  if (pathname.startsWith("/search")) return "search";
+  if (pathname.startsWith("/profile")) return "profile";
   if (pathname.startsWith("/vip")) return "rank";
   if (pathname.startsWith("/promotion")) return "promo";
   if (pathname.startsWith("/cashback")) return "commission";
@@ -116,74 +116,60 @@ function resolveQuickNavTab(pathname: string | null): QuickNavTab {
   return null;
 }
 
-export function HeaderQuickNav({
-  className = "",
-  onSearchClick,
-}: {
-  className?: string;
-  onSearchClick?: () => void;
-}) {
-  const router = useRouter();
+export function HeaderQuickNav({ className = "" }: { className?: string }) {
   const pathname = usePathname();
   // active ตาม route ปัจจุบัน (หน้าแรกไม่มีแท็บ active)
   const activeTab = resolveQuickNavTab(pathname);
 
   return (
     <div
-      className={`mobile-chrome-surface flex w-full items-center gap-1 sm:gap-1.5 rounded-xl border border-white/[0.06] p-1 shadow-[var(--shadow-card)] select-none ${className}`}
+      className={`theme-brand-surface mobile-chrome-surface mobile-chrome-surface--quick flex w-full items-center gap-1 sm:gap-1.5 rounded-xl border border-white/[0.06] p-1.5 shadow-[var(--shadow-card)] select-none ${className}`}
     >
-      {/* 1. ค้นหาเกม */}
-      <button
-        type="button"
-        onClick={() => {
-          if (onSearchClick) {
-            onSearchClick();
-          } else {
-            router.push("/search");
-          }
-        }}
-        className={`group flex-1 min-w-0 flex flex-col items-center justify-center h-[46px] sm:h-[54px] px-0.5 sm:px-2 rounded-xl transition-all cursor-pointer border-0 ${
-          activeTab === "search"
+      {/* 1. โปรไฟล์ */}
+      <Link
+        href="/profile/account"
+        className={`group flex-1 min-w-0 flex flex-col items-center justify-center h-[58px] sm:h-[58px] px-0.5 sm:px-2 rounded-xl transition-all cursor-pointer border-0 no-underline ${
+          activeTab === "profile"
             ? "quick-nav-item-active"
             : "bg-[var(--surface-1)] text-zinc-300 hover:text-white hover:bg-[var(--surface-3)]"
         }`}
       >
-        <Search className="h-[18px] w-[18px] sm:h-5 sm:w-5 text-[var(--text-gold)] group-hover:scale-110 transition-transform shrink-0" strokeWidth={2.2} />
-        <span className="mt-0.5 text-[clamp(9px,2.6vw,10.5px)] sm:text-[12px] font-bold text-white group-hover:text-[var(--text-gold)] whitespace-nowrap text-center leading-tight">
-          ค้นหาเกม
+        <User aria-hidden="true" className="h-[22px] w-[22px] sm:h-6 sm:w-6 shrink-0 text-[var(--text-gold)] transition-transform group-hover:scale-110" strokeWidth={2.2} />
+        <span className="mt-1 text-[clamp(10px,2.9vw,11.5px)] sm:text-[12px] font-bold text-white group-hover:text-[var(--text-gold)] whitespace-nowrap text-center leading-tight">
+          โปรไฟล์
         </span>
-      </button>
+      </Link>
 
       {/* เส้นแบ่งสีม่วงแนวตั้ง */}
       <div className="h-7 sm:h-9 w-px bg-[var(--border-gold-soft)] mx-0.5 rounded-full shrink-0" />
 
       {/* 4 เมนูหลัก */}
-      {/* 2. จัดอันดับ */}
+      {/* 2. ระดับ (VIP) */}
       <Link
         href="/vip"
-        className={`group flex-1 min-w-0 flex flex-col items-center justify-center h-[46px] sm:h-[54px] px-0.5 sm:px-2 rounded-xl transition-all cursor-pointer border-0 no-underline ${
+        className={`group flex-1 min-w-0 flex flex-col items-center justify-center h-[58px] sm:h-[58px] px-0.5 sm:px-2 rounded-xl transition-all cursor-pointer border-0 no-underline ${
           activeTab === "rank"
             ? "quick-nav-item-active"
             : "bg-[var(--surface-1)] text-zinc-300 hover:text-white hover:bg-[var(--surface-3)]"
         }`}
       >
-        <Crown aria-hidden="true" className="h-[18px] w-[18px] sm:h-5 sm:w-5 shrink-0 text-[var(--text-gold)] transition-transform group-hover:scale-110" strokeWidth={2.2} />
-        <span className="mt-0.5 text-[clamp(9px,2.6vw,10.5px)] sm:text-[12px] font-bold text-white group-hover:text-[var(--text-gold)] whitespace-nowrap text-center leading-tight">
-          จัดอันดับ
+        <Crown aria-hidden="true" className="h-[22px] w-[22px] sm:h-6 sm:w-6 shrink-0 text-[var(--text-gold)] transition-transform group-hover:scale-110" strokeWidth={2.2} />
+        <span className="mt-1 text-[clamp(10px,2.9vw,11.5px)] sm:text-[12px] font-bold text-white group-hover:text-[var(--text-gold)] whitespace-nowrap text-center leading-tight">
+          ระดับ
         </span>
       </Link>
 
       {/* 3. โปรโมชั่น */}
       <Link
         href="/promotions"
-        className={`group flex-1 min-w-0 flex flex-col items-center justify-center h-[46px] sm:h-[54px] px-0.5 sm:px-2 rounded-xl transition-all cursor-pointer border-0 no-underline ${
+        className={`group flex-1 min-w-0 flex flex-col items-center justify-center h-[58px] sm:h-[58px] px-0.5 sm:px-2 rounded-xl transition-all cursor-pointer border-0 no-underline ${
           activeTab === "promo"
             ? "quick-nav-item-active"
             : "bg-[var(--surface-1)] text-zinc-300 hover:text-white hover:bg-[var(--surface-3)]"
         }`}
       >
-        <Gift aria-hidden="true" className="h-[18px] w-[18px] sm:h-5 sm:w-5 shrink-0 text-[var(--text-gold)] transition-transform group-hover:scale-110" strokeWidth={2.2} />
-        <span className="mt-0.5 text-[clamp(9px,2.6vw,10.5px)] sm:text-[12px] font-bold text-white group-hover:text-[var(--text-gold)] whitespace-nowrap text-center leading-tight">
+        <Gift aria-hidden="true" className="h-[22px] w-[22px] sm:h-6 sm:w-6 shrink-0 text-[var(--text-gold)] transition-transform group-hover:scale-110" strokeWidth={2.2} />
+        <span className="mt-1 text-[clamp(10px,2.9vw,11.5px)] sm:text-[12px] font-bold text-white group-hover:text-[var(--text-gold)] whitespace-nowrap text-center leading-tight">
           โปรโมชั่น
         </span>
       </Link>
@@ -191,14 +177,14 @@ export function HeaderQuickNav({
       {/* 4. คอมมิชชั่น */}
       <Link
         href="/cashback"
-        className={`group flex-1 min-w-0 flex flex-col items-center justify-center h-[46px] sm:h-[54px] px-0.5 sm:px-2 rounded-xl transition-all cursor-pointer border-0 no-underline ${
+        className={`group flex-1 min-w-0 flex flex-col items-center justify-center h-[58px] sm:h-[58px] px-0.5 sm:px-2 rounded-xl transition-all cursor-pointer border-0 no-underline ${
           activeTab === "commission"
             ? "quick-nav-item-active"
             : "bg-[var(--surface-1)] text-zinc-300 hover:text-white hover:bg-[var(--surface-3)]"
         }`}
       >
-        <Wallet aria-hidden="true" className="h-[18px] w-[18px] sm:h-5 sm:w-5 shrink-0 text-[var(--text-gold)] transition-transform group-hover:scale-110" strokeWidth={2.2} />
-        <span className="mt-0.5 text-[clamp(9px,2.6vw,10.5px)] sm:text-[12px] font-bold text-white group-hover:text-[var(--text-gold)] whitespace-nowrap text-center leading-tight">
+        <Wallet aria-hidden="true" className="h-[22px] w-[22px] sm:h-6 sm:w-6 shrink-0 text-[var(--text-gold)] transition-transform group-hover:scale-110" strokeWidth={2.2} />
+        <span className="mt-1 text-[clamp(10px,2.9vw,11.5px)] sm:text-[12px] font-bold text-white group-hover:text-[var(--text-gold)] whitespace-nowrap text-center leading-tight">
           คอมมิชชั่น
         </span>
       </Link>
@@ -206,14 +192,14 @@ export function HeaderQuickNav({
       {/* 5. ร้านค้าเพชร */}
       <Link
         href="/gems-store"
-        className={`group flex-1 min-w-0 flex flex-col items-center justify-center h-[46px] sm:h-[54px] px-0.5 sm:px-2 rounded-xl transition-all cursor-pointer border-0 no-underline ${
+        className={`group flex-1 min-w-0 flex flex-col items-center justify-center h-[58px] sm:h-[58px] px-0.5 sm:px-2 rounded-xl transition-all cursor-pointer border-0 no-underline ${
           activeTab === "shop"
             ? "quick-nav-item-active"
             : "bg-[var(--surface-1)] text-zinc-300 hover:text-white hover:bg-[var(--surface-3)]"
         }`}
       >
-        <Gem aria-hidden="true" className="h-[18px] w-[18px] sm:h-5 sm:w-5 shrink-0 text-[var(--text-gold)] transition-transform group-hover:scale-110" strokeWidth={2.2} />
-        <span className="mt-0.5 text-[clamp(9px,2.6vw,10.5px)] sm:text-[12px] font-bold text-white group-hover:text-[var(--text-gold)] whitespace-nowrap text-center leading-tight">
+        <Gem aria-hidden="true" className="h-[22px] w-[22px] sm:h-6 sm:w-6 shrink-0 text-[var(--text-gold)] transition-transform group-hover:scale-110" strokeWidth={2.2} />
+        <span className="mt-1 text-[clamp(10px,2.9vw,11.5px)] sm:text-[12px] font-bold text-white group-hover:text-[var(--text-gold)] whitespace-nowrap text-center leading-tight">
           ร้านค้าเพชร
         </span>
       </Link>
@@ -347,24 +333,24 @@ export function Header({
           style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}
         >
         {/* โลโก้อยู่ที่เดียวทั้งสองสถานะ — guest ↔ member ไม่ remount รูป (กัน LCP/กระพริบตอน session resolve) */}
-        <div className={isLoggedIn ? "border-0 bg-transparent px-3 pt-1 pb-1" : "border-0 bg-transparent px-3 py-1"}>
+        <div className={"border-0 bg-transparent px-4 py-2.5"}>
           <div className={`flex items-center justify-between${isLoggedIn ? " gap-2" : ""}`}>
             <CosmicLogoLink
               size="header"
               priority
               onClick={() => onSelectCat?.("home")}
-              className={isLoggedIn ? "[&_img]:!h-5" : undefined}
+              className={isLoggedIn ? "[&_img]:!h-7" : undefined}
             />
 
             {isLoggedIn ? (
               <div className="flex items-center gap-1.5 sm:gap-2.5">
                 {/* กล่องเครดิตคงเหลือ Capsule */}
-                <div className="flex items-center gap-1.5 rounded-full border-0 bg-[var(--bg-surface)] px-3 sm:px-3.5 py-0.5">
-                  <div className="flex flex-col text-[11px] leading-tight min-w-[64px] sm:min-w-[82px]">
+                <div className="flex items-center gap-1.5 rounded-full border-0 bg-[var(--bg-surface)] px-3.5 py-1.5">
+                  <div className="flex flex-col text-[11px] leading-tight min-w-[84px]">
                     {/* แถวเครดิต (เครดิตคงเหลือ: 1,580.00) */}
                     <div className="flex items-center justify-between gap-2 pt-0.5">
-                      <Wallet className="h-3.5 w-3.5 shrink-0 text-white/80" strokeWidth={2.2} aria-label="เครดิต" role="img" />
-                      <span className="cosmic-value cosmic-value--emphasis font-semibold font-mono text-[12px]">
+                      <Wallet className="h-4 w-4 shrink-0 text-white/80" strokeWidth={2.2} aria-label="เครดิต" role="img" />
+                      <span className="cosmic-value cosmic-value--emphasis font-semibold font-mono text-[14px]">
                         {balanceAmount.toLocaleString("en-US", {
                           minimumFractionDigits: 2,
                           maximumFractionDigits: 2,
@@ -383,9 +369,9 @@ export function Header({
                   type="button"
                   aria-label="เมนู"
                   onClick={toggleMobileMenu}
-                  className="grid h-8 w-8 place-items-center cursor-pointer active:scale-95 transition-transform"
+                  className="grid h-10 w-10 place-items-center cursor-pointer active:scale-95 transition-transform"
                 >
-                  <Menu className="h-[22px] w-[22px] text-white" strokeWidth={2.5} />
+                  <Menu className="h-6 w-6 text-white" strokeWidth={2.5} />
                 </button>
               </div>
             ) : (
@@ -408,9 +394,9 @@ export function Header({
                 type="button"
                 aria-label="เมนู"
                 onClick={openMobileMenu}
-                className="grid h-8 w-8 place-items-center cursor-pointer active:scale-95 transition-transform"
+                className="grid h-10 w-10 place-items-center cursor-pointer active:scale-95 transition-transform"
               >
-                <Menu className="h-[22px] w-[22px] text-white" strokeWidth={2.5} />
+                <Menu className="h-6 w-6 text-white" strokeWidth={2.5} />
               </button>
             </div>
             )}
@@ -425,7 +411,7 @@ export function Header({
         />
 
         {/* Mobile Quick Navigation Bar — เลื่อนตามหน้า (ไม่อยู่ในแถบ fixed) */}
-        <div className="w-full px-2 pb-1.5 pt-2">
+        <div className="w-full px-3 pb-2 pt-3">
           <HeaderQuickNav />
         </div>
 

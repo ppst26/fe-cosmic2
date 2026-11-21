@@ -34,7 +34,7 @@ const FloatingControlsImpl: React.FC<FloatingControlsProps> = ({
   };
 
   return (
-    <div className="fixed bottom-[88px] right-3 z-40 flex flex-col items-center gap-3 md:bottom-6 md:right-5">
+    <div className="fixed bottom-[calc(80px+env(safe-area-inset-bottom,0px))] right-3 z-40 flex flex-col items-center gap-3 md:bottom-6 md:right-5">
       {/* Scroll to Top */}
       {showScrollTop && (
         <button

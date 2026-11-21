@@ -115,15 +115,15 @@ export function GameLobbySection({ content }: GameLobbySectionProps) {
   };
 
   return (
-    <section className="md:hidden w-full bg-[color-mix(in_srgb,var(--bg-app)_5%,transparent)]0 text-white select-none">
-      <div className="mx-auto flex w-full max-w-[var(--lobby-content-max)] items-start gap-1.5 sm:gap-2 px-2 sm:px-4 py-2 sm:py-4">
+    <section className="md:hidden w-full text-white select-none">
+      <div className="mx-auto flex w-full max-w-[var(--lobby-content-max)] items-start gap-2.5 px-3 pb-4 pt-3 sm:gap-3 sm:px-4 sm:pt-4">
         {/* Sidebar หมวด — คอมโพเนนต์เดียวกับหน้าหมวดเกม (ขนาด/ตำแหน่งเท่ากัน ไม่ขยับตอนสลับหน้า) */}
         <LobbyCategorySidebar />
 
         {/* Content */}
         <div className="min-w-0 flex-1">
           {!drilldownCategory && (
-            <div className="mb-4 space-y-4">
+            <div className="mb-5 space-y-4">
               {/* มือถือซ่อนการ์ด HOT PROMO / QUEST / ชวนเพื่อน และกิจกรรมที่น่าสนใจ */}
               <div className="hidden">
                 <QuickActionCards />
@@ -150,10 +150,10 @@ export function GameLobbySection({ content }: GameLobbySectionProps) {
               const title = section.titleKey ? t(section.titleKey) : section.title;
 
               return (
-                <div key={section.id} className={sectionIndex === 0 ? "" : "mt-4 sm:mt-5"}>
+                <div key={section.id} className={sectionIndex === 0 ? "" : "mt-5"}>
                   {/* Section title */}
-                  <div className="card-head mb-2 flex h-9 items-center rounded-md border-0 bg-[var(--bg-surface)] px-2.5 sm:mb-2.5 sm:h-11 sm:px-4">
-                    <Flame className="mr-1 sm:mr-2 h-4 sm:h-5 w-4 sm:w-5 fill-[var(--gold-500)] text-[var(--text-gold)]" />
+                  <div className="card-head mb-3 flex h-10 items-center rounded-md border-0 bg-[var(--bg-surface)] px-3 sm:h-11 sm:px-4">
+                    <Flame className="mr-2 h-4 w-4 sm:h-5 sm:w-5 fill-[var(--gold-500)] text-[var(--text-gold)]" />
                     <h2 className="truncate text-[13px] sm:text-[16px] md:text-[18px] font-semibold text-white">
                       {title}
                     </h2>
@@ -178,7 +178,7 @@ export function GameLobbySection({ content }: GameLobbySectionProps) {
 
           {!drilldownCategory && (
 
-            <div className="mt-3 sm:mt-5">
+            <div className="mt-5">
 
               <MostOnlineSection items={content.mostOnline} />
 

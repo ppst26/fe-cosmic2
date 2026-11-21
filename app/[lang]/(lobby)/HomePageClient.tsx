@@ -44,7 +44,7 @@ export function HomePageBody({ content }: { content: LobbyContent }) {
       <GameLobbySection content={content} />
 
       {/* PWA: ชวนเพิ่มลงหน้าจอหลัก (มือถือเท่านั้น) */}
-      <div className="px-4 lg:hidden">
+      <div className="px-3 lg:hidden">
         <HomeScreenShortcutPromo className="mt-8 sm:mt-10" />
       </div>
 

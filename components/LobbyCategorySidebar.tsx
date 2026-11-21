@@ -18,8 +18,8 @@ export function LobbyCategorySidebar({ className = "" }: { className?: string })
   const activeId = resolveLobbyCategoryFromPath(pathname, CATEGORIES_DATA);
 
   return (
-    <aside className={`${className} sticky top-[calc(var(--mobile-chrome-height,56px)+8px)] z-30 w-[66px] shrink-0 self-start overflow-y-auto min-[390px]:w-[72px] sm:w-[86px] max-h-[calc(100dvh-var(--mobile-chrome-height,56px)-96px)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}>
-      <nav className="space-y-1 sm:space-y-2" aria-label={t("categoryNav.ariaLabel")}>
+    <aside className={`${className} sticky top-[calc(var(--mobile-chrome-height,56px)+12px)] z-30 w-[66px] shrink-0 self-start overflow-y-auto min-[390px]:w-[72px] sm:w-[86px] max-h-[calc(100dvh-var(--mobile-chrome-height,56px)-96px)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}>
+      <nav className="space-y-2" aria-label={t("categoryNav.ariaLabel")}>
         {CATEGORIES_DATA.map((cat) => {
           const active = activeId === cat.id;
           return (

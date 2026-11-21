@@ -525,11 +525,11 @@
   align-items: center;
   justify-content: center;
   min-width: 0 !important;
-  height: 2rem !important;
-  min-height: 2rem !important;
-  max-height: 2rem !important;
+  height: 2.5rem !important;
+  min-height: 2.5rem !important;
+  max-height: 2.5rem !important;
   padding: 0 0.75rem !important;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;

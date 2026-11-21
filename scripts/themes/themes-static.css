@@ -112,9 +112,25 @@
 }
 
 [data-theme]:not([data-theme="black-purple"]) .mobile-chrome-surface--top,
-[data-theme]:not([data-theme="black-purple"]) .mobile-chrome-surface--bottom {
+[data-theme]:not([data-theme="black-purple"]) .mobile-chrome-surface--bottom,
+[data-theme]:not([data-theme="black-purple"]) .mobile-chrome-surface--quick {
   background: var(--chrome-bg);
   border-bottom: 0;
+}
+
+/* แถบเมนูลัดมือถือ (โปรไฟล์/ระดับ/...) — ไล่สีตามธีม · ปุ่มเป็นโปร่งบนพื้นไล่สี · active เด่นขึ้น */
+[data-theme]:not([data-theme="black-purple"]) .mobile-chrome-surface--quick {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+[data-theme]:not([data-theme="black-purple"]) .mobile-chrome-surface--quick > a:not(.quick-nav-item-active),
+[data-theme]:not([data-theme="black-purple"]) .mobile-chrome-surface--quick > button:not(.quick-nav-item-active) {
+  background: var(--t-chrome-inner-fill, rgba(0, 0, 0, 0.22));
+}
+
+[data-theme]:not([data-theme="black-purple"]) .mobile-chrome-surface--quick .quick-nav-item-active {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
 }
 
 [data-theme]:not([data-theme="black-purple"]) .theme-footer-brand {

@@ -32,7 +32,7 @@ export const NotificationBellButton = React.forwardRef<
       type={type}
       className={cn(
         "relative grid shrink-0 cursor-pointer place-items-center border-0 bg-transparent text-icon-accent transition-colors hover:bg-white/10 active:scale-95",
-        small ? "h-8 w-8 rounded-full" : "h-11 w-11 rounded-xl",
+        small ? "h-10 w-10 rounded-full" : "h-11 w-11 rounded-xl",
         className,
       )}
       aria-label={props["aria-label"] ?? t("notifications.title")}
@@ -41,7 +41,7 @@ export const NotificationBellButton = React.forwardRef<
       <span
         className={cn(
           "relative shrink-0",
-          small ? "h-[18px] w-[18px]" : "h-[22px] w-[22px]",
+          small ? "h-[22px] w-[22px]" : "h-[22px] w-[22px]",
         )}
         aria-hidden
       >
