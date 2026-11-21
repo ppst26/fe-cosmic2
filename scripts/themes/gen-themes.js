@@ -6,6 +6,7 @@
  */
 const fs = require("fs");
 const path = require("path");
+const { loadSharedPresets, extraTokens } = require("./lib/shared-presets");
 process.chdir(path.resolve(__dirname, "../.."));
 
 // สีตัวอย่าง (colors/bgColor) มาจาก array ใน setTheme ของ demo-legend-pro
@@ -49,12 +50,18 @@ const ROLES = {
   "venom": { ga: "#3f6212", gb: "#1a2e05", icon: "#bef264", action: "#a3e635", at: "#1a2e05", active: "#4d7c0f", act: "#ffffff" },
   "nebula": { ga: "#3730a3", gb: "#1e1b4b", icon: "#a5b4fc", action: "#818cf8", at: "#12104a", active: "#4338ca", act: "#ffffff" },
 };
-for (const t of T) Object.assign(t, ROLES[t.key]);
+for (const t of T) Object.assign(t, ROLES[t.key], { group: "gradient", style: "mono", glow: true });
+
+// preset กลาง (solid / gradient) — scripts/themes/presets.shared.json (ไฟล์เดียวกันทุกโปรเจกต์)
+const shared = loadSharedPresets(__dirname);
+// bp ใช้ ps/pe = ปุ่มหลัก — preset กลางใช้สี action
+T.push(...shared.rows.map((r) => ({ ...r, ps: r.action, pe: r.action, on: r.at })));
+if (process.env.THEME_REPORT) console.table(shared.report);
 
 const mix = (a, pa, b) => `color-mix(in srgb, ${a} ${pa}%, ${b})`;
 
 function common(t) {
-  return `  --t-ps: ${t.action};
+  let css = `  --t-ps: ${t.action};
   --t-pe: ${mix(t.action, 80, "black")};
   --t-ga: ${t.ga};
   --icon-accent: var(--t-icon);
@@ -108,6 +115,64 @@ function common(t) {
   --sheet-soft-fill-hover: linear-gradient(145deg, ${mix("var(--surface-4)", 90, "transparent")}, ${mix("var(--bg-surface)", 92, "transparent")});
   --sheet-row-fill: linear-gradient(145deg, ${mix("var(--bg-surface)", 92, "transparent")}, ${mix("var(--bg-surface-2)", 95, "transparent")});
   --sheet-row-fill-hover: linear-gradient(145deg, var(--surface-4), var(--bg-surface));`;
+  const extra = extraTokens(t);
+  if (t.glow === false) extra.push("--t-page-glow: 0;");
+  if (t.group === "solid") {
+    // solid = ปุ่ม/แท็บเรียบสีเดียว (ไม่ไล่เข้มลง)
+    extra.push(
+      "--t-pe: var(--t-ps);",
+      "--primary-glow-blue: transparent;",
+      "--tab-active-bg: linear-gradient(var(--t-active), var(--t-active));",
+      "--chrome-bg: linear-gradient(var(--t-ga), var(--t-ga));",
+    );
+  }
+  return extra.length ? css + "\n  " + extra.join("\n  ") : css;
+}
+
+/** แถบหมวดเกม (desktop CategoryNav + sidebar มือถือ .tab-btn--sidebar) ตามสี rail ของ preset กลาง — ธีมเดิมไม่มี rail จึงไม่ได้กฎนี้ */
+function railRules(t) {
+  if (!t.rail) return "";
+  const k = `[data-theme="${t.key}"]`;
+  const d = `html${k}[data-mode="dark"]:not([data-none])`;
+  return `
+${d} .category-nav-desktop {
+  background: var(--t-rail-bg);
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+}
+${d} .category-nav-desktop__item {
+  color: var(--t-rail-fg);
+}
+${d} .category-nav-desktop__item:hover {
+  color: var(--t-rail-fg);
+  background: var(--t-rail-item-bg);
+}
+${d} .category-nav-desktop__item.is-active {
+  color: var(--t-rail-active-fg);
+  background: var(--t-rail-active-bg);
+}
+${d} .category-nav-desktop__glow {
+  display: none;
+}
+${d} .category-nav-desktop__indicator {
+  background: var(--t-rail-active-fg);
+}
+html${k} .tab-btn--sidebar {
+  background: var(--t-rail-item-bg);
+  color: var(--t-rail-fg);
+  border-color: transparent;
+}
+html${k} .tab-btn--sidebar .label {
+  color: var(--t-rail-fg);
+}
+html${k} .tab-btn--sidebar.active {
+  background: var(--t-rail-active-bg);
+  border-color: transparent;
+}
+html${k} .tab-btn--sidebar.active .label,
+html${k} .tab-btn--sidebar.active .icon {
+  color: var(--t-rail-active-fg);
+}`;
 }
 
 function darkBlock(t) {
@@ -237,27 +302,31 @@ const header = `/**
  * มืด: เปลี่ยนพื้นผิว + สีปุ่มหลัก · สว่าง: กลับสเกลตัวอักษร/เส้น และกลับสเกล --color-white/zinc ของ Tailwind
  */
 `;
-fs.writeFileSync("app/styles/themes.css", header + T.map((t) => (t.dark ? darkBlock(t) : lightBlock(t))).join("\n\n") + "\n" + fs.readFileSync(__dirname + "/themes-static.css", "utf8"));
+fs.writeFileSync("app/styles/themes.css", header + T.map((t) => (t.dark ? darkBlock(t) : lightBlock(t))).join("\n\n") + "\n" + fs.readFileSync(__dirname + "/themes-static.css", "utf8") + "\n/* ---- แถบหมวดเกมของ preset กลาง (solid / duo) — สร้างจาก presets.shared.json ---- */" + T.map(railRules).join("\n") + "\n");
 
 const ts = `/**
  * รายการธีม (สร้างจาก scripts/themes/gen-themes.js — อย่าแก้มือ) — colors/bgColor ใช้วาดการ์ดตัวอย่างใน ThemeCustomizerModal
  * ค่า token จริงอยู่ใน app/styles/themes.css
  */
-export const DEFAULT_THEME = "mr-bond";
+export const DEFAULT_THEME = "black-purple";
 export const THEME_STORAGE_KEY = "themeColor";
 
 export interface ThemeOption {
   key: string;
   name: string;
   isDark: boolean;
+  /** solid = navbar เรียบ · gradient = ไล่สี */
+  group: "solid" | "gradient";
+  /** solid: tonal | complementary · gradient: mono | duo */
+  style: "tonal" | "complementary" | "mono" | "duo";
   colors: string[];
   bgColor: string;
 }
 
 export const THEMES: ThemeOption[] = ${JSON.stringify(
   [
-    { key: "black-purple", name: "Black Purple", isDark: true, colors: ["#4a1fc4", "#0d1527", "#1383b8"], bgColor: "#090909" },
-    ...T.map((t) => ({ key: t.key, name: t.name, isDark: t.dark, colors: t.colors, bgColor: t.bg })),
+    { key: "black-purple", name: "Black Purple", isDark: true, group: "gradient", style: "mono", colors: ["#4a1fc4", "#0d1527", "#1383b8"], bgColor: "#090909" },
+    ...T.map((t) => ({ key: t.key, name: t.name, isDark: t.dark, group: t.group, style: t.style, colors: t.colors, bgColor: t.bg })),
   ],
   null,
   2

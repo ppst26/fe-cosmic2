@@ -11,6 +11,8 @@ body::before {
 }
 
 body::after {
+  /* preset กลาง solid/duo ตั้ง --t-page-glow: 0 → พื้นหลังชั้นหลังสุดเป็นสีกลางจริง (ธีมเดิมไม่ตั้ง = 1) */
+  opacity: var(--t-page-glow, 1);
   background:
     radial-gradient(
       ellipse 125% 88% at 50% 102%,

@@ -1,10 +1,33 @@
 "use client";
 
 import { usePresence } from "@/lib/usePresence";
-import React from "react";
+import React, { useState } from "react";
 import { Crown } from "lucide-react";
 import { useTheme } from "@/lib/theme";
 import { THEMES, type ThemeOption } from "@/lib/themes";
+
+type ThemeGroup = ThemeOption["group"];
+type ThemeStyle = ThemeOption["style"];
+
+/** กลุ่มใหญ่ → กลุ่มย่อยตามลำดับที่แสดง (ตรงกับ group/style ใน scripts/themes/presets.shared.json) */
+const GROUPS: { id: ThemeGroup; label: string; styles: { id: ThemeStyle; label: string }[] }[] = [
+  {
+    id: "solid",
+    label: "สีเรียบ (Solid)",
+    styles: [
+      { id: "tonal", label: "โทนเดียวกัน เข้ม-อ่อน" },
+      { id: "complementary", label: "สีตรงข้าม" },
+    ],
+  },
+  {
+    id: "gradient",
+    label: "ไล่สี (Gradient)",
+    styles: [
+      { id: "mono", label: "ไล่เฉดสีเดียว" },
+      { id: "duo", label: "ไล่สีคู่แมทช์" },
+    ],
+  },
+];
 
 interface ThemeCustomizerModalProps {
   isOpen: boolean;
@@ -78,13 +101,14 @@ function ThemeGrid({
 export const ThemeCustomizerModal: React.FC<ThemeCustomizerModalProps> = ({ isOpen, onClose }) => {
   const presence = usePresence(isOpen);
   const { theme, setTheme } = useTheme();
+  const [group, setGroup] = useState<ThemeGroup>(() => THEMES.find((x) => x.key === theme)?.group ?? "gradient");
   const pick = (key: string) => {
     setTheme(key);
     onClose();
   };
   if (!presence.render) return null;
 
-  const darkThemes = THEMES.filter((t) => t.isDark);
+  const current = GROUPS.find((g) => g.id === group) ?? GROUPS[1];
 
   return (
     <div data-presence={presence.state} className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 animate-fade-in">
@@ -104,7 +128,30 @@ export const ThemeCustomizerModal: React.FC<ThemeCustomizerModalProps> = ({ isOp
           </button>
         </div>
 
-        <ThemeGrid title="Dark Themes (ธีมมืด)" themes={darkThemes} activeTheme={theme} onSelect={pick} />
+        <div role="tablist" aria-label="Cosmic Theme" className="mt-4 grid grid-cols-2 gap-1 rounded-xl bg-[var(--bg-surface-2)] p-1">
+          {GROUPS.map((g) => (
+            <button
+              key={g.id}
+              type="button"
+              role="tab"
+              aria-selected={group === g.id}
+              onClick={() => setGroup(g.id)}
+              className={`h-9 cursor-pointer rounded-lg border-0 text-sm font-semibold transition-colors ${
+                group === g.id
+                  ? "bg-[var(--t-ps,var(--accent-primary))] text-[var(--t-at,#fff)]"
+                  : "bg-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              {g.label}
+            </button>
+          ))}
+        </div>
+
+        {current.styles.map((st) => {
+          const themes = THEMES.filter((t) => t.isDark && t.group === group && t.style === st.id);
+          if (themes.length === 0) return null;
+          return <ThemeGrid key={st.id} title={st.label} themes={themes} activeTheme={theme} onSelect={pick} />;
+        })}
 
         <div className="mt-6 pt-4 border-t border-white/10 text-center">
           <p className="text-xs text-zinc-400 font-medium">

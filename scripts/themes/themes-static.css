@@ -34,27 +34,28 @@
 
 /* ---- พื้นไล่สี ga→gb: header · footer · หัวการ์ด (.card-head) — ตัวหนังสือขาวเสมอ ---- */
 [data-theme]:not([data-theme="black-purple"]) :is(.theme-brand-surface, .card-head) {
-  color: #ffffff;
-  --color-white: #ffffff;
-  --color-zinc-100: #ffffff;
-  --color-zinc-200: rgba(255, 255, 255, 0.92);
-  --color-zinc-300: rgba(255, 255, 255, 0.88);
-  --color-zinc-400: rgba(255, 255, 255, 0.82);
-  --color-zinc-500: rgba(255, 255, 255, 0.7);
-  --text-primary: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.88);
-  --text-muted: rgba(255, 255, 255, 0.72);
-  --semantic-emphasis: #ffffff;
-  --semantic-neutral: rgba(255, 255, 255, 0.85);
-  --semantic-muted: rgba(255, 255, 255, 0.7);
-  --icon-accent: rgba(255, 255, 255, 0.92);
-  --cta-secondary-border: rgba(255, 255, 255, 0.9);
-  --cta-secondary-border-hover: #ffffff;
+  /* สีตัวอักษรบน chrome = --t-chrome-fg (preset กลางที่พื้นสว่าง/พาสเทลตั้งเป็นสีเข้ม) — ธีมเดิมไม่ตั้ง → ขาวเหมือนเดิม */
+  color: var(--t-chrome-fg, #ffffff);
+  --color-white: var(--t-chrome-fg, #ffffff);
+  --color-zinc-100: var(--t-chrome-fg, #ffffff);
+  --color-zinc-200: var(--t-chrome-fg-soft, rgba(255, 255, 255, 0.92));
+  --color-zinc-300: var(--t-chrome-fg-soft, rgba(255, 255, 255, 0.88));
+  --color-zinc-400: var(--t-chrome-fg-soft, rgba(255, 255, 255, 0.82));
+  --color-zinc-500: var(--t-chrome-fg-muted, rgba(255, 255, 255, 0.7));
+  --text-primary: var(--t-chrome-fg, #ffffff);
+  --text-secondary: var(--t-chrome-fg-soft, rgba(255, 255, 255, 0.88));
+  --text-muted: var(--t-chrome-fg-muted, rgba(255, 255, 255, 0.72));
+  --semantic-emphasis: var(--t-chrome-fg, #ffffff);
+  --semantic-neutral: var(--t-chrome-fg-soft, rgba(255, 255, 255, 0.85));
+  --semantic-muted: var(--t-chrome-fg-muted, rgba(255, 255, 255, 0.7));
+  --icon-accent: var(--t-chrome-fg-soft, rgba(255, 255, 255, 0.92));
+  --cta-secondary-border: var(--t-chrome-fg-soft, rgba(255, 255, 255, 0.9));
+  --cta-secondary-border-hover: var(--t-chrome-fg, #ffffff);
 }
 
-/* ช่อง/ปุ่มวงกลมที่ใช้พื้น surface ภายในแถบไล่สี → โปร่งเข้มบางๆ ให้ข้อความขาวอ่านได้ */
+/* ช่อง/ปุ่มวงกลมที่ใช้พื้น surface ภายในแถบไล่สี → โปร่งเข้มบางๆ ให้ข้อความขาวอ่านได้ (chrome สว่าง = โปร่งขาว) */
 [data-theme]:not([data-theme="black-purple"]) .theme-brand-surface [class*="bg-[var(--bg-surface"]:not(.theme-dropdown) {
-  background: rgba(0, 0, 0, 0.22);
+  background: var(--t-chrome-inner-fill, rgba(0, 0, 0, 0.22));
 }
 
 /* dropdown ที่หล่นจากเมนู desktop (เมนูผู้ใช้ / แจ้งเตือน) — พื้นทึบสีธีม ไม่โปร่งใส */
@@ -65,11 +66,11 @@
 
 /* ข้อความ VIP (สีทอง/เทา) และไอคอนในปุ่ม outline บนพื้นไล่สี — ขาวให้อ่านออก */
 [data-theme]:not([data-theme="black-purple"]) .theme-brand-surface .text-meta-gold {
-  color: rgba(255, 255, 255, 0.88);
+  color: var(--t-chrome-fg-soft, rgba(255, 255, 255, 0.88));
 }
 
 [data-theme]:not([data-theme="black-purple"]) .theme-brand-surface .btn-gold-outline svg {
-  color: #ffffff;
+  color: var(--t-chrome-fg, #ffffff);
 }
 
 /* ปุ่มออกจากระบบ (แดง) บน dropdown พื้นแดง — ใช้ชมพูอ่อนให้อ่านออก */
@@ -107,7 +108,7 @@
 }
 
 [data-theme]:not([data-theme="black-purple"]) .theme-brand-surface .btn-gold-outline {
-  color: #ffffff;
+  color: var(--t-chrome-fg, #ffffff);
 }
 
 [data-theme]:not([data-theme="black-purple"]) .mobile-chrome-surface--top,
@@ -126,10 +127,10 @@
   border: 0;
 }
 
-/* โลโก้บนพื้นไล่สี = ขาวล้วน */
+/* โลโก้บนพื้นไล่สี = สีเดียวกับตัวอักษร chrome (ขาวล้วน / ดำล้วนเมื่อพื้นสว่าง) */
 [data-theme]:not([data-theme="black-purple"]) .theme-brand-surface .cosmic-logo--dark {
   display: inline-block;
-  filter: brightness(0) invert(1);
+  filter: var(--t-chrome-logo-filter, brightness(0) invert(1));
 }
 
 [data-theme]:not([data-theme="black-purple"]) .theme-brand-surface .cosmic-logo--light {
@@ -142,7 +143,7 @@
 }
 
 [data-theme]:not([data-theme="black-purple"]) :is(.theme-brand-surface, .card-head) svg.lucide[class*="text-zinc-"] {
-  color: rgba(255, 255, 255, 0.92);
+  color: var(--t-chrome-fg-soft, rgba(255, 255, 255, 0.92));
 }
 
 /* ---- แท็บ active / quick nav active = สี active ของธีม ---- */
@@ -161,7 +162,7 @@
 
 [data-theme] .quick-nav-item-active span,
 [data-theme] .quick-nav-item-active svg {
-  color: #ffffff !important;
+  color: var(--t-chrome-fg, #ffffff) !important;
 }
 
 [data-theme]:not([data-theme="black-purple"]) .cosmic-line-tab[aria-selected="true"],

@@ -1188,6 +1188,1395 @@
   --sheet-row-fill-hover: linear-gradient(145deg, var(--surface-4), var(--bg-surface));
 }
 
+[data-theme="solid-violet"] {
+  color-scheme: dark;
+  --bg-app: #0a0a0b;
+  --bg-app-deep: color-mix(in srgb, #0a0a0b 70%, black);
+  --bg-nav: #2a1660;
+  --bg-surface: #141416;
+  --bg-surface-2: #101012;
+  --bg-input: #101012;
+  --surface-4: color-mix(in srgb, #101012 88%, white);
+  --surface-active: color-mix(in srgb, #101012 78%, #a78bfa);
+  --card-solid: #141416;
+  --card-solid-2: #101012;
+  --inner-card-gray: #1d1d20;
+  --inner-card-gray-border: rgba(255, 255, 255, 0.06);
+  --surface-border: rgba(255, 255, 255, 0.08);
+  --border-subtle: color-mix(in srgb, #141416 82%, white);
+  --border-default: color-mix(in srgb, #141416 76%, white);
+  --border-strong: color-mix(in srgb, #141416 66%, white);
+  --page-ambient: linear-gradient(180deg, #0a0a0b 0%, color-mix(in srgb, #0a0a0b 82%, black) 100%);
+  --tab-solid-bg: #101012;
+  --tab-solid-bg-hover: color-mix(in srgb, #101012 90%, white);
+  --tab-active-bg: linear-gradient(180deg, #c4b5fd, color-mix(in srgb, #c4b5fd 84%, black));
+  --tab-border: rgba(255, 255, 255, 0.1);
+  --t-ps: #a78bfa;
+  --t-pe: color-mix(in srgb, #a78bfa 80%, black);
+  --t-ga: #2a1660;
+  --icon-accent: var(--t-icon);
+  --cta-gold-fg: #1a0b3d;
+  --t-at: #1a0b3d;
+  --t-gb: #2a1660;
+  --t-icon: #c4b5fd;
+  --t-action: #a78bfa;
+  --t-active: #c4b5fd;
+  --t-active-text: #1e1048;
+  --chrome-bg: linear-gradient(180deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --card-head-bg: var(--chrome-bg);
+  --cta-secondary-border: var(--t-icon);
+  --cta-secondary-border-hover: color-mix(in srgb, var(--t-icon) 80%, white);
+  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --t-accent: #a78bfa;
+  --primary-start: var(--t-ps);
+  --primary-mid: color-mix(in srgb, var(--t-ps) 50%, var(--t-pe));
+  --primary-end: var(--t-pe);
+  --primary-text: #1a0b3d;
+  --primary-border: color-mix(in srgb, var(--t-pe) 80%, transparent);
+  --primary-glow-purple: color-mix(in srgb, var(--t-ps) 34%, transparent);
+  --primary-glow-blue: color-mix(in srgb, var(--t-pe) 16%, transparent);
+  --solid-dark-bg: color-mix(in srgb, var(--t-ps) 55%, black);
+  --solid-dark-bg-hover: color-mix(in srgb, var(--t-ps) 65%, black);
+  --solid-dark-border: color-mix(in srgb, var(--t-pe) 35%, transparent);
+  --accent-primary: var(--t-accent);
+  --focus-ring: var(--t-accent);
+  --accent-purple: var(--t-pe);
+  --accent-blue: var(--t-accent);
+  --purple-400: var(--t-accent);
+  --purple-500: var(--t-pe);
+  --purple-600: color-mix(in srgb, var(--t-pe) 70%, black);
+  --brand-violet-400: var(--t-accent);
+  --brand-violet-500: var(--t-pe);
+  --brand-violet-600: color-mix(in srgb, var(--t-pe) 70%, black);
+  --glow-purple: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  --shadow-purple: none;
+  --shadow-purple-strong: none;
+  --gradient-brand: linear-gradient(135deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --gradient-promo: linear-gradient(120deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --line-tab-neon-gradient: linear-gradient(90deg, var(--t-active), var(--t-active));
+  --semantic-accent: var(--t-accent);
+  --brand-violet-700: color-mix(in srgb, var(--t-pe) 50%, black);
+  --nebula-violet: color-mix(in srgb, var(--t-accent) 14%, transparent);
+  --nebula-blue: color-mix(in srgb, var(--bg-surface) 35%, transparent);
+  --category-active-gradient: linear-gradient(180deg, color-mix(in srgb, var(--t-accent) 14%, transparent), color-mix(in srgb, var(--t-pe) 6%, transparent)), var(--bg-surface-2);
+  --cta-primary-glow: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  --cta-primary-glow-strong: color-mix(in srgb, var(--t-accent) 28%, transparent);
+  --sheet-soft-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 85%, transparent), color-mix(in srgb, var(--bg-surface-2) 90%, transparent));
+  --sheet-soft-fill-hover: linear-gradient(145deg, color-mix(in srgb, var(--surface-4) 90%, transparent), color-mix(in srgb, var(--bg-surface) 92%, transparent));
+  --sheet-row-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 92%, transparent), color-mix(in srgb, var(--bg-surface-2) 95%, transparent));
+  --sheet-row-fill-hover: linear-gradient(145deg, var(--surface-4), var(--bg-surface));
+  --t-rail-bg: #4527a0;
+  --t-rail-fg: #ffffff;
+  --t-rail-item-bg: color-mix(in srgb, #ffffff 14%, #4527a0);
+  --t-rail-active-bg: #c4b5fd;
+  --t-rail-active-fg: #1e1048;
+  --t-page-glow: 0;
+  --t-pe: var(--t-ps);
+  --primary-glow-blue: transparent;
+  --tab-active-bg: linear-gradient(var(--t-active), var(--t-active));
+  --chrome-bg: linear-gradient(var(--t-ga), var(--t-ga));
+}
+
+[data-theme="solid-teal"] {
+  color-scheme: dark;
+  --bg-app: #0a0a0b;
+  --bg-app-deep: color-mix(in srgb, #0a0a0b 70%, black);
+  --bg-nav: #0b3b3a;
+  --bg-surface: #141416;
+  --bg-surface-2: #101012;
+  --bg-input: #101012;
+  --surface-4: color-mix(in srgb, #101012 88%, white);
+  --surface-active: color-mix(in srgb, #101012 78%, #2dd4bf);
+  --card-solid: #141416;
+  --card-solid-2: #101012;
+  --inner-card-gray: #1d1d20;
+  --inner-card-gray-border: rgba(255, 255, 255, 0.06);
+  --surface-border: rgba(255, 255, 255, 0.08);
+  --border-subtle: color-mix(in srgb, #141416 82%, white);
+  --border-default: color-mix(in srgb, #141416 76%, white);
+  --border-strong: color-mix(in srgb, #141416 66%, white);
+  --page-ambient: linear-gradient(180deg, #0a0a0b 0%, color-mix(in srgb, #0a0a0b 82%, black) 100%);
+  --tab-solid-bg: #101012;
+  --tab-solid-bg-hover: color-mix(in srgb, #101012 90%, white);
+  --tab-active-bg: linear-gradient(180deg, #5eead4, color-mix(in srgb, #5eead4 84%, black));
+  --tab-border: rgba(255, 255, 255, 0.1);
+  --t-ps: #2dd4bf;
+  --t-pe: color-mix(in srgb, #2dd4bf 80%, black);
+  --t-ga: #0b3b3a;
+  --icon-accent: var(--t-icon);
+  --cta-gold-fg: #042f2e;
+  --t-at: #042f2e;
+  --t-gb: #0b3b3a;
+  --t-icon: #99f6e4;
+  --t-action: #2dd4bf;
+  --t-active: #5eead4;
+  --t-active-text: #042f2e;
+  --chrome-bg: linear-gradient(180deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --card-head-bg: var(--chrome-bg);
+  --cta-secondary-border: var(--t-icon);
+  --cta-secondary-border-hover: color-mix(in srgb, var(--t-icon) 80%, white);
+  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --t-accent: #2dd4bf;
+  --primary-start: var(--t-ps);
+  --primary-mid: color-mix(in srgb, var(--t-ps) 50%, var(--t-pe));
+  --primary-end: var(--t-pe);
+  --primary-text: #042f2e;
+  --primary-border: color-mix(in srgb, var(--t-pe) 80%, transparent);
+  --primary-glow-purple: color-mix(in srgb, var(--t-ps) 34%, transparent);
+  --primary-glow-blue: color-mix(in srgb, var(--t-pe) 16%, transparent);
+  --solid-dark-bg: color-mix(in srgb, var(--t-ps) 55%, black);
+  --solid-dark-bg-hover: color-mix(in srgb, var(--t-ps) 65%, black);
+  --solid-dark-border: color-mix(in srgb, var(--t-pe) 35%, transparent);
+  --accent-primary: var(--t-accent);
+  --focus-ring: var(--t-accent);
+  --accent-purple: var(--t-pe);
+  --accent-blue: var(--t-accent);
+  --purple-400: var(--t-accent);
+  --purple-500: var(--t-pe);
+  --purple-600: color-mix(in srgb, var(--t-pe) 70%, black);
+  --brand-violet-400: var(--t-accent);
+  --brand-violet-500: var(--t-pe);
+  --brand-violet-600: color-mix(in srgb, var(--t-pe) 70%, black);
+  --glow-purple: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  --shadow-purple: none;
+  --shadow-purple-strong: none;
+  --gradient-brand: linear-gradient(135deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --gradient-promo: linear-gradient(120deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --line-tab-neon-gradient: linear-gradient(90deg, var(--t-active), var(--t-active));
+  --semantic-accent: var(--t-accent);
+  --brand-violet-700: color-mix(in srgb, var(--t-pe) 50%, black);
+  --nebula-violet: color-mix(in srgb, var(--t-accent) 14%, transparent);
+  --nebula-blue: color-mix(in srgb, var(--bg-surface) 35%, transparent);
+  --category-active-gradient: linear-gradient(180deg, color-mix(in srgb, var(--t-accent) 14%, transparent), color-mix(in srgb, var(--t-pe) 6%, transparent)), var(--bg-surface-2);
+  --cta-primary-glow: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  --cta-primary-glow-strong: color-mix(in srgb, var(--t-accent) 28%, transparent);
+  --sheet-soft-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 85%, transparent), color-mix(in srgb, var(--bg-surface-2) 90%, transparent));
+  --sheet-soft-fill-hover: linear-gradient(145deg, color-mix(in srgb, var(--surface-4) 90%, transparent), color-mix(in srgb, var(--bg-surface) 92%, transparent));
+  --sheet-row-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 92%, transparent), color-mix(in srgb, var(--bg-surface-2) 95%, transparent));
+  --sheet-row-fill-hover: linear-gradient(145deg, var(--surface-4), var(--bg-surface));
+  --t-rail-bg: #0f766e;
+  --t-rail-fg: #ffffff;
+  --t-rail-item-bg: color-mix(in srgb, #ffffff 14%, #0f766e);
+  --t-rail-active-bg: #5eead4;
+  --t-rail-active-fg: #042f2e;
+  --t-page-glow: 0;
+  --t-pe: var(--t-ps);
+  --primary-glow-blue: transparent;
+  --tab-active-bg: linear-gradient(var(--t-active), var(--t-active));
+  --chrome-bg: linear-gradient(var(--t-ga), var(--t-ga));
+}
+
+[data-theme="solid-rose"] {
+  color-scheme: dark;
+  --bg-app: #0a0a0b;
+  --bg-app-deep: color-mix(in srgb, #0a0a0b 70%, black);
+  --bg-nav: #5b1230;
+  --bg-surface: #141416;
+  --bg-surface-2: #101012;
+  --bg-input: #101012;
+  --surface-4: color-mix(in srgb, #101012 88%, white);
+  --surface-active: color-mix(in srgb, #101012 78%, #f472b6);
+  --card-solid: #141416;
+  --card-solid-2: #101012;
+  --inner-card-gray: #1d1d20;
+  --inner-card-gray-border: rgba(255, 255, 255, 0.06);
+  --surface-border: rgba(255, 255, 255, 0.08);
+  --border-subtle: color-mix(in srgb, #141416 82%, white);
+  --border-default: color-mix(in srgb, #141416 76%, white);
+  --border-strong: color-mix(in srgb, #141416 66%, white);
+  --page-ambient: linear-gradient(180deg, #0a0a0b 0%, color-mix(in srgb, #0a0a0b 82%, black) 100%);
+  --tab-solid-bg: #101012;
+  --tab-solid-bg-hover: color-mix(in srgb, #101012 90%, white);
+  --tab-active-bg: linear-gradient(180deg, #fbcfe8, color-mix(in srgb, #fbcfe8 84%, black));
+  --tab-border: rgba(255, 255, 255, 0.1);
+  --t-ps: #f472b6;
+  --t-pe: color-mix(in srgb, #f472b6 80%, black);
+  --t-ga: #5b1230;
+  --icon-accent: var(--t-icon);
+  --cta-gold-fg: #3b0620;
+  --t-at: #3b0620;
+  --t-gb: #5b1230;
+  --t-icon: #fbcfe8;
+  --t-action: #f472b6;
+  --t-active: #fbcfe8;
+  --t-active-text: #500724;
+  --chrome-bg: linear-gradient(180deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --card-head-bg: var(--chrome-bg);
+  --cta-secondary-border: var(--t-icon);
+  --cta-secondary-border-hover: color-mix(in srgb, var(--t-icon) 80%, white);
+  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --t-accent: #f472b6;
+  --primary-start: var(--t-ps);
+  --primary-mid: color-mix(in srgb, var(--t-ps) 50%, var(--t-pe));
+  --primary-end: var(--t-pe);
+  --primary-text: #3b0620;
+  --primary-border: color-mix(in srgb, var(--t-pe) 80%, transparent);
+  --primary-glow-purple: color-mix(in srgb, var(--t-ps) 34%, transparent);
+  --primary-glow-blue: color-mix(in srgb, var(--t-pe) 16%, transparent);
+  --solid-dark-bg: color-mix(in srgb, var(--t-ps) 55%, black);
+  --solid-dark-bg-hover: color-mix(in srgb, var(--t-ps) 65%, black);
+  --solid-dark-border: color-mix(in srgb, var(--t-pe) 35%, transparent);
+  --accent-primary: var(--t-accent);
+  --focus-ring: var(--t-accent);
+  --accent-purple: var(--t-pe);
+  --accent-blue: var(--t-accent);
+  --purple-400: var(--t-accent);
+  --purple-500: var(--t-pe);
+  --purple-600: color-mix(in srgb, var(--t-pe) 70%, black);
+  --brand-violet-400: var(--t-accent);
+  --brand-violet-500: var(--t-pe);
+  --brand-violet-600: color-mix(in srgb, var(--t-pe) 70%, black);
+  --glow-purple: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  --shadow-purple: none;
+  --shadow-purple-strong: none;
+  --gradient-brand: linear-gradient(135deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --gradient-promo: linear-gradient(120deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --line-tab-neon-gradient: linear-gradient(90deg, var(--t-active), var(--t-active));
+  --semantic-accent: var(--t-accent);
+  --brand-violet-700: color-mix(in srgb, var(--t-pe) 50%, black);
+  --nebula-violet: color-mix(in srgb, var(--t-accent) 14%, transparent);
+  --nebula-blue: color-mix(in srgb, var(--bg-surface) 35%, transparent);
+  --category-active-gradient: linear-gradient(180deg, color-mix(in srgb, var(--t-accent) 14%, transparent), color-mix(in srgb, var(--t-pe) 6%, transparent)), var(--bg-surface-2);
+  --cta-primary-glow: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  --cta-primary-glow-strong: color-mix(in srgb, var(--t-accent) 28%, transparent);
+  --sheet-soft-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 85%, transparent), color-mix(in srgb, var(--bg-surface-2) 90%, transparent));
+  --sheet-soft-fill-hover: linear-gradient(145deg, color-mix(in srgb, var(--surface-4) 90%, transparent), color-mix(in srgb, var(--bg-surface) 92%, transparent));
+  --sheet-row-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 92%, transparent), color-mix(in srgb, var(--bg-surface-2) 95%, transparent));
+  --sheet-row-fill-hover: linear-gradient(145deg, var(--surface-4), var(--bg-surface));
+  --t-rail-bg: #be185d;
+  --t-rail-fg: #ffffff;
+  --t-rail-item-bg: color-mix(in srgb, #ffffff 14%, #be185d);
+  --t-rail-active-bg: #fbcfe8;
+  --t-rail-active-fg: #500724;
+  --t-page-glow: 0;
+  --t-pe: var(--t-ps);
+  --primary-glow-blue: transparent;
+  --tab-active-bg: linear-gradient(var(--t-active), var(--t-active));
+  --chrome-bg: linear-gradient(var(--t-ga), var(--t-ga));
+}
+
+[data-theme="solid-azure"] {
+  color-scheme: dark;
+  --bg-app: #0a0a0b;
+  --bg-app-deep: color-mix(in srgb, #0a0a0b 70%, black);
+  --bg-nav: #0c2a5c;
+  --bg-surface: #141416;
+  --bg-surface-2: #101012;
+  --bg-input: #101012;
+  --surface-4: color-mix(in srgb, #101012 88%, white);
+  --surface-active: color-mix(in srgb, #101012 78%, #60a5fa);
+  --card-solid: #141416;
+  --card-solid-2: #101012;
+  --inner-card-gray: #1d1d20;
+  --inner-card-gray-border: rgba(255, 255, 255, 0.06);
+  --surface-border: rgba(255, 255, 255, 0.08);
+  --border-subtle: color-mix(in srgb, #141416 82%, white);
+  --border-default: color-mix(in srgb, #141416 76%, white);
+  --border-strong: color-mix(in srgb, #141416 66%, white);
+  --page-ambient: linear-gradient(180deg, #0a0a0b 0%, color-mix(in srgb, #0a0a0b 82%, black) 100%);
+  --tab-solid-bg: #101012;
+  --tab-solid-bg-hover: color-mix(in srgb, #101012 90%, white);
+  --tab-active-bg: linear-gradient(180deg, #bfdbfe, color-mix(in srgb, #bfdbfe 84%, black));
+  --tab-border: rgba(255, 255, 255, 0.1);
+  --t-ps: #60a5fa;
+  --t-pe: color-mix(in srgb, #60a5fa 80%, black);
+  --t-ga: #0c2a5c;
+  --icon-accent: var(--t-icon);
+  --cta-gold-fg: #07163a;
+  --t-at: #07163a;
+  --t-gb: #0c2a5c;
+  --t-icon: #bfdbfe;
+  --t-action: #60a5fa;
+  --t-active: #bfdbfe;
+  --t-active-text: #0c1f4a;
+  --chrome-bg: linear-gradient(180deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --card-head-bg: var(--chrome-bg);
+  --cta-secondary-border: var(--t-icon);
+  --cta-secondary-border-hover: color-mix(in srgb, var(--t-icon) 80%, white);
+  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --t-accent: #60a5fa;
+  --primary-start: var(--t-ps);
+  --primary-mid: color-mix(in srgb, var(--t-ps) 50%, var(--t-pe));
+  --primary-end: var(--t-pe);
+  --primary-text: #07163a;
+  --primary-border: color-mix(in srgb, var(--t-pe) 80%, transparent);
+  --primary-glow-purple: color-mix(in srgb, var(--t-ps) 34%, transparent);
+  --primary-glow-blue: color-mix(in srgb, var(--t-pe) 16%, transparent);
+  --solid-dark-bg: color-mix(in srgb, var(--t-ps) 55%, black);
+  --solid-dark-bg-hover: color-mix(in srgb, var(--t-ps) 65%, black);
+  --solid-dark-border: color-mix(in srgb, var(--t-pe) 35%, transparent);
+  --accent-primary: var(--t-accent);
+  --focus-ring: var(--t-accent);
+  --accent-purple: var(--t-pe);
+  --accent-blue: var(--t-accent);
+  --purple-400: var(--t-accent);
+  --purple-500: var(--t-pe);
+  --purple-600: color-mix(in srgb, var(--t-pe) 70%, black);
+  --brand-violet-400: var(--t-accent);
+  --brand-violet-500: var(--t-pe);
+  --brand-violet-600: color-mix(in srgb, var(--t-pe) 70%, black);
+  --glow-purple: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  --shadow-purple: none;
+  --shadow-purple-strong: none;
+  --gradient-brand: linear-gradient(135deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --gradient-promo: linear-gradient(120deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --line-tab-neon-gradient: linear-gradient(90deg, var(--t-active), var(--t-active));
+  --semantic-accent: var(--t-accent);
+  --brand-violet-700: color-mix(in srgb, var(--t-pe) 50%, black);
+  --nebula-violet: color-mix(in srgb, var(--t-accent) 14%, transparent);
+  --nebula-blue: color-mix(in srgb, var(--bg-surface) 35%, transparent);
+  --category-active-gradient: linear-gradient(180deg, color-mix(in srgb, var(--t-accent) 14%, transparent), color-mix(in srgb, var(--t-pe) 6%, transparent)), var(--bg-surface-2);
+  --cta-primary-glow: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  --cta-primary-glow-strong: color-mix(in srgb, var(--t-accent) 28%, transparent);
+  --sheet-soft-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 85%, transparent), color-mix(in srgb, var(--bg-surface-2) 90%, transparent));
+  --sheet-soft-fill-hover: linear-gradient(145deg, color-mix(in srgb, var(--surface-4) 90%, transparent), color-mix(in srgb, var(--bg-surface) 92%, transparent));
+  --sheet-row-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 92%, transparent), color-mix(in srgb, var(--bg-surface-2) 95%, transparent));
+  --sheet-row-fill-hover: linear-gradient(145deg, var(--surface-4), var(--bg-surface));
+  --t-rail-bg: #1d4ed8;
+  --t-rail-fg: #ffffff;
+  --t-rail-item-bg: color-mix(in srgb, #ffffff 14%, #1d4ed8);
+  --t-rail-active-bg: #bfdbfe;
+  --t-rail-active-fg: #0c1f4a;
+  --t-page-glow: 0;
+  --t-pe: var(--t-ps);
+  --primary-glow-blue: transparent;
+  --tab-active-bg: linear-gradient(var(--t-active), var(--t-active));
+  --chrome-bg: linear-gradient(var(--t-ga), var(--t-ga));
+}
+
+[data-theme="solid-violet-gold"] {
+  color-scheme: dark;
+  --bg-app: #050506;
+  --bg-app-deep: color-mix(in srgb, #050506 70%, black);
+  --bg-nav: #3b1a7a;
+  --bg-surface: #111113;
+  --bg-surface-2: #0c0c0e;
+  --bg-input: #0c0c0e;
+  --surface-4: color-mix(in srgb, #0c0c0e 88%, white);
+  --surface-active: color-mix(in srgb, #0c0c0e 78%, #facc15);
+  --card-solid: #111113;
+  --card-solid-2: #0c0c0e;
+  --inner-card-gray: #1a1a1d;
+  --inner-card-gray-border: rgba(255, 255, 255, 0.06);
+  --surface-border: rgba(255, 255, 255, 0.08);
+  --border-subtle: color-mix(in srgb, #111113 82%, white);
+  --border-default: color-mix(in srgb, #111113 76%, white);
+  --border-strong: color-mix(in srgb, #111113 66%, white);
+  --page-ambient: linear-gradient(180deg, #050506 0%, color-mix(in srgb, #050506 82%, black) 100%);
+  --tab-solid-bg: #0c0c0e;
+  --tab-solid-bg-hover: color-mix(in srgb, #0c0c0e 90%, white);
+  --tab-active-bg: linear-gradient(180deg, #fff1a8, color-mix(in srgb, #fff1a8 84%, black));
+  --tab-border: rgba(255, 255, 255, 0.1);
+  --t-ps: #facc15;
+  --t-pe: color-mix(in srgb, #facc15 80%, black);
+  --t-ga: #3b1a7a;
+  --icon-accent: var(--t-icon);
+  --cta-gold-fg: #1a1300;
+  --t-at: #1a1300;
+  --t-gb: #3b1a7a;
+  --t-icon: #facc15;
+  --t-action: #facc15;
+  --t-active: #fff1a8;
+  --t-active-text: #1a1300;
+  --chrome-bg: linear-gradient(180deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --card-head-bg: var(--chrome-bg);
+  --cta-secondary-border: var(--t-icon);
+  --cta-secondary-border-hover: color-mix(in srgb, var(--t-icon) 80%, white);
+  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --t-accent: #facc15;
+  --primary-start: var(--t-ps);
+  --primary-mid: color-mix(in srgb, var(--t-ps) 50%, var(--t-pe));
+  --primary-end: var(--t-pe);
+  --primary-text: #1a1300;
+  --primary-border: color-mix(in srgb, var(--t-pe) 80%, transparent);
+  --primary-glow-purple: color-mix(in srgb, var(--t-ps) 34%, transparent);
+  --primary-glow-blue: color-mix(in srgb, var(--t-pe) 16%, transparent);
+  --solid-dark-bg: color-mix(in srgb, var(--t-ps) 55%, black);
+  --solid-dark-bg-hover: color-mix(in srgb, var(--t-ps) 65%, black);
+  --solid-dark-border: color-mix(in srgb, var(--t-pe) 35%, transparent);
+  --accent-primary: var(--t-accent);
+  --focus-ring: var(--t-accent);
+  --accent-purple: var(--t-pe);
+  --accent-blue: var(--t-accent);
+  --purple-400: var(--t-accent);
+  --purple-500: var(--t-pe);
+  --purple-600: color-mix(in srgb, var(--t-pe) 70%, black);
+  --brand-violet-400: var(--t-accent);
+  --brand-violet-500: var(--t-pe);
+  --brand-violet-600: color-mix(in srgb, var(--t-pe) 70%, black);
+  --glow-purple: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  --shadow-purple: none;
+  --shadow-purple-strong: none;
+  --gradient-brand: linear-gradient(135deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --gradient-promo: linear-gradient(120deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --line-tab-neon-gradient: linear-gradient(90deg, var(--t-active), var(--t-active));
+  --semantic-accent: var(--t-accent);
+  --brand-violet-700: color-mix(in srgb, var(--t-pe) 50%, black);
+  --nebula-violet: color-mix(in srgb, var(--t-accent) 14%, transparent);
+  --nebula-blue: color-mix(in srgb, var(--bg-surface) 35%, transparent);
+  --category-active-gradient: linear-gradient(180deg, color-mix(in srgb, var(--t-accent) 14%, transparent), color-mix(in srgb, var(--t-pe) 6%, transparent)), var(--bg-surface-2);
+  --cta-primary-glow: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  --cta-primary-glow-strong: color-mix(in srgb, var(--t-accent) 28%, transparent);
+  --sheet-soft-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 85%, transparent), color-mix(in srgb, var(--bg-surface-2) 90%, transparent));
+  --sheet-soft-fill-hover: linear-gradient(145deg, color-mix(in srgb, var(--surface-4) 90%, transparent), color-mix(in srgb, var(--bg-surface) 92%, transparent));
+  --sheet-row-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 92%, transparent), color-mix(in srgb, var(--bg-surface-2) 95%, transparent));
+  --sheet-row-fill-hover: linear-gradient(145deg, var(--surface-4), var(--bg-surface));
+  --t-rail-bg: #facc15;
+  --t-rail-fg: #1a1300;
+  --t-rail-item-bg: color-mix(in srgb, #1a1300 14%, #facc15);
+  --t-rail-active-bg: #fff1a8;
+  --t-rail-active-fg: #1a1300;
+  --t-page-glow: 0;
+  --t-pe: var(--t-ps);
+  --primary-glow-blue: transparent;
+  --tab-active-bg: linear-gradient(var(--t-active), var(--t-active));
+  --chrome-bg: linear-gradient(var(--t-ga), var(--t-ga));
+}
+
+[data-theme="solid-teal-coral"] {
+  color-scheme: dark;
+  --bg-app: #050506;
+  --bg-app-deep: color-mix(in srgb, #050506 70%, black);
+  --bg-nav: #0b4a47;
+  --bg-surface: #111113;
+  --bg-surface-2: #0c0c0e;
+  --bg-input: #0c0c0e;
+  --surface-4: color-mix(in srgb, #0c0c0e 88%, white);
+  --surface-active: color-mix(in srgb, #0c0c0e 78%, #fb7185);
+  --card-solid: #111113;
+  --card-solid-2: #0c0c0e;
+  --inner-card-gray: #1a1a1d;
+  --inner-card-gray-border: rgba(255, 255, 255, 0.06);
+  --surface-border: rgba(255, 255, 255, 0.08);
+  --border-subtle: color-mix(in srgb, #111113 82%, white);
+  --border-default: color-mix(in srgb, #111113 76%, white);
+  --border-strong: color-mix(in srgb, #111113 66%, white);
+  --page-ambient: linear-gradient(180deg, #050506 0%, color-mix(in srgb, #050506 82%, black) 100%);
+  --tab-solid-bg: #0c0c0e;
+  --tab-solid-bg-hover: color-mix(in srgb, #0c0c0e 90%, white);
+  --tab-active-bg: linear-gradient(180deg, #fecdd3, color-mix(in srgb, #fecdd3 84%, black));
+  --tab-border: rgba(255, 255, 255, 0.1);
+  --t-ps: #fb7185;
+  --t-pe: color-mix(in srgb, #fb7185 80%, black);
+  --t-ga: #0b4a47;
+  --icon-accent: var(--t-icon);
+  --cta-gold-fg: #2a0309;
+  --t-at: #2a0309;
+  --t-gb: #0b4a47;
+  --t-icon: #fda4af;
+  --t-action: #fb7185;
+  --t-active: #fecdd3;
+  --t-active-text: #2a0309;
+  --chrome-bg: linear-gradient(180deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --card-head-bg: var(--chrome-bg);
+  --cta-secondary-border: var(--t-icon);
+  --cta-secondary-border-hover: color-mix(in srgb, var(--t-icon) 80%, white);
+  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --t-accent: #fb7185;
+  --primary-start: var(--t-ps);
+  --primary-mid: color-mix(in srgb, var(--t-ps) 50%, var(--t-pe));
+  --primary-end: var(--t-pe);
+  --primary-text: #2a0309;
+  --primary-border: color-mix(in srgb, var(--t-pe) 80%, transparent);
+  --primary-glow-purple: color-mix(in srgb, var(--t-ps) 34%, transparent);
+  --primary-glow-blue: color-mix(in srgb, var(--t-pe) 16%, transparent);
+  --solid-dark-bg: color-mix(in srgb, var(--t-ps) 55%, black);
+  --solid-dark-bg-hover: color-mix(in srgb, var(--t-ps) 65%, black);
+  --solid-dark-border: color-mix(in srgb, var(--t-pe) 35%, transparent);
+  --accent-primary: var(--t-accent);
+  --focus-ring: var(--t-accent);
+  --accent-purple: var(--t-pe);
+  --accent-blue: var(--t-accent);
+  --purple-400: var(--t-accent);
+  --purple-500: var(--t-pe);
+  --purple-600: color-mix(in srgb, var(--t-pe) 70%, black);
+  --brand-violet-400: var(--t-accent);
+  --brand-violet-500: var(--t-pe);
+  --brand-violet-600: color-mix(in srgb, var(--t-pe) 70%, black);
+  --glow-purple: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  --shadow-purple: none;
+  --shadow-purple-strong: none;
+  --gradient-brand: linear-gradient(135deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --gradient-promo: linear-gradient(120deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --line-tab-neon-gradient: linear-gradient(90deg, var(--t-active), var(--t-active));
+  --semantic-accent: var(--t-accent);
+  --brand-violet-700: color-mix(in srgb, var(--t-pe) 50%, black);
+  --nebula-violet: color-mix(in srgb, var(--t-accent) 14%, transparent);
+  --nebula-blue: color-mix(in srgb, var(--bg-surface) 35%, transparent);
+  --category-active-gradient: linear-gradient(180deg, color-mix(in srgb, var(--t-accent) 14%, transparent), color-mix(in srgb, var(--t-pe) 6%, transparent)), var(--bg-surface-2);
+  --cta-primary-glow: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  --cta-primary-glow-strong: color-mix(in srgb, var(--t-accent) 28%, transparent);
+  --sheet-soft-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 85%, transparent), color-mix(in srgb, var(--bg-surface-2) 90%, transparent));
+  --sheet-soft-fill-hover: linear-gradient(145deg, color-mix(in srgb, var(--surface-4) 90%, transparent), color-mix(in srgb, var(--bg-surface) 92%, transparent));
+  --sheet-row-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 92%, transparent), color-mix(in srgb, var(--bg-surface-2) 95%, transparent));
+  --sheet-row-fill-hover: linear-gradient(145deg, var(--surface-4), var(--bg-surface));
+  --t-rail-bg: #fb7185;
+  --t-rail-fg: #2a0309;
+  --t-rail-item-bg: color-mix(in srgb, #2a0309 14%, #fb7185);
+  --t-rail-active-bg: #fecdd3;
+  --t-rail-active-fg: #2a0309;
+  --t-page-glow: 0;
+  --t-pe: var(--t-ps);
+  --primary-glow-blue: transparent;
+  --tab-active-bg: linear-gradient(var(--t-active), var(--t-active));
+  --chrome-bg: linear-gradient(var(--t-ga), var(--t-ga));
+}
+
+[data-theme="solid-navy-orange"] {
+  color-scheme: dark;
+  --bg-app: #0f0f11;
+  --bg-app-deep: color-mix(in srgb, #0f0f11 70%, black);
+  --bg-nav: #14306e;
+  --bg-surface: #18181b;
+  --bg-surface-2: #141417;
+  --bg-input: #141417;
+  --surface-4: color-mix(in srgb, #141417 88%, white);
+  --surface-active: color-mix(in srgb, #141417 78%, #fb923c);
+  --card-solid: #18181b;
+  --card-solid-2: #141417;
+  --inner-card-gray: #222226;
+  --inner-card-gray-border: rgba(255, 255, 255, 0.06);
+  --surface-border: rgba(255, 255, 255, 0.08);
+  --border-subtle: color-mix(in srgb, #18181b 82%, white);
+  --border-default: color-mix(in srgb, #18181b 76%, white);
+  --border-strong: color-mix(in srgb, #18181b 66%, white);
+  --page-ambient: linear-gradient(180deg, #0f0f11 0%, color-mix(in srgb, #0f0f11 82%, black) 100%);
+  --tab-solid-bg: #141417;
+  --tab-solid-bg-hover: color-mix(in srgb, #141417 90%, white);
+  --tab-active-bg: linear-gradient(180deg, #fed7aa, color-mix(in srgb, #fed7aa 84%, black));
+  --tab-border: rgba(255, 255, 255, 0.1);
+  --t-ps: #fb923c;
+  --t-pe: color-mix(in srgb, #fb923c 80%, black);
+  --t-ga: #14306e;
+  --icon-accent: var(--t-icon);
+  --cta-gold-fg: #2a1000;
+  --t-at: #2a1000;
+  --t-gb: #14306e;
+  --t-icon: #fdba74;
+  --t-action: #fb923c;
+  --t-active: #fed7aa;
+  --t-active-text: #1c0a00;
+  --chrome-bg: linear-gradient(180deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --card-head-bg: var(--chrome-bg);
+  --cta-secondary-border: var(--t-icon);
+  --cta-secondary-border-hover: color-mix(in srgb, var(--t-icon) 80%, white);
+  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --t-accent: #fb923c;
+  --primary-start: var(--t-ps);
+  --primary-mid: color-mix(in srgb, var(--t-ps) 50%, var(--t-pe));
+  --primary-end: var(--t-pe);
+  --primary-text: #2a1000;
+  --primary-border: color-mix(in srgb, var(--t-pe) 80%, transparent);
+  --primary-glow-purple: color-mix(in srgb, var(--t-ps) 34%, transparent);
+  --primary-glow-blue: color-mix(in srgb, var(--t-pe) 16%, transparent);
+  --solid-dark-bg: color-mix(in srgb, var(--t-ps) 55%, black);
+  --solid-dark-bg-hover: color-mix(in srgb, var(--t-ps) 65%, black);
+  --solid-dark-border: color-mix(in srgb, var(--t-pe) 35%, transparent);
+  --accent-primary: var(--t-accent);
+  --focus-ring: var(--t-accent);
+  --accent-purple: var(--t-pe);
+  --accent-blue: var(--t-accent);
+  --purple-400: var(--t-accent);
+  --purple-500: var(--t-pe);
+  --purple-600: color-mix(in srgb, var(--t-pe) 70%, black);
+  --brand-violet-400: var(--t-accent);
+  --brand-violet-500: var(--t-pe);
+  --brand-violet-600: color-mix(in srgb, var(--t-pe) 70%, black);
+  --glow-purple: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  --shadow-purple: none;
+  --shadow-purple-strong: none;
+  --gradient-brand: linear-gradient(135deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --gradient-promo: linear-gradient(120deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --line-tab-neon-gradient: linear-gradient(90deg, var(--t-active), var(--t-active));
+  --semantic-accent: var(--t-accent);
+  --brand-violet-700: color-mix(in srgb, var(--t-pe) 50%, black);
+  --nebula-violet: color-mix(in srgb, var(--t-accent) 14%, transparent);
+  --nebula-blue: color-mix(in srgb, var(--bg-surface) 35%, transparent);
+  --category-active-gradient: linear-gradient(180deg, color-mix(in srgb, var(--t-accent) 14%, transparent), color-mix(in srgb, var(--t-pe) 6%, transparent)), var(--bg-surface-2);
+  --cta-primary-glow: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  --cta-primary-glow-strong: color-mix(in srgb, var(--t-accent) 28%, transparent);
+  --sheet-soft-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 85%, transparent), color-mix(in srgb, var(--bg-surface-2) 90%, transparent));
+  --sheet-soft-fill-hover: linear-gradient(145deg, color-mix(in srgb, var(--surface-4) 90%, transparent), color-mix(in srgb, var(--bg-surface) 92%, transparent));
+  --sheet-row-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 92%, transparent), color-mix(in srgb, var(--bg-surface-2) 95%, transparent));
+  --sheet-row-fill-hover: linear-gradient(145deg, var(--surface-4), var(--bg-surface));
+  --t-rail-bg: #f97316;
+  --t-rail-fg: #1c0a00;
+  --t-rail-item-bg: color-mix(in srgb, #1c0a00 14%, #f97316);
+  --t-rail-active-bg: #fed7aa;
+  --t-rail-active-fg: #1c0a00;
+  --t-page-glow: 0;
+  --t-pe: var(--t-ps);
+  --primary-glow-blue: transparent;
+  --tab-active-bg: linear-gradient(var(--t-active), var(--t-active));
+  --chrome-bg: linear-gradient(var(--t-ga), var(--t-ga));
+}
+
+[data-theme="solid-crimson-mint"] {
+  color-scheme: dark;
+  --bg-app: #050506;
+  --bg-app-deep: color-mix(in srgb, #050506 70%, black);
+  --bg-nav: #6b0f2c;
+  --bg-surface: #111113;
+  --bg-surface-2: #0c0c0e;
+  --bg-input: #0c0c0e;
+  --surface-4: color-mix(in srgb, #0c0c0e 88%, white);
+  --surface-active: color-mix(in srgb, #0c0c0e 78%, #34d399);
+  --card-solid: #111113;
+  --card-solid-2: #0c0c0e;
+  --inner-card-gray: #1a1a1d;
+  --inner-card-gray-border: rgba(255, 255, 255, 0.06);
+  --surface-border: rgba(255, 255, 255, 0.08);
+  --border-subtle: color-mix(in srgb, #111113 82%, white);
+  --border-default: color-mix(in srgb, #111113 76%, white);
+  --border-strong: color-mix(in srgb, #111113 66%, white);
+  --page-ambient: linear-gradient(180deg, #050506 0%, color-mix(in srgb, #050506 82%, black) 100%);
+  --tab-solid-bg: #0c0c0e;
+  --tab-solid-bg-hover: color-mix(in srgb, #0c0c0e 90%, white);
+  --tab-active-bg: linear-gradient(180deg, #a7f3d0, color-mix(in srgb, #a7f3d0 84%, black));
+  --tab-border: rgba(255, 255, 255, 0.1);
+  --t-ps: #34d399;
+  --t-pe: color-mix(in srgb, #34d399 80%, black);
+  --t-ga: #6b0f2c;
+  --icon-accent: var(--t-icon);
+  --cta-gold-fg: #03241a;
+  --t-at: #03241a;
+  --t-gb: #6b0f2c;
+  --t-icon: #6ee7b7;
+  --t-action: #34d399;
+  --t-active: #a7f3d0;
+  --t-active-text: #022c1e;
+  --chrome-bg: linear-gradient(180deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --card-head-bg: var(--chrome-bg);
+  --cta-secondary-border: var(--t-icon);
+  --cta-secondary-border-hover: color-mix(in srgb, var(--t-icon) 80%, white);
+  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --t-accent: #34d399;
+  --primary-start: var(--t-ps);
+  --primary-mid: color-mix(in srgb, var(--t-ps) 50%, var(--t-pe));
+  --primary-end: var(--t-pe);
+  --primary-text: #03241a;
+  --primary-border: color-mix(in srgb, var(--t-pe) 80%, transparent);
+  --primary-glow-purple: color-mix(in srgb, var(--t-ps) 34%, transparent);
+  --primary-glow-blue: color-mix(in srgb, var(--t-pe) 16%, transparent);
+  --solid-dark-bg: color-mix(in srgb, var(--t-ps) 55%, black);
+  --solid-dark-bg-hover: color-mix(in srgb, var(--t-ps) 65%, black);
+  --solid-dark-border: color-mix(in srgb, var(--t-pe) 35%, transparent);
+  --accent-primary: var(--t-accent);
+  --focus-ring: var(--t-accent);
+  --accent-purple: var(--t-pe);
+  --accent-blue: var(--t-accent);
+  --purple-400: var(--t-accent);
+  --purple-500: var(--t-pe);
+  --purple-600: color-mix(in srgb, var(--t-pe) 70%, black);
+  --brand-violet-400: var(--t-accent);
+  --brand-violet-500: var(--t-pe);
+  --brand-violet-600: color-mix(in srgb, var(--t-pe) 70%, black);
+  --glow-purple: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  --shadow-purple: none;
+  --shadow-purple-strong: none;
+  --gradient-brand: linear-gradient(135deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --gradient-promo: linear-gradient(120deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --line-tab-neon-gradient: linear-gradient(90deg, var(--t-active), var(--t-active));
+  --semantic-accent: var(--t-accent);
+  --brand-violet-700: color-mix(in srgb, var(--t-pe) 50%, black);
+  --nebula-violet: color-mix(in srgb, var(--t-accent) 14%, transparent);
+  --nebula-blue: color-mix(in srgb, var(--bg-surface) 35%, transparent);
+  --category-active-gradient: linear-gradient(180deg, color-mix(in srgb, var(--t-accent) 14%, transparent), color-mix(in srgb, var(--t-pe) 6%, transparent)), var(--bg-surface-2);
+  --cta-primary-glow: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  --cta-primary-glow-strong: color-mix(in srgb, var(--t-accent) 28%, transparent);
+  --sheet-soft-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 85%, transparent), color-mix(in srgb, var(--bg-surface-2) 90%, transparent));
+  --sheet-soft-fill-hover: linear-gradient(145deg, color-mix(in srgb, var(--surface-4) 90%, transparent), color-mix(in srgb, var(--bg-surface) 92%, transparent));
+  --sheet-row-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 92%, transparent), color-mix(in srgb, var(--bg-surface-2) 95%, transparent));
+  --sheet-row-fill-hover: linear-gradient(145deg, var(--surface-4), var(--bg-surface));
+  --t-rail-bg: #34d399;
+  --t-rail-fg: #022c1e;
+  --t-rail-item-bg: color-mix(in srgb, #022c1e 14%, #34d399);
+  --t-rail-active-bg: #a7f3d0;
+  --t-rail-active-fg: #022c1e;
+  --t-page-glow: 0;
+  --t-pe: var(--t-ps);
+  --primary-glow-blue: transparent;
+  --tab-active-bg: linear-gradient(var(--t-active), var(--t-active));
+  --chrome-bg: linear-gradient(var(--t-ga), var(--t-ga));
+}
+
+[data-theme="grad-mocha"] {
+  color-scheme: dark;
+  --bg-app: #0a0a0b;
+  --bg-app-deep: color-mix(in srgb, #0a0a0b 70%, black);
+  --bg-nav: #271405;
+  --bg-surface: #141416;
+  --bg-surface-2: #101012;
+  --bg-input: #101012;
+  --surface-4: color-mix(in srgb, #101012 88%, white);
+  --surface-active: color-mix(in srgb, #101012 78%, #e0b184);
+  --card-solid: #141416;
+  --card-solid-2: #101012;
+  --inner-card-gray: #1d1d20;
+  --inner-card-gray-border: rgba(255, 255, 255, 0.06);
+  --surface-border: rgba(255, 255, 255, 0.08);
+  --border-subtle: color-mix(in srgb, #141416 82%, white);
+  --border-default: color-mix(in srgb, #141416 76%, white);
+  --border-strong: color-mix(in srgb, #141416 66%, white);
+  --page-ambient: linear-gradient(180deg, #0a0a0b 0%, color-mix(in srgb, #0a0a0b 82%, black) 100%);
+  --tab-solid-bg: #101012;
+  --tab-solid-bg-hover: color-mix(in srgb, #101012 90%, white);
+  --tab-active-bg: linear-gradient(180deg, #e0b184, color-mix(in srgb, #e0b184 84%, black));
+  --tab-border: rgba(255, 255, 255, 0.1);
+  --t-ps: #e0b184;
+  --t-pe: color-mix(in srgb, #e0b184 80%, black);
+  --t-ga: #78350f;
+  --icon-accent: var(--t-icon);
+  --cta-gold-fg: #2a1708;
+  --t-at: #2a1708;
+  --t-gb: #271405;
+  --t-icon: #e8c9a3;
+  --t-action: #e0b184;
+  --t-active: #e0b184;
+  --t-active-text: #2a1708;
+  --chrome-bg: linear-gradient(180deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --card-head-bg: var(--chrome-bg);
+  --cta-secondary-border: var(--t-icon);
+  --cta-secondary-border-hover: color-mix(in srgb, var(--t-icon) 80%, white);
+  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --t-accent: #e0b184;
+  --primary-start: var(--t-ps);
+  --primary-mid: color-mix(in srgb, var(--t-ps) 50%, var(--t-pe));
+  --primary-end: var(--t-pe);
+  --primary-text: #2a1708;
+  --primary-border: color-mix(in srgb, var(--t-pe) 80%, transparent);
+  --primary-glow-purple: color-mix(in srgb, var(--t-ps) 34%, transparent);
+  --primary-glow-blue: color-mix(in srgb, var(--t-pe) 16%, transparent);
+  --solid-dark-bg: color-mix(in srgb, var(--t-ps) 55%, black);
+  --solid-dark-bg-hover: color-mix(in srgb, var(--t-ps) 65%, black);
+  --solid-dark-border: color-mix(in srgb, var(--t-pe) 35%, transparent);
+  --accent-primary: var(--t-accent);
+  --focus-ring: var(--t-accent);
+  --accent-purple: var(--t-pe);
+  --accent-blue: var(--t-accent);
+  --purple-400: var(--t-accent);
+  --purple-500: var(--t-pe);
+  --purple-600: color-mix(in srgb, var(--t-pe) 70%, black);
+  --brand-violet-400: var(--t-accent);
+  --brand-violet-500: var(--t-pe);
+  --brand-violet-600: color-mix(in srgb, var(--t-pe) 70%, black);
+  --glow-purple: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  --shadow-purple: none;
+  --shadow-purple-strong: none;
+  --gradient-brand: linear-gradient(135deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --gradient-promo: linear-gradient(120deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --line-tab-neon-gradient: linear-gradient(90deg, var(--t-active), var(--t-active));
+  --semantic-accent: var(--t-accent);
+  --brand-violet-700: color-mix(in srgb, var(--t-pe) 50%, black);
+  --nebula-violet: color-mix(in srgb, var(--t-accent) 14%, transparent);
+  --nebula-blue: color-mix(in srgb, var(--bg-surface) 35%, transparent);
+  --category-active-gradient: linear-gradient(180deg, color-mix(in srgb, var(--t-accent) 14%, transparent), color-mix(in srgb, var(--t-pe) 6%, transparent)), var(--bg-surface-2);
+  --cta-primary-glow: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  --cta-primary-glow-strong: color-mix(in srgb, var(--t-accent) 28%, transparent);
+  --sheet-soft-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 85%, transparent), color-mix(in srgb, var(--bg-surface-2) 90%, transparent));
+  --sheet-soft-fill-hover: linear-gradient(145deg, color-mix(in srgb, var(--surface-4) 90%, transparent), color-mix(in srgb, var(--bg-surface) 92%, transparent));
+  --sheet-row-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 92%, transparent), color-mix(in srgb, var(--bg-surface-2) 95%, transparent));
+  --sheet-row-fill-hover: linear-gradient(145deg, var(--surface-4), var(--bg-surface));
+}
+
+[data-theme="grad-sakura"] {
+  color-scheme: dark;
+  --bg-app: #0a0a0b;
+  --bg-app-deep: color-mix(in srgb, #0a0a0b 70%, black);
+  --bg-nav: #500724;
+  --bg-surface: #141416;
+  --bg-surface-2: #101012;
+  --bg-input: #101012;
+  --surface-4: color-mix(in srgb, #101012 88%, white);
+  --surface-active: color-mix(in srgb, #101012 78%, #f9a8d4);
+  --card-solid: #141416;
+  --card-solid-2: #101012;
+  --inner-card-gray: #1d1d20;
+  --inner-card-gray-border: rgba(255, 255, 255, 0.06);
+  --surface-border: rgba(255, 255, 255, 0.08);
+  --border-subtle: color-mix(in srgb, #141416 82%, white);
+  --border-default: color-mix(in srgb, #141416 76%, white);
+  --border-strong: color-mix(in srgb, #141416 66%, white);
+  --page-ambient: linear-gradient(180deg, #0a0a0b 0%, color-mix(in srgb, #0a0a0b 82%, black) 100%);
+  --tab-solid-bg: #101012;
+  --tab-solid-bg-hover: color-mix(in srgb, #101012 90%, white);
+  --tab-active-bg: linear-gradient(180deg, #f9a8d4, color-mix(in srgb, #f9a8d4 84%, black));
+  --tab-border: rgba(255, 255, 255, 0.1);
+  --t-ps: #f9a8d4;
+  --t-pe: color-mix(in srgb, #f9a8d4 80%, black);
+  --t-ga: #be185d;
+  --icon-accent: var(--t-icon);
+  --cta-gold-fg: #3b0620;
+  --t-at: #3b0620;
+  --t-gb: #500724;
+  --t-icon: #fbcfe8;
+  --t-action: #f9a8d4;
+  --t-active: #f9a8d4;
+  --t-active-text: #3b0620;
+  --chrome-bg: linear-gradient(180deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --card-head-bg: var(--chrome-bg);
+  --cta-secondary-border: var(--t-icon);
+  --cta-secondary-border-hover: color-mix(in srgb, var(--t-icon) 80%, white);
+  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --t-accent: #f9a8d4;
+  --primary-start: var(--t-ps);
+  --primary-mid: color-mix(in srgb, var(--t-ps) 50%, var(--t-pe));
+  --primary-end: var(--t-pe);
+  --primary-text: #3b0620;
+  --primary-border: color-mix(in srgb, var(--t-pe) 80%, transparent);
+  --primary-glow-purple: color-mix(in srgb, var(--t-ps) 34%, transparent);
+  --primary-glow-blue: color-mix(in srgb, var(--t-pe) 16%, transparent);
+  --solid-dark-bg: color-mix(in srgb, var(--t-ps) 55%, black);
+  --solid-dark-bg-hover: color-mix(in srgb, var(--t-ps) 65%, black);
+  --solid-dark-border: color-mix(in srgb, var(--t-pe) 35%, transparent);
+  --accent-primary: var(--t-accent);
+  --focus-ring: var(--t-accent);
+  --accent-purple: var(--t-pe);
+  --accent-blue: var(--t-accent);
+  --purple-400: var(--t-accent);
+  --purple-500: var(--t-pe);
+  --purple-600: color-mix(in srgb, var(--t-pe) 70%, black);
+  --brand-violet-400: var(--t-accent);
+  --brand-violet-500: var(--t-pe);
+  --brand-violet-600: color-mix(in srgb, var(--t-pe) 70%, black);
+  --glow-purple: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  --shadow-purple: none;
+  --shadow-purple-strong: none;
+  --gradient-brand: linear-gradient(135deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --gradient-promo: linear-gradient(120deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --line-tab-neon-gradient: linear-gradient(90deg, var(--t-active), var(--t-active));
+  --semantic-accent: var(--t-accent);
+  --brand-violet-700: color-mix(in srgb, var(--t-pe) 50%, black);
+  --nebula-violet: color-mix(in srgb, var(--t-accent) 14%, transparent);
+  --nebula-blue: color-mix(in srgb, var(--bg-surface) 35%, transparent);
+  --category-active-gradient: linear-gradient(180deg, color-mix(in srgb, var(--t-accent) 14%, transparent), color-mix(in srgb, var(--t-pe) 6%, transparent)), var(--bg-surface-2);
+  --cta-primary-glow: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  --cta-primary-glow-strong: color-mix(in srgb, var(--t-accent) 28%, transparent);
+  --sheet-soft-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 85%, transparent), color-mix(in srgb, var(--bg-surface-2) 90%, transparent));
+  --sheet-soft-fill-hover: linear-gradient(145deg, color-mix(in srgb, var(--surface-4) 90%, transparent), color-mix(in srgb, var(--bg-surface) 92%, transparent));
+  --sheet-row-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 92%, transparent), color-mix(in srgb, var(--bg-surface-2) 95%, transparent));
+  --sheet-row-fill-hover: linear-gradient(145deg, var(--surface-4), var(--bg-surface));
+}
+
+[data-theme="grad-lagoon"] {
+  color-scheme: dark;
+  --bg-app: #0a0a0b;
+  --bg-app-deep: color-mix(in srgb, #0a0a0b 70%, black);
+  --bg-nav: #042f2e;
+  --bg-surface: #141416;
+  --bg-surface-2: #101012;
+  --bg-input: #101012;
+  --surface-4: color-mix(in srgb, #101012 88%, white);
+  --surface-active: color-mix(in srgb, #101012 78%, #2dd4bf);
+  --card-solid: #141416;
+  --card-solid-2: #101012;
+  --inner-card-gray: #1d1d20;
+  --inner-card-gray-border: rgba(255, 255, 255, 0.06);
+  --surface-border: rgba(255, 255, 255, 0.08);
+  --border-subtle: color-mix(in srgb, #141416 82%, white);
+  --border-default: color-mix(in srgb, #141416 76%, white);
+  --border-strong: color-mix(in srgb, #141416 66%, white);
+  --page-ambient: linear-gradient(180deg, #0a0a0b 0%, color-mix(in srgb, #0a0a0b 82%, black) 100%);
+  --tab-solid-bg: #101012;
+  --tab-solid-bg-hover: color-mix(in srgb, #101012 90%, white);
+  --tab-active-bg: linear-gradient(180deg, #2dd4bf, color-mix(in srgb, #2dd4bf 84%, black));
+  --tab-border: rgba(255, 255, 255, 0.1);
+  --t-ps: #2dd4bf;
+  --t-pe: color-mix(in srgb, #2dd4bf 80%, black);
+  --t-ga: #0f766e;
+  --icon-accent: var(--t-icon);
+  --cta-gold-fg: #042f2e;
+  --t-at: #042f2e;
+  --t-gb: #042f2e;
+  --t-icon: #99f6e4;
+  --t-action: #2dd4bf;
+  --t-active: #2dd4bf;
+  --t-active-text: #042f2e;
+  --chrome-bg: linear-gradient(180deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --card-head-bg: var(--chrome-bg);
+  --cta-secondary-border: var(--t-icon);
+  --cta-secondary-border-hover: color-mix(in srgb, var(--t-icon) 80%, white);
+  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --t-accent: #5eead4;
+  --primary-start: var(--t-ps);
+  --primary-mid: color-mix(in srgb, var(--t-ps) 50%, var(--t-pe));
+  --primary-end: var(--t-pe);
+  --primary-text: #042f2e;
+  --primary-border: color-mix(in srgb, var(--t-pe) 80%, transparent);
+  --primary-glow-purple: color-mix(in srgb, var(--t-ps) 34%, transparent);
+  --primary-glow-blue: color-mix(in srgb, var(--t-pe) 16%, transparent);
+  --solid-dark-bg: color-mix(in srgb, var(--t-ps) 55%, black);
+  --solid-dark-bg-hover: color-mix(in srgb, var(--t-ps) 65%, black);
+  --solid-dark-border: color-mix(in srgb, var(--t-pe) 35%, transparent);
+  --accent-primary: var(--t-accent);
+  --focus-ring: var(--t-accent);
+  --accent-purple: var(--t-pe);
+  --accent-blue: var(--t-accent);
+  --purple-400: var(--t-accent);
+  --purple-500: var(--t-pe);
+  --purple-600: color-mix(in srgb, var(--t-pe) 70%, black);
+  --brand-violet-400: var(--t-accent);
+  --brand-violet-500: var(--t-pe);
+  --brand-violet-600: color-mix(in srgb, var(--t-pe) 70%, black);
+  --glow-purple: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  --shadow-purple: none;
+  --shadow-purple-strong: none;
+  --gradient-brand: linear-gradient(135deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --gradient-promo: linear-gradient(120deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --line-tab-neon-gradient: linear-gradient(90deg, var(--t-active), var(--t-active));
+  --semantic-accent: var(--t-accent);
+  --brand-violet-700: color-mix(in srgb, var(--t-pe) 50%, black);
+  --nebula-violet: color-mix(in srgb, var(--t-accent) 14%, transparent);
+  --nebula-blue: color-mix(in srgb, var(--bg-surface) 35%, transparent);
+  --category-active-gradient: linear-gradient(180deg, color-mix(in srgb, var(--t-accent) 14%, transparent), color-mix(in srgb, var(--t-pe) 6%, transparent)), var(--bg-surface-2);
+  --cta-primary-glow: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  --cta-primary-glow-strong: color-mix(in srgb, var(--t-accent) 28%, transparent);
+  --sheet-soft-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 85%, transparent), color-mix(in srgb, var(--bg-surface-2) 90%, transparent));
+  --sheet-soft-fill-hover: linear-gradient(145deg, color-mix(in srgb, var(--surface-4) 90%, transparent), color-mix(in srgb, var(--bg-surface) 92%, transparent));
+  --sheet-row-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 92%, transparent), color-mix(in srgb, var(--bg-surface-2) 95%, transparent));
+  --sheet-row-fill-hover: linear-gradient(145deg, var(--surface-4), var(--bg-surface));
+}
+
+[data-theme="grad-sage"] {
+  color-scheme: dark;
+  --bg-app: #0a0a0b;
+  --bg-app-deep: color-mix(in srgb, #0a0a0b 70%, black);
+  --bg-nav: #1c2a21;
+  --bg-surface: #141416;
+  --bg-surface-2: #101012;
+  --bg-input: #101012;
+  --surface-4: color-mix(in srgb, #101012 88%, white);
+  --surface-active: color-mix(in srgb, #101012 78%, #a7c4a0);
+  --card-solid: #141416;
+  --card-solid-2: #101012;
+  --inner-card-gray: #1d1d20;
+  --inner-card-gray-border: rgba(255, 255, 255, 0.06);
+  --surface-border: rgba(255, 255, 255, 0.08);
+  --border-subtle: color-mix(in srgb, #141416 82%, white);
+  --border-default: color-mix(in srgb, #141416 76%, white);
+  --border-strong: color-mix(in srgb, #141416 66%, white);
+  --page-ambient: linear-gradient(180deg, #0a0a0b 0%, color-mix(in srgb, #0a0a0b 82%, black) 100%);
+  --tab-solid-bg: #101012;
+  --tab-solid-bg-hover: color-mix(in srgb, #101012 90%, white);
+  --tab-active-bg: linear-gradient(180deg, #a7c4a0, color-mix(in srgb, #a7c4a0 84%, black));
+  --tab-border: rgba(255, 255, 255, 0.1);
+  --t-ps: #a7c4a0;
+  --t-pe: color-mix(in srgb, #a7c4a0 80%, black);
+  --t-ga: #4d6b57;
+  --icon-accent: var(--t-icon);
+  --cta-gold-fg: #14201a;
+  --t-at: #14201a;
+  --t-gb: #1c2a21;
+  --t-icon: #cfe3ca;
+  --t-action: #a7c4a0;
+  --t-active: #a7c4a0;
+  --t-active-text: #14201a;
+  --chrome-bg: linear-gradient(180deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --card-head-bg: var(--chrome-bg);
+  --cta-secondary-border: var(--t-icon);
+  --cta-secondary-border-hover: color-mix(in srgb, var(--t-icon) 80%, white);
+  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --t-accent: #b7d3b0;
+  --primary-start: var(--t-ps);
+  --primary-mid: color-mix(in srgb, var(--t-ps) 50%, var(--t-pe));
+  --primary-end: var(--t-pe);
+  --primary-text: #14201a;
+  --primary-border: color-mix(in srgb, var(--t-pe) 80%, transparent);
+  --primary-glow-purple: color-mix(in srgb, var(--t-ps) 34%, transparent);
+  --primary-glow-blue: color-mix(in srgb, var(--t-pe) 16%, transparent);
+  --solid-dark-bg: color-mix(in srgb, var(--t-ps) 55%, black);
+  --solid-dark-bg-hover: color-mix(in srgb, var(--t-ps) 65%, black);
+  --solid-dark-border: color-mix(in srgb, var(--t-pe) 35%, transparent);
+  --accent-primary: var(--t-accent);
+  --focus-ring: var(--t-accent);
+  --accent-purple: var(--t-pe);
+  --accent-blue: var(--t-accent);
+  --purple-400: var(--t-accent);
+  --purple-500: var(--t-pe);
+  --purple-600: color-mix(in srgb, var(--t-pe) 70%, black);
+  --brand-violet-400: var(--t-accent);
+  --brand-violet-500: var(--t-pe);
+  --brand-violet-600: color-mix(in srgb, var(--t-pe) 70%, black);
+  --glow-purple: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  --shadow-purple: none;
+  --shadow-purple-strong: none;
+  --gradient-brand: linear-gradient(135deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --gradient-promo: linear-gradient(120deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --line-tab-neon-gradient: linear-gradient(90deg, var(--t-active), var(--t-active));
+  --semantic-accent: var(--t-accent);
+  --brand-violet-700: color-mix(in srgb, var(--t-pe) 50%, black);
+  --nebula-violet: color-mix(in srgb, var(--t-accent) 14%, transparent);
+  --nebula-blue: color-mix(in srgb, var(--bg-surface) 35%, transparent);
+  --category-active-gradient: linear-gradient(180deg, color-mix(in srgb, var(--t-accent) 14%, transparent), color-mix(in srgb, var(--t-pe) 6%, transparent)), var(--bg-surface-2);
+  --cta-primary-glow: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  --cta-primary-glow-strong: color-mix(in srgb, var(--t-accent) 28%, transparent);
+  --sheet-soft-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 85%, transparent), color-mix(in srgb, var(--bg-surface-2) 90%, transparent));
+  --sheet-soft-fill-hover: linear-gradient(145deg, color-mix(in srgb, var(--surface-4) 90%, transparent), color-mix(in srgb, var(--bg-surface) 92%, transparent));
+  --sheet-row-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 92%, transparent), color-mix(in srgb, var(--bg-surface-2) 95%, transparent));
+  --sheet-row-fill-hover: linear-gradient(145deg, var(--surface-4), var(--bg-surface));
+}
+
+[data-theme="duo-violet-gold"] {
+  color-scheme: dark;
+  --bg-app: #050506;
+  --bg-app-deep: color-mix(in srgb, #050506 70%, black);
+  --bg-nav: #b45309;
+  --bg-surface: #111113;
+  --bg-surface-2: #0c0c0e;
+  --bg-input: #0c0c0e;
+  --surface-4: color-mix(in srgb, #0c0c0e 88%, white);
+  --surface-active: color-mix(in srgb, #0c0c0e 78%, #facc15);
+  --card-solid: #111113;
+  --card-solid-2: #0c0c0e;
+  --inner-card-gray: #1a1a1d;
+  --inner-card-gray-border: rgba(255, 255, 255, 0.06);
+  --surface-border: rgba(255, 255, 255, 0.08);
+  --border-subtle: color-mix(in srgb, #111113 82%, white);
+  --border-default: color-mix(in srgb, #111113 76%, white);
+  --border-strong: color-mix(in srgb, #111113 66%, white);
+  --page-ambient: linear-gradient(180deg, #050506 0%, color-mix(in srgb, #050506 82%, black) 100%);
+  --tab-solid-bg: #0c0c0e;
+  --tab-solid-bg-hover: color-mix(in srgb, #0c0c0e 90%, white);
+  --tab-active-bg: linear-gradient(180deg, #facc15, color-mix(in srgb, #facc15 84%, black));
+  --tab-border: rgba(255, 255, 255, 0.1);
+  --t-ps: #facc15;
+  --t-pe: color-mix(in srgb, #facc15 80%, black);
+  --t-ga: #4c1d95;
+  --icon-accent: var(--t-icon);
+  --cta-gold-fg: #1a1300;
+  --t-at: #1a1300;
+  --t-gb: #b45309;
+  --t-icon: #fde68a;
+  --t-action: #facc15;
+  --t-active: #facc15;
+  --t-active-text: #1a1300;
+  --chrome-bg: linear-gradient(180deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --card-head-bg: var(--chrome-bg);
+  --cta-secondary-border: var(--t-icon);
+  --cta-secondary-border-hover: color-mix(in srgb, var(--t-icon) 80%, white);
+  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --t-accent: #facc15;
+  --primary-start: var(--t-ps);
+  --primary-mid: color-mix(in srgb, var(--t-ps) 50%, var(--t-pe));
+  --primary-end: var(--t-pe);
+  --primary-text: #1a1300;
+  --primary-border: color-mix(in srgb, var(--t-pe) 80%, transparent);
+  --primary-glow-purple: color-mix(in srgb, var(--t-ps) 34%, transparent);
+  --primary-glow-blue: color-mix(in srgb, var(--t-pe) 16%, transparent);
+  --solid-dark-bg: color-mix(in srgb, var(--t-ps) 55%, black);
+  --solid-dark-bg-hover: color-mix(in srgb, var(--t-ps) 65%, black);
+  --solid-dark-border: color-mix(in srgb, var(--t-pe) 35%, transparent);
+  --accent-primary: var(--t-accent);
+  --focus-ring: var(--t-accent);
+  --accent-purple: var(--t-pe);
+  --accent-blue: var(--t-accent);
+  --purple-400: var(--t-accent);
+  --purple-500: var(--t-pe);
+  --purple-600: color-mix(in srgb, var(--t-pe) 70%, black);
+  --brand-violet-400: var(--t-accent);
+  --brand-violet-500: var(--t-pe);
+  --brand-violet-600: color-mix(in srgb, var(--t-pe) 70%, black);
+  --glow-purple: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  --shadow-purple: none;
+  --shadow-purple-strong: none;
+  --gradient-brand: linear-gradient(135deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --gradient-promo: linear-gradient(120deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --line-tab-neon-gradient: linear-gradient(90deg, var(--t-active), var(--t-active));
+  --semantic-accent: var(--t-accent);
+  --brand-violet-700: color-mix(in srgb, var(--t-pe) 50%, black);
+  --nebula-violet: color-mix(in srgb, var(--t-accent) 14%, transparent);
+  --nebula-blue: color-mix(in srgb, var(--bg-surface) 35%, transparent);
+  --category-active-gradient: linear-gradient(180deg, color-mix(in srgb, var(--t-accent) 14%, transparent), color-mix(in srgb, var(--t-pe) 6%, transparent)), var(--bg-surface-2);
+  --cta-primary-glow: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  --cta-primary-glow-strong: color-mix(in srgb, var(--t-accent) 28%, transparent);
+  --sheet-soft-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 85%, transparent), color-mix(in srgb, var(--bg-surface-2) 90%, transparent));
+  --sheet-soft-fill-hover: linear-gradient(145deg, color-mix(in srgb, var(--surface-4) 90%, transparent), color-mix(in srgb, var(--bg-surface) 92%, transparent));
+  --sheet-row-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 92%, transparent), color-mix(in srgb, var(--bg-surface-2) 95%, transparent));
+  --sheet-row-fill-hover: linear-gradient(145deg, var(--surface-4), var(--bg-surface));
+  --t-rail-bg: #2a1660;
+  --t-rail-fg: #ffffff;
+  --t-rail-item-bg: color-mix(in srgb, #ffffff 14%, #2a1660);
+  --t-rail-active-bg: #facc15;
+  --t-rail-active-fg: #1a1300;
+  --t-page-glow: 0;
+}
+
+[data-theme="duo-rose-orange"] {
+  color-scheme: dark;
+  --bg-app: #0a0a0b;
+  --bg-app-deep: color-mix(in srgb, #0a0a0b 70%, black);
+  --bg-nav: #fdba74;
+  --bg-surface: #141416;
+  --bg-surface-2: #101012;
+  --bg-input: #101012;
+  --surface-4: color-mix(in srgb, #101012 88%, white);
+  --surface-active: color-mix(in srgb, #101012 78%, #fdba74);
+  --card-solid: #141416;
+  --card-solid-2: #101012;
+  --inner-card-gray: #1d1d20;
+  --inner-card-gray-border: rgba(255, 255, 255, 0.06);
+  --surface-border: rgba(255, 255, 255, 0.08);
+  --border-subtle: color-mix(in srgb, #141416 82%, white);
+  --border-default: color-mix(in srgb, #141416 76%, white);
+  --border-strong: color-mix(in srgb, #141416 66%, white);
+  --page-ambient: linear-gradient(180deg, #0a0a0b 0%, color-mix(in srgb, #0a0a0b 82%, black) 100%);
+  --tab-solid-bg: #101012;
+  --tab-solid-bg-hover: color-mix(in srgb, #101012 90%, white);
+  --tab-active-bg: linear-gradient(180deg, #fb7185, color-mix(in srgb, #fb7185 84%, black));
+  --tab-border: rgba(255, 255, 255, 0.1);
+  --t-ps: #fdba74;
+  --t-pe: color-mix(in srgb, #fdba74 80%, black);
+  --t-ga: #fda4af;
+  --icon-accent: var(--t-icon);
+  --cta-gold-fg: #3b1a05;
+  --t-at: #3b1a05;
+  --t-gb: #fdba74;
+  --t-icon: #fecdd3;
+  --t-action: #fdba74;
+  --t-active: #fb7185;
+  --t-active-text: #2a0309;
+  --chrome-bg: linear-gradient(180deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --card-head-bg: var(--chrome-bg);
+  --cta-secondary-border: var(--t-icon);
+  --cta-secondary-border-hover: color-mix(in srgb, var(--t-icon) 80%, white);
+  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --t-accent: #fda4af;
+  --primary-start: var(--t-ps);
+  --primary-mid: color-mix(in srgb, var(--t-ps) 50%, var(--t-pe));
+  --primary-end: var(--t-pe);
+  --primary-text: #3b1a05;
+  --primary-border: color-mix(in srgb, var(--t-pe) 80%, transparent);
+  --primary-glow-purple: color-mix(in srgb, var(--t-ps) 34%, transparent);
+  --primary-glow-blue: color-mix(in srgb, var(--t-pe) 16%, transparent);
+  --solid-dark-bg: color-mix(in srgb, var(--t-ps) 55%, black);
+  --solid-dark-bg-hover: color-mix(in srgb, var(--t-ps) 65%, black);
+  --solid-dark-border: color-mix(in srgb, var(--t-pe) 35%, transparent);
+  --accent-primary: var(--t-accent);
+  --focus-ring: var(--t-accent);
+  --accent-purple: var(--t-pe);
+  --accent-blue: var(--t-accent);
+  --purple-400: var(--t-accent);
+  --purple-500: var(--t-pe);
+  --purple-600: color-mix(in srgb, var(--t-pe) 70%, black);
+  --brand-violet-400: var(--t-accent);
+  --brand-violet-500: var(--t-pe);
+  --brand-violet-600: color-mix(in srgb, var(--t-pe) 70%, black);
+  --glow-purple: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  --shadow-purple: none;
+  --shadow-purple-strong: none;
+  --gradient-brand: linear-gradient(135deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --gradient-promo: linear-gradient(120deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --line-tab-neon-gradient: linear-gradient(90deg, var(--t-active), var(--t-active));
+  --semantic-accent: var(--t-accent);
+  --brand-violet-700: color-mix(in srgb, var(--t-pe) 50%, black);
+  --nebula-violet: color-mix(in srgb, var(--t-accent) 14%, transparent);
+  --nebula-blue: color-mix(in srgb, var(--bg-surface) 35%, transparent);
+  --category-active-gradient: linear-gradient(180deg, color-mix(in srgb, var(--t-accent) 14%, transparent), color-mix(in srgb, var(--t-pe) 6%, transparent)), var(--bg-surface-2);
+  --cta-primary-glow: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  --cta-primary-glow-strong: color-mix(in srgb, var(--t-accent) 28%, transparent);
+  --sheet-soft-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 85%, transparent), color-mix(in srgb, var(--bg-surface-2) 90%, transparent));
+  --sheet-soft-fill-hover: linear-gradient(145deg, color-mix(in srgb, var(--surface-4) 90%, transparent), color-mix(in srgb, var(--bg-surface) 92%, transparent));
+  --sheet-row-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 92%, transparent), color-mix(in srgb, var(--bg-surface-2) 95%, transparent));
+  --sheet-row-fill-hover: linear-gradient(145deg, var(--surface-4), var(--bg-surface));
+  --t-chrome-fg: #3b0a14;
+  --t-chrome-fg-soft: color-mix(in srgb, #3b0a14 88%, transparent);
+  --t-chrome-fg-muted: color-mix(in srgb, #3b0a14 72%, transparent);
+  --t-chrome-inner-fill: rgba(255, 255, 255, 0.38);
+  --t-chrome-inner-fill-hover: rgba(255, 255, 255, 0.52);
+  --t-chrome-logo-filter: brightness(0);
+  --t-chrome-label: #3b0a14;
+  --t-rail-bg: #fed7aa;
+  --t-rail-fg: #3b1a05;
+  --t-rail-item-bg: color-mix(in srgb, #3b1a05 14%, #fed7aa);
+  --t-rail-active-bg: #fb7185;
+  --t-rail-active-fg: #2a0309;
+  --t-page-glow: 0;
+}
+
+[data-theme="duo-mint-sky"] {
+  color-scheme: dark;
+  --bg-app: #0f0f11;
+  --bg-app-deep: color-mix(in srgb, #0f0f11 70%, black);
+  --bg-nav: #bae6fd;
+  --bg-surface: #18181b;
+  --bg-surface-2: #141417;
+  --bg-input: #141417;
+  --surface-4: color-mix(in srgb, #141417 88%, white);
+  --surface-active: color-mix(in srgb, #141417 78%, #5eead4);
+  --card-solid: #18181b;
+  --card-solid-2: #141417;
+  --inner-card-gray: #222226;
+  --inner-card-gray-border: rgba(255, 255, 255, 0.06);
+  --surface-border: rgba(255, 255, 255, 0.08);
+  --border-subtle: color-mix(in srgb, #18181b 82%, white);
+  --border-default: color-mix(in srgb, #18181b 76%, white);
+  --border-strong: color-mix(in srgb, #18181b 66%, white);
+  --page-ambient: linear-gradient(180deg, #0f0f11 0%, color-mix(in srgb, #0f0f11 82%, black) 100%);
+  --tab-solid-bg: #141417;
+  --tab-solid-bg-hover: color-mix(in srgb, #141417 90%, white);
+  --tab-active-bg: linear-gradient(180deg, #38bdf8, color-mix(in srgb, #38bdf8 84%, black));
+  --tab-border: rgba(255, 255, 255, 0.1);
+  --t-ps: #5eead4;
+  --t-pe: color-mix(in srgb, #5eead4 80%, black);
+  --t-ga: #99f6e4;
+  --icon-accent: var(--t-icon);
+  --cta-gold-fg: #042f2e;
+  --t-at: #042f2e;
+  --t-gb: #bae6fd;
+  --t-icon: #a5f3fc;
+  --t-action: #5eead4;
+  --t-active: #38bdf8;
+  --t-active-text: #04202f;
+  --chrome-bg: linear-gradient(180deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --card-head-bg: var(--chrome-bg);
+  --cta-secondary-border: var(--t-icon);
+  --cta-secondary-border-hover: color-mix(in srgb, var(--t-icon) 80%, white);
+  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --t-accent: #7dd3fc;
+  --primary-start: var(--t-ps);
+  --primary-mid: color-mix(in srgb, var(--t-ps) 50%, var(--t-pe));
+  --primary-end: var(--t-pe);
+  --primary-text: #042f2e;
+  --primary-border: color-mix(in srgb, var(--t-pe) 80%, transparent);
+  --primary-glow-purple: color-mix(in srgb, var(--t-ps) 34%, transparent);
+  --primary-glow-blue: color-mix(in srgb, var(--t-pe) 16%, transparent);
+  --solid-dark-bg: color-mix(in srgb, var(--t-ps) 55%, black);
+  --solid-dark-bg-hover: color-mix(in srgb, var(--t-ps) 65%, black);
+  --solid-dark-border: color-mix(in srgb, var(--t-pe) 35%, transparent);
+  --accent-primary: var(--t-accent);
+  --focus-ring: var(--t-accent);
+  --accent-purple: var(--t-pe);
+  --accent-blue: var(--t-accent);
+  --purple-400: var(--t-accent);
+  --purple-500: var(--t-pe);
+  --purple-600: color-mix(in srgb, var(--t-pe) 70%, black);
+  --brand-violet-400: var(--t-accent);
+  --brand-violet-500: var(--t-pe);
+  --brand-violet-600: color-mix(in srgb, var(--t-pe) 70%, black);
+  --glow-purple: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  --shadow-purple: none;
+  --shadow-purple-strong: none;
+  --gradient-brand: linear-gradient(135deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --gradient-promo: linear-gradient(120deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --line-tab-neon-gradient: linear-gradient(90deg, var(--t-active), var(--t-active));
+  --semantic-accent: var(--t-accent);
+  --brand-violet-700: color-mix(in srgb, var(--t-pe) 50%, black);
+  --nebula-violet: color-mix(in srgb, var(--t-accent) 14%, transparent);
+  --nebula-blue: color-mix(in srgb, var(--bg-surface) 35%, transparent);
+  --category-active-gradient: linear-gradient(180deg, color-mix(in srgb, var(--t-accent) 14%, transparent), color-mix(in srgb, var(--t-pe) 6%, transparent)), var(--bg-surface-2);
+  --cta-primary-glow: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  --cta-primary-glow-strong: color-mix(in srgb, var(--t-accent) 28%, transparent);
+  --sheet-soft-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 85%, transparent), color-mix(in srgb, var(--bg-surface-2) 90%, transparent));
+  --sheet-soft-fill-hover: linear-gradient(145deg, color-mix(in srgb, var(--surface-4) 90%, transparent), color-mix(in srgb, var(--bg-surface) 92%, transparent));
+  --sheet-row-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 92%, transparent), color-mix(in srgb, var(--bg-surface-2) 95%, transparent));
+  --sheet-row-fill-hover: linear-gradient(145deg, var(--surface-4), var(--bg-surface));
+  --t-chrome-fg: #06303a;
+  --t-chrome-fg-soft: color-mix(in srgb, #06303a 88%, transparent);
+  --t-chrome-fg-muted: color-mix(in srgb, #06303a 72%, transparent);
+  --t-chrome-inner-fill: rgba(255, 255, 255, 0.38);
+  --t-chrome-inner-fill-hover: rgba(255, 255, 255, 0.52);
+  --t-chrome-logo-filter: brightness(0);
+  --t-chrome-label: #06303a;
+  --t-rail-bg: #cffafe;
+  --t-rail-fg: #083344;
+  --t-rail-item-bg: color-mix(in srgb, #083344 14%, #cffafe);
+  --t-rail-active-bg: #38bdf8;
+  --t-rail-active-fg: #04202f;
+  --t-page-glow: 0;
+}
+
+[data-theme="duo-lilac-peach"] {
+  color-scheme: dark;
+  --bg-app: #0a0a0b;
+  --bg-app-deep: color-mix(in srgb, #0a0a0b 70%, black);
+  --bg-nav: #fed7aa;
+  --bg-surface: #141416;
+  --bg-surface-2: #101012;
+  --bg-input: #101012;
+  --surface-4: color-mix(in srgb, #101012 88%, white);
+  --surface-active: color-mix(in srgb, #101012 78%, #fdba74);
+  --card-solid: #141416;
+  --card-solid-2: #101012;
+  --inner-card-gray: #1d1d20;
+  --inner-card-gray-border: rgba(255, 255, 255, 0.06);
+  --surface-border: rgba(255, 255, 255, 0.08);
+  --border-subtle: color-mix(in srgb, #141416 82%, white);
+  --border-default: color-mix(in srgb, #141416 76%, white);
+  --border-strong: color-mix(in srgb, #141416 66%, white);
+  --page-ambient: linear-gradient(180deg, #0a0a0b 0%, color-mix(in srgb, #0a0a0b 82%, black) 100%);
+  --tab-solid-bg: #101012;
+  --tab-solid-bg-hover: color-mix(in srgb, #101012 90%, white);
+  --tab-active-bg: linear-gradient(180deg, #c4b5fd, color-mix(in srgb, #c4b5fd 84%, black));
+  --tab-border: rgba(255, 255, 255, 0.1);
+  --t-ps: #fdba74;
+  --t-pe: color-mix(in srgb, #fdba74 80%, black);
+  --t-ga: #ddd6fe;
+  --icon-accent: var(--t-icon);
+  --cta-gold-fg: #3b1a05;
+  --t-at: #3b1a05;
+  --t-gb: #fed7aa;
+  --t-icon: #ddd6fe;
+  --t-action: #fdba74;
+  --t-active: #c4b5fd;
+  --t-active-text: #2e1065;
+  --chrome-bg: linear-gradient(180deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --card-head-bg: var(--chrome-bg);
+  --cta-secondary-border: var(--t-icon);
+  --cta-secondary-border-hover: color-mix(in srgb, var(--t-icon) 80%, white);
+  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --t-accent: #c4b5fd;
+  --primary-start: var(--t-ps);
+  --primary-mid: color-mix(in srgb, var(--t-ps) 50%, var(--t-pe));
+  --primary-end: var(--t-pe);
+  --primary-text: #3b1a05;
+  --primary-border: color-mix(in srgb, var(--t-pe) 80%, transparent);
+  --primary-glow-purple: color-mix(in srgb, var(--t-ps) 34%, transparent);
+  --primary-glow-blue: color-mix(in srgb, var(--t-pe) 16%, transparent);
+  --solid-dark-bg: color-mix(in srgb, var(--t-ps) 55%, black);
+  --solid-dark-bg-hover: color-mix(in srgb, var(--t-ps) 65%, black);
+  --solid-dark-border: color-mix(in srgb, var(--t-pe) 35%, transparent);
+  --accent-primary: var(--t-accent);
+  --focus-ring: var(--t-accent);
+  --accent-purple: var(--t-pe);
+  --accent-blue: var(--t-accent);
+  --purple-400: var(--t-accent);
+  --purple-500: var(--t-pe);
+  --purple-600: color-mix(in srgb, var(--t-pe) 70%, black);
+  --brand-violet-400: var(--t-accent);
+  --brand-violet-500: var(--t-pe);
+  --brand-violet-600: color-mix(in srgb, var(--t-pe) 70%, black);
+  --glow-purple: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  --shadow-purple: none;
+  --shadow-purple-strong: none;
+  --gradient-brand: linear-gradient(135deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --gradient-promo: linear-gradient(120deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --line-tab-neon-gradient: linear-gradient(90deg, var(--t-active), var(--t-active));
+  --semantic-accent: var(--t-accent);
+  --brand-violet-700: color-mix(in srgb, var(--t-pe) 50%, black);
+  --nebula-violet: color-mix(in srgb, var(--t-accent) 14%, transparent);
+  --nebula-blue: color-mix(in srgb, var(--bg-surface) 35%, transparent);
+  --category-active-gradient: linear-gradient(180deg, color-mix(in srgb, var(--t-accent) 14%, transparent), color-mix(in srgb, var(--t-pe) 6%, transparent)), var(--bg-surface-2);
+  --cta-primary-glow: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  --cta-primary-glow-strong: color-mix(in srgb, var(--t-accent) 28%, transparent);
+  --sheet-soft-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 85%, transparent), color-mix(in srgb, var(--bg-surface-2) 90%, transparent));
+  --sheet-soft-fill-hover: linear-gradient(145deg, color-mix(in srgb, var(--surface-4) 90%, transparent), color-mix(in srgb, var(--bg-surface) 92%, transparent));
+  --sheet-row-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 92%, transparent), color-mix(in srgb, var(--bg-surface-2) 95%, transparent));
+  --sheet-row-fill-hover: linear-gradient(145deg, var(--surface-4), var(--bg-surface));
+  --t-chrome-fg: #2e1065;
+  --t-chrome-fg-soft: color-mix(in srgb, #2e1065 88%, transparent);
+  --t-chrome-fg-muted: color-mix(in srgb, #2e1065 72%, transparent);
+  --t-chrome-inner-fill: rgba(255, 255, 255, 0.38);
+  --t-chrome-inner-fill-hover: rgba(255, 255, 255, 0.52);
+  --t-chrome-logo-filter: brightness(0);
+  --t-chrome-label: #2e1065;
+  --t-rail-bg: #ede9fe;
+  --t-rail-fg: #2e1065;
+  --t-rail-item-bg: color-mix(in srgb, #2e1065 14%, #ede9fe);
+  --t-rail-active-bg: #c4b5fd;
+  --t-rail-active-fg: #2e1065;
+  --t-page-glow: 0;
+}
+
 /* =========================================================
    กฎร่วมของทุกธีม (ธีมเริ่มต้น black-purple ไม่โดน — ใช้ :not([data-theme="black-purple"]))
    บทบาทสี: ga→gb ไล่สี header/footer/หัวการ์ด · icon = ไอคอน+ขอบปุ่ม · action = ปุ่มหลัก · active = แท็บ
@@ -1223,27 +2612,28 @@
 
 /* ---- พื้นไล่สี ga→gb: header · footer · หัวการ์ด (.card-head) — ตัวหนังสือขาวเสมอ ---- */
 [data-theme]:not([data-theme="black-purple"]) :is(.theme-brand-surface, .card-head) {
-  color: #ffffff;
-  --color-white: #ffffff;
-  --color-zinc-100: #ffffff;
-  --color-zinc-200: rgba(255, 255, 255, 0.92);
-  --color-zinc-300: rgba(255, 255, 255, 0.88);
-  --color-zinc-400: rgba(255, 255, 255, 0.82);
-  --color-zinc-500: rgba(255, 255, 255, 0.7);
-  --text-primary: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.88);
-  --text-muted: rgba(255, 255, 255, 0.72);
-  --semantic-emphasis: #ffffff;
-  --semantic-neutral: rgba(255, 255, 255, 0.85);
-  --semantic-muted: rgba(255, 255, 255, 0.7);
-  --icon-accent: rgba(255, 255, 255, 0.92);
-  --cta-secondary-border: rgba(255, 255, 255, 0.9);
-  --cta-secondary-border-hover: #ffffff;
+  /* สีตัวอักษรบน chrome = --t-chrome-fg (preset กลางที่พื้นสว่าง/พาสเทลตั้งเป็นสีเข้ม) — ธีมเดิมไม่ตั้ง → ขาวเหมือนเดิม */
+  color: var(--t-chrome-fg, #ffffff);
+  --color-white: var(--t-chrome-fg, #ffffff);
+  --color-zinc-100: var(--t-chrome-fg, #ffffff);
+  --color-zinc-200: var(--t-chrome-fg-soft, rgba(255, 255, 255, 0.92));
+  --color-zinc-300: var(--t-chrome-fg-soft, rgba(255, 255, 255, 0.88));
+  --color-zinc-400: var(--t-chrome-fg-soft, rgba(255, 255, 255, 0.82));
+  --color-zinc-500: var(--t-chrome-fg-muted, rgba(255, 255, 255, 0.7));
+  --text-primary: var(--t-chrome-fg, #ffffff);
+  --text-secondary: var(--t-chrome-fg-soft, rgba(255, 255, 255, 0.88));
+  --text-muted: var(--t-chrome-fg-muted, rgba(255, 255, 255, 0.72));
+  --semantic-emphasis: var(--t-chrome-fg, #ffffff);
+  --semantic-neutral: var(--t-chrome-fg-soft, rgba(255, 255, 255, 0.85));
+  --semantic-muted: var(--t-chrome-fg-muted, rgba(255, 255, 255, 0.7));
+  --icon-accent: var(--t-chrome-fg-soft, rgba(255, 255, 255, 0.92));
+  --cta-secondary-border: var(--t-chrome-fg-soft, rgba(255, 255, 255, 0.9));
+  --cta-secondary-border-hover: var(--t-chrome-fg, #ffffff);
 }
 
-/* ช่อง/ปุ่มวงกลมที่ใช้พื้น surface ภายในแถบไล่สี → โปร่งเข้มบางๆ ให้ข้อความขาวอ่านได้ */
+/* ช่อง/ปุ่มวงกลมที่ใช้พื้น surface ภายในแถบไล่สี → โปร่งเข้มบางๆ ให้ข้อความขาวอ่านได้ (chrome สว่าง = โปร่งขาว) */
 [data-theme]:not([data-theme="black-purple"]) .theme-brand-surface [class*="bg-[var(--bg-surface"]:not(.theme-dropdown) {
-  background: rgba(0, 0, 0, 0.22);
+  background: var(--t-chrome-inner-fill, rgba(0, 0, 0, 0.22));
 }
 
 /* dropdown ที่หล่นจากเมนู desktop (เมนูผู้ใช้ / แจ้งเตือน) — พื้นทึบสีธีม ไม่โปร่งใส */
@@ -1254,11 +2644,11 @@
 
 /* ข้อความ VIP (สีทอง/เทา) และไอคอนในปุ่ม outline บนพื้นไล่สี — ขาวให้อ่านออก */
 [data-theme]:not([data-theme="black-purple"]) .theme-brand-surface .text-meta-gold {
-  color: rgba(255, 255, 255, 0.88);
+  color: var(--t-chrome-fg-soft, rgba(255, 255, 255, 0.88));
 }
 
 [data-theme]:not([data-theme="black-purple"]) .theme-brand-surface .btn-gold-outline svg {
-  color: #ffffff;
+  color: var(--t-chrome-fg, #ffffff);
 }
 
 /* ปุ่มออกจากระบบ (แดง) บน dropdown พื้นแดง — ใช้ชมพูอ่อนให้อ่านออก */
@@ -1296,7 +2686,7 @@
 }
 
 [data-theme]:not([data-theme="black-purple"]) .theme-brand-surface .btn-gold-outline {
-  color: #ffffff;
+  color: var(--t-chrome-fg, #ffffff);
 }
 
 [data-theme]:not([data-theme="black-purple"]) .mobile-chrome-surface--top,
@@ -1315,10 +2705,10 @@
   border: 0;
 }
 
-/* โลโก้บนพื้นไล่สี = ขาวล้วน */
+/* โลโก้บนพื้นไล่สี = สีเดียวกับตัวอักษร chrome (ขาวล้วน / ดำล้วนเมื่อพื้นสว่าง) */
 [data-theme]:not([data-theme="black-purple"]) .theme-brand-surface .cosmic-logo--dark {
   display: inline-block;
-  filter: brightness(0) invert(1);
+  filter: var(--t-chrome-logo-filter, brightness(0) invert(1));
 }
 
 [data-theme]:not([data-theme="black-purple"]) .theme-brand-surface .cosmic-logo--light {
@@ -1331,7 +2721,7 @@
 }
 
 [data-theme]:not([data-theme="black-purple"]) :is(.theme-brand-surface, .card-head) svg.lucide[class*="text-zinc-"] {
-  color: rgba(255, 255, 255, 0.92);
+  color: var(--t-chrome-fg-soft, rgba(255, 255, 255, 0.92));
 }
 
 /* ---- แท็บ active / quick nav active = สี active ของธีม ---- */
@@ -1350,7 +2740,7 @@
 
 [data-theme] .quick-nav-item-active span,
 [data-theme] .quick-nav-item-active svg {
-  color: #ffffff !important;
+  color: var(--t-chrome-fg, #ffffff) !important;
 }
 
 [data-theme]:not([data-theme="black-purple"]) .cosmic-line-tab[aria-selected="true"],
@@ -1794,4 +3184,492 @@
 }
 [data-mode="light"] .lottery-page-main .thai-lotto-panel :is(span, p, dt, dd, li) {
   color: #374151;
+}
+
+/* ---- แถบหมวดเกมของ preset กลาง (solid / duo) — สร้างจาก presets.shared.json ---- */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+html[data-theme="solid-violet"][data-mode="dark"]:not([data-none]) .category-nav-desktop {
+  background: var(--t-rail-bg);
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+}
+html[data-theme="solid-violet"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item {
+  color: var(--t-rail-fg);
+}
+html[data-theme="solid-violet"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item:hover {
+  color: var(--t-rail-fg);
+  background: var(--t-rail-item-bg);
+}
+html[data-theme="solid-violet"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item.is-active {
+  color: var(--t-rail-active-fg);
+  background: var(--t-rail-active-bg);
+}
+html[data-theme="solid-violet"][data-mode="dark"]:not([data-none]) .category-nav-desktop__glow {
+  display: none;
+}
+html[data-theme="solid-violet"][data-mode="dark"]:not([data-none]) .category-nav-desktop__indicator {
+  background: var(--t-rail-active-fg);
+}
+html[data-theme="solid-violet"] .tab-btn--sidebar {
+  background: var(--t-rail-item-bg);
+  color: var(--t-rail-fg);
+  border-color: transparent;
+}
+html[data-theme="solid-violet"] .tab-btn--sidebar .label {
+  color: var(--t-rail-fg);
+}
+html[data-theme="solid-violet"] .tab-btn--sidebar.active {
+  background: var(--t-rail-active-bg);
+  border-color: transparent;
+}
+html[data-theme="solid-violet"] .tab-btn--sidebar.active .label,
+html[data-theme="solid-violet"] .tab-btn--sidebar.active .icon {
+  color: var(--t-rail-active-fg);
+}
+
+html[data-theme="solid-teal"][data-mode="dark"]:not([data-none]) .category-nav-desktop {
+  background: var(--t-rail-bg);
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+}
+html[data-theme="solid-teal"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item {
+  color: var(--t-rail-fg);
+}
+html[data-theme="solid-teal"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item:hover {
+  color: var(--t-rail-fg);
+  background: var(--t-rail-item-bg);
+}
+html[data-theme="solid-teal"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item.is-active {
+  color: var(--t-rail-active-fg);
+  background: var(--t-rail-active-bg);
+}
+html[data-theme="solid-teal"][data-mode="dark"]:not([data-none]) .category-nav-desktop__glow {
+  display: none;
+}
+html[data-theme="solid-teal"][data-mode="dark"]:not([data-none]) .category-nav-desktop__indicator {
+  background: var(--t-rail-active-fg);
+}
+html[data-theme="solid-teal"] .tab-btn--sidebar {
+  background: var(--t-rail-item-bg);
+  color: var(--t-rail-fg);
+  border-color: transparent;
+}
+html[data-theme="solid-teal"] .tab-btn--sidebar .label {
+  color: var(--t-rail-fg);
+}
+html[data-theme="solid-teal"] .tab-btn--sidebar.active {
+  background: var(--t-rail-active-bg);
+  border-color: transparent;
+}
+html[data-theme="solid-teal"] .tab-btn--sidebar.active .label,
+html[data-theme="solid-teal"] .tab-btn--sidebar.active .icon {
+  color: var(--t-rail-active-fg);
+}
+
+html[data-theme="solid-rose"][data-mode="dark"]:not([data-none]) .category-nav-desktop {
+  background: var(--t-rail-bg);
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+}
+html[data-theme="solid-rose"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item {
+  color: var(--t-rail-fg);
+}
+html[data-theme="solid-rose"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item:hover {
+  color: var(--t-rail-fg);
+  background: var(--t-rail-item-bg);
+}
+html[data-theme="solid-rose"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item.is-active {
+  color: var(--t-rail-active-fg);
+  background: var(--t-rail-active-bg);
+}
+html[data-theme="solid-rose"][data-mode="dark"]:not([data-none]) .category-nav-desktop__glow {
+  display: none;
+}
+html[data-theme="solid-rose"][data-mode="dark"]:not([data-none]) .category-nav-desktop__indicator {
+  background: var(--t-rail-active-fg);
+}
+html[data-theme="solid-rose"] .tab-btn--sidebar {
+  background: var(--t-rail-item-bg);
+  color: var(--t-rail-fg);
+  border-color: transparent;
+}
+html[data-theme="solid-rose"] .tab-btn--sidebar .label {
+  color: var(--t-rail-fg);
+}
+html[data-theme="solid-rose"] .tab-btn--sidebar.active {
+  background: var(--t-rail-active-bg);
+  border-color: transparent;
+}
+html[data-theme="solid-rose"] .tab-btn--sidebar.active .label,
+html[data-theme="solid-rose"] .tab-btn--sidebar.active .icon {
+  color: var(--t-rail-active-fg);
+}
+
+html[data-theme="solid-azure"][data-mode="dark"]:not([data-none]) .category-nav-desktop {
+  background: var(--t-rail-bg);
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+}
+html[data-theme="solid-azure"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item {
+  color: var(--t-rail-fg);
+}
+html[data-theme="solid-azure"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item:hover {
+  color: var(--t-rail-fg);
+  background: var(--t-rail-item-bg);
+}
+html[data-theme="solid-azure"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item.is-active {
+  color: var(--t-rail-active-fg);
+  background: var(--t-rail-active-bg);
+}
+html[data-theme="solid-azure"][data-mode="dark"]:not([data-none]) .category-nav-desktop__glow {
+  display: none;
+}
+html[data-theme="solid-azure"][data-mode="dark"]:not([data-none]) .category-nav-desktop__indicator {
+  background: var(--t-rail-active-fg);
+}
+html[data-theme="solid-azure"] .tab-btn--sidebar {
+  background: var(--t-rail-item-bg);
+  color: var(--t-rail-fg);
+  border-color: transparent;
+}
+html[data-theme="solid-azure"] .tab-btn--sidebar .label {
+  color: var(--t-rail-fg);
+}
+html[data-theme="solid-azure"] .tab-btn--sidebar.active {
+  background: var(--t-rail-active-bg);
+  border-color: transparent;
+}
+html[data-theme="solid-azure"] .tab-btn--sidebar.active .label,
+html[data-theme="solid-azure"] .tab-btn--sidebar.active .icon {
+  color: var(--t-rail-active-fg);
+}
+
+html[data-theme="solid-violet-gold"][data-mode="dark"]:not([data-none]) .category-nav-desktop {
+  background: var(--t-rail-bg);
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+}
+html[data-theme="solid-violet-gold"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item {
+  color: var(--t-rail-fg);
+}
+html[data-theme="solid-violet-gold"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item:hover {
+  color: var(--t-rail-fg);
+  background: var(--t-rail-item-bg);
+}
+html[data-theme="solid-violet-gold"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item.is-active {
+  color: var(--t-rail-active-fg);
+  background: var(--t-rail-active-bg);
+}
+html[data-theme="solid-violet-gold"][data-mode="dark"]:not([data-none]) .category-nav-desktop__glow {
+  display: none;
+}
+html[data-theme="solid-violet-gold"][data-mode="dark"]:not([data-none]) .category-nav-desktop__indicator {
+  background: var(--t-rail-active-fg);
+}
+html[data-theme="solid-violet-gold"] .tab-btn--sidebar {
+  background: var(--t-rail-item-bg);
+  color: var(--t-rail-fg);
+  border-color: transparent;
+}
+html[data-theme="solid-violet-gold"] .tab-btn--sidebar .label {
+  color: var(--t-rail-fg);
+}
+html[data-theme="solid-violet-gold"] .tab-btn--sidebar.active {
+  background: var(--t-rail-active-bg);
+  border-color: transparent;
+}
+html[data-theme="solid-violet-gold"] .tab-btn--sidebar.active .label,
+html[data-theme="solid-violet-gold"] .tab-btn--sidebar.active .icon {
+  color: var(--t-rail-active-fg);
+}
+
+html[data-theme="solid-teal-coral"][data-mode="dark"]:not([data-none]) .category-nav-desktop {
+  background: var(--t-rail-bg);
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+}
+html[data-theme="solid-teal-coral"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item {
+  color: var(--t-rail-fg);
+}
+html[data-theme="solid-teal-coral"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item:hover {
+  color: var(--t-rail-fg);
+  background: var(--t-rail-item-bg);
+}
+html[data-theme="solid-teal-coral"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item.is-active {
+  color: var(--t-rail-active-fg);
+  background: var(--t-rail-active-bg);
+}
+html[data-theme="solid-teal-coral"][data-mode="dark"]:not([data-none]) .category-nav-desktop__glow {
+  display: none;
+}
+html[data-theme="solid-teal-coral"][data-mode="dark"]:not([data-none]) .category-nav-desktop__indicator {
+  background: var(--t-rail-active-fg);
+}
+html[data-theme="solid-teal-coral"] .tab-btn--sidebar {
+  background: var(--t-rail-item-bg);
+  color: var(--t-rail-fg);
+  border-color: transparent;
+}
+html[data-theme="solid-teal-coral"] .tab-btn--sidebar .label {
+  color: var(--t-rail-fg);
+}
+html[data-theme="solid-teal-coral"] .tab-btn--sidebar.active {
+  background: var(--t-rail-active-bg);
+  border-color: transparent;
+}
+html[data-theme="solid-teal-coral"] .tab-btn--sidebar.active .label,
+html[data-theme="solid-teal-coral"] .tab-btn--sidebar.active .icon {
+  color: var(--t-rail-active-fg);
+}
+
+html[data-theme="solid-navy-orange"][data-mode="dark"]:not([data-none]) .category-nav-desktop {
+  background: var(--t-rail-bg);
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+}
+html[data-theme="solid-navy-orange"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item {
+  color: var(--t-rail-fg);
+}
+html[data-theme="solid-navy-orange"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item:hover {
+  color: var(--t-rail-fg);
+  background: var(--t-rail-item-bg);
+}
+html[data-theme="solid-navy-orange"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item.is-active {
+  color: var(--t-rail-active-fg);
+  background: var(--t-rail-active-bg);
+}
+html[data-theme="solid-navy-orange"][data-mode="dark"]:not([data-none]) .category-nav-desktop__glow {
+  display: none;
+}
+html[data-theme="solid-navy-orange"][data-mode="dark"]:not([data-none]) .category-nav-desktop__indicator {
+  background: var(--t-rail-active-fg);
+}
+html[data-theme="solid-navy-orange"] .tab-btn--sidebar {
+  background: var(--t-rail-item-bg);
+  color: var(--t-rail-fg);
+  border-color: transparent;
+}
+html[data-theme="solid-navy-orange"] .tab-btn--sidebar .label {
+  color: var(--t-rail-fg);
+}
+html[data-theme="solid-navy-orange"] .tab-btn--sidebar.active {
+  background: var(--t-rail-active-bg);
+  border-color: transparent;
+}
+html[data-theme="solid-navy-orange"] .tab-btn--sidebar.active .label,
+html[data-theme="solid-navy-orange"] .tab-btn--sidebar.active .icon {
+  color: var(--t-rail-active-fg);
+}
+
+html[data-theme="solid-crimson-mint"][data-mode="dark"]:not([data-none]) .category-nav-desktop {
+  background: var(--t-rail-bg);
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+}
+html[data-theme="solid-crimson-mint"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item {
+  color: var(--t-rail-fg);
+}
+html[data-theme="solid-crimson-mint"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item:hover {
+  color: var(--t-rail-fg);
+  background: var(--t-rail-item-bg);
+}
+html[data-theme="solid-crimson-mint"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item.is-active {
+  color: var(--t-rail-active-fg);
+  background: var(--t-rail-active-bg);
+}
+html[data-theme="solid-crimson-mint"][data-mode="dark"]:not([data-none]) .category-nav-desktop__glow {
+  display: none;
+}
+html[data-theme="solid-crimson-mint"][data-mode="dark"]:not([data-none]) .category-nav-desktop__indicator {
+  background: var(--t-rail-active-fg);
+}
+html[data-theme="solid-crimson-mint"] .tab-btn--sidebar {
+  background: var(--t-rail-item-bg);
+  color: var(--t-rail-fg);
+  border-color: transparent;
+}
+html[data-theme="solid-crimson-mint"] .tab-btn--sidebar .label {
+  color: var(--t-rail-fg);
+}
+html[data-theme="solid-crimson-mint"] .tab-btn--sidebar.active {
+  background: var(--t-rail-active-bg);
+  border-color: transparent;
+}
+html[data-theme="solid-crimson-mint"] .tab-btn--sidebar.active .label,
+html[data-theme="solid-crimson-mint"] .tab-btn--sidebar.active .icon {
+  color: var(--t-rail-active-fg);
+}
+
+
+
+
+
+html[data-theme="duo-violet-gold"][data-mode="dark"]:not([data-none]) .category-nav-desktop {
+  background: var(--t-rail-bg);
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+}
+html[data-theme="duo-violet-gold"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item {
+  color: var(--t-rail-fg);
+}
+html[data-theme="duo-violet-gold"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item:hover {
+  color: var(--t-rail-fg);
+  background: var(--t-rail-item-bg);
+}
+html[data-theme="duo-violet-gold"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item.is-active {
+  color: var(--t-rail-active-fg);
+  background: var(--t-rail-active-bg);
+}
+html[data-theme="duo-violet-gold"][data-mode="dark"]:not([data-none]) .category-nav-desktop__glow {
+  display: none;
+}
+html[data-theme="duo-violet-gold"][data-mode="dark"]:not([data-none]) .category-nav-desktop__indicator {
+  background: var(--t-rail-active-fg);
+}
+html[data-theme="duo-violet-gold"] .tab-btn--sidebar {
+  background: var(--t-rail-item-bg);
+  color: var(--t-rail-fg);
+  border-color: transparent;
+}
+html[data-theme="duo-violet-gold"] .tab-btn--sidebar .label {
+  color: var(--t-rail-fg);
+}
+html[data-theme="duo-violet-gold"] .tab-btn--sidebar.active {
+  background: var(--t-rail-active-bg);
+  border-color: transparent;
+}
+html[data-theme="duo-violet-gold"] .tab-btn--sidebar.active .label,
+html[data-theme="duo-violet-gold"] .tab-btn--sidebar.active .icon {
+  color: var(--t-rail-active-fg);
+}
+
+html[data-theme="duo-rose-orange"][data-mode="dark"]:not([data-none]) .category-nav-desktop {
+  background: var(--t-rail-bg);
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+}
+html[data-theme="duo-rose-orange"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item {
+  color: var(--t-rail-fg);
+}
+html[data-theme="duo-rose-orange"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item:hover {
+  color: var(--t-rail-fg);
+  background: var(--t-rail-item-bg);
+}
+html[data-theme="duo-rose-orange"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item.is-active {
+  color: var(--t-rail-active-fg);
+  background: var(--t-rail-active-bg);
+}
+html[data-theme="duo-rose-orange"][data-mode="dark"]:not([data-none]) .category-nav-desktop__glow {
+  display: none;
+}
+html[data-theme="duo-rose-orange"][data-mode="dark"]:not([data-none]) .category-nav-desktop__indicator {
+  background: var(--t-rail-active-fg);
+}
+html[data-theme="duo-rose-orange"] .tab-btn--sidebar {
+  background: var(--t-rail-item-bg);
+  color: var(--t-rail-fg);
+  border-color: transparent;
+}
+html[data-theme="duo-rose-orange"] .tab-btn--sidebar .label {
+  color: var(--t-rail-fg);
+}
+html[data-theme="duo-rose-orange"] .tab-btn--sidebar.active {
+  background: var(--t-rail-active-bg);
+  border-color: transparent;
+}
+html[data-theme="duo-rose-orange"] .tab-btn--sidebar.active .label,
+html[data-theme="duo-rose-orange"] .tab-btn--sidebar.active .icon {
+  color: var(--t-rail-active-fg);
+}
+
+html[data-theme="duo-mint-sky"][data-mode="dark"]:not([data-none]) .category-nav-desktop {
+  background: var(--t-rail-bg);
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+}
+html[data-theme="duo-mint-sky"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item {
+  color: var(--t-rail-fg);
+}
+html[data-theme="duo-mint-sky"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item:hover {
+  color: var(--t-rail-fg);
+  background: var(--t-rail-item-bg);
+}
+html[data-theme="duo-mint-sky"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item.is-active {
+  color: var(--t-rail-active-fg);
+  background: var(--t-rail-active-bg);
+}
+html[data-theme="duo-mint-sky"][data-mode="dark"]:not([data-none]) .category-nav-desktop__glow {
+  display: none;
+}
+html[data-theme="duo-mint-sky"][data-mode="dark"]:not([data-none]) .category-nav-desktop__indicator {
+  background: var(--t-rail-active-fg);
+}
+html[data-theme="duo-mint-sky"] .tab-btn--sidebar {
+  background: var(--t-rail-item-bg);
+  color: var(--t-rail-fg);
+  border-color: transparent;
+}
+html[data-theme="duo-mint-sky"] .tab-btn--sidebar .label {
+  color: var(--t-rail-fg);
+}
+html[data-theme="duo-mint-sky"] .tab-btn--sidebar.active {
+  background: var(--t-rail-active-bg);
+  border-color: transparent;
+}
+html[data-theme="duo-mint-sky"] .tab-btn--sidebar.active .label,
+html[data-theme="duo-mint-sky"] .tab-btn--sidebar.active .icon {
+  color: var(--t-rail-active-fg);
+}
+
+html[data-theme="duo-lilac-peach"][data-mode="dark"]:not([data-none]) .category-nav-desktop {
+  background: var(--t-rail-bg);
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+}
+html[data-theme="duo-lilac-peach"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item {
+  color: var(--t-rail-fg);
+}
+html[data-theme="duo-lilac-peach"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item:hover {
+  color: var(--t-rail-fg);
+  background: var(--t-rail-item-bg);
+}
+html[data-theme="duo-lilac-peach"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item.is-active {
+  color: var(--t-rail-active-fg);
+  background: var(--t-rail-active-bg);
+}
+html[data-theme="duo-lilac-peach"][data-mode="dark"]:not([data-none]) .category-nav-desktop__glow {
+  display: none;
+}
+html[data-theme="duo-lilac-peach"][data-mode="dark"]:not([data-none]) .category-nav-desktop__indicator {
+  background: var(--t-rail-active-fg);
+}
+html[data-theme="duo-lilac-peach"] .tab-btn--sidebar {
+  background: var(--t-rail-item-bg);
+  color: var(--t-rail-fg);
+  border-color: transparent;
+}
+html[data-theme="duo-lilac-peach"] .tab-btn--sidebar .label {
+  color: var(--t-rail-fg);
+}
+html[data-theme="duo-lilac-peach"] .tab-btn--sidebar.active {
+  background: var(--t-rail-active-bg);
+  border-color: transparent;
+}
+html[data-theme="duo-lilac-peach"] .tab-btn--sidebar.active .label,
+html[data-theme="duo-lilac-peach"] .tab-btn--sidebar.active .icon {
+  color: var(--t-rail-active-fg);
 }
