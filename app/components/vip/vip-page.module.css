@@ -24,11 +24,24 @@
   justify-content: space-between;
   gap: 4px;
   min-height: 190px;
-  padding: 28px 12px 0;
+  padding: 12px 8px 0 12px;
   overflow: hidden;
-  border-radius: var(--vip-panel-radius);
-  border: 1px solid var(--v-line);
-  background:
+  /* ไม่ใช่การ์ด — พื้นเต็มความกว้าง ไม่มีขอบ/มุมมน */
+  border-radius: 0;
+  border: 0;
+  /*
+   * พื้นหลังอวกาศวาดด้วย CSS (ไม่ใช้รูป — ตัวอักษรอ่านง่ายกว่า)
+   * เนบิวลาม่วงเกือบดำด้านขวา + ฝุ่นดาว · วงโค้งทองใน ::before/::after
+   * ธีมสว่างปิดเนบิวลา/วงโค้งแล้วใช้ไล่สีธีมแทน (themes-static.css)
+   */
+  --vip-hero-face: linear-gradient(160deg, #040208 0%, #0a0516 40%, #110a24 75%, #190f33 100%);
+  --vip-hero-nebula:
+    radial-gradient(58% 85% at 80% 28%, rgb(124 58 237 / 0.26) 0%, rgb(76 29 149 / 0.18) 38%, transparent 72%),
+    radial-gradient(36% 48% at 94% 72%, rgb(147 85 246 / 0.15) 0%, transparent 70%),
+    radial-gradient(42% 60% at 4% 100%, rgb(40 15 90 / 0.42) 0%, transparent 70%),
+    radial-gradient(70% 40% at 50% 115%, rgb(245 197 66 / 0.14) 0%, transparent 70%);
+  background-color: var(--v-panel-bg);
+  background-image:
     radial-gradient(1.5px 1.5px at 14% 30%, rgb(255 255 255 / 0.9) 50%, transparent 52%),
     radial-gradient(1.5px 1.5px at 30% 72%, rgb(255 255 255 / 0.7) 50%, transparent 52%),
     radial-gradient(2px 2px at 46% 22%, rgb(255 255 255 / 0.8) 50%, transparent 52%),
@@ -36,10 +49,67 @@
     radial-gradient(2px 2px at 70% 14%, rgb(255 255 255 / 0.9) 50%, transparent 52%),
     radial-gradient(1.5px 1.5px at 88% 24%, rgb(255 255 255 / 0.7) 50%, transparent 52%),
     radial-gradient(1.5px 1.5px at 94% 60%, rgb(255 255 255 / 0.8) 50%, transparent 52%),
-    radial-gradient(circle at 72% 42%, var(--v-glow), transparent 32%),
-    radial-gradient(45% 60% at 6% 95%, var(--v-glow), transparent 70%),
-    var(--v-panel-face),
-    var(--v-panel-bg);
+    radial-gradient(1px 1px at 22% 52%, rgb(255 255 255 / 0.55) 50%, transparent 52%),
+    radial-gradient(1px 1px at 40% 40%, rgb(255 255 255 / 0.5) 50%, transparent 52%),
+    radial-gradient(1px 1px at 78% 78%, rgb(255 236 170 / 0.7) 50%, transparent 52%),
+    radial-gradient(1px 1px at 84% 48%, rgb(255 255 255 / 0.6) 50%, transparent 52%),
+    var(--vip-hero-nebula),
+    var(--vip-hero-face);
+}
+
+/* หน้า standalone: ดึง hero ให้เต็มขอบจอ ไม่เหลือช่องว่าง (บน = padding-top ของ main · ข้าง = gutter · ล่าง = gap ของ root) */
+.root:not(.embedded) .hero {
+  margin-top: -1rem;
+  margin-inline: calc(var(--layout-inline-gutter) * -1);
+  margin-bottom: -10px;
+}
+
+/* วงโค้งทอง 2 เส้น — วงกลมใหญ่ล้นขอบ ขอบเป็น conic-gradient (เส้นสว่างเฉพาะช่วง) */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background:
+    conic-gradient(
+      from 180deg,
+      transparent 0 18%,
+      rgb(245 197 66 / 0.35) 26%,
+      rgb(253 224 130 / 0.95) 36%,
+      rgb(255 243 196 / 1) 42%,
+      rgb(245 197 66 / 0.7) 52%,
+      transparent 62% 100%
+    )
+    border-box;
+  -webkit-mask:
+    linear-gradient(#000 0 0) padding-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) padding-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: var(--vip-hero-arcs, 1);
+  pointer-events: none;
+}
+
+.hero::before {
+  top: -78%;
+  right: -46%;
+  width: 150%;
+  border-width: 3px;
+}
+
+.hero::after {
+  top: -34%;
+  right: -22%;
+  width: 92%;
+  border-width: 1.5px;
+  opacity: calc(var(--vip-hero-arcs, 1) * 0.65);
+  transform: rotate(14deg);
 }
 
 .heroText {
@@ -86,16 +156,21 @@
   flex: 0 0 auto;
   flex-direction: column;
   align-items: center;
-  padding-bottom: 10px;
+  padding-bottom: 4px;
   text-align: center;
 }
 
-/* ตราแรงค์ลอยเหนือแท่น — แท่นวงรีซ้อน 2 ชั้น */
+/* ตราแรงค์ (ภาพมีแท่นในตัวแล้ว) */
 .emblemWrap {
   position: relative;
   z-index: 2;
-  margin-bottom: -12px;
   filter: drop-shadow(0 10px 18px rgb(0 0 0 / 0.55));
+}
+
+/* hero: ตราใหญ่กว่า xl ปกติ — ภาพถูกตัดขอบโปร่งใสแล้ว เหลือ padding น้อย */
+.emblemWrap > div {
+  width: 176px;
+  height: 176px;
 }
 
 /* แสงเรืองสีประจำระดับหลังตรา (--vip-glow ตั้งจาก tier.accent) */
@@ -174,117 +249,6 @@
   .dust i {
     opacity: 0.5;
   }
-}
-
-.pedestal {
-  position: relative;
-  width: 160px;
-  height: 38px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at 50% 35%, var(--vip-panel-bg) 0%, var(--surface-end) 75%);
-  box-shadow:
-    0 0 0 2px var(--v-line),
-    0 0 22px var(--v-glow),
-    inset 0 -6px 12px rgb(0 0 0 / 0.6);
-}
-
-.pedestal::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 12px -12px -15px;
-  border-radius: 50%;
-  background: linear-gradient(180deg, var(--vip-panel-bg), var(--surface-end));
-  box-shadow: 0 0 0 1px var(--v-line), 0 8px 20px rgb(0 0 0 / 0.6);
-}
-
-/* ป้ายชื่อระดับใต้ตรา — แผ่นหกเหลี่ยมขอบทอง + pill "ระดับถัดไป" ซ้อนใต้ */
-.heroPlate {
-  position: relative;
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-top: -26px;
-}
-
-.heroRank {
-  --rank-accent: var(--accent-primary);
-  position: relative;
-  isolation: isolate;
-  margin: 0;
-  min-width: 138px;
-  padding: 5px 22px 3px;
-  text-align: center;
-  font-family: "Cinzel", "Trajan Pro", Georgia, "Times New Roman", serif;
-  font-size: clamp(16px, 4.6vw, 21px);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  /* ขอบทอง = พื้นของ p · พื้นดำ = ::after หดเข้า 2px · ตัวอักษรไล่เฉดอยู่ใน .heroRankText (ชั้นบนสุด) */
-  background: linear-gradient(
-    100deg,
-    #8a6a1f 0%,
-    #f6d77a 22%,
-    #fff3c4 38%,
-    #d9ad4b 55%,
-    #fff0b8 72%,
-    #9c7a2a 100%
-  );
-  clip-path: polygon(9% 0, 91% 0, 100% 50%, 91% 100%, 9% 100%, 0 50%);
-}
-
-.heroRank::after {
-  content: "";
-  position: absolute;
-  inset: 2px 3px;
-  z-index: 0;
-  clip-path: polygon(9% 0, 91% 0, 100% 50%, 91% 100%, 9% 100%, 0 50%);
-  background:
-    radial-gradient(80% 120% at 50% -20%, rgb(255 255 255 / 0.12), transparent 60%),
-    linear-gradient(180deg, #1c1626 0%, #0d0a14 100%);
-}
-
-.heroRankText {
-  position: relative;
-  z-index: 1;
-  display: block;
-  color: transparent;
-  background: linear-gradient(
-    180deg,
-    #fff8dc 0%,
-    color-mix(in srgb, var(--rank-accent) 72%, #ffffff) 30%,
-    var(--rank-accent) 55%,
-    color-mix(in srgb, var(--rank-accent) 72%, #000000) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-}
-
-.heroNext {
-  position: relative;
-  z-index: -1;
-  margin: -6px 0 0;
-  padding: 8px 12px 3px;
-  border-radius: 0 0 14px 14px;
-  border: 1px solid rgb(245 197 66 / 0.28);
-  border-top: 0;
-  background: linear-gradient(180deg, #17121f 0%, #0a0812 100%);
-  box-shadow: 0 6px 14px rgb(0 0 0 / 0.45);
-  font-size: 11px;
-  line-height: 1.2;
-  white-space: nowrap;
-  color: rgb(255 255 255 / 0.8);
-}
-
-.heroNext b {
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: transparent;
-  background: linear-gradient(180deg, #ffffff 0%, #d9dce6 45%, #8f95a8 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
 }
 
 /* ── tabs (แคปซูลเดียว · แท็บละเท่ากัน · active ใช้สีปุ่มหลักของ black-purple) ── */
@@ -656,6 +620,27 @@
   color: var(--v-muted);
 }
 
+@media (min-width: 1024px) {
+  .hero {
+    min-height: 240px;
+    padding: 28px 32px 0;
+  }
+
+  .heroEmblem {
+    margin-right: 6%;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+}
+
+/* hub modal (embedded) — hero เตี้ยลงให้เห็นการ์ดโดยไม่ต้องเลื่อนมาก */
+.embedded .hero {
+  min-height: 170px;
+  padding-top: 18px;
+}
+
 /* ── แท็บแร็งค์: เวทีตราแรงค์ (ข้างละ 1–2 ตราจาง) ──
    ทุกตราวาง absolute ที่กึ่งกลาง แล้วเลื่อน/ย่อตาม data-offset (ระยะจากตัวกลาง)
    เปลี่ยนตัวกลาง → transform/opacity/font-size transition ให้ตราไหลเข้าที่เอง */
@@ -728,19 +713,24 @@
   transition: transform var(--rank-dur) var(--rank-ease);
 }
 
+/* ขนาดตัวอักษรคงที่ที่ 20px แล้วย่อด้วย transform (ไม่เปลี่ยน font-size → ไม่ reflow/กระตุก ตอนเลื่อน) */
 .rankName {
+  --label-scale: 0.55;
   margin: -4px 0 0;
-  font-size: 11px;
+  font-size: 20px;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  transform: scale(var(--label-scale));
+  transform-origin: 50% 0;
   transition:
-    font-size var(--rank-dur) var(--rank-ease),
+    transform var(--rank-dur) var(--rank-ease),
     color var(--rank-dur) var(--rank-ease);
+  will-change: transform;
 }
 
 .rankItemFocus .rankName {
-  font-size: 20px;
-  letter-spacing: 0.06em;
+  --label-scale: 1;
 }
 
 .rankStatus {

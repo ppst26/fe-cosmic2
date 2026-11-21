@@ -5,7 +5,7 @@ import Link from "@/lib/i18n/navigation";
 import { useRouter } from "@/lib/i18n/navigation";
 import { ArrowLeft } from "lucide-react";
 import type { VipModalTabId } from "@/app/types/vip";
-import { HeaderWithGameNav, Footer, FloatingControls, FeaturePageTitle } from "@/components/layout";
+import { HeaderWithGameNav, Footer, FloatingControls } from "@/components/layout";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { ThemeCustomizerModal } from "@/components/ThemeCustomizerModal";
 import { VipPageContent } from "@/app/components/vip/VipPageContent";
@@ -56,8 +56,7 @@ function VipPageInner() {
         </div>
       </div>
 
-      <main className="vip-page-shell feature-page-container flex-1 px-3 pt-2 sm:px-4 sm:pt-4 pb-8 sm:pb-10">
-        <FeaturePageTitle className="hidden md:block">VIP / แร็งค์</FeaturePageTitle>
+      <main className="vip-page-shell feature-page-container flex-1 pt-4 pb-8 sm:pb-10 px-[var(--layout-inline-gutter)]">
         <VipPageContent activeTab={activeTab} onSelectTab={handleSelectTab} />
       </main>
 

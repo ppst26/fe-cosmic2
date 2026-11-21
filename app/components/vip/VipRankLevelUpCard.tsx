@@ -36,8 +36,8 @@ export function VipRankLevelUpCard({ player, focusRankId, mode = "carousel" }: V
     : mode === "current" && player.nextRankId
       ? player.nextRankId
       : getVipRequirementRankForFocus(focusRankId, player);
-  const fallbackAmounts = getVipRankLevelUpAmounts(requirementRankId);
   const levelUpFromPlayer = mode === "current" && !maxed ? player.levelUpTarget : null;
+  const fallbackAmounts = getVipRankLevelUpAmounts(requirementRankId);
   const targetVipNumber = levelUpFromPlayer?.vipLevel ?? getVipRankDisplayNumber(requirementRankId);
   const depositTarget = levelUpFromPlayer?.depositTarget ?? fallbackAmounts.depositTarget;
   const turnoverTarget = levelUpFromPlayer?.turnoverTarget ?? fallbackAmounts.turnoverTarget;

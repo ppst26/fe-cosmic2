@@ -3,7 +3,7 @@
 import React from "react";
 import type { VipRankId } from "@/app/types/vip";
 import { getVipRankImageSrc, getVipRankTier } from "@/app/data/vipMockData";
-import { Lock as LockIcon } from "lucide-react";
+import { LockIcon } from "../ui/Icons";
 import { cn } from "@/lib/utils";
 
 const DIM = {
