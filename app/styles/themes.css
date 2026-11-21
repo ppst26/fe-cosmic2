@@ -5,25 +5,25 @@
  */
 [data-theme="thunder-x"] {
   color-scheme: dark;
-  --bg-app: #06070a;
-  --bg-app-deep: color-mix(in srgb, #06070a 70%, black);
-  --bg-nav: #0b0d11;
-  --bg-surface: #17181b;
-  --bg-surface-2: #121316;
-  --bg-input: #121316;
-  --surface-4: color-mix(in srgb, #121316 88%, white);
-  --surface-active: color-mix(in srgb, #121316 78%, #ffd600);
-  --card-solid: #17181b;
-  --card-solid-2: #121316;
-  --inner-card-gray: #202020;
+  --bg-app: #17181b;
+  --bg-app-deep: color-mix(in srgb, #17181b 70%, black);
+  --bg-nav: #17191d;
+  --bg-surface: #232426;
+  --bg-surface-2: #1d1e20;
+  --bg-input: #1d1e20;
+  --surface-4: color-mix(in srgb, #1d1e20 88%, white);
+  --surface-active: color-mix(in srgb, #1d1e20 78%, #ffd600);
+  --card-solid: #232426;
+  --card-solid-2: #1d1e20;
+  --inner-card-gray: #292929;
   --inner-card-gray-border: rgba(255, 255, 255, 0.06);
   --surface-border: rgba(255, 255, 255, 0.08);
-  --border-subtle: color-mix(in srgb, #17181b 82%, white);
-  --border-default: color-mix(in srgb, #17181b 76%, white);
-  --border-strong: color-mix(in srgb, #17181b 66%, white);
-  --page-ambient: linear-gradient(180deg, #06070a 0%, color-mix(in srgb, #06070a 82%, black) 100%);
-  --tab-solid-bg: #121316;
-  --tab-solid-bg-hover: color-mix(in srgb, #121316 90%, white);
+  --border-subtle: color-mix(in srgb, #232426 82%, white);
+  --border-default: color-mix(in srgb, #232426 76%, white);
+  --border-strong: color-mix(in srgb, #232426 66%, white);
+  --page-ambient: linear-gradient(180deg, #17181b 0%, color-mix(in srgb, #17181b 82%, black) 100%);
+  --tab-solid-bg: #1d1e20;
+  --tab-solid-bg-hover: color-mix(in srgb, #1d1e20 90%, white);
   --tab-active-bg: linear-gradient(180deg, #ffd600, color-mix(in srgb, #ffd600 84%, black));
   --tab-border: rgba(255, 255, 255, 0.1);
   --t-ps: #ffd600;
@@ -81,25 +81,25 @@
 
 [data-theme="sanim"] {
   color-scheme: dark;
-  --bg-app: #06070a;
-  --bg-app-deep: color-mix(in srgb, #06070a 70%, black);
-  --bg-nav: #0b0d11;
-  --bg-surface: #17181b;
-  --bg-surface-2: #121316;
-  --bg-input: #121316;
-  --surface-4: color-mix(in srgb, #121316 88%, white);
-  --surface-active: color-mix(in srgb, #121316 78%, #df6709);
-  --card-solid: #17181b;
-  --card-solid-2: #121316;
-  --inner-card-gray: #202020;
+  --bg-app: #17181b;
+  --bg-app-deep: color-mix(in srgb, #17181b 70%, black);
+  --bg-nav: #17191d;
+  --bg-surface: #232426;
+  --bg-surface-2: #1d1e20;
+  --bg-input: #1d1e20;
+  --surface-4: color-mix(in srgb, #1d1e20 88%, white);
+  --surface-active: color-mix(in srgb, #1d1e20 78%, #df6709);
+  --card-solid: #232426;
+  --card-solid-2: #1d1e20;
+  --inner-card-gray: #292929;
   --inner-card-gray-border: rgba(255, 255, 255, 0.06);
   --surface-border: rgba(255, 255, 255, 0.08);
-  --border-subtle: color-mix(in srgb, #17181b 82%, white);
-  --border-default: color-mix(in srgb, #17181b 76%, white);
-  --border-strong: color-mix(in srgb, #17181b 66%, white);
-  --page-ambient: linear-gradient(180deg, #06070a 0%, color-mix(in srgb, #06070a 82%, black) 100%);
-  --tab-solid-bg: #121316;
-  --tab-solid-bg-hover: color-mix(in srgb, #121316 90%, white);
+  --border-subtle: color-mix(in srgb, #232426 82%, white);
+  --border-default: color-mix(in srgb, #232426 76%, white);
+  --border-strong: color-mix(in srgb, #232426 66%, white);
+  --page-ambient: linear-gradient(180deg, #17181b 0%, color-mix(in srgb, #17181b 82%, black) 100%);
+  --tab-solid-bg: #1d1e20;
+  --tab-solid-bg-hover: color-mix(in srgb, #1d1e20 90%, white);
   --tab-active-bg: linear-gradient(180deg, #df6709, color-mix(in srgb, #df6709 84%, black));
   --tab-border: rgba(255, 255, 255, 0.1);
   --t-ps: #df6709;
@@ -157,25 +157,25 @@
 
 [data-theme="gatsby"] {
   color-scheme: dark;
-  --bg-app: #04060b;
-  --bg-app-deep: color-mix(in srgb, #04060b 70%, black);
-  --bg-nav: #0a0d18;
-  --bg-surface: #101421;
-  --bg-surface-2: #0c101b;
-  --bg-input: #0c101b;
-  --surface-4: color-mix(in srgb, #0c101b 88%, white);
-  --surface-active: color-mix(in srgb, #0c101b 78%, #fef1cf);
-  --card-solid: #101421;
-  --card-solid-2: #0c101b;
-  --inner-card-gray: #0b2229;
+  --bg-app: #16171c;
+  --bg-app-deep: color-mix(in srgb, #16171c 70%, black);
+  --bg-nav: #161924;
+  --bg-surface: #1c202c;
+  --bg-surface-2: #171b25;
+  --bg-input: #171b25;
+  --surface-4: color-mix(in srgb, #171b25 88%, white);
+  --surface-active: color-mix(in srgb, #171b25 78%, #fef1cf);
+  --card-solid: #1c202c;
+  --card-solid-2: #171b25;
+  --inner-card-gray: #152b32;
   --inner-card-gray-border: rgba(255, 255, 255, 0.06);
   --surface-border: rgba(255, 255, 255, 0.08);
-  --border-subtle: color-mix(in srgb, #101421 82%, white);
-  --border-default: color-mix(in srgb, #101421 76%, white);
-  --border-strong: color-mix(in srgb, #101421 66%, white);
-  --page-ambient: linear-gradient(180deg, #04060b 0%, color-mix(in srgb, #04060b 82%, black) 100%);
-  --tab-solid-bg: #0c101b;
-  --tab-solid-bg-hover: color-mix(in srgb, #0c101b 90%, white);
+  --border-subtle: color-mix(in srgb, #1c202c 82%, white);
+  --border-default: color-mix(in srgb, #1c202c 76%, white);
+  --border-strong: color-mix(in srgb, #1c202c 66%, white);
+  --page-ambient: linear-gradient(180deg, #16171c 0%, color-mix(in srgb, #16171c 82%, black) 100%);
+  --tab-solid-bg: #171b25;
+  --tab-solid-bg-hover: color-mix(in srgb, #171b25 90%, white);
   --tab-active-bg: linear-gradient(180deg, #fef1cf, color-mix(in srgb, #fef1cf 84%, black));
   --tab-border: rgba(255, 255, 255, 0.1);
   --t-ps: #fef1cf;
@@ -233,25 +233,25 @@
 
 [data-theme="emerald-night"] {
   color-scheme: dark;
-  --bg-app: #040b09;
-  --bg-app-deep: color-mix(in srgb, #040b09 70%, black);
-  --bg-nav: #07130f;
-  --bg-surface: #0d1c17;
-  --bg-surface-2: #0a1612;
-  --bg-input: #0a1612;
-  --surface-4: color-mix(in srgb, #0a1612 88%, white);
-  --surface-active: color-mix(in srgb, #0a1612 78%, undefined);
-  --card-solid: #0d1c17;
-  --card-solid-2: #0a1612;
-  --inner-card-gray: #12271f;
+  --bg-app: #161c1a;
+  --bg-app-deep: color-mix(in srgb, #161c1a 70%, black);
+  --bg-nav: #131f1b;
+  --bg-surface: #192723;
+  --bg-surface-2: #15201d;
+  --bg-input: #15201d;
+  --surface-4: color-mix(in srgb, #15201d 88%, white);
+  --surface-active: color-mix(in srgb, #15201d 78%, undefined);
+  --card-solid: #192723;
+  --card-solid-2: #15201d;
+  --inner-card-gray: #1b3028;
   --inner-card-gray-border: rgba(255, 255, 255, 0.06);
   --surface-border: rgba(255, 255, 255, 0.08);
-  --border-subtle: color-mix(in srgb, #0d1c17 82%, white);
-  --border-default: color-mix(in srgb, #0d1c17 76%, white);
-  --border-strong: color-mix(in srgb, #0d1c17 66%, white);
-  --page-ambient: linear-gradient(180deg, #040b09 0%, color-mix(in srgb, #040b09 82%, black) 100%);
-  --tab-solid-bg: #0a1612;
-  --tab-solid-bg-hover: color-mix(in srgb, #0a1612 90%, white);
+  --border-subtle: color-mix(in srgb, #192723 82%, white);
+  --border-default: color-mix(in srgb, #192723 76%, white);
+  --border-strong: color-mix(in srgb, #192723 66%, white);
+  --page-ambient: linear-gradient(180deg, #161c1a 0%, color-mix(in srgb, #161c1a 82%, black) 100%);
+  --tab-solid-bg: #15201d;
+  --tab-solid-bg-hover: color-mix(in srgb, #15201d 90%, white);
   --tab-active-bg: linear-gradient(180deg, #0f766e, color-mix(in srgb, #0f766e 84%, black));
   --tab-border: rgba(255, 255, 255, 0.1);
   --t-ps: #34d399;
@@ -309,25 +309,25 @@
 
 [data-theme="crimson-noir"] {
   color-scheme: dark;
-  --bg-app: #0b0506;
-  --bg-app-deep: color-mix(in srgb, #0b0506 70%, black);
-  --bg-nav: #14080a;
-  --bg-surface: #1d0d10;
-  --bg-surface-2: #170a0c;
-  --bg-input: #170a0c;
-  --surface-4: color-mix(in srgb, #170a0c 88%, white);
-  --surface-active: color-mix(in srgb, #170a0c 78%, undefined);
-  --card-solid: #1d0d10;
-  --card-solid-2: #170a0c;
-  --inner-card-gray: #261216;
+  --bg-app: #1c1717;
+  --bg-app-deep: color-mix(in srgb, #1c1717 70%, black);
+  --bg-nav: #201416;
+  --bg-surface: #28191c;
+  --bg-surface-2: #211517;
+  --bg-input: #211517;
+  --surface-4: color-mix(in srgb, #211517 88%, white);
+  --surface-active: color-mix(in srgb, #211517 78%, undefined);
+  --card-solid: #28191c;
+  --card-solid-2: #211517;
+  --inner-card-gray: #2f1b1f;
   --inner-card-gray-border: rgba(255, 255, 255, 0.06);
   --surface-border: rgba(255, 255, 255, 0.08);
-  --border-subtle: color-mix(in srgb, #1d0d10 82%, white);
-  --border-default: color-mix(in srgb, #1d0d10 76%, white);
-  --border-strong: color-mix(in srgb, #1d0d10 66%, white);
-  --page-ambient: linear-gradient(180deg, #0b0506 0%, color-mix(in srgb, #0b0506 82%, black) 100%);
-  --tab-solid-bg: #170a0c;
-  --tab-solid-bg-hover: color-mix(in srgb, #170a0c 90%, white);
+  --border-subtle: color-mix(in srgb, #28191c 82%, white);
+  --border-default: color-mix(in srgb, #28191c 76%, white);
+  --border-strong: color-mix(in srgb, #28191c 66%, white);
+  --page-ambient: linear-gradient(180deg, #1c1717 0%, color-mix(in srgb, #1c1717 82%, black) 100%);
+  --tab-solid-bg: #211517;
+  --tab-solid-bg-hover: color-mix(in srgb, #211517 90%, white);
   --tab-active-bg: linear-gradient(180deg, #be123c, color-mix(in srgb, #be123c 84%, black));
   --tab-border: rgba(255, 255, 255, 0.1);
   --t-ps: #fb7185;
@@ -385,25 +385,25 @@
 
 [data-theme="ocean-deep"] {
   color-scheme: dark;
-  --bg-app: #03080d;
-  --bg-app-deep: color-mix(in srgb, #03080d 70%, black);
-  --bg-nav: #061018;
-  --bg-surface: #0b1a26;
-  --bg-surface-2: #08141e;
-  --bg-input: #08141e;
-  --surface-4: color-mix(in srgb, #08141e 88%, white);
-  --surface-active: color-mix(in srgb, #08141e 78%, undefined);
-  --card-solid: #0b1a26;
-  --card-solid-2: #08141e;
-  --inner-card-gray: #102536;
+  --bg-app: #15191e;
+  --bg-app-deep: color-mix(in srgb, #15191e 70%, black);
+  --bg-nav: #121c24;
+  --bg-surface: #172531;
+  --bg-surface-2: #131f28;
+  --bg-input: #131f28;
+  --surface-4: color-mix(in srgb, #131f28 88%, white);
+  --surface-active: color-mix(in srgb, #131f28 78%, undefined);
+  --card-solid: #172531;
+  --card-solid-2: #131f28;
+  --inner-card-gray: #1a2e3e;
   --inner-card-gray-border: rgba(255, 255, 255, 0.06);
   --surface-border: rgba(255, 255, 255, 0.08);
-  --border-subtle: color-mix(in srgb, #0b1a26 82%, white);
-  --border-default: color-mix(in srgb, #0b1a26 76%, white);
-  --border-strong: color-mix(in srgb, #0b1a26 66%, white);
-  --page-ambient: linear-gradient(180deg, #03080d 0%, color-mix(in srgb, #03080d 82%, black) 100%);
-  --tab-solid-bg: #08141e;
-  --tab-solid-bg-hover: color-mix(in srgb, #08141e 90%, white);
+  --border-subtle: color-mix(in srgb, #172531 82%, white);
+  --border-default: color-mix(in srgb, #172531 76%, white);
+  --border-strong: color-mix(in srgb, #172531 66%, white);
+  --page-ambient: linear-gradient(180deg, #15191e 0%, color-mix(in srgb, #15191e 82%, black) 100%);
+  --tab-solid-bg: #131f28;
+  --tab-solid-bg-hover: color-mix(in srgb, #131f28 90%, white);
   --tab-active-bg: linear-gradient(180deg, #0369a1, color-mix(in srgb, #0369a1 84%, black));
   --tab-border: rgba(255, 255, 255, 0.1);
   --t-ps: #38bdf8;
@@ -461,25 +461,25 @@
 
 [data-theme="graphite"] {
   color-scheme: dark;
-  --bg-app: #07080a;
-  --bg-app-deep: color-mix(in srgb, #07080a 70%, black);
-  --bg-nav: #0e1013;
-  --bg-surface: #16191d;
-  --bg-surface-2: #121418;
-  --bg-input: #121418;
-  --surface-4: color-mix(in srgb, #121418 88%, white);
-  --surface-active: color-mix(in srgb, #121418 78%, undefined);
-  --card-solid: #16191d;
-  --card-solid-2: #121418;
-  --inner-card-gray: #1e2228;
+  --bg-app: #18191b;
+  --bg-app-deep: color-mix(in srgb, #18191b 70%, black);
+  --bg-nav: #1a1c1f;
+  --bg-surface: #222528;
+  --bg-surface-2: #1d1f22;
+  --bg-input: #1d1f22;
+  --surface-4: color-mix(in srgb, #1d1f22 88%, white);
+  --surface-active: color-mix(in srgb, #1d1f22 78%, undefined);
+  --card-solid: #222528;
+  --card-solid-2: #1d1f22;
+  --inner-card-gray: #272b31;
   --inner-card-gray-border: rgba(255, 255, 255, 0.06);
   --surface-border: rgba(255, 255, 255, 0.08);
-  --border-subtle: color-mix(in srgb, #16191d 82%, white);
-  --border-default: color-mix(in srgb, #16191d 76%, white);
-  --border-strong: color-mix(in srgb, #16191d 66%, white);
-  --page-ambient: linear-gradient(180deg, #07080a 0%, color-mix(in srgb, #07080a 82%, black) 100%);
-  --tab-solid-bg: #121418;
-  --tab-solid-bg-hover: color-mix(in srgb, #121418 90%, white);
+  --border-subtle: color-mix(in srgb, #222528 82%, white);
+  --border-default: color-mix(in srgb, #222528 76%, white);
+  --border-strong: color-mix(in srgb, #222528 66%, white);
+  --page-ambient: linear-gradient(180deg, #18191b 0%, color-mix(in srgb, #18191b 82%, black) 100%);
+  --tab-solid-bg: #1d1f22;
+  --tab-solid-bg-hover: color-mix(in srgb, #1d1f22 90%, white);
   --tab-active-bg: linear-gradient(180deg, #475569, color-mix(in srgb, #475569 84%, black));
   --tab-border: rgba(255, 255, 255, 0.1);
   --t-ps: #e2e8f0;
@@ -537,25 +537,25 @@
 
 [data-theme="orchid"] {
   color-scheme: dark;
-  --bg-app: #0c0610;
-  --bg-app-deep: color-mix(in srgb, #0c0610 70%, black);
-  --bg-nav: #150a1b;
-  --bg-surface: #1e1026;
-  --bg-surface-2: #190d20;
-  --bg-input: #190d20;
-  --surface-4: color-mix(in srgb, #190d20 88%, white);
-  --surface-active: color-mix(in srgb, #190d20 78%, undefined);
-  --card-solid: #1e1026;
-  --card-solid-2: #190d20;
-  --inner-card-gray: #281634;
+  --bg-app: #1d1721;
+  --bg-app-deep: color-mix(in srgb, #1d1721 70%, black);
+  --bg-nav: #211626;
+  --bg-surface: #291c31;
+  --bg-surface-2: #23182a;
+  --bg-input: #23182a;
+  --surface-4: color-mix(in srgb, #23182a 88%, white);
+  --surface-active: color-mix(in srgb, #23182a 78%, undefined);
+  --card-solid: #291c31;
+  --card-solid-2: #23182a;
+  --inner-card-gray: #311f3c;
   --inner-card-gray-border: rgba(255, 255, 255, 0.06);
   --surface-border: rgba(255, 255, 255, 0.08);
-  --border-subtle: color-mix(in srgb, #1e1026 82%, white);
-  --border-default: color-mix(in srgb, #1e1026 76%, white);
-  --border-strong: color-mix(in srgb, #1e1026 66%, white);
-  --page-ambient: linear-gradient(180deg, #0c0610 0%, color-mix(in srgb, #0c0610 82%, black) 100%);
-  --tab-solid-bg: #190d20;
-  --tab-solid-bg-hover: color-mix(in srgb, #190d20 90%, white);
+  --border-subtle: color-mix(in srgb, #291c31 82%, white);
+  --border-default: color-mix(in srgb, #291c31 76%, white);
+  --border-strong: color-mix(in srgb, #291c31 66%, white);
+  --page-ambient: linear-gradient(180deg, #1d1721 0%, color-mix(in srgb, #1d1721 82%, black) 100%);
+  --tab-solid-bg: #23182a;
+  --tab-solid-bg-hover: color-mix(in srgb, #23182a 90%, white);
   --tab-active-bg: linear-gradient(180deg, #a21caf, color-mix(in srgb, #a21caf 84%, black));
   --tab-border: rgba(255, 255, 255, 0.1);
   --t-ps: #e879f9;
@@ -613,25 +613,25 @@
 
 [data-theme="solid-violet"] {
   color-scheme: dark;
-  --bg-app: #0a0a0b;
-  --bg-app-deep: color-mix(in srgb, #0a0a0b 70%, black);
+  --bg-app: #17171b;
+  --bg-app-deep: color-mix(in srgb, #17171b 70%, black);
   --bg-nav: #2a1660;
-  --bg-surface: #141416;
-  --bg-surface-2: #101012;
-  --bg-input: #101012;
-  --surface-4: color-mix(in srgb, #101012 88%, white);
-  --surface-active: color-mix(in srgb, #101012 78%, #a78bfa);
-  --card-solid: #141416;
-  --card-solid-2: #101012;
-  --inner-card-gray: #1d1d20;
+  --bg-surface: #222228;
+  --bg-surface-2: #1e1e23;
+  --bg-input: #1e1e23;
+  --surface-4: color-mix(in srgb, #1e1e23 88%, white);
+  --surface-active: color-mix(in srgb, #1e1e23 78%, #a78bfa);
+  --card-solid: #222228;
+  --card-solid-2: #1e1e23;
+  --inner-card-gray: #2e2e35;
   --inner-card-gray-border: rgba(255, 255, 255, 0.06);
   --surface-border: rgba(255, 255, 255, 0.08);
-  --border-subtle: color-mix(in srgb, #141416 82%, white);
-  --border-default: color-mix(in srgb, #141416 76%, white);
-  --border-strong: color-mix(in srgb, #141416 66%, white);
-  --page-ambient: linear-gradient(180deg, #0a0a0b 0%, color-mix(in srgb, #0a0a0b 82%, black) 100%);
-  --tab-solid-bg: #101012;
-  --tab-solid-bg-hover: color-mix(in srgb, #101012 90%, white);
+  --border-subtle: color-mix(in srgb, #222228 82%, white);
+  --border-default: color-mix(in srgb, #222228 76%, white);
+  --border-strong: color-mix(in srgb, #222228 66%, white);
+  --page-ambient: linear-gradient(180deg, #17171b 0%, color-mix(in srgb, #17171b 82%, black) 100%);
+  --tab-solid-bg: #1e1e23;
+  --tab-solid-bg-hover: color-mix(in srgb, #1e1e23 90%, white);
   --tab-active-bg: linear-gradient(180deg, #c4b5fd, color-mix(in srgb, #c4b5fd 84%, black));
   --tab-border: rgba(255, 255, 255, 0.1);
   --t-ps: #a78bfa;
@@ -699,25 +699,25 @@
 
 [data-theme="solid-teal"] {
   color-scheme: dark;
-  --bg-app: #0a0a0b;
-  --bg-app-deep: color-mix(in srgb, #0a0a0b 70%, black);
+  --bg-app: #17171b;
+  --bg-app-deep: color-mix(in srgb, #17171b 70%, black);
   --bg-nav: #0b3b3a;
-  --bg-surface: #141416;
-  --bg-surface-2: #101012;
-  --bg-input: #101012;
-  --surface-4: color-mix(in srgb, #101012 88%, white);
-  --surface-active: color-mix(in srgb, #101012 78%, #2dd4bf);
-  --card-solid: #141416;
-  --card-solid-2: #101012;
-  --inner-card-gray: #1d1d20;
+  --bg-surface: #222228;
+  --bg-surface-2: #1e1e23;
+  --bg-input: #1e1e23;
+  --surface-4: color-mix(in srgb, #1e1e23 88%, white);
+  --surface-active: color-mix(in srgb, #1e1e23 78%, #2dd4bf);
+  --card-solid: #222228;
+  --card-solid-2: #1e1e23;
+  --inner-card-gray: #2e2e35;
   --inner-card-gray-border: rgba(255, 255, 255, 0.06);
   --surface-border: rgba(255, 255, 255, 0.08);
-  --border-subtle: color-mix(in srgb, #141416 82%, white);
-  --border-default: color-mix(in srgb, #141416 76%, white);
-  --border-strong: color-mix(in srgb, #141416 66%, white);
-  --page-ambient: linear-gradient(180deg, #0a0a0b 0%, color-mix(in srgb, #0a0a0b 82%, black) 100%);
-  --tab-solid-bg: #101012;
-  --tab-solid-bg-hover: color-mix(in srgb, #101012 90%, white);
+  --border-subtle: color-mix(in srgb, #222228 82%, white);
+  --border-default: color-mix(in srgb, #222228 76%, white);
+  --border-strong: color-mix(in srgb, #222228 66%, white);
+  --page-ambient: linear-gradient(180deg, #17171b 0%, color-mix(in srgb, #17171b 82%, black) 100%);
+  --tab-solid-bg: #1e1e23;
+  --tab-solid-bg-hover: color-mix(in srgb, #1e1e23 90%, white);
   --tab-active-bg: linear-gradient(180deg, #5eead4, color-mix(in srgb, #5eead4 84%, black));
   --tab-border: rgba(255, 255, 255, 0.1);
   --t-ps: #2dd4bf;
@@ -785,25 +785,25 @@
 
 [data-theme="solid-rose"] {
   color-scheme: dark;
-  --bg-app: #0a0a0b;
-  --bg-app-deep: color-mix(in srgb, #0a0a0b 70%, black);
+  --bg-app: #17171b;
+  --bg-app-deep: color-mix(in srgb, #17171b 70%, black);
   --bg-nav: #5b1230;
-  --bg-surface: #141416;
-  --bg-surface-2: #101012;
-  --bg-input: #101012;
-  --surface-4: color-mix(in srgb, #101012 88%, white);
-  --surface-active: color-mix(in srgb, #101012 78%, #f472b6);
-  --card-solid: #141416;
-  --card-solid-2: #101012;
-  --inner-card-gray: #1d1d20;
+  --bg-surface: #222228;
+  --bg-surface-2: #1e1e23;
+  --bg-input: #1e1e23;
+  --surface-4: color-mix(in srgb, #1e1e23 88%, white);
+  --surface-active: color-mix(in srgb, #1e1e23 78%, #f472b6);
+  --card-solid: #222228;
+  --card-solid-2: #1e1e23;
+  --inner-card-gray: #2e2e35;
   --inner-card-gray-border: rgba(255, 255, 255, 0.06);
   --surface-border: rgba(255, 255, 255, 0.08);
-  --border-subtle: color-mix(in srgb, #141416 82%, white);
-  --border-default: color-mix(in srgb, #141416 76%, white);
-  --border-strong: color-mix(in srgb, #141416 66%, white);
-  --page-ambient: linear-gradient(180deg, #0a0a0b 0%, color-mix(in srgb, #0a0a0b 82%, black) 100%);
-  --tab-solid-bg: #101012;
-  --tab-solid-bg-hover: color-mix(in srgb, #101012 90%, white);
+  --border-subtle: color-mix(in srgb, #222228 82%, white);
+  --border-default: color-mix(in srgb, #222228 76%, white);
+  --border-strong: color-mix(in srgb, #222228 66%, white);
+  --page-ambient: linear-gradient(180deg, #17171b 0%, color-mix(in srgb, #17171b 82%, black) 100%);
+  --tab-solid-bg: #1e1e23;
+  --tab-solid-bg-hover: color-mix(in srgb, #1e1e23 90%, white);
   --tab-active-bg: linear-gradient(180deg, #fbcfe8, color-mix(in srgb, #fbcfe8 84%, black));
   --tab-border: rgba(255, 255, 255, 0.1);
   --t-ps: #f472b6;
@@ -871,25 +871,25 @@
 
 [data-theme="solid-azure"] {
   color-scheme: dark;
-  --bg-app: #0a0a0b;
-  --bg-app-deep: color-mix(in srgb, #0a0a0b 70%, black);
+  --bg-app: #17171b;
+  --bg-app-deep: color-mix(in srgb, #17171b 70%, black);
   --bg-nav: #0c2a5c;
-  --bg-surface: #141416;
-  --bg-surface-2: #101012;
-  --bg-input: #101012;
-  --surface-4: color-mix(in srgb, #101012 88%, white);
-  --surface-active: color-mix(in srgb, #101012 78%, #60a5fa);
-  --card-solid: #141416;
-  --card-solid-2: #101012;
-  --inner-card-gray: #1d1d20;
+  --bg-surface: #222228;
+  --bg-surface-2: #1e1e23;
+  --bg-input: #1e1e23;
+  --surface-4: color-mix(in srgb, #1e1e23 88%, white);
+  --surface-active: color-mix(in srgb, #1e1e23 78%, #60a5fa);
+  --card-solid: #222228;
+  --card-solid-2: #1e1e23;
+  --inner-card-gray: #2e2e35;
   --inner-card-gray-border: rgba(255, 255, 255, 0.06);
   --surface-border: rgba(255, 255, 255, 0.08);
-  --border-subtle: color-mix(in srgb, #141416 82%, white);
-  --border-default: color-mix(in srgb, #141416 76%, white);
-  --border-strong: color-mix(in srgb, #141416 66%, white);
-  --page-ambient: linear-gradient(180deg, #0a0a0b 0%, color-mix(in srgb, #0a0a0b 82%, black) 100%);
-  --tab-solid-bg: #101012;
-  --tab-solid-bg-hover: color-mix(in srgb, #101012 90%, white);
+  --border-subtle: color-mix(in srgb, #222228 82%, white);
+  --border-default: color-mix(in srgb, #222228 76%, white);
+  --border-strong: color-mix(in srgb, #222228 66%, white);
+  --page-ambient: linear-gradient(180deg, #17171b 0%, color-mix(in srgb, #17171b 82%, black) 100%);
+  --tab-solid-bg: #1e1e23;
+  --tab-solid-bg-hover: color-mix(in srgb, #1e1e23 90%, white);
   --tab-active-bg: linear-gradient(180deg, #bfdbfe, color-mix(in srgb, #bfdbfe 84%, black));
   --tab-border: rgba(255, 255, 255, 0.1);
   --t-ps: #60a5fa;
@@ -957,25 +957,25 @@
 
 [data-theme="solid-violet-gold"] {
   color-scheme: dark;
-  --bg-app: #050506;
-  --bg-app-deep: color-mix(in srgb, #050506 70%, black);
+  --bg-app: #111114;
+  --bg-app-deep: color-mix(in srgb, #111114 70%, black);
   --bg-nav: #3b1a7a;
-  --bg-surface: #111113;
-  --bg-surface-2: #0c0c0e;
-  --bg-input: #0c0c0e;
-  --surface-4: color-mix(in srgb, #0c0c0e 88%, white);
-  --surface-active: color-mix(in srgb, #0c0c0e 78%, #facc15);
-  --card-solid: #111113;
-  --card-solid-2: #0c0c0e;
-  --inner-card-gray: #1a1a1d;
+  --bg-surface: #1c1c21;
+  --bg-surface-2: #18181d;
+  --bg-input: #18181d;
+  --surface-4: color-mix(in srgb, #18181d 88%, white);
+  --surface-active: color-mix(in srgb, #18181d 78%, #facc15);
+  --card-solid: #1c1c21;
+  --card-solid-2: #18181d;
+  --inner-card-gray: #28282e;
   --inner-card-gray-border: rgba(255, 255, 255, 0.06);
   --surface-border: rgba(255, 255, 255, 0.08);
-  --border-subtle: color-mix(in srgb, #111113 82%, white);
-  --border-default: color-mix(in srgb, #111113 76%, white);
-  --border-strong: color-mix(in srgb, #111113 66%, white);
-  --page-ambient: linear-gradient(180deg, #050506 0%, color-mix(in srgb, #050506 82%, black) 100%);
-  --tab-solid-bg: #0c0c0e;
-  --tab-solid-bg-hover: color-mix(in srgb, #0c0c0e 90%, white);
+  --border-subtle: color-mix(in srgb, #1c1c21 82%, white);
+  --border-default: color-mix(in srgb, #1c1c21 76%, white);
+  --border-strong: color-mix(in srgb, #1c1c21 66%, white);
+  --page-ambient: linear-gradient(180deg, #111114 0%, color-mix(in srgb, #111114 82%, black) 100%);
+  --tab-solid-bg: #18181d;
+  --tab-solid-bg-hover: color-mix(in srgb, #18181d 90%, white);
   --tab-active-bg: linear-gradient(180deg, #fff1a8, color-mix(in srgb, #fff1a8 84%, black));
   --tab-border: rgba(255, 255, 255, 0.1);
   --t-ps: #facc15;
@@ -1043,25 +1043,25 @@
 
 [data-theme="solid-teal-coral"] {
   color-scheme: dark;
-  --bg-app: #050506;
-  --bg-app-deep: color-mix(in srgb, #050506 70%, black);
+  --bg-app: #111114;
+  --bg-app-deep: color-mix(in srgb, #111114 70%, black);
   --bg-nav: #0b4a47;
-  --bg-surface: #111113;
-  --bg-surface-2: #0c0c0e;
-  --bg-input: #0c0c0e;
-  --surface-4: color-mix(in srgb, #0c0c0e 88%, white);
-  --surface-active: color-mix(in srgb, #0c0c0e 78%, #fb7185);
-  --card-solid: #111113;
-  --card-solid-2: #0c0c0e;
-  --inner-card-gray: #1a1a1d;
+  --bg-surface: #1c1c21;
+  --bg-surface-2: #18181d;
+  --bg-input: #18181d;
+  --surface-4: color-mix(in srgb, #18181d 88%, white);
+  --surface-active: color-mix(in srgb, #18181d 78%, #fb7185);
+  --card-solid: #1c1c21;
+  --card-solid-2: #18181d;
+  --inner-card-gray: #28282e;
   --inner-card-gray-border: rgba(255, 255, 255, 0.06);
   --surface-border: rgba(255, 255, 255, 0.08);
-  --border-subtle: color-mix(in srgb, #111113 82%, white);
-  --border-default: color-mix(in srgb, #111113 76%, white);
-  --border-strong: color-mix(in srgb, #111113 66%, white);
-  --page-ambient: linear-gradient(180deg, #050506 0%, color-mix(in srgb, #050506 82%, black) 100%);
-  --tab-solid-bg: #0c0c0e;
-  --tab-solid-bg-hover: color-mix(in srgb, #0c0c0e 90%, white);
+  --border-subtle: color-mix(in srgb, #1c1c21 82%, white);
+  --border-default: color-mix(in srgb, #1c1c21 76%, white);
+  --border-strong: color-mix(in srgb, #1c1c21 66%, white);
+  --page-ambient: linear-gradient(180deg, #111114 0%, color-mix(in srgb, #111114 82%, black) 100%);
+  --tab-solid-bg: #18181d;
+  --tab-solid-bg-hover: color-mix(in srgb, #18181d 90%, white);
   --tab-active-bg: linear-gradient(180deg, #fecdd3, color-mix(in srgb, #fecdd3 84%, black));
   --tab-border: rgba(255, 255, 255, 0.1);
   --t-ps: #fb7185;
@@ -1129,25 +1129,25 @@
 
 [data-theme="solid-navy-orange"] {
   color-scheme: dark;
-  --bg-app: #0f0f11;
-  --bg-app-deep: color-mix(in srgb, #0f0f11 70%, black);
+  --bg-app: #1d1d22;
+  --bg-app-deep: color-mix(in srgb, #1d1d22 70%, black);
   --bg-nav: #14306e;
-  --bg-surface: #18181b;
-  --bg-surface-2: #141417;
-  --bg-input: #141417;
-  --surface-4: color-mix(in srgb, #141417 88%, white);
-  --surface-active: color-mix(in srgb, #141417 78%, #fb923c);
-  --card-solid: #18181b;
-  --card-solid-2: #141417;
-  --inner-card-gray: #222226;
+  --bg-surface: #292930;
+  --bg-surface-2: #25252b;
+  --bg-input: #25252b;
+  --surface-4: color-mix(in srgb, #25252b 88%, white);
+  --surface-active: color-mix(in srgb, #25252b 78%, #fb923c);
+  --card-solid: #292930;
+  --card-solid-2: #25252b;
+  --inner-card-gray: #34343c;
   --inner-card-gray-border: rgba(255, 255, 255, 0.06);
   --surface-border: rgba(255, 255, 255, 0.08);
-  --border-subtle: color-mix(in srgb, #18181b 82%, white);
-  --border-default: color-mix(in srgb, #18181b 76%, white);
-  --border-strong: color-mix(in srgb, #18181b 66%, white);
-  --page-ambient: linear-gradient(180deg, #0f0f11 0%, color-mix(in srgb, #0f0f11 82%, black) 100%);
-  --tab-solid-bg: #141417;
-  --tab-solid-bg-hover: color-mix(in srgb, #141417 90%, white);
+  --border-subtle: color-mix(in srgb, #292930 82%, white);
+  --border-default: color-mix(in srgb, #292930 76%, white);
+  --border-strong: color-mix(in srgb, #292930 66%, white);
+  --page-ambient: linear-gradient(180deg, #1d1d22 0%, color-mix(in srgb, #1d1d22 82%, black) 100%);
+  --tab-solid-bg: #25252b;
+  --tab-solid-bg-hover: color-mix(in srgb, #25252b 90%, white);
   --tab-active-bg: linear-gradient(180deg, #fed7aa, color-mix(in srgb, #fed7aa 84%, black));
   --tab-border: rgba(255, 255, 255, 0.1);
   --t-ps: #fb923c;
@@ -1215,25 +1215,25 @@
 
 [data-theme="solid-crimson-mint"] {
   color-scheme: dark;
-  --bg-app: #050506;
-  --bg-app-deep: color-mix(in srgb, #050506 70%, black);
+  --bg-app: #111114;
+  --bg-app-deep: color-mix(in srgb, #111114 70%, black);
   --bg-nav: #6b0f2c;
-  --bg-surface: #111113;
-  --bg-surface-2: #0c0c0e;
-  --bg-input: #0c0c0e;
-  --surface-4: color-mix(in srgb, #0c0c0e 88%, white);
-  --surface-active: color-mix(in srgb, #0c0c0e 78%, #34d399);
-  --card-solid: #111113;
-  --card-solid-2: #0c0c0e;
-  --inner-card-gray: #1a1a1d;
+  --bg-surface: #1c1c21;
+  --bg-surface-2: #18181d;
+  --bg-input: #18181d;
+  --surface-4: color-mix(in srgb, #18181d 88%, white);
+  --surface-active: color-mix(in srgb, #18181d 78%, #34d399);
+  --card-solid: #1c1c21;
+  --card-solid-2: #18181d;
+  --inner-card-gray: #28282e;
   --inner-card-gray-border: rgba(255, 255, 255, 0.06);
   --surface-border: rgba(255, 255, 255, 0.08);
-  --border-subtle: color-mix(in srgb, #111113 82%, white);
-  --border-default: color-mix(in srgb, #111113 76%, white);
-  --border-strong: color-mix(in srgb, #111113 66%, white);
-  --page-ambient: linear-gradient(180deg, #050506 0%, color-mix(in srgb, #050506 82%, black) 100%);
-  --tab-solid-bg: #0c0c0e;
-  --tab-solid-bg-hover: color-mix(in srgb, #0c0c0e 90%, white);
+  --border-subtle: color-mix(in srgb, #1c1c21 82%, white);
+  --border-default: color-mix(in srgb, #1c1c21 76%, white);
+  --border-strong: color-mix(in srgb, #1c1c21 66%, white);
+  --page-ambient: linear-gradient(180deg, #111114 0%, color-mix(in srgb, #111114 82%, black) 100%);
+  --tab-solid-bg: #18181d;
+  --tab-solid-bg-hover: color-mix(in srgb, #18181d 90%, white);
   --tab-active-bg: linear-gradient(180deg, #a7f3d0, color-mix(in srgb, #a7f3d0 84%, black));
   --tab-border: rgba(255, 255, 255, 0.1);
   --t-ps: #34d399;
@@ -1301,25 +1301,25 @@
 
 [data-theme="grad-mocha"] {
   color-scheme: dark;
-  --bg-app: #0a0a0b;
-  --bg-app-deep: color-mix(in srgb, #0a0a0b 70%, black);
+  --bg-app: #17171b;
+  --bg-app-deep: color-mix(in srgb, #17171b 70%, black);
   --bg-nav: #271405;
-  --bg-surface: #141416;
-  --bg-surface-2: #101012;
-  --bg-input: #101012;
-  --surface-4: color-mix(in srgb, #101012 88%, white);
-  --surface-active: color-mix(in srgb, #101012 78%, #e0b184);
-  --card-solid: #141416;
-  --card-solid-2: #101012;
-  --inner-card-gray: #1d1d20;
+  --bg-surface: #222228;
+  --bg-surface-2: #1e1e23;
+  --bg-input: #1e1e23;
+  --surface-4: color-mix(in srgb, #1e1e23 88%, white);
+  --surface-active: color-mix(in srgb, #1e1e23 78%, #e0b184);
+  --card-solid: #222228;
+  --card-solid-2: #1e1e23;
+  --inner-card-gray: #2e2e35;
   --inner-card-gray-border: rgba(255, 255, 255, 0.06);
   --surface-border: rgba(255, 255, 255, 0.08);
-  --border-subtle: color-mix(in srgb, #141416 82%, white);
-  --border-default: color-mix(in srgb, #141416 76%, white);
-  --border-strong: color-mix(in srgb, #141416 66%, white);
-  --page-ambient: linear-gradient(180deg, #0a0a0b 0%, color-mix(in srgb, #0a0a0b 82%, black) 100%);
-  --tab-solid-bg: #101012;
-  --tab-solid-bg-hover: color-mix(in srgb, #101012 90%, white);
+  --border-subtle: color-mix(in srgb, #222228 82%, white);
+  --border-default: color-mix(in srgb, #222228 76%, white);
+  --border-strong: color-mix(in srgb, #222228 66%, white);
+  --page-ambient: linear-gradient(180deg, #17171b 0%, color-mix(in srgb, #17171b 82%, black) 100%);
+  --tab-solid-bg: #1e1e23;
+  --tab-solid-bg-hover: color-mix(in srgb, #1e1e23 90%, white);
   --tab-active-bg: linear-gradient(180deg, #e0b184, color-mix(in srgb, #e0b184 84%, black));
   --tab-border: rgba(255, 255, 255, 0.1);
   --t-ps: #e0b184;
@@ -1377,25 +1377,25 @@
 
 [data-theme="duo-violet-gold"] {
   color-scheme: dark;
-  --bg-app: #050506;
-  --bg-app-deep: color-mix(in srgb, #050506 70%, black);
+  --bg-app: #111114;
+  --bg-app-deep: color-mix(in srgb, #111114 70%, black);
   --bg-nav: #b45309;
-  --bg-surface: #111113;
-  --bg-surface-2: #0c0c0e;
-  --bg-input: #0c0c0e;
-  --surface-4: color-mix(in srgb, #0c0c0e 88%, white);
-  --surface-active: color-mix(in srgb, #0c0c0e 78%, #facc15);
-  --card-solid: #111113;
-  --card-solid-2: #0c0c0e;
-  --inner-card-gray: #1a1a1d;
+  --bg-surface: #1c1c21;
+  --bg-surface-2: #18181d;
+  --bg-input: #18181d;
+  --surface-4: color-mix(in srgb, #18181d 88%, white);
+  --surface-active: color-mix(in srgb, #18181d 78%, #facc15);
+  --card-solid: #1c1c21;
+  --card-solid-2: #18181d;
+  --inner-card-gray: #28282e;
   --inner-card-gray-border: rgba(255, 255, 255, 0.06);
   --surface-border: rgba(255, 255, 255, 0.08);
-  --border-subtle: color-mix(in srgb, #111113 82%, white);
-  --border-default: color-mix(in srgb, #111113 76%, white);
-  --border-strong: color-mix(in srgb, #111113 66%, white);
-  --page-ambient: linear-gradient(180deg, #050506 0%, color-mix(in srgb, #050506 82%, black) 100%);
-  --tab-solid-bg: #0c0c0e;
-  --tab-solid-bg-hover: color-mix(in srgb, #0c0c0e 90%, white);
+  --border-subtle: color-mix(in srgb, #1c1c21 82%, white);
+  --border-default: color-mix(in srgb, #1c1c21 76%, white);
+  --border-strong: color-mix(in srgb, #1c1c21 66%, white);
+  --page-ambient: linear-gradient(180deg, #111114 0%, color-mix(in srgb, #111114 82%, black) 100%);
+  --tab-solid-bg: #18181d;
+  --tab-solid-bg-hover: color-mix(in srgb, #18181d 90%, white);
   --tab-active-bg: linear-gradient(180deg, #facc15, color-mix(in srgb, #facc15 84%, black));
   --tab-border: rgba(255, 255, 255, 0.1);
   --t-ps: #facc15;
@@ -1457,134 +1457,45 @@
   --t-page-glow: 0;
 }
 
-[data-theme="duo-rose-orange"] {
+[data-theme="duo-wine-teal"] {
   color-scheme: dark;
-  --bg-app: #0a0a0b;
-  --bg-app-deep: color-mix(in srgb, #0a0a0b 70%, black);
-  --bg-nav: #fdba74;
-  --bg-surface: #141416;
-  --bg-surface-2: #101012;
-  --bg-input: #101012;
-  --surface-4: color-mix(in srgb, #101012 88%, white);
-  --surface-active: color-mix(in srgb, #101012 78%, #fdba74);
-  --card-solid: #141416;
-  --card-solid-2: #101012;
-  --inner-card-gray: #1d1d20;
+  --bg-app: #17171b;
+  --bg-app-deep: color-mix(in srgb, #17171b 70%, black);
+  --bg-nav: #0f5f5c;
+  --bg-surface: #222228;
+  --bg-surface-2: #1e1e23;
+  --bg-input: #1e1e23;
+  --surface-4: color-mix(in srgb, #1e1e23 88%, white);
+  --surface-active: color-mix(in srgb, #1e1e23 78%, #2dd4bf);
+  --card-solid: #222228;
+  --card-solid-2: #1e1e23;
+  --inner-card-gray: #2e2e35;
   --inner-card-gray-border: rgba(255, 255, 255, 0.06);
   --surface-border: rgba(255, 255, 255, 0.08);
-  --border-subtle: color-mix(in srgb, #141416 82%, white);
-  --border-default: color-mix(in srgb, #141416 76%, white);
-  --border-strong: color-mix(in srgb, #141416 66%, white);
-  --page-ambient: linear-gradient(180deg, #0a0a0b 0%, color-mix(in srgb, #0a0a0b 82%, black) 100%);
-  --tab-solid-bg: #101012;
-  --tab-solid-bg-hover: color-mix(in srgb, #101012 90%, white);
-  --tab-active-bg: linear-gradient(180deg, #fb7185, color-mix(in srgb, #fb7185 84%, black));
+  --border-subtle: color-mix(in srgb, #222228 82%, white);
+  --border-default: color-mix(in srgb, #222228 76%, white);
+  --border-strong: color-mix(in srgb, #222228 66%, white);
+  --page-ambient: linear-gradient(180deg, #17171b 0%, color-mix(in srgb, #17171b 82%, black) 100%);
+  --tab-solid-bg: #1e1e23;
+  --tab-solid-bg-hover: color-mix(in srgb, #1e1e23 90%, white);
+  --tab-active-bg: linear-gradient(180deg, #2dd4bf, color-mix(in srgb, #2dd4bf 84%, black));
   --tab-border: rgba(255, 255, 255, 0.1);
-  --t-ps: #fdba74;
-  --t-pe: color-mix(in srgb, #fdba74 80%, black);
-  --t-ga: #fda4af;
-  --icon-accent: var(--t-icon);
-  --cta-gold-fg: #3b1a05;
-  --t-at: #3b1a05;
-  --t-gb: #fdba74;
-  --t-icon: #fecdd3;
-  --t-action: #fdba74;
-  --t-active: #fb7185;
-  --t-active-text: #2a0309;
-  --chrome-bg: linear-gradient(180deg, var(--t-ga) 0%, var(--t-gb) 100%);
-  --card-head-bg: var(--chrome-bg);
-  --cta-secondary-border: var(--t-icon);
-  --cta-secondary-border-hover: color-mix(in srgb, var(--t-icon) 80%, white);
-  --t-accent: #fda4af;
-  --primary-start: var(--t-ps);
-  --primary-mid: color-mix(in srgb, var(--t-ps) 50%, var(--t-pe));
-  --primary-end: var(--t-pe);
-  --primary-text: #3b1a05;
-  --primary-border: color-mix(in srgb, var(--t-pe) 80%, transparent);
-  --primary-glow-purple: color-mix(in srgb, var(--t-ps) 34%, transparent);
-  --primary-glow-blue: color-mix(in srgb, var(--t-pe) 16%, transparent);
-  --solid-dark-bg: color-mix(in srgb, var(--t-ps) 55%, black);
-  --solid-dark-bg-hover: color-mix(in srgb, var(--t-ps) 65%, black);
-  --solid-dark-border: color-mix(in srgb, var(--t-pe) 35%, transparent);
-  --accent-primary: var(--t-accent);
-  --focus-ring: var(--t-accent);
-  --accent-purple: var(--t-pe);
-  --accent-blue: var(--t-accent);
-  --purple-400: var(--t-accent);
-  --purple-500: var(--t-pe);
-  --purple-600: color-mix(in srgb, var(--t-pe) 70%, black);
-  --brand-violet-400: var(--t-accent);
-  --brand-violet-500: var(--t-pe);
-  --brand-violet-600: color-mix(in srgb, var(--t-pe) 70%, black);
-  --glow-purple: color-mix(in srgb, var(--t-accent) 20%, transparent);
-  --gradient-brand: linear-gradient(135deg, var(--t-ga) 0%, var(--t-gb) 100%);
-  --gradient-promo: linear-gradient(120deg, var(--t-ga) 0%, var(--t-gb) 100%);
-  --line-tab-neon-gradient: linear-gradient(90deg, var(--t-active), var(--t-active));
-  --semantic-accent: var(--t-accent);
-  --brand-violet-700: color-mix(in srgb, var(--t-pe) 50%, black);
-  --nebula-violet: color-mix(in srgb, var(--t-accent) 14%, transparent);
-  --nebula-blue: color-mix(in srgb, var(--bg-surface) 35%, transparent);
-  --category-active-gradient: linear-gradient(180deg, color-mix(in srgb, var(--t-accent) 14%, transparent), color-mix(in srgb, var(--t-pe) 6%, transparent)), var(--bg-surface-2);
-  --cta-primary-glow: color-mix(in srgb, var(--t-accent) 20%, transparent);
-  --cta-primary-glow-strong: color-mix(in srgb, var(--t-accent) 28%, transparent);
-  --sheet-soft-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 85%, transparent), color-mix(in srgb, var(--bg-surface-2) 90%, transparent));
-  --sheet-soft-fill-hover: linear-gradient(145deg, color-mix(in srgb, var(--surface-4) 90%, transparent), color-mix(in srgb, var(--bg-surface) 92%, transparent));
-  --sheet-row-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 92%, transparent), color-mix(in srgb, var(--bg-surface-2) 95%, transparent));
-  --sheet-row-fill-hover: linear-gradient(145deg, var(--surface-4), var(--bg-surface));
-  --t-chrome-fg: #3b0a14;
-  --t-chrome-fg-soft: color-mix(in srgb, #3b0a14 88%, transparent);
-  --t-chrome-fg-muted: color-mix(in srgb, #3b0a14 72%, transparent);
-  --t-chrome-inner-fill: rgba(255, 255, 255, 0.38);
-  --t-chrome-inner-fill-hover: rgba(255, 255, 255, 0.52);
-  --t-chrome-logo-filter: brightness(0);
-  --t-chrome-label: #3b0a14;
-  --t-rail-bg: #fed7aa;
-  --t-rail-fg: #3b1a05;
-  --t-rail-item-bg: color-mix(in srgb, #3b1a05 14%, #fed7aa);
-  --t-rail-active-bg: #fb7185;
-  --t-rail-active-fg: #2a0309;
-  --t-page-glow: 0;
-}
-
-[data-theme="duo-mint-sky"] {
-  color-scheme: dark;
-  --bg-app: #0f0f11;
-  --bg-app-deep: color-mix(in srgb, #0f0f11 70%, black);
-  --bg-nav: #bae6fd;
-  --bg-surface: #18181b;
-  --bg-surface-2: #141417;
-  --bg-input: #141417;
-  --surface-4: color-mix(in srgb, #141417 88%, white);
-  --surface-active: color-mix(in srgb, #141417 78%, #5eead4);
-  --card-solid: #18181b;
-  --card-solid-2: #141417;
-  --inner-card-gray: #222226;
-  --inner-card-gray-border: rgba(255, 255, 255, 0.06);
-  --surface-border: rgba(255, 255, 255, 0.08);
-  --border-subtle: color-mix(in srgb, #18181b 82%, white);
-  --border-default: color-mix(in srgb, #18181b 76%, white);
-  --border-strong: color-mix(in srgb, #18181b 66%, white);
-  --page-ambient: linear-gradient(180deg, #0f0f11 0%, color-mix(in srgb, #0f0f11 82%, black) 100%);
-  --tab-solid-bg: #141417;
-  --tab-solid-bg-hover: color-mix(in srgb, #141417 90%, white);
-  --tab-active-bg: linear-gradient(180deg, #38bdf8, color-mix(in srgb, #38bdf8 84%, black));
-  --tab-border: rgba(255, 255, 255, 0.1);
-  --t-ps: #5eead4;
-  --t-pe: color-mix(in srgb, #5eead4 80%, black);
-  --t-ga: #99f6e4;
+  --t-ps: #2dd4bf;
+  --t-pe: color-mix(in srgb, #2dd4bf 80%, black);
+  --t-ga: #7a1236;
   --icon-accent: var(--t-icon);
   --cta-gold-fg: #042f2e;
   --t-at: #042f2e;
-  --t-gb: #bae6fd;
-  --t-icon: #a5f3fc;
-  --t-action: #5eead4;
-  --t-active: #38bdf8;
-  --t-active-text: #04202f;
+  --t-gb: #0f5f5c;
+  --t-icon: #99f6e4;
+  --t-action: #2dd4bf;
+  --t-active: #2dd4bf;
+  --t-active-text: #042f2e;
   --chrome-bg: linear-gradient(180deg, var(--t-ga) 0%, var(--t-gb) 100%);
   --card-head-bg: var(--chrome-bg);
   --cta-secondary-border: var(--t-icon);
   --cta-secondary-border-hover: color-mix(in srgb, var(--t-icon) 80%, white);
-  --t-accent: #7dd3fc;
+  --t-accent: #2dd4bf;
   --primary-start: var(--t-ps);
   --primary-mid: color-mix(in srgb, var(--t-ps) 50%, var(--t-pe));
   --primary-end: var(--t-pe);
@@ -1620,18 +1531,175 @@
   --sheet-soft-fill-hover: linear-gradient(145deg, color-mix(in srgb, var(--surface-4) 90%, transparent), color-mix(in srgb, var(--bg-surface) 92%, transparent));
   --sheet-row-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 92%, transparent), color-mix(in srgb, var(--bg-surface-2) 95%, transparent));
   --sheet-row-fill-hover: linear-gradient(145deg, var(--surface-4), var(--bg-surface));
-  --t-chrome-fg: #06303a;
-  --t-chrome-fg-soft: color-mix(in srgb, #06303a 88%, transparent);
-  --t-chrome-fg-muted: color-mix(in srgb, #06303a 72%, transparent);
-  --t-chrome-inner-fill: rgba(255, 255, 255, 0.38);
-  --t-chrome-inner-fill-hover: rgba(255, 255, 255, 0.52);
-  --t-chrome-logo-filter: brightness(0);
-  --t-chrome-label: #06303a;
-  --t-rail-bg: #cffafe;
-  --t-rail-fg: #083344;
-  --t-rail-item-bg: color-mix(in srgb, #083344 14%, #cffafe);
-  --t-rail-active-bg: #38bdf8;
-  --t-rail-active-fg: #04202f;
+  --t-rail-bg: #3a0f22;
+  --t-rail-fg: #ffffff;
+  --t-rail-item-bg: color-mix(in srgb, #ffffff 14%, #3a0f22);
+  --t-rail-active-bg: #2dd4bf;
+  --t-rail-active-fg: #042f2e;
+  --t-page-glow: 0;
+}
+
+[data-theme="duo-navy-coral"] {
+  color-scheme: dark;
+  --bg-app: #17171b;
+  --bg-app-deep: color-mix(in srgb, #17171b 70%, black);
+  --bg-nav: #9a2f44;
+  --bg-surface: #222228;
+  --bg-surface-2: #1e1e23;
+  --bg-input: #1e1e23;
+  --surface-4: color-mix(in srgb, #1e1e23 88%, white);
+  --surface-active: color-mix(in srgb, #1e1e23 78%, #fb7185);
+  --card-solid: #222228;
+  --card-solid-2: #1e1e23;
+  --inner-card-gray: #2e2e35;
+  --inner-card-gray-border: rgba(255, 255, 255, 0.06);
+  --surface-border: rgba(255, 255, 255, 0.08);
+  --border-subtle: color-mix(in srgb, #222228 82%, white);
+  --border-default: color-mix(in srgb, #222228 76%, white);
+  --border-strong: color-mix(in srgb, #222228 66%, white);
+  --page-ambient: linear-gradient(180deg, #17171b 0%, color-mix(in srgb, #17171b 82%, black) 100%);
+  --tab-solid-bg: #1e1e23;
+  --tab-solid-bg-hover: color-mix(in srgb, #1e1e23 90%, white);
+  --tab-active-bg: linear-gradient(180deg, #fb7185, color-mix(in srgb, #fb7185 84%, black));
+  --tab-border: rgba(255, 255, 255, 0.1);
+  --t-ps: #fb7185;
+  --t-pe: color-mix(in srgb, #fb7185 80%, black);
+  --t-ga: #1b2f7a;
+  --icon-accent: var(--t-icon);
+  --cta-gold-fg: #2a0309;
+  --t-at: #2a0309;
+  --t-gb: #9a2f44;
+  --t-icon: #fda4af;
+  --t-action: #fb7185;
+  --t-active: #fb7185;
+  --t-active-text: #2a0309;
+  --chrome-bg: linear-gradient(180deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --card-head-bg: var(--chrome-bg);
+  --cta-secondary-border: var(--t-icon);
+  --cta-secondary-border-hover: color-mix(in srgb, var(--t-icon) 80%, white);
+  --t-accent: #fb7185;
+  --primary-start: var(--t-ps);
+  --primary-mid: color-mix(in srgb, var(--t-ps) 50%, var(--t-pe));
+  --primary-end: var(--t-pe);
+  --primary-text: #2a0309;
+  --primary-border: color-mix(in srgb, var(--t-pe) 80%, transparent);
+  --primary-glow-purple: color-mix(in srgb, var(--t-ps) 34%, transparent);
+  --primary-glow-blue: color-mix(in srgb, var(--t-pe) 16%, transparent);
+  --solid-dark-bg: color-mix(in srgb, var(--t-ps) 55%, black);
+  --solid-dark-bg-hover: color-mix(in srgb, var(--t-ps) 65%, black);
+  --solid-dark-border: color-mix(in srgb, var(--t-pe) 35%, transparent);
+  --accent-primary: var(--t-accent);
+  --focus-ring: var(--t-accent);
+  --accent-purple: var(--t-pe);
+  --accent-blue: var(--t-accent);
+  --purple-400: var(--t-accent);
+  --purple-500: var(--t-pe);
+  --purple-600: color-mix(in srgb, var(--t-pe) 70%, black);
+  --brand-violet-400: var(--t-accent);
+  --brand-violet-500: var(--t-pe);
+  --brand-violet-600: color-mix(in srgb, var(--t-pe) 70%, black);
+  --glow-purple: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  --gradient-brand: linear-gradient(135deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --gradient-promo: linear-gradient(120deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --line-tab-neon-gradient: linear-gradient(90deg, var(--t-active), var(--t-active));
+  --semantic-accent: var(--t-accent);
+  --brand-violet-700: color-mix(in srgb, var(--t-pe) 50%, black);
+  --nebula-violet: color-mix(in srgb, var(--t-accent) 14%, transparent);
+  --nebula-blue: color-mix(in srgb, var(--bg-surface) 35%, transparent);
+  --category-active-gradient: linear-gradient(180deg, color-mix(in srgb, var(--t-accent) 14%, transparent), color-mix(in srgb, var(--t-pe) 6%, transparent)), var(--bg-surface-2);
+  --cta-primary-glow: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  --cta-primary-glow-strong: color-mix(in srgb, var(--t-accent) 28%, transparent);
+  --sheet-soft-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 85%, transparent), color-mix(in srgb, var(--bg-surface-2) 90%, transparent));
+  --sheet-soft-fill-hover: linear-gradient(145deg, color-mix(in srgb, var(--surface-4) 90%, transparent), color-mix(in srgb, var(--bg-surface) 92%, transparent));
+  --sheet-row-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 92%, transparent), color-mix(in srgb, var(--bg-surface-2) 95%, transparent));
+  --sheet-row-fill-hover: linear-gradient(145deg, var(--surface-4), var(--bg-surface));
+  --t-rail-bg: #14214f;
+  --t-rail-fg: #ffffff;
+  --t-rail-item-bg: color-mix(in srgb, #ffffff 14%, #14214f);
+  --t-rail-active-bg: #fb7185;
+  --t-rail-active-fg: #2a0309;
+  --t-page-glow: 0;
+}
+
+[data-theme="duo-forest-amber"] {
+  color-scheme: dark;
+  --bg-app: #17171b;
+  --bg-app-deep: color-mix(in srgb, #17171b 70%, black);
+  --bg-nav: #92400e;
+  --bg-surface: #222228;
+  --bg-surface-2: #1e1e23;
+  --bg-input: #1e1e23;
+  --surface-4: color-mix(in srgb, #1e1e23 88%, white);
+  --surface-active: color-mix(in srgb, #1e1e23 78%, #fbbf24);
+  --card-solid: #222228;
+  --card-solid-2: #1e1e23;
+  --inner-card-gray: #2e2e35;
+  --inner-card-gray-border: rgba(255, 255, 255, 0.06);
+  --surface-border: rgba(255, 255, 255, 0.08);
+  --border-subtle: color-mix(in srgb, #222228 82%, white);
+  --border-default: color-mix(in srgb, #222228 76%, white);
+  --border-strong: color-mix(in srgb, #222228 66%, white);
+  --page-ambient: linear-gradient(180deg, #17171b 0%, color-mix(in srgb, #17171b 82%, black) 100%);
+  --tab-solid-bg: #1e1e23;
+  --tab-solid-bg-hover: color-mix(in srgb, #1e1e23 90%, white);
+  --tab-active-bg: linear-gradient(180deg, #fbbf24, color-mix(in srgb, #fbbf24 84%, black));
+  --tab-border: rgba(255, 255, 255, 0.1);
+  --t-ps: #fbbf24;
+  --t-pe: color-mix(in srgb, #fbbf24 80%, black);
+  --t-ga: #14532d;
+  --icon-accent: var(--t-icon);
+  --cta-gold-fg: #1f1400;
+  --t-at: #1f1400;
+  --t-gb: #92400e;
+  --t-icon: #fde68a;
+  --t-action: #fbbf24;
+  --t-active: #fbbf24;
+  --t-active-text: #1f1400;
+  --chrome-bg: linear-gradient(180deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --card-head-bg: var(--chrome-bg);
+  --cta-secondary-border: var(--t-icon);
+  --cta-secondary-border-hover: color-mix(in srgb, var(--t-icon) 80%, white);
+  --t-accent: #fbbf24;
+  --primary-start: var(--t-ps);
+  --primary-mid: color-mix(in srgb, var(--t-ps) 50%, var(--t-pe));
+  --primary-end: var(--t-pe);
+  --primary-text: #1f1400;
+  --primary-border: color-mix(in srgb, var(--t-pe) 80%, transparent);
+  --primary-glow-purple: color-mix(in srgb, var(--t-ps) 34%, transparent);
+  --primary-glow-blue: color-mix(in srgb, var(--t-pe) 16%, transparent);
+  --solid-dark-bg: color-mix(in srgb, var(--t-ps) 55%, black);
+  --solid-dark-bg-hover: color-mix(in srgb, var(--t-ps) 65%, black);
+  --solid-dark-border: color-mix(in srgb, var(--t-pe) 35%, transparent);
+  --accent-primary: var(--t-accent);
+  --focus-ring: var(--t-accent);
+  --accent-purple: var(--t-pe);
+  --accent-blue: var(--t-accent);
+  --purple-400: var(--t-accent);
+  --purple-500: var(--t-pe);
+  --purple-600: color-mix(in srgb, var(--t-pe) 70%, black);
+  --brand-violet-400: var(--t-accent);
+  --brand-violet-500: var(--t-pe);
+  --brand-violet-600: color-mix(in srgb, var(--t-pe) 70%, black);
+  --glow-purple: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  --gradient-brand: linear-gradient(135deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --gradient-promo: linear-gradient(120deg, var(--t-ga) 0%, var(--t-gb) 100%);
+  --line-tab-neon-gradient: linear-gradient(90deg, var(--t-active), var(--t-active));
+  --semantic-accent: var(--t-accent);
+  --brand-violet-700: color-mix(in srgb, var(--t-pe) 50%, black);
+  --nebula-violet: color-mix(in srgb, var(--t-accent) 14%, transparent);
+  --nebula-blue: color-mix(in srgb, var(--bg-surface) 35%, transparent);
+  --category-active-gradient: linear-gradient(180deg, color-mix(in srgb, var(--t-accent) 14%, transparent), color-mix(in srgb, var(--t-pe) 6%, transparent)), var(--bg-surface-2);
+  --cta-primary-glow: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  --cta-primary-glow-strong: color-mix(in srgb, var(--t-accent) 28%, transparent);
+  --sheet-soft-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 85%, transparent), color-mix(in srgb, var(--bg-surface-2) 90%, transparent));
+  --sheet-soft-fill-hover: linear-gradient(145deg, color-mix(in srgb, var(--surface-4) 90%, transparent), color-mix(in srgb, var(--bg-surface) 92%, transparent));
+  --sheet-row-fill: linear-gradient(145deg, color-mix(in srgb, var(--bg-surface) 92%, transparent), color-mix(in srgb, var(--bg-surface-2) 95%, transparent));
+  --sheet-row-fill-hover: linear-gradient(145deg, var(--surface-4), var(--bg-surface));
+  --t-rail-bg: #0f3a22;
+  --t-rail-fg: #ffffff;
+  --t-rail-item-bg: color-mix(in srgb, #ffffff 14%, #0f3a22);
+  --t-rail-active-bg: #fbbf24;
+  --t-rail-active-fg: #1f1400;
   --t-page-glow: 0;
 }
 
@@ -2600,80 +2668,119 @@ html[data-theme="duo-violet-gold"] .tab-btn--sidebar.active .icon {
   color: var(--t-rail-active-fg);
 }
 
-html[data-theme="duo-rose-orange"][data-mode="dark"]:not([data-none]) .category-nav-desktop {
+html[data-theme="duo-wine-teal"][data-mode="dark"]:not([data-none]) .category-nav-desktop {
   background: var(--t-rail-bg);
   border-top-color: transparent;
   border-bottom-color: transparent;
 }
-html[data-theme="duo-rose-orange"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item {
+html[data-theme="duo-wine-teal"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item {
   color: var(--t-rail-fg);
 }
-html[data-theme="duo-rose-orange"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item:hover {
+html[data-theme="duo-wine-teal"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item:hover {
   color: var(--t-rail-fg);
   background: var(--t-rail-item-bg);
 }
-html[data-theme="duo-rose-orange"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item.is-active {
+html[data-theme="duo-wine-teal"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item.is-active {
   color: var(--t-rail-active-fg);
   background: var(--t-rail-active-bg);
 }
-html[data-theme="duo-rose-orange"][data-mode="dark"]:not([data-none]) .category-nav-desktop__glow {
+html[data-theme="duo-wine-teal"][data-mode="dark"]:not([data-none]) .category-nav-desktop__glow {
   display: none;
 }
-html[data-theme="duo-rose-orange"][data-mode="dark"]:not([data-none]) .category-nav-desktop__indicator {
+html[data-theme="duo-wine-teal"][data-mode="dark"]:not([data-none]) .category-nav-desktop__indicator {
   background: var(--t-rail-active-fg);
 }
-html[data-theme="duo-rose-orange"] .tab-btn--sidebar {
+html[data-theme="duo-wine-teal"] .tab-btn--sidebar {
   background: var(--t-rail-item-bg);
   color: var(--t-rail-fg);
   border-color: transparent;
 }
-html[data-theme="duo-rose-orange"] .tab-btn--sidebar .label {
+html[data-theme="duo-wine-teal"] .tab-btn--sidebar .label {
   color: var(--t-rail-fg);
 }
-html[data-theme="duo-rose-orange"] .tab-btn--sidebar.active {
+html[data-theme="duo-wine-teal"] .tab-btn--sidebar.active {
   background: var(--t-rail-active-bg);
   border-color: transparent;
 }
-html[data-theme="duo-rose-orange"] .tab-btn--sidebar.active .label,
-html[data-theme="duo-rose-orange"] .tab-btn--sidebar.active .icon {
+html[data-theme="duo-wine-teal"] .tab-btn--sidebar.active .label,
+html[data-theme="duo-wine-teal"] .tab-btn--sidebar.active .icon {
   color: var(--t-rail-active-fg);
 }
 
-html[data-theme="duo-mint-sky"][data-mode="dark"]:not([data-none]) .category-nav-desktop {
+html[data-theme="duo-navy-coral"][data-mode="dark"]:not([data-none]) .category-nav-desktop {
   background: var(--t-rail-bg);
   border-top-color: transparent;
   border-bottom-color: transparent;
 }
-html[data-theme="duo-mint-sky"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item {
+html[data-theme="duo-navy-coral"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item {
   color: var(--t-rail-fg);
 }
-html[data-theme="duo-mint-sky"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item:hover {
+html[data-theme="duo-navy-coral"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item:hover {
   color: var(--t-rail-fg);
   background: var(--t-rail-item-bg);
 }
-html[data-theme="duo-mint-sky"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item.is-active {
+html[data-theme="duo-navy-coral"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item.is-active {
   color: var(--t-rail-active-fg);
   background: var(--t-rail-active-bg);
 }
-html[data-theme="duo-mint-sky"][data-mode="dark"]:not([data-none]) .category-nav-desktop__glow {
+html[data-theme="duo-navy-coral"][data-mode="dark"]:not([data-none]) .category-nav-desktop__glow {
   display: none;
 }
-html[data-theme="duo-mint-sky"][data-mode="dark"]:not([data-none]) .category-nav-desktop__indicator {
+html[data-theme="duo-navy-coral"][data-mode="dark"]:not([data-none]) .category-nav-desktop__indicator {
   background: var(--t-rail-active-fg);
 }
-html[data-theme="duo-mint-sky"] .tab-btn--sidebar {
+html[data-theme="duo-navy-coral"] .tab-btn--sidebar {
   background: var(--t-rail-item-bg);
   color: var(--t-rail-fg);
   border-color: transparent;
 }
-html[data-theme="duo-mint-sky"] .tab-btn--sidebar .label {
+html[data-theme="duo-navy-coral"] .tab-btn--sidebar .label {
   color: var(--t-rail-fg);
 }
-html[data-theme="duo-mint-sky"] .tab-btn--sidebar.active {
+html[data-theme="duo-navy-coral"] .tab-btn--sidebar.active {
   background: var(--t-rail-active-bg);
   border-color: transparent;
 }
-html[data-theme="duo-mint-sky"] .tab-btn--sidebar.active .label,
-html[data-theme="duo-mint-sky"] .tab-btn--sidebar.active .icon {
+html[data-theme="duo-navy-coral"] .tab-btn--sidebar.active .label,
+html[data-theme="duo-navy-coral"] .tab-btn--sidebar.active .icon {
+  color: var(--t-rail-active-fg);
+}
+
+html[data-theme="duo-forest-amber"][data-mode="dark"]:not([data-none]) .category-nav-desktop {
+  background: var(--t-rail-bg);
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+}
+html[data-theme="duo-forest-amber"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item {
+  color: var(--t-rail-fg);
+}
+html[data-theme="duo-forest-amber"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item:hover {
+  color: var(--t-rail-fg);
+  background: var(--t-rail-item-bg);
+}
+html[data-theme="duo-forest-amber"][data-mode="dark"]:not([data-none]) .category-nav-desktop__item.is-active {
+  color: var(--t-rail-active-fg);
+  background: var(--t-rail-active-bg);
+}
+html[data-theme="duo-forest-amber"][data-mode="dark"]:not([data-none]) .category-nav-desktop__glow {
+  display: none;
+}
+html[data-theme="duo-forest-amber"][data-mode="dark"]:not([data-none]) .category-nav-desktop__indicator {
+  background: var(--t-rail-active-fg);
+}
+html[data-theme="duo-forest-amber"] .tab-btn--sidebar {
+  background: var(--t-rail-item-bg);
+  color: var(--t-rail-fg);
+  border-color: transparent;
+}
+html[data-theme="duo-forest-amber"] .tab-btn--sidebar .label {
+  color: var(--t-rail-fg);
+}
+html[data-theme="duo-forest-amber"] .tab-btn--sidebar.active {
+  background: var(--t-rail-active-bg);
+  border-color: transparent;
+}
+html[data-theme="duo-forest-amber"] .tab-btn--sidebar.active .label,
+html[data-theme="duo-forest-amber"] .tab-btn--sidebar.active .icon {
   color: var(--t-rail-active-fg);
 }

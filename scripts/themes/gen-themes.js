@@ -38,10 +38,25 @@ const ROLES = {
 };
 for (const t of T) Object.assign(t, ROLES[t.key], { group: "gradient", style: "mono", glow: true });
 
+// พื้นหลังหลังสุดอ่อนลง ~7% (การ์ด/ช่องยกขึ้นน้อยกว่า เพื่อให้ page < card ยังห่างกัน เลเยอร์ไม่กลืน) — เฉพาะพรีเซ็ตเดิม พรีเซ็ตกลางกำหนดค่าเองใน presets.shared.json
+const lift = (hex, p) => {
+  const n = parseInt(hex.slice(1), 16);
+  const ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => Math.round(v + (255 - v) * p));
+  return "#" + ch.map((v) => v.toString(16).padStart(2, "0")).join("");
+};
+for (const t of T) {
+  t.page = lift(t.page, 0.07);
+  t.nav = lift(t.nav, 0.05);
+  t.card = lift(t.card, 0.05);
+  t.card2 = lift(t.card2, 0.045);
+  t.inner = lift(t.inner, 0.04);
+}
+
 // preset กลาง (solid / gradient) — scripts/themes/presets.shared.json (ไฟล์เดียวกันทุกโปรเจกต์)
 const shared = loadSharedPresets(__dirname);
 // bp ใช้ ps/pe = ปุ่มหลัก — preset กลางใช้สี action
-T.push(...shared.rows.map((r) => ({ ...r, ps: r.action, pe: r.action, on: r.at })));
+// bp ใช้ --t-ga/--t-gb เป็นสี chrome โดยตรง (พื้น panel ใช้ token bg-* ที่เข้มอยู่แล้ว) → พรีเซ็ตพาสเทลใช้ค่า chrome จริง (cga/cgb) ไม่ใช้เฉดเข้ม
+T.push(...shared.rows.map((r) => ({ ...r, ga: r.cga, gb: r.cgb, ps: r.action, pe: r.action, on: r.at })));
 if (process.env.THEME_REPORT) console.table(shared.report);
 
 const mix = (a, pa, b) => `color-mix(in srgb, ${a} ${pa}%, ${b})`;
