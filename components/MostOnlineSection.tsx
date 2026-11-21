@@ -54,7 +54,7 @@ export function MostOnlineSection({ items, className = "" }: MostOnlineSectionPr
             key={item.id}
             href={item.href}
             aria-label={`${item.brandName} — ${item.tagline}`}
-            className="most-online-card game-media-thumb group relative flex w-full min-w-0 flex-col overflow-hidden border-0 bg-[var(--bg-surface)] cursor-pointer transition-all duration-300 transform hover:-translate-y-1 hover:bg-[var(--bg-surface-2)] shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_30px_-4px_rgba(0,0,0,0.65)] select-none no-underline"
+            className="most-online-card depth-card game-media-thumb group relative flex w-full min-w-0 flex-col overflow-hidden border-0 bg-[var(--bg-surface)] cursor-pointer transition-all duration-300 transform hover:-translate-y-1 hover:bg-[var(--bg-surface-2)] shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_30px_-4px_rgba(0,0,0,0.65)] select-none no-underline"
           >
             {/* Thumbnail — clip ในกรอบนี้เท่านั้น ไม่ล้ำลงแถบออนไลน์ */}
             <div className="most-online-card__media relative aspect-[3/4] w-full shrink-0 bg-[var(--bg-nav)]">

@@ -62,7 +62,6 @@ function common(t) {
   --card-head-bg: var(--chrome-bg);
   --cta-secondary-border: var(--t-icon);
   --cta-secondary-border-hover: ${mix("var(--t-icon)", 80, "white")};
-  --cta-primary-box-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.28);
   --t-accent: ${t.accent};
   --primary-start: var(--t-ps);
   --primary-mid: ${mix("var(--t-ps)", 50, "var(--t-pe)")};
@@ -85,8 +84,6 @@ function common(t) {
   --brand-violet-500: var(--t-pe);
   --brand-violet-600: ${mix("var(--t-pe)", 70, "black")};
   --glow-purple: ${mix("var(--t-accent)", 20, "transparent")};
-  --shadow-purple: none;
-  --shadow-purple-strong: none;
   --gradient-brand: linear-gradient(135deg, var(--t-ga) 0%, var(--t-gb) 100%);
   --gradient-promo: linear-gradient(120deg, var(--t-ga) 0%, var(--t-gb) 100%);
   --line-tab-neon-gradient: linear-gradient(90deg, var(--t-active), var(--t-active));

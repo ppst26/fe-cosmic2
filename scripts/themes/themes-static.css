@@ -170,11 +170,6 @@
   color: var(--t-active);
 }
 
-/* ทุกธีม: ไม่ใช้ drop shadow ใต้การ์ด (ยกเว้น dropdown/dialog ที่ต้องลอยเหนือพื้น) */
-[data-theme] [class*="shadow-["]:not(.theme-dropdown):not(.m-dialog-panel):not([role="dialog"]) {
-  box-shadow: none !important;
-}
-
 /* การ์ด Hot payout picks ในธีมสว่าง = สีขาว (เดิมใช้พื้น --bg-app เทา) */
 [data-mode="light"] .hot-jackpot-card {
   background: linear-gradient(180deg, #ffffff 0%, #f3f3f6 55%, #dcdce3 100%);

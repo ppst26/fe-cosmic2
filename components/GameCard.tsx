@@ -26,7 +26,7 @@ export const GameCard: React.FC<GameCardProps> = ({ game, featured = false }) =>
   const t = useT("games");
   const [isFavorite, setIsFavorite] = useState(false);
 
-  const className = `game-media-thumb group relative flex flex-col cursor-pointer border-0 bg-[var(--bg-surface)] transition-all duration-300 transform hover:-translate-y-1.5 hover:scale-[1.03] hover:z-20 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_30px_-4px_rgba(0,0,0,0.65)] hover:bg-[var(--bg-surface-2)] no-underline ${
+  const className = `game-media-thumb depth-card group relative flex flex-col cursor-pointer border-0 bg-[var(--bg-surface)] transition-all duration-300 transform hover:-translate-y-1.5 hover:scale-[1.03] hover:z-20 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_30px_-4px_rgba(0,0,0,0.65)] hover:bg-[var(--bg-surface-2)] no-underline ${
     featured ? "row-span-2 aspect-[3/4]" : "aspect-[3/4]"
   }`;
 

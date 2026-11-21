@@ -838,3 +838,18 @@ export const ProviderCard: React.FC<ProviderCardProps> = ({ name, logoUrl, onCli
   - **เขียน overlay ใหม่:** เรียก `usePresence(open)` แทน `if (!open) return null` แล้วใส่ `data-presence={state}` ที่ root + class enter (`animate-fade-in` ที่ root/backdrop, `m-dialog-panel` ที่ panel) — exit จะทำงานเอง
 - [x] **Tab motion ทั้งโปรเจกต์:** (1) พื้นทองเลื่อน `m-tab-slider` — WalletModal แท็บบน, แท็บเกมฮิต/เล่นล่าสุด/เกมโปรด · (2) เส้นใต้เลื่อน `m-line-slider` — WalletModal ฝาก/ถอน + ประวัติ, `LotteryInputModeTabs`, `CosmicLineTabs` (VIP, ธุรกรรม, คืนยอด) · (3) pop เมื่อ active ด้วย CSS ล้วน — ทุก `[role="tab"][aria-selected=true]`, CategoryNav, chips หวย/ราคา/pagination, sidebar ตลาดหวย, quick-nav · (4) เนื้อหาแท็บ `m-fade-up` ตอนสลับใน WalletModal
 - [x] **กฎ Modal header:** ปุ่มปิดต้องอยู่ในแถวเดียวกับ grabber (ไม่ใช้ `absolute` ลอยทับแท็บ)
+
+---
+
+## Depth system (border / shadow / bevel)
+
+สูตรเดียวกันทุกโปรเจกต์ (glass · black-purple · lotto · cas) — ไฟล์ `depth.css` (โหลดท้ายสุดใน `globals.css`) เป็นเจ้าของ token และกฎทั้งหมด
+
+- **หลักการ:** มิติมาจากสูตรเล็ก ๆ ที่ใช้ซ้ำ ไม่ใช่เงาใหญ่ — highlight ขอบบน + เงาขอบล่าง + เงาสีธีมแบบ negative spread ใต้ปุ่ม · ไทล์ active = วงแหวนสีธีม + glow · การ์ด = ขอบบาง + เงาอ่อน
+- **สี:** ใช้ `--depth-accent` (= `--t-action` ของธีมที่เลือก ถอยไป `--accent-primary` ในธีมเริ่มต้น) — ห้าม hard-code สีทอง
+- **เส้นขอบ:** ใช้ `box-shadow` ring (`0 0 0 1px …`) ไม่ใช้ `border` เพื่อไม่ให้ layout ขยับ
+- **Token:** `--bevel-top` `--bevel-bottom` `--depth-hairline` `--depth-gloss` `--shadow-btn` `--shadow-btn-pressed` `--shadow-card` `--shadow-card-hover` `--shadow-tile` `--shadow-tile-active` `--shadow-nav`
+- **ใช้กับ:** ปุ่มหลัก/รอง · ไทล์หมวดเกม · การ์ดเกม/ค่าย (`.depth-card`) · พื้นผิว (`glass-card--soft` / `soft-card`) · หัวแถวเกม · bottom nav (แถบ + ไอเทม active)
+- **ความเข้ม "ปานกลาง":** highlight .22 · เงาใช้ spread ติดลบ · glow เฉพาะไทล์ active — เพิ่ม/ลดที่ `:root` ของ `depth.css` จุดเดียว
+- **แทนที่กฎเดิม:** หัวข้อ "Borderless 100%" และการปิดเงาทั้งแอปถูกยกเลิก — กฎ `[class*="shadow-["]{box-shadow:none}` ใน `themes-static.css` ถูกลบ และ token `--shadow-card/elevated/float/purple*` เป็นค่าจริงจาก `depth.css`
+- **คงไว้:** ไม่มี animation วนซ้ำ · hover ยก (`translateY`) ใช้เฉพาะการ์ด ไม่ใช้กับแถบเมนู
