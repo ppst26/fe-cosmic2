@@ -18,6 +18,8 @@
   --shadow-tile: var(--bevel-top), var(--bevel-bottom), var(--depth-hairline);
   --shadow-tile-active: var(--bevel-top), 0 0 0 1px var(--depth-accent), 0 8px 24px -10px color-mix(in srgb, var(--depth-accent) 65%, transparent);
   --shadow-nav: 0 -4px 16px -6px rgb(0 0 0 / 0.5);
+  /* ไทล์ในพื้นที่ที่เลื่อนได้ (sidebar / แถบหมวด): ring + glow สั้น ไม่ให้โดน overflow ตัด */
+  --shadow-tile-active-sm: var(--bevel-top), 0 0 0 1px var(--depth-accent), 0 5px 10px -6px color-mix(in srgb, var(--depth-accent) 60%, transparent);
 
   /* token เดิมของ black-purple ที่เคยเป็น none → ค่าจริง (alias --shadow-gold* ใน tokens.css ตามมาเอง) */
   --shadow-elevated: var(--shadow-card);
@@ -41,7 +43,28 @@
 }
 
 .tab-btn--sidebar.active {
-  box-shadow: var(--shadow-tile-active);
+  box-shadow: var(--shadow-tile-active-sm);
+}
+
+/* sidebar หมวดเกมมือถือ: aside มี overflow-y:auto (ตัดวงแหวนขอบไทล์) → เว้น padding 4px แล้วดึง margin -4px กลับ
+ * ตำแหน่ง/ความกว้างที่ layout เห็นจึงเท่าเดิม — หน้าแรกกับหน้าหมวดใช้คอมโพเนนต์เดียวกัน ไม่ขยับตอนสลับหน้า */
+aside:has(> nav > .tab-btn--sidebar) {
+  box-sizing: border-box;
+  width: 74px;
+  margin: -4px;
+  padding: 4px;
+}
+
+@media (min-width: 390px) {
+  aside:has(> nav > .tab-btn--sidebar) {
+    width: 80px;
+  }
+}
+
+@media (min-width: 640px) {
+  aside:has(> nav > .tab-btn--sidebar) {
+    width: 94px;
+  }
 }
 
 .category-nav-desktop {

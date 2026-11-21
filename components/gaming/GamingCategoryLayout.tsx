@@ -66,8 +66,9 @@ export function GamingCategoryBody({
         </h1>
       </div>
 
-      <div className="w-full max-w-[var(--lobby-content-max)] mx-auto flex-1 px-2 sm:px-4 lg:px-6 py-2 sm:py-4">
-        <div className="flex items-start gap-1.5 sm:gap-2 md:block">
+      <div className="w-full max-w-[var(--lobby-content-max)] mx-auto flex-1 px-3 pb-4 pt-3 sm:px-4 sm:pt-4 lg:px-6">
+        {/* padding/gap เท่ากับ GameLobbySection (หน้าแรก) — sidebar หมวดไม่ขยับตอนสลับหน้า */}
+        <div className="flex items-start gap-2.5 sm:gap-3 md:block">
           {/* ต้องเป็น flex item ตรง ๆ (ไม่ห่อ div) เพื่อให้ sticky ทำงานตลอดความสูงของลิสต์ */}
           <LobbyCategorySidebar className="md:hidden" />
           <div className="min-w-0 flex-1">
