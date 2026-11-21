@@ -25,8 +25,8 @@ export default function ReferralPage() {
         onOpenWithdraw={openWithdraw}
       />
 
-      <main className="feature-page-container flex-1 px-3.5 py-1.5 sm:px-5 sm:py-5 lg:px-6 space-y-4">
-        <PageSubHeader title={t("pageTitle")} backHref="/" className="-mx-3.5 -mt-1.5 mb-3 sm:-mx-5 sm:-mt-5 md:hidden" />
+      <main className="feature-page-container flex-1 px-4 py-1.5 sm:px-5 sm:py-5 lg:px-6 space-y-4">
+        <PageSubHeader title={t("pageTitle")} backHref="/" className="-mx-4 -mt-1.5 mb-4 sm:-mx-5 sm:-mt-5 md:hidden" />
         <FeaturePageTitle className="hidden md:block">{t("pageTitle")}</FeaturePageTitle>
 
         <ReferralPageContent />

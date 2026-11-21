@@ -92,7 +92,7 @@ export function ProfileAccountPageContent({ embedded = false }: { embedded?: boo
   return (
     <div className="space-y-4">
       {!embedded && (
-        <PageSubHeader title={t("account.title")} backHref="/" className="-mx-3.5 -mt-3 sm:-mx-5 sm:-mt-5 md:hidden" />
+        <PageSubHeader title={t("account.title")} backHref="/" className="-mx-4 -mt-3 sm:-mx-5 sm:-mt-5 md:hidden" />
       )}
 
         {/* Top Segmented Tabs: [ข้อมูลส่วนตัว]  [บัญชีธนาคาร] */}

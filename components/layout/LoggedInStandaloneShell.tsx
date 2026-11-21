@@ -48,7 +48,7 @@ export function LoggedInStandaloneShell({
       {/* มือถือ: แถบหัวหน้าย่อยแบบ glass (ปุ่มย้อนกลับวงกลม + ชื่อหน้ากึ่งกลาง) */}
       <PageSubHeader title={title} backHref={backHref} className="md:hidden" />
 
-      <main className="feature-page-container flex-1 px-3 py-2 sm:px-4 sm:py-4 lg:px-6">
+      <main className="feature-page-container flex-1 px-4 py-4 lg:px-6">
         {hidePageTitle ? null : <FeaturePageTitle className="hidden md:block">{title}</FeaturePageTitle>}
         {children}
       </main>

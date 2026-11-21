@@ -29,7 +29,7 @@ export default function ProfileAccountPage() {
         onOpenWithdraw={openWithdraw}
       />
 
-      <main className="flex-1 w-full max-w-[500px] mx-auto px-3.5 sm:px-5 py-3 sm:py-5">
+      <main className="flex-1 w-full max-w-[500px] mx-auto px-4 sm:px-5 py-3 sm:py-5">
         <ProfileAccountPageContent />
       </main>
 
