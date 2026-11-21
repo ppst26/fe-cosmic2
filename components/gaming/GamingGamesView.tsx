@@ -3,10 +3,11 @@
 import React, { useMemo, useState } from "react";
 import { notFound } from "next/navigation";
 import { GamingFilterSidebar, GamingProviderChips, categoryShowsProviderLogos } from "@/components/gaming/GamingFilterSidebar";
-import { GamingProviderGamesHeader } from "@/components/gaming/GamingProviderGamesHeader";
+import { GamingListHeader } from "@/components/gaming/GamingListHeader";
 import { GamingProviderGamesPanel } from "@/components/gaming/GamingProviderGamesPanel";
 import { resolveCategoryProviderId } from "@/lib/categoryProviderPaths";
 import { getGamingCategory, type GamingCategoryId } from "@/lib/gamingCategories";
+import { useT } from "@/lib/i18n/I18nProvider";
 import { useGamingProviders, useProviderGames } from "@/app/hooks/api/games";
 
 type GameTab = "all" | "favorite";
@@ -34,18 +35,19 @@ export function GamingGamesView({ categoryId, providerKey }: GamingGamesViewProp
   // ยังโหลดรายการค่ายไม่เสร็จ = ยังไม่รู้ว่ามีค่ายนี้ไหม → ไม่ 404 จนกว่าข้อมูลจะมา
   if (providerApi.data && !provider) notFound();
 
-  const [tab, setTab] = useState<GameTab>("all");
+  const t = useT("games");
+  const [query, setQuery] = useState("");
+  const [tab] = useState<GameTab>("all");
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
 
   const gamesApi = useProviderGames(categoryId, providerKey);
   const games = useMemo(() => gamesApi.data ?? [], [gamesApi.data]);
 
   const visibleGames = useMemo(() => {
-    if (tab === "favorite") {
-      return games.filter((g) => favorites.has(g.id) || g.isFavorite);
-    }
-    return games;
-  }, [games, tab, favorites]);
+    const q = query.toLowerCase().trim();
+    const base = tab === "favorite" ? games.filter((g) => favorites.has(g.id) || g.isFavorite) : games;
+    return q ? base.filter((g) => g.title.toLowerCase().includes(q)) : base;
+  }, [games, tab, favorites, query]);
 
   const toggleFav = (id: string) => {
     setFavorites((prev) => {
@@ -70,10 +72,14 @@ export function GamingGamesView({ categoryId, providerKey }: GamingGamesViewProp
 
       <div className="flex min-w-0 flex-1 flex-col gap-2">
         {categoryShowsProviderLogos(meta) ? <GamingProviderChips providers={providers} activeKey={providerKey} /> : null}
-        <GamingProviderGamesHeader
-          providerTitle={provider.title}
-          favoritesOnly={tab === "favorite"}
-          onToggleFavoritesOnly={() => setTab((prev) => (prev === "favorite" ? "all" : "favorite"))}
+        <GamingListHeader
+          title={provider.title}
+          countLabel={t("providerGames.gameCount", { count: visibleGames.length })}
+          backHref={meta.basePath}
+          backLabel="back"
+          searchValue={query}
+          onSearchChange={setQuery}
+          searchPlaceholder={t("providerGames.searchPlaceholder")}
         />
 
         <GamingProviderGamesPanel
