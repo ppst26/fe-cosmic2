@@ -1,8 +1,13 @@
 "use client";
 
-import type { PromotionDetailContent, PromotionDetailId } from "@/app/types/promotions";
+import type {
+  PromotionDetailContent,
+  PromotionDetailId,
+  PromotionsCatalogResponse,
+} from "@/app/types/promotions";
 import {
   fetchMyPromotions,
+  fetchPromotionsCatalog,
   fetchPromotionClaimStatus,
   fetchPromotionDetailResult,
   submitPromotionClaim,
@@ -10,6 +15,14 @@ import {
 import { useApi, type ApiResource } from "@/app/hooks/useApi";
 import { useAuth } from "@/app/components/auth/AuthProvider";
 import { useCallback, useState } from "react";
+
+/**
+ * catalog โปรโมชัน (GET /api/promotions · ไม่ต้อง login) — ใช้กับแผง "โปรโมชั่นที่น่าสนใจ" ของหน้าแรก
+ * ข้อมูลชุดเดียวกับหน้า /promotions · cache ข้ามหน้า
+ */
+export function usePromotionsCatalogResource(): ApiResource<PromotionsCatalogResponse> {
+  return useApi(["promotions-catalog"], () => fetchPromotionsCatalog());
+}
 
 /**
  * รายละเอียดโปรโมชันรายตัว (ไม่ต้อง login) — cache ตาม id ข้ามหน้า

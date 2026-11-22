@@ -67,6 +67,11 @@
     "slidesAriaLabel": "สไลด์{title}",
     "goTo": "ไปยัง{name}"
   },
+  "sidePanel": {
+    "activitiesTitle": "กิจกรรมที่น่าสนใจ",
+    "promotionsTitle": "โปรโมชั่นที่น่าสนใจ",
+    "viewAll": "ดูทั้งหมด"
+  },
   "announcement": {
     "ariaLabel": "ประกาศจากระบบ",
     "label": "ประกาศ"

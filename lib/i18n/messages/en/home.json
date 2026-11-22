@@ -67,6 +67,11 @@
     "slidesAriaLabel": "{title} slides",
     "goTo": "Go to {name}"
   },
+  "sidePanel": {
+    "activitiesTitle": "Featured events",
+    "promotionsTitle": "Featured promotions",
+    "viewAll": "View all"
+  },
   "announcement": {
     "ariaLabel": "System announcements",
     "label": "News"

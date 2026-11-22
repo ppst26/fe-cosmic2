@@ -122,7 +122,7 @@ export function HomePageBody({ content }: { content: LobbyContent }) {
           {/* Right Sidebar Widgets Column (25%) */}
           <div className="lg:col-span-4 xl:col-span-3">
             <Reveal>
-              <LobbyPromotionsWidget promotions={banners.promoCarousel} />
+              <LobbyPromotionsWidget />
             </Reveal>
           </div>
         </div>

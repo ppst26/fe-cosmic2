@@ -1,6 +1,6 @@
 {
   "source": "glass",
-  "commit": "61a8fa4",
+  "commit": "fab86f0",
   "files": {
     "app/api/auth/login/route.ts": "e530bb3bc1085be031f3f317f80f1548893ab2db006676cec9683e27d6eef148",
     "app/api/auth/logout/route.ts": "48989f65f468de1b4c0f3ec9c5054685a7b1f38f38e8c0676676000bac853e48",
@@ -19,7 +19,7 @@
     "app/hooks/api/lotterySlips.ts": "cb0a6e15d125232f9fbca4ba4d60c5e378358cb926015c61f86b7abe29d70e8f",
     "app/hooks/api/member.ts": "7860024239257e45e1544849958a84355a70b7eca45dbbb978eb8688575cc68d",
     "app/hooks/api/money.ts": "3351d8557b81723e9439e8ca9b69ee5ea669c47bc20ce338f38408dc741f4b2b",
-    "app/hooks/api/promotions.ts": "d9887c0bc14c3f66f46b93acffaca0d78c3ad84785d4743fa94221c139cef808",
+    "app/hooks/api/promotions.ts": "2d797fe5c574af87507d4d37514c2f04cb6a0dc4c33efece30f0ff4705b04b29",
     "app/hooks/api/transactions.ts": "e8bee37c829b0d5be22ddb051d88bb53bb4dc4ebb3fba2620538d425b2f8b2a2",
     "app/hooks/apiStatus.test.ts": "6a93616f701e71dae3e078b9092236def1e5ca4460111fa2848aae979b0a3a24",
     "app/hooks/apiStatus.ts": "de78d5023e54eebeb08425f3621c88498cd2f21d2569233f60c6327eb07ff6d9",
