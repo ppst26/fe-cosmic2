@@ -51,3 +51,30 @@
     font-size: 0.875rem;
   }
 }
+
+/**
+ * หน้าย่อยมือถือ (< md): ตัด header หลัก (โลโก้ · ยอดเงิน · แถวทางลัด) เหลือแถบ "ปุ่มย้อนกลับ + ชื่อหน้า" เป็นหัวหน้า (sticky)
+ * - ซ่อนเฉพาะหน้าที่มี .page-sub-header — หน้าอื่นยังมี header เดิม · desktop (md+) ไม่เปลี่ยน
+ * - เมนู/ฝาก/ถอนเข้าถึงได้จาก bottom nav
+ * ซิงก์แนวทางจาก glass (app/styles/layout.css)
+ */
+@media (max-width: 767px) {
+  body:has(.page-sub-header) header:has(.mobile-chrome-surface--top) {
+    display: none;
+  }
+
+  .page-sub-header {
+    position: sticky;
+    top: var(--pwa-banner-h, 0px);
+    z-index: 40;
+  }
+
+  .page-sub-header .cosmic-back-btn {
+    background: transparent;
+  }
+
+  .page-sub-header .page-sub-header__title {
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+}
