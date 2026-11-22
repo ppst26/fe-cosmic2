@@ -21,5 +21,7 @@ test("endpoint map lists the action and game/notification contracts", () => {
   assert.equal(ENDPOINTS.fetchProviderGames.path, "/api/games/providers/:providerKey/games");
   assert.equal(ENDPOINTS.fetchGameSearch.path, "/api/games/search");
   assert.equal(ENDPOINTS.fetchNotifications.path, "/api/notifications");
+  assert.equal(ENDPOINTS.fetchLotteryResults.path, "/api/lottery/results");
+  assert.equal(ENDPOINTS.submitWithdraw.method, "POST");
   assert.equal(ENDPOINTS.fetchHotJackpots.path, "/api/lobby/hot-jackpots");
 });

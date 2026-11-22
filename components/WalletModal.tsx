@@ -127,6 +127,7 @@ export function WalletModal({
   // Deposit Steps: 1 (ช่องทาง + ยอด) -> 2 (ยืนยัน + แนบสลิป)
   const [depositStep, setDepositStep] = useState<1 | 2>(1);
   const [attachedSlip, setAttachedSlip] = useState<string | null>(null);
+  const [attachedSlipFile, setAttachedSlipFile] = useState<File | null>(null);
   const [isSubmittingDeposit, setIsSubmittingDeposit] = useState(false);
   const [depositMessage, setDepositMessage] = useState<string | null>(null);
   const slipInputRef = useRef<HTMLInputElement>(null);
@@ -151,6 +152,7 @@ export function WalletModal({
     setDepositAmount(defaultDepositAmount);
     setDepositInput(defaultDepositAmount ? String(defaultDepositAmount) : "");
     setAttachedSlip(null);
+    setAttachedSlipFile(null);
     setCopiedBank(false);
     setIsSubmittingDeposit(false);
     setDepositMessage(null);
@@ -217,7 +219,9 @@ export function WalletModal({
   };
 
   const handleSlipUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setAttachedSlip(e.target.files?.[0]?.name ?? null);
+    const file = e.target.files?.[0] ?? null;
+    setAttachedSlip(file?.name ?? null);
+    setAttachedSlipFile(file);
   };
 
   const requestWithdrawConfirm = () => {
@@ -235,7 +239,7 @@ export function WalletModal({
     if (amount <= 0) return;
     setIsSubmittingDeposit(true);
     setDepositMessage(null);
-    const result = await submitDeposit({ amount, methodId: depositChannel });
+    const result = await submitDeposit({ amount, methodId: depositChannel, slip: attachedSlipFile });
     setIsSubmittingDeposit(false);
     setConfirmKind(null);
     if (!result.ok) {
