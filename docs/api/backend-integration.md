@@ -1,15 +1,16 @@
-<!-- สำเนามาตรฐานจาก glass/docs/api/backend-integration.md — แก้ที่ glass ก่อนแล้วคัดลอกมา อย่าแก้เนื้อหาด้านล่างเฉพาะโปรเจคนี้ -->
+<!-- ซิงก์จาก glass/docs/api/backend-integration.md ด้วย glass/scripts/backend-layer/sync.mjs — ห้ามแก้ที่นี่ แก้ที่ glass แล้วซิงก์ -->
 
-> **มาตรฐานเดียวกันทุกโปรเจค** (glass · black-purple · lotto · cas) — เนื้อหาตั้งแต่หัวข้อ "คู่มือเชื่อมต่อ Back-end" ลงไปตรงกับ glass ทุกตัวอักษร
-> ชั้นเชื่อม backend (`lib/api` · `lib/auth` · `lib/server` · hooks/api · types · mock route) ซิงก์ให้เหมือน glass แล้ว · ต่างกันเฉพาะตำแหน่งไฟล์ตามตารางนี้
+> **มาตรฐานเดียวกันทุกโปรเจค** (glass · black-purple · lotto · cas) — เนื้อหาใต้เส้นคั่นตรงกับ glass ทุกตัวอักษร
+> โปรเจคนี้: **black-purple** · ตำแหน่งไฟล์ที่ต่างจาก glass:
 
 | ใน glass | ในโปรเจคนี้ |
 |---|---|
+| (ทั่วไป) | ตำแหน่งเดียวกับ glass |
 | `app/providers.tsx` (SWR defaults) | `components/AppProviders.tsx` |
 | UI component | `app/components/*` และ `components/*` |
-| `pnpm test` | `pnpm test` |
 
-- endpoint/ฟังก์ชันที่มีเฉพาะโปรเจคนี้ (ยังไม่มีใน glass): `fetchGamingProviders` · `fetchProviderGames` · `fetchGameSearch` · `fetchGameLaunch` (`lib/api/games.ts`, `lib/api/gamingProviders.ts`, `app/hooks/api/games.ts`) · `fetchHotJackpots` (`lib/api/lobby.ts`) — `endpoints.ts` ของโปรเจคนี้ = ของ glass + รายการเหล่านี้
+ส่วนขยายเฉพาะโปรเจคนี้ (ประกาศใน `glass/scripts/backend-layer/config.mjs`): ค่ายเกม/ค้นหาเกม/เปิดเกม (`fetchGamingProviders` · `fetchProviderGames` · `fetchGameSearch` · `fetchGameLaunch`) และ Hot Jackpot (`fetchHotJackpots`) ยังไม่มีใน glass — `endpoints.ts` · `lobby.ts` ของโปรเจคนี้ = ของ glass + รายการเหล่านี้
+ไฟล์: `lib/api/endpoints.ts` · `lib/api/endpoints.test.ts` · `lib/api/lobby.ts` · `lib/api/lobby.test.ts` · `lib/api/actions.test.ts` · `lib/api/games.ts` · `lib/api/gamingProviders.ts` · `app/hooks/api/games.ts`
 
 ---
 
