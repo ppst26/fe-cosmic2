@@ -271,7 +271,7 @@ export function ProfileAccountPageContent({ embedded = false }: { embedded?: boo
                       type="button"
                       disabled={!refLinkVal}
                       onClick={handleShareReferral}
-                      className="w-full h-12 rounded-xl button-dark-purple flex items-center justify-center gap-2 text-sm sm:text-[15px] font-extrabold cursor-pointer border-0 active:scale-98 disabled:opacity-50"
+                      className="cta-w-md w-full h-12 rounded-xl button-dark-purple flex items-center justify-center gap-2 text-sm sm:text-[15px] font-extrabold cursor-pointer border-0 active:scale-98 disabled:opacity-50"
                     >
                       <Share2 className="w-4 h-4" />
                       <span>แชร์รับรายได้</span>

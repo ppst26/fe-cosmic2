@@ -1,0 +1,34 @@
+/**
+ * มาตรฐานความกว้างปุ่ม CTA ระดับหน้า (desktop) — ความกว้างตายตัว ไม่เต็มแถว · อยู่กึ่งกลาง
+ * มือถือ (< md) ปุ่มยังเต็มความกว้างตามเดิม · ปุ่มใน dialog/sheet (กว้าง ≤ 440px) เต็มความกว้างของกล่องได้
+ *
+ *   .cta-w-sm  12rem (192px) — ปุ่มรอง: โหลดเพิ่ม · แสดงทั้งหมด · ปิด
+ *   .cta-w-md  16rem (256px) — ปุ่มหลักทั่วไป: ส่งฟอร์ม · แชร์ · ยืนยัน
+ *   .cta-w-lg  20rem (320px) — ปุ่ม action หลักของหน้า: รับรางวัลวันนี้ · ส่งโพย
+ *
+ * ใส่คลาสคู่กับปุ่มที่เป็น w-full บนมือถือ (เช่น "w-full cta-w-lg") — ใช้ !important เพราะ utility w-full ต้องถูกแทนบน desktop
+ */
+@media (min-width: 768px) {
+  .cta-w-sm,
+  .cta-w-md,
+  .cta-w-lg {
+    align-items: center;
+    justify-content: center;
+    display: flex; /* block-level เพื่อให้ margin-inline:auto จัดกึ่งกลางได้ (บางคลาสปุ่มเป็น inline-flex) */
+    margin-inline: auto;
+    max-width: 100%;
+  }
+
+  .cta-w-sm {
+    width: 12rem !important;
+    min-width: 0;
+  }
+
+  .cta-w-md {
+    width: 16rem !important;
+  }
+
+  .cta-w-lg {
+    width: 20rem !important;
+  }
+}

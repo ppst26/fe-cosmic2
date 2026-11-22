@@ -307,7 +307,7 @@ export function LotterySlipsPageContent() {
                     type="button"
                     onClick={() => void loadMore()}
                     disabled={loadingMore}
-                    className={cn(COSMIC_CHOICE_BTN, "min-h-11 w-full text-sm")}
+                    className={cn(COSMIC_CHOICE_BTN, "cta-w-sm min-h-11 w-full text-sm")}
                   >
                     {loadingMore ? t("slips.loadingMore") : t("slips.loadMore")}
                   </button>

@@ -176,7 +176,7 @@ function CheckInView({ checkIn, embedded }: { checkIn: CheckInData; embedded: bo
             type="button"
             onClick={() => handleClaim()}
             disabled={isTodayClaimed}
-            className={`flex h-12 w-full items-center justify-center gap-2 rounded-full border-0 text-[15px] font-extrabold transition-transform ${
+            className={`cta-w-lg flex h-12 w-full items-center justify-center gap-2 rounded-full border-0 text-[15px] font-extrabold transition-transform ${
               isTodayClaimed
                 ? "cursor-not-allowed bg-[var(--surface-2)] text-zinc-500"
                 : "gold-tab gold-tab--cta m-press cursor-pointer active:scale-[0.98]"

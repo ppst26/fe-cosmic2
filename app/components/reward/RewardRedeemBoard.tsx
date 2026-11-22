@@ -65,7 +65,7 @@ export function RewardRedeemBoard({
           <button
             type="button"
             disabled
-            className="h-12 w-full rounded-[var(--radius-panel)] border border-[var(--border-default)] bg-[var(--bg-surface-2)] text-sm font-bold text-[var(--text-tertiary)] opacity-60"
+            className="cta-w-md h-12 w-full rounded-[var(--radius-panel)] border border-[var(--border-default)] bg-[var(--bg-surface-2)] text-sm font-bold text-[var(--text-tertiary)] opacity-60"
           >
             {t("redeemBoard.startDraw")}
           </button>
