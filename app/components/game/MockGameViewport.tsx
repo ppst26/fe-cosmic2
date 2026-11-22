@@ -2,6 +2,10 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Maximize2, Minimize2 } from "lucide-react";
+import { useDraggableFloat } from "@/app/hooks/useDraggableFloat";
+
+/** ตำแหน่งปุ่มเต็มจอที่ผู้ใช้ลากไปวาง (จำข้ามเกม/ข้ามรอบ) */
+const FULLSCREEN_BUTTON_POSITION_KEY = "cm:game-fullscreen-button-position";
 import { useT } from "@/lib/i18n/I18nProvider";
 import { cn } from "@/lib/utils";
 
@@ -95,6 +99,8 @@ export function MockGameViewport({ gameId, title, provider, launchUrl, className
   }, [isPseudoFullscreen]);
 
   const Icon = isFullscreen ? Minimize2 : Maximize2;
+  /** ปุ่มเต็มจอลากไปวางตรงไหนของจอก็ได้ — กดเฉย ๆ ยังสลับโหมดตามปกติ */
+  const fullscreenButton = useDraggableFloat(FULLSCREEN_BUTTON_POSITION_KEY);
 
   return (
     <section
@@ -103,8 +109,11 @@ export function MockGameViewport({ gameId, title, provider, launchUrl, className
       aria-label={t("play.playingAriaLabel", { title })}
     >
       <button
+        ref={fullscreenButton.ref}
         type="button"
         className="mock-game-viewport__fullscreen"
+        style={fullscreenButton.style}
+        {...fullscreenButton.handlers}
         onClick={() => void toggleFullscreen()}
         aria-label={isFullscreen ? t("play.exitFullscreen") : t("play.fullscreen")}
         aria-pressed={isFullscreen}

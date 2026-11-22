@@ -1,8 +1,9 @@
 /** หน้า mock เล่นเกม — /play/[gameId] */
 
 .game-play-page {
-  height: 100dvh;
-  max-height: 100dvh;
+  /* หักความสูงแบนเนอร์ติดตั้งแอป (--pwa-banner-h) — ไม่งั้นหน้าสูงเกินจอ ก้นพื้นที่เกมไปอยู่ใต้ bottom nav */
+  height: calc(100dvh - var(--pwa-banner-h, 0px));
+  max-height: calc(100dvh - var(--pwa-banner-h, 0px));
   overflow: hidden;
 }
 
@@ -84,7 +85,8 @@ html.is-game-fullscreen body {
     var(--t-gb, var(--primary-end))
   );
   color: #fff;
-  cursor: pointer;
+  cursor: grab;
+  user-select: none;
   box-shadow: 0 2px 10px color-mix(in srgb, var(--t-ga, var(--primary-start)) 35%, transparent);
   -webkit-tap-highlight-color: transparent;
   transition:

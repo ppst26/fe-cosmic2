@@ -1,6 +1,6 @@
 {
   "source": "glass",
-  "commit": "fab86f0",
+  "commit": "a5ad096",
   "files": {
     "app/api/auth/login/route.ts": "e530bb3bc1085be031f3f317f80f1548893ab2db006676cec9683e27d6eef148",
     "app/api/auth/logout/route.ts": "48989f65f468de1b4c0f3ec9c5054685a7b1f38f38e8c0676676000bac853e48",
@@ -25,6 +25,8 @@
     "app/hooks/apiStatus.ts": "de78d5023e54eebeb08425f3621c88498cd2f21d2569233f60c6327eb07ff6d9",
     "app/hooks/useApi.ts": "c23ffc7323da1edb4b60edc9a57cd1b780e968258a00c0d6954b33dd1412c7e5",
     "app/hooks/useApiErrorText.ts": "6c1f84e6d44b0df21902f5ff84c721ca85912d0aa353a0c58320e57402d0b98e",
+    "app/hooks/useBottomNavClearance.ts": "a14acd5181cdb8bd274e69a747d91982ba9cbbe168d8ce1573b306bc2db46d46",
+    "app/hooks/useDraggableFloat.ts": "227d6f77df8354b1e4f6a9c7f20bf602b4964810ffc42defa8279f4ac58f0600",
     "app/hooks/useLotteryBetSubmit.ts": "f699e2f578e5daef5e462e0be9b240ea7dfd7d38530b92766ba5c962669c754b",
     "app/hooks/useRequireAuthAction.ts": "9a6696243e4ad206b933f6906f70cdd78cf450513fe537867ada743e29e8d9e6",
     "app/types/activities.ts": "5c5a4e5111d51511c20094ddc14d6ff47d867da7d1e616b5a3aa05ab9cb2ac58",
