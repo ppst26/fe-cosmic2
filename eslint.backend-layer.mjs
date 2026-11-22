@@ -5,6 +5,7 @@
  * ไฟล์ UI (app/**, components/**) ต้องเรียกข้อมูลผ่าน hook ใน app/hooks/api/* หรือฟังก์ชันใน lib/api/* เท่านั้น
  * - ห้าม fetch() ตรง · ห้าม import apiFetch (ใช้ได้เฉพาะใน lib/api/*)        → error
  * - import app/data/*MockData ตรง (หนี้เดิม ดู lib/api/mockDataImports.test.ts) → warn
+ * - import next/link ตรง → warn (ใช้ @/lib/i18n/navigation ซึ่งตรวจล็อกอินก่อนเข้าหน้าที่ต้อง login — docs §9)
  */
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -45,6 +46,13 @@ export const backendLayerRules = [
       "no-restricted-imports": [
         "warn",
         {
+          paths: [
+            {
+              name: "next/link",
+              allowTypeImports: true,
+              message: "ใช้ Link จาก @/lib/i18n/navigation — เติม prefix ภาษา และเปิด login แทนเมื่อกดไปหน้าที่ต้องล็อกอิน (docs/api/shared-backend-layer.md §9)",
+            },
+          ],
           patterns: [
             {
               regex: "/data/[A-Za-z0-9_]*MockData$",

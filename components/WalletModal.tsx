@@ -279,7 +279,6 @@ export function WalletModal({
       {/* 1. Backdrop */}
       <div
         className="fixed inset-0 bg-black/80 transition-opacity"
-        onClick={onClose}
         aria-hidden="true"
       />
 

@@ -6,12 +6,16 @@ import React, {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 import type { LoginRequestBody, RegisterRequestBody, SessionUser } from "@/app/types/auth";
 import { fetchSession, loginUser, logoutUser, registerUser } from "@/lib/auth/client";
 import { useOverlayLayer } from "@/app/hooks/useOverlayLayer";
 import { UNAUTHORIZED_EVENT } from "@/lib/api/http";
+import { NavigationGuardContext, type CanNavigate } from "@/lib/auth/navGuard";
+import { isProtectedPath } from "@/lib/auth/protectedPaths";
+import { useRouter } from "@/lib/i18n/navigation";
 import { useApiErrorText } from "@/app/hooks/useApiErrorText";
 import { useT } from "@/lib/i18n/I18nProvider";
 
@@ -44,7 +48,37 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     close: closeProfile,
   } = useOverlayLayer("profile");
 
-  const { open: openLogin } = useOverlayLayer("login");
+  const { open: openLogin, isOpen: isLoginOpen } = useOverlayLayer("login");
+  const { isOpen: isSignUpOpen } = useOverlayLayer("signup");
+  const router = useRouter();
+  const pendingHrefRef = useRef<string | null>(null);
+  const guardStateRef = useRef({ authed: false, loading: true, openLogin });
+  useEffect(() => {
+    guardStateRef.current = { authed: Boolean(user), loading: isLoading, openLogin };
+  });
+
+  /**
+   * กดลิงก์/router.push ไปหน้าที่ต้องล็อกอิน (lib/auth/protectedPaths.ts) โดยยังไม่ล็อกอิน
+   * → จำปลายทาง · เปิด login sheet ทันที · ไม่เปลี่ยนหน้า (ฟังก์ชันนี้คงที่ ไม่ทำให้ consumer render ซ้ำ)
+   */
+  const canNavigate = useCallback<CanNavigate>((path, href) => {
+    if (!isProtectedPath(path)) return true;
+    const state = guardStateRef.current;
+    if (state.loading) return false;
+    if (state.authed) return true;
+    pendingHrefRef.current = href;
+    state.openLogin();
+    return false;
+  }, []);
+
+  // ล็อกอินสำเร็จและปิด sheet แล้ว → พาไปหน้าที่ผู้ใช้ตั้งใจจะเข้า · ปิด sheet โดยไม่ล็อกอิน → ทิ้งปลายทางที่จำไว้
+  useEffect(() => {
+    if (isLoginOpen || isSignUpOpen) return;
+    const href = pendingHrefRef.current;
+    if (!href) return;
+    pendingHrefRef.current = null;
+    if (user) router.push(href);
+  }, [isLoginOpen, isSignUpOpen, user, router]);
 
   const refreshSession = useCallback(async () => {
     const sessionUser = await fetchSession();
@@ -116,7 +150,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     [user, isLoading, isProfileOpen, openProfile, closeProfile, register, login, logout, refreshSession],
   );
 
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+  return (
+    <AuthContext.Provider value={value}>
+      <NavigationGuardContext.Provider value={canNavigate}>{children}</NavigationGuardContext.Provider>
+    </AuthContext.Provider>
+  );
 }
 
 /**

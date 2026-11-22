@@ -144,8 +144,11 @@
 | ด่าน | ที่ไหน | ทำอะไร |
 |---|---|---|
 | 1. ที่ปุ่ม | `useRequireAuthAction()` → `requireAuth()` · `runWithAuth(true, fn)` · `guard(onClick)` | เรียกเป็นบรรทัดแรกของ handler (ก่อนเช็คยอด/ก่อนเรียก API) · `false` = เปิด login แล้ว ให้ `return` |
-| 2. ที่หน้า | `lib/auth/protectedPaths.ts` + `proxy.ts` | หน้าที่ทั้งหน้าต้องล็อกอิน (เช่น `/vip` `/play`) redirect ไป `?layer=login` |
+| 2. ที่ลิงก์/การเปลี่ยนหน้า | `Link` และ `useRouter().push` จาก `@/lib/i18n/navigation` (ถาม `NavigationGuardContext` ที่ `AuthProvider` ให้) | กดไปหน้าที่ต้องล็อกอิน (`isProtectedPath`) โดยยังไม่ล็อกอิน → จำปลายทาง · เปิด login ทันที · ล็อกอินเสร็จพาไปปลายทางนั้นต่อ · ห้าม import `next/link` ตรง (ESLint เตือน) |
+| 2b. ที่หน้า | `lib/auth/protectedPaths.ts` + `proxy.ts` | พิมพ์ URL ตรง/เปิดแท็บใหม่ → redirect ไป `?layer=login` |
 | 3. ที่ API | `apiFetch` → `UNAUTHORIZED_EVENT` | action (ไม่ใช่ GET · ไม่ใช่ `/api/auth/*`) ได้ 401 (session หมดอายุ) → `AuthProvider` ล้าง user + เปิด login |
+
+หน้าที่ต้องล็อกอิน (`protectedPaths.ts`): `/vip` `/cashback` `/transactions` `/profile/account` `/play` และหน้าหวยทุกหน้าใต้ `/lottery/*` ยกเว้น `/lottery` (รายการตลาด) · `/lottery/results` · `/lottery/rules` — เข้าตลาด ดูรอบ เล่น และโพยต้องล็อกอิน
 
 กติกา
 - component ที่เรียกฟังก์ชัน action (POST/PATCH ที่ `auth:true` ใน `ENDPOINTS`) ต้องใช้ `useRequireAuthAction` — เทสต์ `lib/api/authGuard.test.ts` บังคับ

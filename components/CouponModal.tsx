@@ -57,10 +57,6 @@ export function CouponModal({ isOpen, onClose }: CouponModalProps) {
       {/* 1. Backdrop */}
       <div
         className="fixed inset-0 bg-black/80 transition-opacity"
-        onClick={() => {
-          handleReset();
-          onClose();
-        }}
         aria-hidden="true"
       />
 
