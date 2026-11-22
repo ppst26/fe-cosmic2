@@ -55,7 +55,7 @@ export function GamingCategoryBody({
     <div className="category-bg-page" data-category={categoryId}>
       {/* มือถือ: layout เหมือนหน้าแรก — hero banner + marquee (ไม่มีพื้นที่ว่างสำหรับ bg) */}
       <div className="md:hidden">
-        <HeroSection items={heroItems} />
+        <HeroSection items={heroItems} welcomeItems={banners.welcomeSlides} />
         <MarqueeTicker messages={content.announcements} />
       </div>
 

@@ -35,7 +35,7 @@ export function HomePageBody({ content }: { content: LobbyContent }) {
   return (
     <>
       {/* 2. Hero Carousel Banner */}
-      <HeroSection items={heroItems} />
+      <HeroSection items={heroItems} welcomeItems={banners.welcomeSlides} />
 
       {/* 3. Marquee Announcement */}
       <MarqueeTicker messages={content.announcements} />
