@@ -67,6 +67,10 @@
     position: sticky;
     top: var(--pwa-banner-h, 0px);
     z-index: 40;
+    /* เต็มความกว้างจอเสมอ — main ของหน้าย่อยจำกัด max-w 500px จึงต้องหลุดกรอบ (กันแหว่งซ้าย-ขวาบนจอ ~500-767px) */
+    width: 100vw;
+    max-width: 100vw;
+    margin-inline: calc(50% - 50vw);
   }
 
   .page-sub-header .cosmic-back-btn {
