@@ -7,6 +7,7 @@ import { ArrowLeft, Gem, Ticket } from "lucide-react";
 import { useWheel } from "@/app/hooks/api/member";
 import { spinWheel, type WheelData } from "@/lib/api/wheel";
 import { useToastOptional } from "@/context/ToastContext";
+import { useRequireAuthAction } from "@/app/hooks/useRequireAuthAction";
 import type { WheelPrizeHistoryRow, WheelSegment, WheelSpinMethod } from "@/app/types/reward";
 import { resolveWheelTheme } from "@/lib/domain/wheelTheme";
 import { formatGemsBalance } from "@/lib/format";
@@ -41,6 +42,7 @@ function LuckyWheelPlay({ wheel, embedded }: { wheel: WheelData; embedded: boole
   const [lastWin, setLastWin] = useState<string | null>(null);
   const [recentHistoryRows, setRecentHistoryRows] = useState<WheelPrizeHistoryRow[]>([]);
   const { showToast } = useToastOptional();
+  const { requireAuth } = useRequireAuthAction();
 
   const currentGemsCost = wheel.gemsPerSpin;
   const currentTicketCost = wheel.ticketsPerSpin;
@@ -49,7 +51,10 @@ function LuckyWheelPlay({ wheel, embedded }: { wheel: WheelData; embedded: boole
   const canAffordTicket = ticketCount >= currentTicketCost && ticketCount > 0;
 
   const handleSpin = useCallback(async (spinMethod: WheelSpinMethod) => {
-    if (spinning || !(spinMethod === "gems" ? canAffordGems : canAffordTicket)) return;
+    if (spinning) return;
+    // ต้องล็อกอินก่อน — ไม่ล็อกอินเปิด login sheet แล้วหยุด
+    if (!requireAuth()) return;
+    if (!(spinMethod === "gems" ? canAffordGems : canAffordTicket)) return;
 
     // ล็อกปุ่มทันทีระหว่างรอผลจาก spinWheel (mock → POST /api/wheel/spin) กันกดซ้ำ
     setSpinning(true);
@@ -88,7 +93,7 @@ function LuckyWheelPlay({ wheel, embedded }: { wheel: WheelData; embedded: boole
       };
       setRecentHistoryRows((prev) => [row, ...prev].slice(0, 5));
     }, spinDurationMs);
-  }, [t, showToast, spinDurationMs, canAffordGems, canAffordTicket, currentGemsCost, currentTicketCost, rotation, segmentDeg, spinning, wheel.segments]);
+  }, [t, showToast, requireAuth, spinDurationMs, canAffordGems, canAffordTicket, currentGemsCost, currentTicketCost, rotation, segmentDeg, spinning, wheel.segments]);
 
   return (
     <div className={`lucky-wheel-page ${embedded ? "lucky-wheel-page--embedded" : ""}`}>

@@ -8,6 +8,7 @@ import { ResourceGate } from "@/app/components/ui/ResourceGate";
 import { useGemsStore } from "@/app/hooks/api/member";
 import { redeemGemsPackage, type GemsStoreData } from "@/lib/api/gemsStore";
 import { useToastOptional } from "@/context/ToastContext";
+import { useRequireAuthAction } from "@/app/hooks/useRequireAuthAction";
 import type { GemsStorePackage } from "@/app/types/reward";
 import { formatGemsBalance } from "@/lib/format";
 import { useT } from "@/lib/i18n/I18nProvider";
@@ -77,9 +78,11 @@ function GemsStoreView({ store, embedded }: { store: GemsStoreData; embedded: bo
   const [redeemedPkg, setRedeemedPkg] = useState<GemsStorePackage | null>(null);
   const [isRedeeming, setIsRedeeming] = useState(false);
   const { showToast } = useToastOptional();
+  const { requireAuth } = useRequireAuthAction();
   const [isTermsOpen, setIsTermsOpen] = useState(false);
 
   const handleOpenConfirm = (pkg: GemsStorePackage) => {
+    if (!requireAuth()) return;
     if (diamonds < pkg.gemsCost) return;
     setSelectedPkg(pkg);
   };

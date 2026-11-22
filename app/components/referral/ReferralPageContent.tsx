@@ -13,6 +13,7 @@ import {
   Inbox,
 } from "lucide-react";
 import { useToast } from "@/context/ToastContext";
+import { useRequireAuthAction } from "@/app/hooks/useRequireAuthAction";
 import {
   usePrefetchReferralTabs,
   useReferralEarnings,
@@ -98,6 +99,7 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
   const t = useT("referral");
   const fmt = useFormat();
   const { showToast } = useToast();
+  const { requireAuth } = useRequireAuthAction();
   const earnings = useReferralEarnings();
   const wallet = useWallet();
   const [claimingEarnings, setClaimingEarnings] = useState(false);
@@ -105,6 +107,7 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
   /** รับรายได้แนะนำเพื่อน — claimReferralEarnings (mock → POST /api/referral/claim) แล้วรีเซ็ตยอดที่รับได้ */
   const handleClaimEarnings = async (data: ReferralEarningsData) => {
     if (claimingEarnings || data.summary.bonusClaimableThb <= 0) return;
+    if (!requireAuth()) return;
     setClaimingEarnings(true);
     const res = await claimReferralEarnings({ claimableThb: data.summary.bonusClaimableThb });
     setClaimingEarnings(false);

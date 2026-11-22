@@ -5,6 +5,7 @@ export const PROTECTED_PREFIXES = [
   "/profile/account",
   "/vip",
   "/lottery/slips",
+  "/play", // เปิดเกม = ใช้กระเป๋าเงิน — การ์ดเกมที่เป็นลิงก์ตรงจะถูก redirect มาเปิด login
 ] as const;
 
 export function isProtectedPath(path: string): boolean {

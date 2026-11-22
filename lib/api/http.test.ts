@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { API_ERROR_MESSAGES, apiFetch, apiUrl } from "./http";
+import { API_ERROR_MESSAGES, UNAUTHORIZED_EVENT, apiFetch, apiUrl, shouldAnnounceUnauthorized } from "./http";
 
 /** จำลอง browser (มี window) — test ฝั่ง server ด้านล่างลบออกชั่วคราว */
 (globalThis as { window?: unknown }).window ??= globalThis;
@@ -51,6 +51,31 @@ test("apiFetch uses the server error message on HTTP errors", async () => {
     }
   } finally {
     m.restore();
+  }
+});
+
+test("401 on a user action announces UNAUTHORIZED_EVENT, but not for GET or /api/auth/*", () => {
+  assert.equal(shouldAnnounceUnauthorized("POST", "/api/wheel/spin"), true);
+  assert.equal(shouldAnnounceUnauthorized("PATCH", "/api/auth/profile"), false);
+  assert.equal(shouldAnnounceUnauthorized("POST", "/api/auth/login"), false);
+  assert.equal(shouldAnnounceUnauthorized("GET", "/api/wallet/balance"), false);
+});
+
+test("apiFetch dispatches UNAUTHORIZED_EVENT once on a 401 from a POST action", async () => {
+  const target = new EventTarget();
+  const win = globalThis as unknown as { window: unknown };
+  const original = win.window;
+  win.window = target;
+  let fired = 0;
+  target.addEventListener(UNAUTHORIZED_EVENT, () => (fired += 1));
+  const m = mockFetch(async () => Response.json({ error: "x" }, { status: 401 }));
+  try {
+    const res = await apiFetch("/api/gems-store/redeem", { method: "POST", body: {} });
+    assert.equal(res.ok, false);
+    assert.equal(fired, 1);
+  } finally {
+    m.restore();
+    win.window = original;
   }
 });
 

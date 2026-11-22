@@ -11,6 +11,7 @@ import React, {
 import type { LoginRequestBody, RegisterRequestBody, SessionUser } from "@/app/types/auth";
 import { fetchSession, loginUser, logoutUser, registerUser } from "@/lib/auth/client";
 import { useOverlayLayer } from "@/app/hooks/useOverlayLayer";
+import { UNAUTHORIZED_EVENT } from "@/lib/api/http";
 import { useApiErrorText } from "@/app/hooks/useApiErrorText";
 import { useT } from "@/lib/i18n/I18nProvider";
 
@@ -43,6 +44,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     close: closeProfile,
   } = useOverlayLayer("profile");
 
+  const { open: openLogin } = useOverlayLayer("login");
+
   const refreshSession = useCallback(async () => {
     const sessionUser = await fetchSession();
     setUser(sessionUser);
@@ -62,6 +65,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       active = false;
     };
   }, []);
+
+  // action ได้ 401 (session หมดอายุ) → ล้าง user ในเครื่อง + เปิด login sheet — ดู lib/api/http.ts UNAUTHORIZED_EVENT
+  useEffect(() => {
+    const onUnauthorized = () => {
+      setUser(null);
+      openLogin();
+    };
+    window.addEventListener(UNAUTHORIZED_EVENT, onUnauthorized);
+    return () => window.removeEventListener(UNAUTHORIZED_EVENT, onUnauthorized);
+  }, [openLogin]);
 
   const register = useCallback(async (body: RegisterRequestBody) => {
     const result = await registerUser(body);

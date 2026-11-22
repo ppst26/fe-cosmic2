@@ -7,6 +7,7 @@ import { ResourceGate } from "@/app/components/ui/ResourceGate";
 import { useCheckIn } from "@/app/hooks/api/member";
 import { claimCheckInDay, claimCheckInMilestone, type CheckInData } from "@/lib/api/checkIn";
 import { useToastOptional } from "@/context/ToastContext";
+import { useRequireAuthAction } from "@/app/hooks/useRequireAuthAction";
 import { countCheckedInDays } from "@/lib/domain/checkIn";
 import type { DailyCheckInDayReward } from "@/app/types/checkIn";
 import { useT } from "@/lib/i18n/I18nProvider";
@@ -43,6 +44,7 @@ function CheckInView({ checkIn, embedded }: { checkIn: CheckInData; embedded: bo
   const [claimedMilestones, setClaimedMilestones] = useState<number[]>([]);
   const [claiming, setClaiming] = useState(false);
   const { showToast } = useToastOptional();
+  const { requireAuth } = useRequireAuthAction();
 
   const checkedInCount = countCheckedInDays(rewards);
   const todayReward = rewards.find((d) => d.status === "today");
@@ -53,6 +55,7 @@ function CheckInView({ checkIn, embedded }: { checkIn: CheckInData; embedded: bo
   const handleClaim = async (dayNum?: number) => {
     const targetDay = dayNum ?? todayReward?.day;
     if (!targetDay || claiming) return;
+    if (!requireAuth()) return;
     const reward = rewards.find((d) => d.day === targetDay);
     if (!reward || reward.status !== "today") return;
     const nextDay = reward.day + 1;
@@ -90,6 +93,7 @@ function CheckInView({ checkIn, embedded }: { checkIn: CheckInData; embedded: bo
 
   const handleClaimMilestone = async () => {
     if (!activeMilestone || !milestoneCanClaim || claiming) return;
+    if (!requireAuth()) return;
     setClaiming(true);
     const res = await claimCheckInMilestone({ milestoneDay: activeMilestone.days, gemsReward: activeMilestone.reward });
     setClaiming(false);

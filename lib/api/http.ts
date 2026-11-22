@@ -61,6 +61,24 @@ export interface ApiFetchOptions {
   cache?: RequestCache;
 }
 
+/** event บน window เมื่อ action ของผู้ใช้ (ไม่ใช่ GET) ได้ 401 — AuthProvider ฟังแล้วรีเฟรช session + เปิด login sheet */
+export const UNAUTHORIZED_EVENT = "cosmic:unauthorized";
+
+/**
+ * ด่านที่สองของ "action ต้องล็อกอิน" (ด่านแรกคือ useRequireAuthAction ที่ปุ่ม):
+ * session หมดอายุ/ถูกเตะ → server ตอบ 401 → เปิด login ทันที
+ * - เฉพาะ method ที่ไม่ใช่ GET — GET ของผู้ใช้ guest ที่ 401 ตอนโหลดหน้าไม่ควรเด้ง modal
+ * - ข้าม /api/auth/* — login ผิดรหัส (401) ต้องแสดง error ในฟอร์ม ไม่ใช่เปิดซ้ำ
+ */
+export function shouldAnnounceUnauthorized(method: string, path: string): boolean {
+  return method !== "GET" && !path.startsWith("/api/auth/");
+}
+
+function announceUnauthorized(): void {
+  if (typeof window === "undefined" || typeof window.dispatchEvent !== "function") return;
+  window.dispatchEvent(new Event(UNAUTHORIZED_EVENT));
+}
+
 /** ต่อ base URL + path + query — path ต้องขึ้นต้นด้วย "/" */
 export function apiUrl(path: string, query?: Record<string, QueryValue>): string {
   let url = `${API_BASE_URL}${path}`;
@@ -149,6 +167,7 @@ export async function apiFetch<T>(path: string, options: ApiFetchOptions = {}): 
   if (!res.ok) {
     const errorBody = parsed.ok ? parsed.value : undefined;
     const unauthorized = res.status === 401;
+    if (unauthorized && shouldAnnounceUnauthorized(method, path)) announceUnauthorized();
     return {
       ok: false,
       error: {

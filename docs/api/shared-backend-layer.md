@@ -136,3 +136,19 @@
 - **แยกชั้นนี้เป็น package กลาง** (pnpm workspace · `packages/api-core`) — แก้ที่เดียวแล้วทุกแอปได้ทันที ไม่ต้องซิงก์ไฟล์ · ขอบเขตใน §3 คือสิ่งที่จะย้ายเข้า package
 - เมื่อ backend มี OpenAPI: generate ชนิด DTO (`openapi-typescript`) และ validate response ที่ adapter ใน `lib/api`
 - ลดรายการหนี้ใน `mockDataImports.test.ts` และ `extensions` ให้เป็นศูนย์
+
+## 9. มาตรฐาน "กดปุ่ม action ต้องตรวจล็อกอินก่อน"
+
+ทุกปุ่ม/ทางเข้าที่ทำ action ของบัญชี (รับรางวัล · หมุนวงล้อ · แลกเพชร · เช็คอิน · ส่งโพย · เปิดเกม · รายการโปรด · ฝาก/ถอน · คูปอง) ต้องผ่าน 3 ด่านนี้ — ไม่ล็อกอิน **เปิด login sheet ทันที** และไม่รัน action
+
+| ด่าน | ที่ไหน | ทำอะไร |
+|---|---|---|
+| 1. ที่ปุ่ม | `useRequireAuthAction()` → `requireAuth()` · `runWithAuth(true, fn)` · `guard(onClick)` | เรียกเป็นบรรทัดแรกของ handler (ก่อนเช็คยอด/ก่อนเรียก API) · `false` = เปิด login แล้ว ให้ `return` |
+| 2. ที่หน้า | `lib/auth/protectedPaths.ts` + `proxy.ts` | หน้าที่ทั้งหน้าต้องล็อกอิน (เช่น `/vip` `/play`) redirect ไป `?layer=login` |
+| 3. ที่ API | `apiFetch` → `UNAUTHORIZED_EVENT` | action (ไม่ใช่ GET · ไม่ใช่ `/api/auth/*`) ได้ 401 (session หมดอายุ) → `AuthProvider` ล้าง user + เปิด login |
+
+กติกา
+- component ที่เรียกฟังก์ชัน action (POST/PATCH ที่ `auth:true` ใน `ENDPOINTS`) ต้องใช้ `useRequireAuthAction` — เทสต์ `lib/api/authGuard.test.ts` บังคับ
+- ไฟล์ที่ผู้ครอบมีด่านอยู่แล้ว (provider ที่เปิด sheet ได้เฉพาะตอนล็อกอิน) ใส่ในรายการ `EXEMPT` พร้อมเหตุผล
+- รอ session โหลด (`isLoading`) = ไม่ทำอะไร ไม่เปิด login ผิดพลาด
+- ปุ่มที่เป็น `<Link>` ไปหน้าที่ต้องล็อกอิน ใช้ `guard(...)` หรือเพิ่ม path ใน `PROTECTED_PREFIXES` (backend ต้องตรวจซ้ำเสมอ)

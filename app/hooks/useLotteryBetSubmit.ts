@@ -4,6 +4,7 @@ import { useCallback, useState } from "react";
 import { useSWRConfig } from "swr";
 import { useRouter } from "@/lib/i18n/navigation";
 import { useT } from "@/lib/i18n/I18nProvider";
+import { useRequireAuthAction } from "@/app/hooks/useRequireAuthAction";
 import { submitLotteryBetSlip } from "@/lib/lottery/submitBetSlip";
 import type { SubmitLotteryBetRequest } from "@/app/types/lotteryBetApi";
 
@@ -22,6 +23,7 @@ export function useLotteryBetSubmit(continuePlayHref?: string) {
   const router = useRouter();
   const { mutate } = useSWRConfig();
   const t = useT("lottery");
+  const { requireAuth } = useRequireAuthAction();
   const [dialog, setDialog] = useState<LotteryBetDialogState | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -29,6 +31,8 @@ export function useLotteryBetSubmit(continuePlayHref?: string) {
 
   const submit = useCallback(
     async (payload: SubmitLotteryBetRequest): Promise<boolean> => {
+      // ส่งโพยต้องล็อกอิน — ไม่ล็อกอินเปิด login sheet แล้วหยุด (โพยที่กรอกไว้ยังอยู่ใน state ของหน้า)
+      if (!requireAuth()) return false;
       setIsSubmitting(true);
       try {
         const result = await submitLotteryBetSlip({
@@ -52,7 +56,7 @@ export function useLotteryBetSubmit(continuePlayHref?: string) {
         setIsSubmitting(false);
       }
     },
-    [continuePlayHref, mutate, router, t],
+    [continuePlayHref, mutate, requireAuth, router, t],
   );
 
   return { submit, dialog, closeDialog, isSubmitting };
