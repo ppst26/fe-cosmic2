@@ -129,12 +129,6 @@ export const PROMO_CAROUSEL_DATA: PromoItem[] = [
 ];
 
 /** แบนเนอร์ peek — hero desktop (HeroBanner อ่าน banners.peek ก่อน promoCarousel) */
-/** ขนาดอ้างอิงของแบนเนอร์ hero (banner-1/2 · 1916×821) — HomeDesktopPeekCarousel ใช้เป็น intrinsic size */
-export const HOME_DESKTOP_PEEK_BANNER_SIZE = {
-  width: 1916,
-  height: 821,
-} as const;
-
 export const HOME_DESKTOP_PEEK_BANNER_SRCS = HOME_HERO_BANNER_SRCS;
 
 /**

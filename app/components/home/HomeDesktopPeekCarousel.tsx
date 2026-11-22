@@ -7,8 +7,10 @@ import Link from "@/lib/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { ChevronLeftIcon, ChevronRightIcon } from "@/app/components/ui/Icons";
 import type { PromoItem } from "@/app/types/lobby";
-import { HOME_DESKTOP_PEEK_BANNER_SIZE } from "@/app/data/lobbyMockData";
 import { HERO_CAROUSEL_AUTOPLAY_MS, useCarouselAutoplay } from "@/app/hooks/useCarouselAutoplay";
+
+/** ขนาดอ้างอิงของแบนเนอร์ hero (banner-1/2 · 1916×821) — ใช้เป็น intrinsic size ของ <Image> */
+const HOME_DESKTOP_PEEK_BANNER_SIZE = { width: 1916, height: 821 } as const;
 
 const MOCK_SHELL_SLIDE_COUNT = 6;
 
