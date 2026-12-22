@@ -1,4 +1,7 @@
 "use client";
+import { isMockMode } from "@/lib/api/mock";
+import { usePathname } from "@/lib/i18n/navigation";
+import { maintenance } from "@/lib/api/memberPreview";
 
 import React from "react";
 import { Info } from "lucide-react";
@@ -23,7 +26,7 @@ interface VipMaintainRankPanelProps {
  */
 export function VipMaintainRankPanel({ activeRankId }: VipMaintainRankPanelProps) {
   const t = useT("vip");
-  const maintain = getVipMaintainState(activeRankId);
+  const maintain = usePathname() !== "/" && isMockMode() && activeRankId === "vip1" ? maintenance : getVipMaintainState(activeRankId);
   if (!maintain) return null;
 
   const previousRankId = getVipPreviousRankId(activeRankId);

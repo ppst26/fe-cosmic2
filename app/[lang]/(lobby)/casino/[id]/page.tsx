@@ -1,3 +1,4 @@
+import { GamingGamesView } from "@/components/gaming/GamingGamesView";
 import { notFound } from "next/navigation";
 import { CASINO_ITEMS } from "@/app/data/casinoProvidersData";
 import { localizedRedirect } from "@/lib/i18n/server";
@@ -13,6 +14,9 @@ export default async function CasinoProviderPage({
 }) {
   const { id } = await params;
   const slug = id.toLowerCase();
+  if (["wecasino", "yeebet", "afb1188_livecasino"].includes(slug)) {
+    return <GamingGamesView categoryId="casino" providerKey={slug} />;
+  }
   const item = CASINO_ITEMS.find((c) => c.href.startsWith(`/play/casino-${encodeURIComponent(slug)}-live`));
   if (!item) notFound();
   await localizedRedirect(item.href);

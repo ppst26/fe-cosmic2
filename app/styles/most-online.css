@@ -1,15 +1,50 @@
-/* การ์ดแถบออนไลน์มากที่สุด — clip รูปในกรอบ media แถบ meta อยู่ใต้รูป */
+.most-online-track {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-block: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .most-online-track { scroll-behavior: smooth; }
+}
+
+.most-online-track .most-online-card {
+  flex: 0 0 clamp(124px, calc(43% - 8px), 210px);
+  scroll-snap-align: start;
+  container-type: inline-size;
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+
+@media (min-width: 640px) {
+  .most-online-track .most-online-card { flex-basis: calc(29% - 8px); }
+}
+
+@media (min-width: 1024px) {
+  .most-online-track .most-online-card { flex-basis: calc((100% - 48px) / 7); }
+}
+
 .most-online-card__media {
   overflow: hidden;
   isolation: isolate;
 }
 
 .most-online-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   min-height: 2.25rem;
+  padding: 5px 7px;
+  background: var(--cm-tile);
+  color: var(--text-primary);
+  font-size: clamp(10px, 7cqi, 13px);
+  font-weight: 600;
 }
 
-@media (min-width: 640px) {
-  .most-online-card__meta {
-    min-height: 2.5rem;
-  }
+@container (max-width: 127px) {
+  .most-online-status { display: none; }
 }

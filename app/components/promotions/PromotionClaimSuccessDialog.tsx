@@ -1,4 +1,5 @@
 "use client";
+import { useMemberDialog } from "@/app/hooks/useMemberDialog";
 
 import React from "react";
 import { CircleCheck } from "lucide-react";
@@ -18,6 +19,7 @@ interface PromotionClaimSuccessDialogProps {
 export function PromotionClaimSuccessDialog({ open, message, onClose }: PromotionClaimSuccessDialogProps) {
   const t = useT("promotions");
   const tc = useT("common");
+  const panel = useMemberDialog(open && !!message, onClose);
   const presence = usePresence(open);
   if (!presence.render || !message) return null;
 
@@ -29,6 +31,8 @@ export function PromotionClaimSuccessDialog({ open, message, onClose }: Promotio
       onClick={onClose}
     >
       <div
+        ref={panel}
+        aria-modal="true"
         role="alertdialog"
         aria-labelledby="promo-claim-success-title"
         aria-describedby="promo-claim-success-desc"

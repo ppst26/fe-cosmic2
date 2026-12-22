@@ -50,7 +50,7 @@ export function VipRankEmblem({
           className="h-full w-full select-none object-contain"
         />
       ) : (
-        <span className="text-xs font-semibold" style={{ color: tier.accent }}>
+        <span className="text-xs font-semibold text-[var(--t-active)]">
           {tier.label}
         </span>
       )}

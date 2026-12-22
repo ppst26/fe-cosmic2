@@ -1,15 +1,16 @@
 /* หน้า VIP — layout (hero · แท็บแคปซูล · การ์ด 2 คอลัมน์) · สีทั้งหมดอิง token ของ black-purple (tokens.css / themes.css) */
 .root {
   --v-ink: var(--text-primary);
-  --v-muted: var(--text-secondary);
   --v-faint: var(--text-muted);
-  --v-line: var(--vip-panel-border);
-  --v-glow: color-mix(in srgb, var(--accent-primary) 16%, transparent);
-  --v-title: linear-gradient(180deg, var(--text-primary) 0%, var(--text-secondary) 100%);
-  --v-panel-bg: var(--vip-panel-bg);
-  --v-panel-face: linear-gradient(180deg, color-mix(in srgb, var(--accent-primary) 9%, transparent) 0%, transparent 60%);
-  --v-accent-line: linear-gradient(90deg, transparent, color-mix(in srgb, var(--vip-accent-gold) 55%, rgb(255 255 255 / 0.25)), transparent);
-  --v-inner: var(--vip-benefit-cell-a);
+  --v-panel-bg: var(--member-card);
+  --v-inner: var(--member-inset);
+  --v-muted: var(--member-secondary);
+  --vip-progress-track-bg: var(--member-control);
+  --vip-level-up-percent: var(--t-active);
+  --vip-bar-deposit: var(--t-active);
+  --vip-bar-turnover: var(--t-active);
+  --vip-bar-turnover-complete: var(--member-success);
+  --success: var(--member-success);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -26,14 +27,9 @@
   min-height: 190px;
   padding: 12px 8px 0 12px;
   overflow: hidden;
-  /* ไม่ใช่การ์ด — พื้นเต็มความกว้าง ไม่มีขอบ/มุมมน */
   border-radius: 0;
-  border: 0;
-  /*
-   * พื้นหลังอวกาศวาดด้วย CSS (ไม่ใช้รูป — ตัวอักษรอ่านง่ายกว่า)
-   * เนบิวลาม่วงเกือบดำด้านขวา + ฝุ่นดาว · วงโค้งทองใน ::before/::after
-   * ธีมสว่างปิดเนบิวลา/วงโค้งแล้วใช้ไล่สีธีมแทน (themes-static.css)
-   */
+  --v-ink: #fff;
+  --v-muted: #e4dfef;
   --vip-hero-face: linear-gradient(160deg, #040208 0%, #0a0516 40%, #110a24 75%, #190f33 100%);
   --vip-hero-nebula:
     radial-gradient(58% 85% at 80% 28%, rgb(124 58 237 / 0.26) 0%, rgb(76 29 149 / 0.18) 38%, transparent 72%),
@@ -64,54 +60,6 @@
   margin-bottom: -10px;
 }
 
-/* วงโค้งทอง 2 เส้น — วงกลมใหญ่ล้นขอบ ขอบเป็น conic-gradient (เส้นสว่างเฉพาะช่วง) */
-.hero::before,
-.hero::after {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 2px solid transparent;
-  background:
-    conic-gradient(
-      from 180deg,
-      transparent 0 18%,
-      rgb(245 197 66 / 0.35) 26%,
-      rgb(253 224 130 / 0.95) 36%,
-      rgb(255 243 196 / 1) 42%,
-      rgb(245 197 66 / 0.7) 52%,
-      transparent 62% 100%
-    )
-    border-box;
-  -webkit-mask:
-    linear-gradient(#000 0 0) padding-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) padding-box,
-    linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  opacity: var(--vip-hero-arcs, 1);
-  pointer-events: none;
-}
-
-.hero::before {
-  top: -78%;
-  right: -46%;
-  width: 150%;
-  border-width: 3px;
-}
-
-.hero::after {
-  top: -34%;
-  right: -22%;
-  width: 92%;
-  border-width: 1.5px;
-  opacity: calc(var(--vip-hero-arcs, 1) * 0.65);
-  transform: rotate(14deg);
-}
-
 .heroText {
   position: relative;
   z-index: 1;
@@ -127,11 +75,7 @@
   font-weight: 700;
   line-height: 0.9;
   letter-spacing: 0.02em;
-  background: var(--v-title);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 3px 10px var(--v-glow));
+  color: #ffe3a1;
 }
 
 .heroTag {
@@ -149,7 +93,6 @@
 }
 
 .heroEmblem {
-  --vip-glow: var(--accent-primary);
   position: relative;
   z-index: 1;
   display: flex;
@@ -164,7 +107,7 @@
 .emblemWrap {
   position: relative;
   z-index: 2;
-  filter: drop-shadow(0 10px 18px rgb(0 0 0 / 0.55));
+  filter: none;
 }
 
 /* hero: ตราใหญ่กว่า xl ปกติ — ภาพถูกตัดขอบโปร่งใสแล้ว เหลือ padding น้อย */
@@ -173,22 +116,6 @@
   height: 176px;
 }
 
-/* แสงเรืองสีประจำระดับหลังตรา (--vip-glow ตั้งจาก tier.accent) */
-.emblemWrap::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -22%;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--vip-glow) 58%, transparent) 0%,
-    color-mix(in srgb, var(--vip-glow) 22%, transparent) 38%,
-    transparent 70%
-  );
-  filter: blur(8px);
-  animation: vipGlowPulse 3.8s ease-in-out infinite;
-}
 
 /* ฝุ่นดาวลอยขึ้นหลังตราแล้วจางหาย — ค่าต่อเม็ดส่งผ่าน --x --drift --s --t --d จาก VipPageContent */
 .dust {
@@ -205,22 +132,9 @@
   width: var(--s);
   height: var(--s);
   border-radius: 50%;
-  background: #fff1c2;
-  box-shadow: 0 0 6px 1px rgb(255 221 140 / 0.85);
+  background: color-mix(in srgb, var(--vip-tier-accent) 40%, #fff1c2);
   opacity: 0;
   animation: vipDustRise var(--t) linear var(--d) infinite;
-}
-
-@keyframes vipGlowPulse {
-  0%,
-  100% {
-    opacity: 0.75;
-    transform: scale(0.96);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.06);
-  }
 }
 
 @keyframes vipDustRise {
@@ -241,7 +155,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .emblemWrap::before,
   .dust i {
     animation: none;
   }
@@ -258,7 +171,7 @@
   width: 100%;
   overflow: hidden;
   border-radius: 12px;
-  border: 1px solid var(--v-line);
+  border: 0;
   background: var(--v-panel-bg);
 }
 
@@ -282,21 +195,6 @@
   transition: color 0.2s;
 }
 
-.tab.tabActive::before,
-.tab.tabActive + .tab::before {
-  display: none;
-}
-
-.tab + .tab::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 25%;
-  bottom: 25%;
-  width: 1px;
-  background: var(--v-line);
-}
-
 .tab svg {
   width: 18px;
   height: 18px;
@@ -304,7 +202,8 @@
 }
 
 .tabActive {
-  color: #fff;
+  border-radius: var(--radius-control);
+  color: var(--primary-text);
 }
 
 /* พื้นแท็บที่เลือก — เลื่อนไปหาแท็บใหม่ */
@@ -312,7 +211,7 @@
   position: absolute;
   inset: 0 auto 0 0;
   border-radius: 12px;
-  background: var(--action-solid);
+  background: var(--primary-gradient);
   transition: transform var(--motion-slow) var(--ease-out);
 }
 
@@ -332,25 +231,12 @@
   min-width: 0;
   padding: 12px;
   overflow: hidden;
-  border-radius: var(--vip-panel-radius);
-  border: 1px solid var(--v-line);
-  background-color: var(--v-panel-bg);
-  background-image: linear-gradient(180deg, var(--vip-panel-shade, rgb(0 0 0 / 0.22)) 0%, transparent 38%), var(--v-panel-face);
-  box-shadow: var(--vip-panel-shadow, inset 0 1px 0 color-mix(in srgb, var(--text-primary) 3%, transparent));
+  border-radius: var(--radius-panel);
+  border: 0;
+  background: var(--member-card-gradient);
   color: var(--v-ink);
 }
 
-.panel::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 12%;
-  right: 12%;
-  height: 2px;
-  border-radius: 999px;
-  background: var(--v-accent-line);
-  pointer-events: none;
-}
 
 .infoIcon {
   display: inline-block;
@@ -534,7 +420,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: var(--success);
+  color: var(--member-success);
   font-weight: 500;
 }
 
@@ -556,8 +442,8 @@
   gap: 4px;
   padding: 5px 12px;
   border-radius: 999px;
-  border: 1px solid var(--v-line);
-  background: transparent;
+  border: 0;
+  background: var(--v-inner);
   color: var(--v-ink);
   font-size: 12px;
   font-weight: 500;
@@ -586,13 +472,13 @@
   padding: 8px 2px;
   text-align: center;
   border-radius: 10px;
-  background: transparent;
+  background: var(--v-inner);
 }
 
 .tileIcon {
   width: 40px;
   height: 40px;
-  color: var(--icon-active);
+  color: var(--v-muted);
 }
 
 /* ภาพ 3D จาก public/assets */
@@ -600,7 +486,7 @@
   width: 44px;
   height: 44px;
   object-fit: contain;
-  filter: drop-shadow(0 4px 8px rgb(0 0 0 / 0.45));
+  filter: none;
 }
 
 .tileValue {
@@ -637,6 +523,7 @@
 
 /* hub modal (embedded) — hero เตี้ยลงให้เห็นการ์ดโดยไม่ต้องเลื่อนมาก */
 .embedded .hero {
+  border-radius: var(--radius-panel);
   min-height: 170px;
   padding-top: 18px;
 }
@@ -651,9 +538,7 @@
   min-height: 190px;
   overflow: hidden;
   border-radius: var(--vip-panel-radius);
-  background:
-    radial-gradient(45% 70% at 50% 45%, var(--v-glow), transparent 70%),
-    radial-gradient(70% 90% at 50% 100%, color-mix(in srgb, var(--accent-primary) 10%, transparent), transparent 70%);
+  background: var(--member-card-gradient);
 }
 
 .rankItem {
@@ -764,8 +649,8 @@
   place-items: center;
   transform: translateY(-50%);
   border-radius: 999px;
-  border: 1px solid var(--v-line);
-  background: var(--vip-arrow-bg, rgb(0 0 0 / 0.55));
+  border: 0;
+  background: var(--member-control);
   color: var(--v-ink);
   cursor: pointer;
 }
@@ -787,9 +672,8 @@
 .benTable {
   overflow: hidden;
   border-radius: var(--vip-panel-radius);
-  border: 1px solid var(--v-line);
+  border: 0;
   background-color: var(--v-panel-bg);
-  background-image: var(--v-panel-face);
 }
 
 .benStickyHead,
@@ -799,7 +683,7 @@
   z-index: 10;
   min-width: 8.25rem;
   padding: 0.75rem;
-  background: var(--vip-panel-bg);
+  background: var(--v-panel-bg);
 }
 
 .benStickyHead {
@@ -813,16 +697,20 @@
   color: var(--text-primary);
 }
 
-.benRowAlt {
-  background: color-mix(in srgb, var(--text-primary) 3%, transparent);
+.benRowAlt { background: var(--member-row-alt) }
+
+.root table .benCurrent {
+  background: color-mix(in srgb, var(--member-card) 85%, var(--t-active));
+  color: var(--t-active);
 }
 
-.benRowAlt .benStickyCell {
-  background: color-mix(in srgb, var(--vip-panel-bg) 97%, var(--text-primary));
-}
-
-.benCurrent {
-  background: color-mix(in srgb, var(--accent-primary) 14%, transparent);
+@media (max-width: 480px) {
+  .emblemWrap > div { width: 35vw; height: 35vw }
+  .hero { align-items: center }
+  .heroText { padding-bottom: 8px }
+  .heroTag { font-size: 15px }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .tab { gap: 4px; padding-inline: 2px; font-size: 12px }
 }
 
 @media (min-width: 640px) {

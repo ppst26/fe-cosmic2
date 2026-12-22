@@ -3,9 +3,13 @@
 import React, { useMemo, useState } from "react";
 import type { TransactionKind } from "@/app/types/transaction";
 import { TRANSACTION_KIND_TABS } from "@/app/data/transactionsMockData";
+import { useMemberPreview } from "@/app/hooks/api/memberPreview";
+import { rewardRows } from "@/lib/api/memberLedger";
+import { useMemberHistory } from "@/app/hooks/api/memberHistory";
 import { usePrefetchTransactionKinds, useTransactions } from "@/app/hooks/api/transactions";
 import { ResourceGate } from "@/app/components/ui/ResourceGate";
 import {
+  filterTransactionsByDateRange,
   countPromotionClaims,
   sumBetStakeTotal,
   sumBetWinLossTotal,
@@ -57,7 +61,16 @@ export function TransactionsPageContent({
   /** server กรองตามประเภท + ช่วงวันที่ (mock กรองใน lib/api) */
   const transactions = useTransactions(activeKind, appliedFrom, appliedTo);
   usePrefetchTransactionKinds(activeKind, appliedFrom, appliedTo);
-  const items = useMemo(() => transactions.data ?? [], [transactions.data]);
+  const { feature, cashierRows, ledger } = useMemberHistory();
+  const rewards = useMemberPreview();
+  const items = useMemo(() => {
+    const rows = transactions.data ?? [];
+    if (!feature || !rewards.feature) return rows;
+    const additions = activeKind === "promotion" ? rewardRows(rewards.data.events, rewards.en)
+      : activeKind === "bet" ? ledger.rows : cashierRows.filter(row => row.kind === activeKind);
+    const recent = filterTransactionsByDateRange(additions, appliedFrom, appliedTo);
+    return [...recent, ...rows].sort((a,b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
+  }, [transactions.data, feature, cashierRows, ledger.rows, rewards.feature, rewards.data.events, rewards.en, activeKind, appliedFrom, appliedTo]);
 
   /** เปลี่ยนแท็บหรือช่วงวันที่ → กลับหน้า 1 (ปรับ state ระหว่าง render แทน effect) */
   const pageResetKey = `${activeKind}|${appliedFrom.getTime()}|${appliedTo.getTime()}`;
@@ -99,7 +112,7 @@ export function TransactionsPageContent({
     "tx-history-panel",
     embedded && "tx-history-panel--embedded",
     compact && "tx-history-panel--compact",
-    !embedded && `${COSMIC_PANEL_GLASS} px-3.5 py-4 sm:px-4`,
+    !embedded && !feature && `${COSMIC_PANEL_GLASS} px-3.5 py-4 sm:px-4`,
   );
 
   return (
@@ -142,7 +155,7 @@ export function TransactionsPageContent({
               />
             ) : null}
 
-            {activeKind === "deposit" ? (
+            {!feature && activeKind === "deposit" ? (
               <div className="tx-history-summary">
                 <span>{t("summary.depositTotal")}</span>
                 <span className="font-medium tabular-nums text-[var(--success)]">
@@ -151,7 +164,7 @@ export function TransactionsPageContent({
               </div>
             ) : null}
 
-            {activeKind === "withdraw" ? (
+            {!feature && activeKind === "withdraw" ? (
               <div className="tx-history-summary">
                 <span>{t("summary.withdrawTotal")}</span>
                 <span className="font-medium tabular-nums text-[var(--success)]">

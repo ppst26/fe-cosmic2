@@ -3,7 +3,7 @@
 import React, { useMemo } from "react";
 import { useParams } from "next/navigation";
 import { LotteryPlayPageShell } from "@/app/components/lottery/LotteryPlayPageShell";
-import { ThaiLottoBetBoard } from "@/app/components/lottery/thai/ThaiLottoBetBoard";
+import { ClassicBoard } from "../ClassicBoard";
 import { LotteryBetResultDialog } from "@/app/components/lottery/LotteryBetResultDialog";
 import { useThaiLottoBoard } from "@/app/hooks/api/lottery";
 import { EmptyState, LoadingState } from "@/app/components/ui/StatusState";
@@ -43,15 +43,10 @@ export function ThaiGovernmentPlayPage() {
           <LoadingState label={t("board.loading")} />
         ) : draw && thaiBoard ? (
           <>
-            <ThaiLottoBetBoard
-              draw={draw}
-              groups={thaiBoard.groups}
-              betTypes={thaiBoard.betTypes}
-              backHref="/lottery/thai-government"
-              onStepChange={onStepChange}
-              onSubmit={onSubmit}
-              isSubmitting={isSubmitting}
-            />
+            <ClassicBoard key={draw.id} closeAt={draw.closeAt} marketSlug="thai-government" title={t("markets.thaiGovernment")}
+              types={thaiBoard.betTypes.map(type => ({ id: type.id, label: t(type.labelKey), rate: type.payoutRate, digits: type.digits }))}
+              min={draw.minBet} max={draw.maxBet} backHref="/lottery/thai-government" onStepChange={onStepChange} busy={isSubmitting}
+              onSubmit={rows => onSubmit(rows.map(r => ({ ...r, typeId: r.typeKey })))}/>
             <LotteryBetResultDialog state={dialog} onClose={closeDialog} />
           </>
         ) : (

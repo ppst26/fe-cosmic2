@@ -1,5 +1,7 @@
 "use client";
 
+import { useMemberDialog } from "@/app/hooks/useMemberDialog";
+import { useLocale, usePathname } from "@/lib/i18n/navigation";
 import { usePresence } from "@/lib/usePresence";
 import React, { useEffect } from "react";
 import { signUpCoverToneClass, type SignUpCoverTone } from "@/data/signupMockData";
@@ -17,8 +19,11 @@ export function SignUpPickerSheet({
   ariaLabel,
   children,
 }: SignUpPickerSheetProps) {
+  const en = useLocale() === "en";
+  const feature = usePathname() !== "/";
+  const panel = useMemberDialog(feature && isOpen, onClose);
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen || feature) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.preventDefault();
@@ -28,7 +33,7 @@ export function SignUpPickerSheet({
     };
     window.addEventListener("keydown", onKeyDown, true);
     return () => window.removeEventListener("keydown", onKeyDown, true);
-  }, [isOpen, onClose]);
+  }, [feature, isOpen, onClose]);
 
   const presence = usePresence(isOpen);
   if (!presence.render) return null;
@@ -42,6 +47,7 @@ export function SignUpPickerSheet({
         onClick={onClose}
       />
       <div
+        ref={panel}
         role="dialog"
         aria-modal="true"
         aria-label={ariaLabel}
@@ -51,6 +57,7 @@ export function SignUpPickerSheet({
         <div className="flex shrink-0 justify-center pt-3 pb-2 sm:hidden">
           <span className="h-1 w-10 rounded-full bg-purple-500/40" aria-hidden="true" />
         </div>
+        {feature && <header className="flex items-center justify-between px-4 py-3"><h2 className="text-lg font-bold">{ariaLabel}</h2><button type="button" className="size-9 rounded-full bg-[var(--bg-surface-2)]" aria-label={en ? "Close" : "ปิด"} onClick={onClose}>✕</button></header>}
         <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {children}
         </div>

@@ -81,6 +81,13 @@
   margin-bottom: 0.25rem;
 }
 
+[data-mode="light"] .cashier-panel .cash-status {
+  color: #a82330;
+  background: #ffdee1;
+}
+[data-mode="light"] .cashier-panel .cash-status[data-status="completed"] {color:#076039; background:#c3f2dc}
+[data-mode="light"] .cashier-panel .cash-status[data-status="pending"] {color:#754200; background:#ffe5ad}
+
 .wallet-surface-card {
   border-radius: 20px;
   padding: 0.875rem 1rem;

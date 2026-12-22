@@ -15,7 +15,7 @@ export function RewardPromoBannerCard({ banner, termsText }: { banner: RewardPro
     <article className="flex flex-col gap-2">
       <Link
         href={banner.href}
-        className="relative block overflow-hidden rounded-[22px] bg-[var(--card-solid)] shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] transition-transform hover:-translate-y-0.5"
+        className="relative block overflow-hidden rounded-[22px] surface transition-transform hover:-translate-y-0.5"
       >
         <div className="flex min-h-[120px] items-center justify-between gap-3 px-4 py-4 sm:min-h-[132px]">
           <div className="min-w-0">

@@ -1,10 +1,15 @@
 "use client";
 
-import React, { useEffect } from "react";
+import { ThemeMenuEntry } from "@/components/layout/ThemeMenuEntry";
+import React from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
-import Link from "@/lib/i18n/navigation";
-import { useRouter, useLocale } from "@/lib/i18n/navigation";
+import { HubNavLink } from "@/app/components/hub/HubNavLink";
+import { getIsDesktopViewport } from "@/app/components/hub/useIsDesktop";
+import { useMemberDialog } from "@/app/hooks/useMemberDialog";
+import { useDesktopHubModal } from "@/app/components/hub/DesktopHubModalProvider";
+import { parseHubFromHref } from "@/app/components/hub/hubModalRegistry";
+import { useRouter, useLocale, usePathname } from "@/lib/i18n/navigation";
 import { ChevronRight, Crown, LogOut, X } from "lucide-react";
 import { usePresence } from "@/lib/usePresence";
 import { useProfile } from "@/app/hooks/api/account";
@@ -47,28 +52,23 @@ export function DesktopMenuDrawer({
 }: DesktopMenuDrawerProps) {
   const router = useRouter();
   const locale = useLocale();
+  const feature = usePathname() !== "/";
+  const { openHub } = useDesktopHubModal();
+  const panel = useMemberDialog(isOpen, onClose);
   const presence = usePresence(isOpen);
   const profile = useProfile();
   const cashback = useCashbackPanels();
   const { openLogoutConfirm, LogoutConfirmDialog } = useLogoutConfirm(onClose);
   const { openLanguagePicker } = useLanguagePicker();
 
-  // Esc = ปิดเมนู
-  useEffect(() => {
-    if (!isOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [isOpen, onClose]);
-
   if (!presence.render) return null;
 
   const avatarId = profile.data?.avatarPresetId || AVATAR_PRESETS[0].id;
   const go = (href: string) => {
     onClose();
-    router.push(href);
+    const parsed = parseHubFromHref(href);
+    if (parsed.id && (getIsDesktopViewport() || feature || parsed.id === "promotions" || parsed.id === "activities")) openHub(parsed.id, parsed.options);
+    else router.push(href);
   };
 
   const rowCls =
@@ -111,8 +111,13 @@ export function DesktopMenuDrawer({
 
   // portal ไป body — HeaderBar เป็น stacking context (z-40) ทำให้ปุ่มลอยทับ drawer ถ้าอยู่ใน header
   return createPortal(
-    <div data-presence={presence.state} className="fixed inset-0 z-[200] hidden select-none md:block m-fade">
+    <div ref={panel} role="dialog" aria-modal="true"
+      aria-label={locale === "en" ? "Member menu" : "เมนูผู้ใช้"}
+      onClick={event => { if (event.target === event.currentTarget) onClose(); }}
+      data-presence={presence.state} className="fixed inset-0 z-[200] hidden select-none md:block m-fade"
+      style={{ background: "var(--dialog-overlay-bg)", pointerEvents: isOpen ? "auto" : "none" }}>
       <aside
+        style={{ maxWidth: 440, marginLeft: "auto", background: "var(--bg-surface)" }}
         className={`drawer-aside relative flex h-full w-full flex-col overflow-y-auto px-6 py-4 ${INK}`}
         aria-label="เมนูผู้ใช้"
       >
@@ -121,7 +126,7 @@ export function DesktopMenuDrawer({
           <button
             type="button"
             onClick={onClose}
-            aria-label="ปิดเมนู"
+            aria-label={locale === "en" ? "Close menu" : "ปิดเมนู"}
             className="absolute right-0 top-0 grid h-9 w-9 cursor-pointer place-items-center rounded-full border-0 text-[#ffffff] shadow-sm transition hover:brightness-110"
             style={{ background: GRADIENT }}
           >
@@ -169,11 +174,11 @@ export function DesktopMenuDrawer({
             { label: "โบนัสยอดเล่น", value: cashback.data?.play.claimableThb, href: "/cashback" },
             { label: "โบนัสยอดเสีย", value: cashback.data?.loss.claimableThb, href: "/loss-rebate" },
           ].map((b) => (
-            <Link
+            <HubNavLink
               key={b.label}
               href={b.href}
               onClick={onClose}
-              className="flex items-center justify-between rounded-md bg-[var(--dr-card-bg)] px-3 py-2.5 text-[var(--dr-ink)] no-underline transition-colors hover:bg-[var(--dr-hover)]"
+              className="dialog-surface flex items-center justify-between rounded-md px-3 py-2.5 text-[var(--dr-ink)] no-underline transition-colors hover:bg-[var(--dr-hover)]"
               style={{ border: CARD_BORDER }}
             >
               <span className="min-w-0">
@@ -181,7 +186,7 @@ export function DesktopMenuDrawer({
                 <span className="block text-base font-extrabold tabular-nums">{baht(b.value)}</span>
               </span>
               <ChevronRight className="h-4 w-4 shrink-0 text-[var(--dr-muted)]" aria-hidden="true" />
-            </Link>
+            </HubNavLink>
           ))}
         </div>
 
@@ -189,7 +194,7 @@ export function DesktopMenuDrawer({
         <div className="m-stagger mt-3 flex flex-col gap-2">
           {rows.map((r) => (
             <button key={r.id} type="button" onClick={r.onClick} className={rowCls} style={{ background: GRADIENT }}>
-              <span className="relative h-8 w-8 shrink-0 rounded-md bg-[rgba(255,255,255,0.9)] p-0.5">
+              <span className="relative h-8 w-8 shrink-0 rounded-md">
                 <Image src={r.icon} alt="" fill sizes="32px" className="object-contain" />
               </span>
               <span className="min-w-0 flex-1 truncate text-[15px] font-extrabold drop-shadow-[0_1px_2px_rgba(0,0,0,0.4)]">{r.label}</span>
@@ -201,7 +206,7 @@ export function DesktopMenuDrawer({
         </div>
 
         {/* กริดไอคอน 3×3 */}
-        <div className="mt-3 grid grid-cols-3 gap-y-1 rounded-md bg-[var(--dr-card-bg)] p-2" style={{ border: CARD_BORDER }}>
+        <div className="dialog-surface mt-3 grid grid-cols-3 gap-y-1 rounded-md p-2" style={{ border: CARD_BORDER }}>
           {grid.map((g) => (
             <button
               key={g.id}
@@ -221,12 +226,12 @@ export function DesktopMenuDrawer({
           ))}
         </div>
 
-        {/* เปลี่ยนธีม + ออกจากระบบ */}
+        {/* ออกจากระบบ */}
         <div className="mt-3 flex items-center justify-center gap-3">
           <button
             type="button"
             onClick={() => {
-              onClose();
+              if (!feature) onClose();
               openLogoutConfirm();
             }}
             className="drawer-logout inline-flex cursor-pointer items-center gap-2 rounded-full bg-[var(--dr-card-bg)] px-5 py-2 text-sm font-extrabold text-[var(--dr-danger)] transition-colors hover:bg-[var(--dr-hover)]"
@@ -236,6 +241,7 @@ export function DesktopMenuDrawer({
             ออกจากระบบ
           </button>
         </div>
+        <ThemeMenuEntry onClose={onClose} />
         </div>
       </aside>
       <LogoutConfirmDialog />

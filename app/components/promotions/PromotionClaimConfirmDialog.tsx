@@ -1,4 +1,5 @@
 "use client";
+import { useMemberDialog } from "@/app/hooks/useMemberDialog";
 
 import React from "react";
 import { Gift } from "lucide-react";
@@ -25,6 +26,7 @@ export function PromotionClaimConfirmDialog({
 }: PromotionClaimConfirmDialogProps) {
   const t = useT("promotions");
   const tc = useT("common");
+  const panel = useMemberDialog(open, () => { if (!loading) onClose(); });
   const presence = usePresence(open);
   if (!presence.render) return null;
 
@@ -40,6 +42,8 @@ export function PromotionClaimConfirmDialog({
       onClick={dismiss}
     >
       <div
+        ref={panel}
+        aria-modal="true"
         role="alertdialog"
         aria-labelledby="promo-claim-confirm-title"
         aria-describedby="promo-claim-confirm-desc"

@@ -1,0 +1,715 @@
+/**
+ * Themes — สลับด้วย <html data-theme="key"> (ดู lib/theme.ts)
+ * ไฟล์นี้สร้างจาก scripts/themes/gen-themes.js (อย่าแก้มือ) — ธีม black-purple อยู่ใน tokens.css
+ * มืด: เปลี่ยนพื้นผิว + สีปุ่มหลัก · สว่าง: กลับสเกลตัวอักษร/เส้น และกลับสเกล --color-white/zinc ของ Tailwind
+ */
+html[data-theme="doom"][data-mode] {
+  --cm-panel: linear-gradient(153deg, #293237, #161d20 35%, #0d1214 82%);
+  --cm-edge: linear-gradient(145deg, #596467, color-mix(in srgb, #596467 50%, white) 16%, color-mix(in srgb, #596467 36%, #161d20) 48%, color-mix(in srgb, #596467 68%, #161d20));
+  --cm-tile: linear-gradient(152deg, color-mix(in srgb, #383f40 78%, #20282c), #20282c 40%, color-mix(in srgb, #20282c 45%, #0d1214) 86%);
+  --cm-inner-edge: linear-gradient(145deg, #596467, color-mix(in srgb, #596467 34%, #20282c), color-mix(in srgb, #596467 76%, #20282c));
+  --cm-row: color-mix(in srgb, #0d1214 66%, black);
+  --cm-row-hover: #20282c;
+}
+
+html[data-theme="matcha"][data-mode] {
+  --cm-panel: linear-gradient(153deg, #ffffff, #fbfcfd 35%, #f4f6f8 82%);
+  --cm-edge: linear-gradient(145deg, #c5d2dc, color-mix(in srgb, #c5d2dc 50%, white) 16%, color-mix(in srgb, #c5d2dc 36%, #fbfcfd) 48%, color-mix(in srgb, #c5d2dc 68%, #fbfcfd));
+  --cm-tile: linear-gradient(152deg, color-mix(in srgb, #f7f8fa 78%, #e7edf0), color-mix(in srgb, #e7edf0 62%, #c5d2dc) 40%, color-mix(in srgb, #e7edf0 44%, #c5d2dc) 86%);
+  --cm-inner-edge: linear-gradient(145deg, #c5d2dc, color-mix(in srgb, #c5d2dc 34%, #e7edf0), color-mix(in srgb, #c5d2dc 76%, #e7edf0));
+  --cm-row: color-mix(in srgb, #eef1f3 85%, white);
+  --cm-row-hover: #c5d2dc;
+}
+
+html[data-theme="graphite"][data-mode] {
+  --text-primary:#fafaff;
+  --text-secondary:color-mix(in srgb,var(--t-gb) 28%,white);
+  --surface-border:#ffffff1f;
+  --primary-gradient: linear-gradient(170deg, #ffffff, var(--t-action) 48%, #b7c1cd);
+  --text-muted:var(--text-secondary);
+  --semantic-muted:var(--text-secondary);
+  --semantic-emphasis:var(--text-primary);
+  --page-ambient:linear-gradient(155deg,var(--bg-app),var(--bg-app-deep));
+  --bg-surface: #171a1c;
+  --bg-surface-2: #0e1012;
+  --card-solid: var(--bg-surface);
+  --card-solid-2: var(--bg-surface-2);
+  --bg-nav: var(--bg-surface);
+  --cm-offer: linear-gradient(140deg, color-mix(in srgb, #101215 38%, #263137), #101518 58%, color-mix(in srgb, #b7c1cd 40%, #101518));
+  --surface-glass: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+  --surface-gradient: var(--cm-panel);
+  --surface-hover: var(--surface-4);
+  --surface-selected: var(--surface-active);
+  --cm-panel: linear-gradient(153deg, #293237, #161d20 35%, #0d1214 82%);
+  --cm-edge: linear-gradient(145deg, #596467, color-mix(in srgb, #596467 50%, white) 16%, color-mix(in srgb, #596467 36%, #161d20) 48%, color-mix(in srgb, #596467 68%, #161d20));
+  --cm-tile: linear-gradient(152deg, color-mix(in srgb, #383f40 78%, #20282c), #20282c 40%, color-mix(in srgb, #20282c 45%, #0d1214) 86%);
+  --cm-inner-edge: linear-gradient(145deg, #596467, color-mix(in srgb, #596467 34%, #20282c), color-mix(in srgb, #596467 76%, #20282c));
+  --cm-row: color-mix(in srgb, #0d1214 66%, black);
+  --cm-row-hover: #20282c;
+}
+
+html[data-theme="graphite-light"][data-mode] {
+  --text-primary:#fafaff;
+  --text-secondary:color-mix(in srgb,var(--t-gb) 28%,white);
+  --surface-border:#ffffff1f;
+  --primary-gradient: linear-gradient(165deg, color-mix(in srgb, #edf0f5 86%, white), color-mix(in srgb, #edf0f5 90%, #101215) 54%, color-mix(in srgb, #edf0f5 70%, #101215));
+  --text-muted:var(--text-secondary);
+  --semantic-muted:var(--text-secondary);
+  --semantic-emphasis:var(--text-primary);
+  --page-ambient:linear-gradient(155deg,var(--bg-app),var(--bg-app-deep));
+  --cm-offer: linear-gradient(135deg, #101215, #090a0b 62%, color-mix(in srgb, #101215 62%, #edf0f5));
+  --surface-glass: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+  --surface-gradient: var(--cm-panel);
+  --surface-hover: var(--surface-4);
+  --surface-selected: var(--surface-active);
+  --text-primary:var(--t-ga);
+  --text-secondary:color-mix(in srgb,var(--t-ga) 68%,white);
+  --bg-app-deep:color-mix(in srgb,var(--t-active) 10%,white);
+  --bg-surface:color-mix(in srgb,#fbfcfd 98%,var(--t-active));
+  --bg-surface-2:color-mix(in srgb,#edf1f3 97%,var(--t-active));
+  --bg-input:var(--bg-app-deep);
+  --card-solid:var(--bg-surface);
+  --card-solid-2:var(--bg-surface-2);
+  --inner-card-gray:color-mix(in srgb,var(--t-active) 16%,white);
+  --inner-card-gray-border:color-mix(in srgb,var(--t-active) 28%,white);
+  --surface-border:color-mix(in srgb,var(--t-active) 18%,transparent);
+  --bg-nav: var(--bg-surface);
+  --surface-4: var(--inner-card-gray);
+  --surface-active: color-mix(in srgb, #35383e 22%, white);
+  --cm-panel: linear-gradient(153deg, color-mix(in srgb, #ffffff 80%, #ffffff), color-mix(in srgb, #fbfcfd 80%, #fbfbfc) 35%, color-mix(in srgb, #f4f6f8 80%, #f3f4f6) 82%);
+  --cm-edge: linear-gradient(145deg, color-mix(in srgb, #c5d2dc 80%, #c4c8ce), color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #c4c8ce) 50%, white) 16%, color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #c4c8ce) 36%, color-mix(in srgb, #fbfcfd 80%, #fbfbfc)) 48%, color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #c4c8ce) 68%, color-mix(in srgb, #fbfcfd 80%, #fbfbfc)));
+  --cm-tile: linear-gradient(152deg, color-mix(in srgb, #f7f8fa 78%, #e5e7ea), color-mix(in srgb, #e5e7ea 62%, color-mix(in srgb, #c5d2dc 80%, #c4c8ce)) 40%, color-mix(in srgb, #e5e7ea 44%, color-mix(in srgb, #c5d2dc 80%, #c4c8ce)) 86%);
+  --cm-inner-edge: linear-gradient(145deg, color-mix(in srgb, #c5d2dc 80%, #c4c8ce), color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #c4c8ce) 34%, #e5e7ea), color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #c4c8ce) 76%, #e5e7ea));
+  --cm-row: color-mix(in srgb, #e9eaec 85%, white);
+  --cm-row-hover: color-mix(in srgb, #c5d2dc 80%, #c4c8ce);
+}
+
+html[data-theme="navy"][data-mode] {
+  --text-primary:#fafaff;
+  --text-secondary:color-mix(in srgb,var(--t-gb) 28%,white);
+  --surface-border:#ffffff1f;
+  --primary-gradient: linear-gradient(170deg, #fff9e6, var(--t-action) 48%, #ecc584);
+  --text-muted:var(--text-secondary);
+  --semantic-muted:var(--text-secondary);
+  --semantic-emphasis:var(--text-primary);
+  --page-ambient:linear-gradient(155deg,var(--bg-app),var(--bg-app-deep));
+  --bg-surface: #171a1c;
+  --bg-surface-2: #0e1012;
+  --card-solid: var(--bg-surface);
+  --card-solid-2: var(--bg-surface-2);
+  --bg-nav: var(--bg-surface);
+  --cm-offer: linear-gradient(140deg, color-mix(in srgb, #032c36 38%, #263137), #101518 58%, color-mix(in srgb, #ecc584 40%, #101518));
+  --surface-glass: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+  --surface-gradient: var(--cm-panel);
+  --surface-hover: var(--surface-4);
+  --surface-selected: var(--surface-active);
+  --cm-panel: linear-gradient(153deg, #293237, #161d20 35%, #0d1214 82%);
+  --cm-edge: linear-gradient(145deg, #596467, color-mix(in srgb, #596467 50%, white) 16%, color-mix(in srgb, #596467 36%, #161d20) 48%, color-mix(in srgb, #596467 68%, #161d20));
+  --cm-tile: linear-gradient(152deg, color-mix(in srgb, #383f40 78%, #20282c), #20282c 40%, color-mix(in srgb, #20282c 45%, #0d1214) 86%);
+  --cm-inner-edge: linear-gradient(145deg, #596467, color-mix(in srgb, #596467 34%, #20282c), color-mix(in srgb, #596467 76%, #20282c));
+  --cm-row: color-mix(in srgb, #0d1214 66%, black);
+  --cm-row-hover: #20282c;
+}
+
+html[data-theme="navy-light"][data-mode] {
+  --text-primary:#fafaff;
+  --text-secondary:color-mix(in srgb,var(--t-gb) 28%,white);
+  --surface-border:#ffffff1f;
+  --primary-gradient: linear-gradient(165deg, color-mix(in srgb, #fff0c8 86%, white), color-mix(in srgb, #fff0c8 90%, #032c36) 54%, color-mix(in srgb, #fff0c8 70%, #032c36));
+  --text-muted:var(--text-secondary);
+  --semantic-muted:var(--text-secondary);
+  --semantic-emphasis:var(--text-primary);
+  --page-ambient:linear-gradient(155deg,var(--bg-app),var(--bg-app-deep));
+  --cm-offer: linear-gradient(135deg, #032c36, #090f19 62%, color-mix(in srgb, #032c36 62%, #fff0c8));
+  --surface-glass: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+  --surface-gradient: var(--cm-panel);
+  --surface-hover: var(--surface-4);
+  --surface-selected: var(--surface-active);
+  --text-primary:var(--t-ga);
+  --text-secondary:color-mix(in srgb,var(--t-ga) 68%,white);
+  --bg-app-deep:color-mix(in srgb,var(--t-active) 10%,white);
+  --bg-surface:color-mix(in srgb,#fbfcfd 98%,var(--t-active));
+  --bg-surface-2:color-mix(in srgb,#edf1f3 97%,var(--t-active));
+  --bg-input:var(--bg-app-deep);
+  --card-solid:var(--bg-surface);
+  --card-solid-2:var(--bg-surface-2);
+  --inner-card-gray:color-mix(in srgb,var(--t-active) 16%,white);
+  --inner-card-gray-border:color-mix(in srgb,var(--t-active) 28%,white);
+  --surface-border:color-mix(in srgb,var(--t-active) 18%,transparent);
+  --bg-nav: var(--bg-surface);
+  --surface-4: var(--inner-card-gray);
+  --surface-active: color-mix(in srgb, #123650 22%, white);
+  --cm-panel: linear-gradient(153deg, color-mix(in srgb, #ffffff 80%, #ffffff), color-mix(in srgb, #fbfcfd 80%, #fbfcfe) 35%, color-mix(in srgb, #f4f6f8 80%, #eff3f8) 82%);
+  --cm-edge: linear-gradient(145deg, color-mix(in srgb, #c5d2dc 80%, #b3c6d8), color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #b3c6d8) 50%, white) 16%, color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #b3c6d8) 36%, color-mix(in srgb, #fbfcfd 80%, #fbfcfe)) 48%, color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #b3c6d8) 68%, color-mix(in srgb, #fbfcfd 80%, #fbfcfe)));
+  --cm-tile: linear-gradient(152deg, color-mix(in srgb, #f6f9fd 78%, #e1e9f2), color-mix(in srgb, #e1e9f2 62%, color-mix(in srgb, #c5d2dc 80%, #b3c6d8)) 40%, color-mix(in srgb, #e1e9f2 44%, color-mix(in srgb, #c5d2dc 80%, #b3c6d8)) 86%);
+  --cm-inner-edge: linear-gradient(145deg, color-mix(in srgb, #c5d2dc 80%, #b3c6d8), color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #b3c6d8) 34%, #e1e9f2), color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #b3c6d8) 76%, #e1e9f2));
+  --cm-row: color-mix(in srgb, #e8eef5 85%, white);
+  --cm-row-hover: color-mix(in srgb, #c5d2dc 80%, #b3c6d8);
+}
+
+html[data-theme="cosmic"][data-mode] {
+  --text-primary:#fafaff;
+  --text-secondary:color-mix(in srgb,var(--t-gb) 28%,white);
+  --surface-border:#ffffff1f;
+  --primary-gradient: linear-gradient(170deg, #d6c7ff, var(--t-action) 48%, #749dff);
+  --text-muted:var(--text-secondary);
+  --semantic-muted:var(--text-secondary);
+  --semantic-emphasis:var(--text-primary);
+  --page-ambient:linear-gradient(155deg,var(--bg-app),var(--bg-app-deep));
+  --bg-surface: #171a1c;
+  --bg-surface-2: #0e1012;
+  --card-solid: var(--bg-surface);
+  --card-solid-2: var(--bg-surface-2);
+  --bg-nav: var(--bg-surface);
+  --cm-offer: linear-gradient(140deg, color-mix(in srgb, #3b24b5 38%, #263137), #101518 58%, color-mix(in srgb, #749dff 40%, #101518));
+  --surface-glass: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+  --surface-gradient: var(--cm-panel);
+  --surface-hover: var(--surface-4);
+  --surface-selected: var(--surface-active);
+  --cm-panel: linear-gradient(153deg, #293237, #161d20 35%, #0d1214 82%);
+  --cm-edge: linear-gradient(145deg, #596467, color-mix(in srgb, #596467 50%, white) 16%, color-mix(in srgb, #596467 36%, #161d20) 48%, color-mix(in srgb, #596467 68%, #161d20));
+  --cm-tile: linear-gradient(152deg, color-mix(in srgb, #383f40 78%, #20282c), #20282c 40%, color-mix(in srgb, #20282c 45%, #0d1214) 86%);
+  --cm-inner-edge: linear-gradient(145deg, #596467, color-mix(in srgb, #596467 34%, #20282c), color-mix(in srgb, #596467 76%, #20282c));
+  --cm-row: color-mix(in srgb, #0d1214 66%, black);
+  --cm-row-hover: #20282c;
+}
+
+html[data-theme="cosmic-light"][data-mode] {
+  --text-primary:#fafaff;
+  --text-secondary:color-mix(in srgb,var(--t-gb) 28%,white);
+  --surface-border:#ffffff1f;
+  --primary-gradient: linear-gradient(165deg, color-mix(in srgb, #b9b1ff 86%, white), color-mix(in srgb, #b9b1ff 90%, #3b24b5) 54%, color-mix(in srgb, #b9b1ff 70%, #3b24b5));
+  --text-muted:var(--text-secondary);
+  --semantic-muted:var(--text-secondary);
+  --semantic-emphasis:var(--text-primary);
+  --page-ambient:linear-gradient(155deg,var(--bg-app),var(--bg-app-deep));
+  --cm-offer: linear-gradient(135deg, #3b24b5, #0d0917 62%, color-mix(in srgb, #3b24b5 62%, #b9b1ff));
+  --surface-glass: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+  --surface-gradient: var(--cm-panel);
+  --surface-hover: var(--surface-4);
+  --surface-selected: var(--surface-active);
+  --text-primary:var(--t-ga);
+  --text-secondary:color-mix(in srgb,var(--t-ga) 68%,white);
+  --bg-app-deep:color-mix(in srgb,var(--t-active) 10%,white);
+  --bg-surface:color-mix(in srgb,#fbfcfd 98%,var(--t-active));
+  --bg-surface-2:color-mix(in srgb,#edf1f3 97%,var(--t-active));
+  --bg-input:var(--bg-app-deep);
+  --card-solid:var(--bg-surface);
+  --card-solid-2:var(--bg-surface-2);
+  --inner-card-gray:color-mix(in srgb,var(--t-active) 16%,white);
+  --inner-card-gray-border:color-mix(in srgb,var(--t-active) 28%,white);
+  --surface-border:color-mix(in srgb,var(--t-active) 18%,transparent);
+  --bg-nav: var(--bg-surface);
+  --surface-4: var(--inner-card-gray);
+  --surface-active: color-mix(in srgb, #4831b4 22%, white);
+  --cm-panel: linear-gradient(153deg, color-mix(in srgb, #ffffff 80%, #ffffff), color-mix(in srgb, #fbfcfd 80%, #fcfaff) 35%, color-mix(in srgb, #f4f6f8 80%, #f3f1ff) 82%);
+  --cm-edge: linear-gradient(145deg, color-mix(in srgb, #c5d2dc 80%, #c2bae3), color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #c2bae3) 50%, white) 16%, color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #c2bae3) 36%, color-mix(in srgb, #fbfcfd 80%, #fcfaff)) 48%, color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #c2bae3) 68%, color-mix(in srgb, #fbfcfd 80%, #fcfaff)));
+  --cm-tile: linear-gradient(152deg, color-mix(in srgb, #f8f6ff 78%, #eae6fa), color-mix(in srgb, #eae6fa 62%, color-mix(in srgb, #c5d2dc 80%, #c2bae3)) 40%, color-mix(in srgb, #eae6fa 44%, color-mix(in srgb, #c5d2dc 80%, #c2bae3)) 86%);
+  --cm-inner-edge: linear-gradient(145deg, color-mix(in srgb, #c5d2dc 80%, #c2bae3), color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #c2bae3) 34%, #eae6fa), color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #c2bae3) 76%, #eae6fa));
+  --cm-row: color-mix(in srgb, #efecfa 85%, white);
+  --cm-row-hover: color-mix(in srgb, #c5d2dc 80%, #c2bae3);
+}
+
+html[data-theme="fjord"][data-mode] {
+  --text-primary:#fafaff;
+  --text-secondary:color-mix(in srgb,var(--t-gb) 28%,white);
+  --surface-border:#ffffff1f;
+  --primary-gradient: linear-gradient(165deg, color-mix(in srgb, #84d8ff 86%, white), color-mix(in srgb, #84d8ff 90%, #194776) 54%, color-mix(in srgb, #84d8ff 75%, #194776));
+  --text-muted:var(--text-secondary);
+  --semantic-muted:var(--text-secondary);
+  --semantic-emphasis:var(--text-primary);
+  --page-ambient:linear-gradient(155deg,var(--bg-app),var(--bg-app-deep));
+  --bg-surface: color-mix(in srgb, #171a1c 92%, #13253b);
+  --bg-surface-2: color-mix(in srgb, #0e1012 92%, #060f1d);
+  --card-solid: var(--bg-surface);
+  --card-solid-2: var(--bg-surface-2);
+  --bg-nav: var(--bg-surface);
+  --cm-offer: linear-gradient(135deg, #194776, #060f1d 62%, color-mix(in srgb, #194776 62%, #84d8ff));
+  --surface-glass: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+  --surface-gradient: var(--cm-panel);
+  --surface-hover: var(--surface-4);
+  --surface-selected: var(--surface-active);
+  --cm-panel: linear-gradient(153deg, color-mix(in srgb, #293237 90%, #293643), color-mix(in srgb, #161d20 90%, #161f29) 35%, color-mix(in srgb, #0d1214 90%, #0d141d) 82%);
+  --cm-edge: linear-gradient(145deg, color-mix(in srgb, #596467 90%, #5b758b), color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 50%, white) 16%, color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 36%, color-mix(in srgb, #161d20 90%, #161f29)) 48%, color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 68%, color-mix(in srgb, #161d20 90%, #161f29)));
+  --cm-tile: linear-gradient(152deg, color-mix(in srgb, #405163 78%, #1c2937), #1c2937 40%, color-mix(in srgb, #1c2937 45%, color-mix(in srgb, #0d1214 90%, #0d141d)) 86%);
+  --cm-inner-edge: linear-gradient(145deg, color-mix(in srgb, #596467 90%, #5b758b), color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 34%, #1c2937), color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 76%, #1c2937));
+  --cm-row: color-mix(in srgb, color-mix(in srgb, #0d1214 90%, #0d141d) 66%, black);
+  --cm-row-hover: #1c2937;
+}
+
+html[data-theme="fjord-light"][data-mode] {
+  --text-primary:#fafaff;
+  --text-secondary:color-mix(in srgb,var(--t-gb) 28%,white);
+  --surface-border:#ffffff1f;
+  --primary-gradient: linear-gradient(165deg, color-mix(in srgb, #84d8ff 86%, white), color-mix(in srgb, #84d8ff 90%, #194776) 54%, color-mix(in srgb, #84d8ff 70%, #194776));
+  --text-muted:var(--text-secondary);
+  --semantic-muted:var(--text-secondary);
+  --semantic-emphasis:var(--text-primary);
+  --page-ambient:linear-gradient(155deg,var(--bg-app),var(--bg-app-deep));
+  --cm-offer: linear-gradient(135deg, #194776, #060f1d 62%, color-mix(in srgb, #194776 62%, #84d8ff));
+  --surface-glass: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+  --surface-gradient: var(--cm-panel);
+  --surface-hover: var(--surface-4);
+  --surface-selected: var(--surface-active);
+  --text-primary:var(--t-ga);
+  --text-secondary:color-mix(in srgb,var(--t-ga) 68%,white);
+  --bg-app-deep:color-mix(in srgb,var(--t-active) 10%,white);
+  --bg-surface:color-mix(in srgb,#fbfcfd 98%,var(--t-active));
+  --bg-surface-2:color-mix(in srgb,#edf1f3 97%,var(--t-active));
+  --bg-input:var(--bg-app-deep);
+  --card-solid:var(--bg-surface);
+  --card-solid-2:var(--bg-surface-2);
+  --inner-card-gray:color-mix(in srgb,var(--t-active) 16%,white);
+  --inner-card-gray-border:color-mix(in srgb,var(--t-active) 28%,white);
+  --surface-border:color-mix(in srgb,var(--t-active) 18%,transparent);
+  --bg-nav: var(--bg-surface);
+  --surface-4: var(--inner-card-gray);
+  --surface-active: color-mix(in srgb, #155283 22%, white);
+  --cm-panel: linear-gradient(153deg, color-mix(in srgb, #ffffff 80%, #ffffff), color-mix(in srgb, #fbfcfd 80%, #fafcff) 35%, color-mix(in srgb, #f4f6f8 80%, #f1f6fb) 82%);
+  --cm-edge: linear-gradient(145deg, color-mix(in srgb, #c5d2dc 80%, #b9cddd), color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #b9cddd) 50%, white) 16%, color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #b9cddd) 36%, color-mix(in srgb, #fbfcfd 80%, #fafcff)) 48%, color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #b9cddd) 68%, color-mix(in srgb, #fbfcfd 80%, #fafcff)));
+  --cm-tile: linear-gradient(152deg, color-mix(in srgb, #f5f9fd 78%, #e2ecf6), color-mix(in srgb, #e2ecf6 62%, color-mix(in srgb, #c5d2dc 80%, #b9cddd)) 40%, color-mix(in srgb, #e2ecf6 44%, color-mix(in srgb, #c5d2dc 80%, #b9cddd)) 86%);
+  --cm-inner-edge: linear-gradient(145deg, color-mix(in srgb, #c5d2dc 80%, #b9cddd), color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #b9cddd) 34%, #e2ecf6), color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #b9cddd) 76%, #e2ecf6));
+  --cm-row: color-mix(in srgb, #e8f0f8 85%, white);
+  --cm-row-hover: color-mix(in srgb, #c5d2dc 80%, #b9cddd);
+}
+
+html[data-theme="mulberry"][data-mode] {
+  --text-primary:#fafaff;
+  --text-secondary:color-mix(in srgb,var(--t-gb) 28%,white);
+  --surface-border:#ffffff1f;
+  --primary-gradient: linear-gradient(165deg, color-mix(in srgb, #ffacc7 86%, white), color-mix(in srgb, #ffacc7 90%, #692948) 54%, color-mix(in srgb, #ffacc7 75%, #692948));
+  --text-muted:var(--text-secondary);
+  --semantic-muted:var(--text-secondary);
+  --semantic-emphasis:var(--text-primary);
+  --page-ambient:linear-gradient(155deg,var(--bg-app),var(--bg-app-deep));
+  --bg-surface: color-mix(in srgb, #171a1c 92%, #13253b);
+  --bg-surface-2: color-mix(in srgb, #0e1012 92%, #060f1d);
+  --card-solid: var(--bg-surface);
+  --card-solid-2: var(--bg-surface-2);
+  --bg-nav: var(--bg-surface);
+  --cm-offer: linear-gradient(135deg, #692948, #190d19 62%, color-mix(in srgb, #692948 62%, #ffacc7));
+  --surface-glass: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+  --surface-gradient: var(--cm-panel);
+  --surface-hover: var(--surface-4);
+  --surface-selected: var(--surface-active);
+  --cm-panel: linear-gradient(153deg, color-mix(in srgb, #293237 90%, #293643), color-mix(in srgb, #161d20 90%, #161f29) 35%, color-mix(in srgb, #0d1214 90%, #0d141d) 82%);
+  --cm-edge: linear-gradient(145deg, color-mix(in srgb, #596467 90%, #5b758b), color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 50%, white) 16%, color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 36%, color-mix(in srgb, #161d20 90%, #161f29)) 48%, color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 68%, color-mix(in srgb, #161d20 90%, #161f29)));
+  --cm-tile: linear-gradient(152deg, color-mix(in srgb, #57434f 78%, #2e212a), #2e212a 40%, color-mix(in srgb, #2e212a 45%, color-mix(in srgb, #0d1214 90%, #0d141d)) 86%);
+  --cm-inner-edge: linear-gradient(145deg, color-mix(in srgb, #596467 90%, #5b758b), color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 34%, #2e212a), color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 76%, #2e212a));
+  --cm-row: color-mix(in srgb, color-mix(in srgb, #0d1214 90%, #0d141d) 66%, black);
+  --cm-row-hover: #2e212a;
+}
+
+html[data-theme="mulberry-light"][data-mode] {
+  --text-primary:#fafaff;
+  --text-secondary:color-mix(in srgb,var(--t-gb) 28%,white);
+  --surface-border:#ffffff1f;
+  --primary-gradient: linear-gradient(165deg, color-mix(in srgb, #ffacc7 86%, white), color-mix(in srgb, #ffacc7 90%, #692948) 54%, color-mix(in srgb, #ffacc7 70%, #692948));
+  --text-muted:var(--text-secondary);
+  --semantic-muted:var(--text-secondary);
+  --semantic-emphasis:var(--text-primary);
+  --page-ambient:linear-gradient(155deg,var(--bg-app),var(--bg-app-deep));
+  --cm-offer: linear-gradient(135deg, #692948, #190d19 62%, color-mix(in srgb, #692948 62%, #ffacc7));
+  --surface-glass: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+  --surface-gradient: var(--cm-panel);
+  --surface-hover: var(--surface-4);
+  --surface-selected: var(--surface-active);
+  --text-primary:var(--t-ga);
+  --text-secondary:color-mix(in srgb,var(--t-ga) 68%,white);
+  --bg-app-deep:color-mix(in srgb,var(--t-active) 10%,white);
+  --bg-surface:color-mix(in srgb,#fbfcfd 98%,var(--t-active));
+  --bg-surface-2:color-mix(in srgb,#edf1f3 97%,var(--t-active));
+  --bg-input:var(--bg-app-deep);
+  --card-solid:var(--bg-surface);
+  --card-solid-2:var(--bg-surface-2);
+  --inner-card-gray:color-mix(in srgb,var(--t-active) 16%,white);
+  --inner-card-gray-border:color-mix(in srgb,var(--t-active) 28%,white);
+  --surface-border:color-mix(in srgb,var(--t-active) 18%,transparent);
+  --bg-nav: var(--bg-surface);
+  --surface-4: var(--inner-card-gray);
+  --surface-active: color-mix(in srgb, #872952 22%, white);
+  --cm-panel: linear-gradient(153deg, color-mix(in srgb, #ffffff 80%, #ffffff), color-mix(in srgb, #fbfcfd 80%, #fffafc) 35%, color-mix(in srgb, #f4f6f8 80%, #fbf3f6) 82%);
+  --cm-edge: linear-gradient(145deg, color-mix(in srgb, #c5d2dc 80%, #dbc1ce), color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #dbc1ce) 50%, white) 16%, color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #dbc1ce) 36%, color-mix(in srgb, #fbfcfd 80%, #fffafc)) 48%, color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #dbc1ce) 68%, color-mix(in srgb, #fbfcfd 80%, #fffafc)));
+  --cm-tile: linear-gradient(152deg, color-mix(in srgb, #fdf7fa 78%, #f4e5ed), color-mix(in srgb, #f4e5ed 62%, color-mix(in srgb, #c5d2dc 80%, #dbc1ce)) 40%, color-mix(in srgb, #f4e5ed 44%, color-mix(in srgb, #c5d2dc 80%, #dbc1ce)) 86%);
+  --cm-inner-edge: linear-gradient(145deg, color-mix(in srgb, #c5d2dc 80%, #dbc1ce), color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #dbc1ce) 34%, #f4e5ed), color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #dbc1ce) 76%, #f4e5ed));
+  --cm-row: color-mix(in srgb, #f4ebf0 85%, white);
+  --cm-row-hover: color-mix(in srgb, #c5d2dc 80%, #dbc1ce);
+}
+
+html[data-theme="terracotta"][data-mode] {
+  --text-primary:#fafaff;
+  --text-secondary:color-mix(in srgb,var(--t-gb) 28%,white);
+  --surface-border:#ffffff1f;
+  --primary-gradient: linear-gradient(165deg, color-mix(in srgb, #ffb17b 86%, white), color-mix(in srgb, #ffb17b 90%, #703c29) 54%, color-mix(in srgb, #ffb17b 75%, #703c29));
+  --text-muted:var(--text-secondary);
+  --semantic-muted:var(--text-secondary);
+  --semantic-emphasis:var(--text-primary);
+  --page-ambient:linear-gradient(155deg,var(--bg-app),var(--bg-app-deep));
+  --bg-surface: color-mix(in srgb, #171a1c 92%, #13253b);
+  --bg-surface-2: color-mix(in srgb, #0e1012 92%, #060f1d);
+  --card-solid: var(--bg-surface);
+  --card-solid-2: var(--bg-surface-2);
+  --bg-nav: var(--bg-surface);
+  --cm-offer: linear-gradient(135deg, #703c29, #180f0d 62%, color-mix(in srgb, #703c29 62%, #ffb17b));
+  --surface-glass: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+  --surface-gradient: var(--cm-panel);
+  --surface-hover: var(--surface-4);
+  --surface-selected: var(--surface-active);
+  --cm-panel: linear-gradient(153deg, color-mix(in srgb, #293237 90%, #293643), color-mix(in srgb, #161d20 90%, #161f29) 35%, color-mix(in srgb, #0d1214 90%, #0d141d) 82%);
+  --cm-edge: linear-gradient(145deg, color-mix(in srgb, #596467 90%, #5b758b), color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 50%, white) 16%, color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 36%, color-mix(in srgb, #161d20 90%, #161f29)) 48%, color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 68%, color-mix(in srgb, #161d20 90%, #161f29)));
+  --cm-tile: linear-gradient(152deg, color-mix(in srgb, #58483e 78%, #2c231e), #2c231e 40%, color-mix(in srgb, #2c231e 45%, color-mix(in srgb, #0d1214 90%, #0d141d)) 86%);
+  --cm-inner-edge: linear-gradient(145deg, color-mix(in srgb, #596467 90%, #5b758b), color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 34%, #2c231e), color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 76%, #2c231e));
+  --cm-row: color-mix(in srgb, color-mix(in srgb, #0d1214 90%, #0d141d) 66%, black);
+  --cm-row-hover: #2c231e;
+}
+
+html[data-theme="terracotta-light"][data-mode] {
+  --text-primary:#fafaff;
+  --text-secondary:color-mix(in srgb,var(--t-gb) 28%,white);
+  --surface-border:#ffffff1f;
+  --primary-gradient: linear-gradient(165deg, color-mix(in srgb, #ffb17b 86%, white), color-mix(in srgb, #ffb17b 90%, #703c29) 54%, color-mix(in srgb, #ffb17b 70%, #703c29));
+  --text-muted:var(--text-secondary);
+  --semantic-muted:var(--text-secondary);
+  --semantic-emphasis:var(--text-primary);
+  --page-ambient:linear-gradient(155deg,var(--bg-app),var(--bg-app-deep));
+  --cm-offer: linear-gradient(135deg, #703c29, #180f0d 62%, color-mix(in srgb, #703c29 62%, #ffb17b));
+  --surface-glass: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+  --surface-gradient: var(--cm-panel);
+  --surface-hover: var(--surface-4);
+  --surface-selected: var(--surface-active);
+  --text-primary:var(--t-ga);
+  --text-secondary:color-mix(in srgb,var(--t-ga) 68%,white);
+  --bg-app-deep:color-mix(in srgb,var(--t-active) 10%,white);
+  --bg-surface:color-mix(in srgb,#fbfcfd 98%,var(--t-active));
+  --bg-surface-2:color-mix(in srgb,#edf1f3 97%,var(--t-active));
+  --bg-input:var(--bg-app-deep);
+  --card-solid:var(--bg-surface);
+  --card-solid-2:var(--bg-surface-2);
+  --inner-card-gray:color-mix(in srgb,var(--t-active) 16%,white);
+  --inner-card-gray-border:color-mix(in srgb,var(--t-active) 28%,white);
+  --surface-border:color-mix(in srgb,var(--t-active) 18%,transparent);
+  --bg-nav: var(--bg-surface);
+  --surface-4: var(--inner-card-gray);
+  --surface-active: color-mix(in srgb, #893914 22%, white);
+  --cm-panel: linear-gradient(153deg, color-mix(in srgb, #ffffff 80%, #ffffff), color-mix(in srgb, #fbfcfd 80%, #fffdfa) 35%, color-mix(in srgb, #f4f6f8 80%, #faf5f0) 82%);
+  --cm-edge: linear-gradient(145deg, color-mix(in srgb, #c5d2dc 80%, #dac7b7), color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #dac7b7) 50%, white) 16%, color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #dac7b7) 36%, color-mix(in srgb, #fbfcfd 80%, #fffdfa)) 48%, color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #dac7b7) 68%, color-mix(in srgb, #fbfcfd 80%, #fffdfa)));
+  --cm-tile: linear-gradient(152deg, color-mix(in srgb, #fdf9f5 78%, #f4e8df), color-mix(in srgb, #f4e8df 62%, color-mix(in srgb, #c5d2dc 80%, #dac7b7)) 40%, color-mix(in srgb, #f4e8df 44%, color-mix(in srgb, #c5d2dc 80%, #dac7b7)) 86%);
+  --cm-inner-edge: linear-gradient(145deg, color-mix(in srgb, #c5d2dc 80%, #dac7b7), color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #dac7b7) 34%, #f4e8df), color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #dac7b7) 76%, #f4e8df));
+  --cm-row: color-mix(in srgb, #f5ede6 85%, white);
+  --cm-row-hover: color-mix(in srgb, #c5d2dc 80%, #dac7b7);
+}
+
+html[data-theme="lagoon"][data-mode] {
+  --text-primary:#fafaff;
+  --text-secondary:color-mix(in srgb,var(--t-gb) 28%,white);
+  --surface-border:#ffffff1f;
+  --primary-gradient: linear-gradient(165deg, color-mix(in srgb, #64efd2 86%, white), color-mix(in srgb, #64efd2 90%, #105254) 54%, color-mix(in srgb, #64efd2 75%, #105254));
+  --text-muted:var(--text-secondary);
+  --semantic-muted:var(--text-secondary);
+  --semantic-emphasis:var(--text-primary);
+  --page-ambient:linear-gradient(155deg,var(--bg-app),var(--bg-app-deep));
+  --bg-surface: color-mix(in srgb, #171a1c 92%, #13253b);
+  --bg-surface-2: color-mix(in srgb, #0e1012 92%, #060f1d);
+  --card-solid: var(--bg-surface);
+  --card-solid-2: var(--bg-surface-2);
+  --bg-nav: var(--bg-surface);
+  --cm-offer: linear-gradient(135deg, #105254, #061616 62%, color-mix(in srgb, #105254 62%, #64efd2));
+  --surface-glass: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+  --surface-gradient: var(--cm-panel);
+  --surface-hover: var(--surface-4);
+  --surface-selected: var(--surface-active);
+  --cm-panel: linear-gradient(153deg, color-mix(in srgb, #293237 90%, #293643), color-mix(in srgb, #161d20 90%, #161f29) 35%, color-mix(in srgb, #0d1214 90%, #0d141d) 82%);
+  --cm-edge: linear-gradient(145deg, color-mix(in srgb, #596467 90%, #5b758b), color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 50%, white) 16%, color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 36%, color-mix(in srgb, #161d20 90%, #161f29)) 48%, color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 68%, color-mix(in srgb, #161d20 90%, #161f29)));
+  --cm-tile: linear-gradient(152deg, color-mix(in srgb, #3a5553 78%, #182c2b), #182c2b 40%, color-mix(in srgb, #182c2b 45%, color-mix(in srgb, #0d1214 90%, #0d141d)) 86%);
+  --cm-inner-edge: linear-gradient(145deg, color-mix(in srgb, #596467 90%, #5b758b), color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 34%, #182c2b), color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 76%, #182c2b));
+  --cm-row: color-mix(in srgb, color-mix(in srgb, #0d1214 90%, #0d141d) 66%, black);
+  --cm-row-hover: #182c2b;
+}
+
+html[data-theme="lagoon-light"][data-mode] {
+  --text-primary:#fafaff;
+  --text-secondary:color-mix(in srgb,var(--t-gb) 28%,white);
+  --surface-border:#ffffff1f;
+  --primary-gradient: linear-gradient(165deg, color-mix(in srgb, #64efd2 86%, white), color-mix(in srgb, #64efd2 90%, #105254) 54%, color-mix(in srgb, #64efd2 70%, #105254));
+  --text-muted:var(--text-secondary);
+  --semantic-muted:var(--text-secondary);
+  --semantic-emphasis:var(--text-primary);
+  --page-ambient:linear-gradient(155deg,var(--bg-app),var(--bg-app-deep));
+  --cm-offer: linear-gradient(135deg, #105254, #061616 62%, color-mix(in srgb, #105254 62%, #64efd2));
+  --surface-glass: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+  --surface-gradient: var(--cm-panel);
+  --surface-hover: var(--surface-4);
+  --surface-selected: var(--surface-active);
+  --text-primary:var(--t-ga);
+  --text-secondary:color-mix(in srgb,var(--t-ga) 68%,white);
+  --bg-app-deep:color-mix(in srgb,var(--t-active) 10%,white);
+  --bg-surface:color-mix(in srgb,#fbfcfd 98%,var(--t-active));
+  --bg-surface-2:color-mix(in srgb,#edf1f3 97%,var(--t-active));
+  --bg-input:var(--bg-app-deep);
+  --card-solid:var(--bg-surface);
+  --card-solid-2:var(--bg-surface-2);
+  --inner-card-gray:color-mix(in srgb,var(--t-active) 16%,white);
+  --inner-card-gray-border:color-mix(in srgb,var(--t-active) 28%,white);
+  --surface-border:color-mix(in srgb,var(--t-active) 18%,transparent);
+  --bg-nav: var(--bg-surface);
+  --surface-4: var(--inner-card-gray);
+  --surface-active: color-mix(in srgb, #00635c 22%, white);
+  --cm-panel: linear-gradient(153deg, color-mix(in srgb, #ffffff 80%, #ffffff), color-mix(in srgb, #fbfcfd 80%, #f9fdfc) 35%, color-mix(in srgb, #f4f6f8 80%, #f1f8f6) 82%);
+  --cm-edge: linear-gradient(145deg, color-mix(in srgb, #c5d2dc 80%, #b5d0ca), color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #b5d0ca) 50%, white) 16%, color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #b5d0ca) 36%, color-mix(in srgb, #fbfcfd 80%, #f9fdfc)) 48%, color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #b5d0ca) 68%, color-mix(in srgb, #fbfcfd 80%, #f9fdfc)));
+  --cm-tile: linear-gradient(152deg, color-mix(in srgb, #f4faf9 78%, #e1eeea), color-mix(in srgb, #e1eeea 62%, color-mix(in srgb, #c5d2dc 80%, #b5d0ca)) 40%, color-mix(in srgb, #e1eeea 44%, color-mix(in srgb, #c5d2dc 80%, #b5d0ca)) 86%);
+  --cm-inner-edge: linear-gradient(145deg, color-mix(in srgb, #c5d2dc 80%, #b5d0ca), color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #b5d0ca) 34%, #e1eeea), color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #b5d0ca) 76%, #e1eeea));
+  --cm-row: color-mix(in srgb, #e7f1ee 85%, white);
+  --cm-row-hover: color-mix(in srgb, #c5d2dc 80%, #b5d0ca);
+}
+
+html[data-theme="iris"][data-mode] {
+  --text-primary:#fafaff;
+  --text-secondary:color-mix(in srgb,var(--t-gb) 28%,white);
+  --surface-border:#ffffff1f;
+  --primary-gradient: linear-gradient(165deg, color-mix(in srgb, #c4b0ff 86%, white), color-mix(in srgb, #c4b0ff 90%, #453883) 54%, color-mix(in srgb, #c4b0ff 75%, #453883));
+  --text-muted:var(--text-secondary);
+  --semantic-muted:var(--text-secondary);
+  --semantic-emphasis:var(--text-primary);
+  --page-ambient:linear-gradient(155deg,var(--bg-app),var(--bg-app-deep));
+  --bg-surface: color-mix(in srgb, #171a1c 92%, #13253b);
+  --bg-surface-2: color-mix(in srgb, #0e1012 92%, #060f1d);
+  --card-solid: var(--bg-surface);
+  --card-solid-2: var(--bg-surface-2);
+  --bg-nav: var(--bg-surface);
+  --cm-offer: linear-gradient(135deg, #453883, #100e20 62%, color-mix(in srgb, #453883 62%, #c4b0ff));
+  --surface-glass: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+  --surface-gradient: var(--cm-panel);
+  --surface-hover: var(--surface-4);
+  --surface-selected: var(--surface-active);
+  --cm-panel: linear-gradient(153deg, color-mix(in srgb, #293237 90%, #293643), color-mix(in srgb, #161d20 90%, #161f29) 35%, color-mix(in srgb, #0d1214 90%, #0d141d) 82%);
+  --cm-edge: linear-gradient(145deg, color-mix(in srgb, #596467 90%, #5b758b), color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 50%, white) 16%, color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 36%, color-mix(in srgb, #161d20 90%, #161f29)) 48%, color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 68%, color-mix(in srgb, #161d20 90%, #161f29)));
+  --cm-tile: linear-gradient(152deg, color-mix(in srgb, #4b4762 78%, #262438), #262438 40%, color-mix(in srgb, #262438 45%, color-mix(in srgb, #0d1214 90%, #0d141d)) 86%);
+  --cm-inner-edge: linear-gradient(145deg, color-mix(in srgb, #596467 90%, #5b758b), color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 34%, #262438), color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 76%, #262438));
+  --cm-row: color-mix(in srgb, color-mix(in srgb, #0d1214 90%, #0d141d) 66%, black);
+  --cm-row-hover: #262438;
+}
+
+html[data-theme="iris-light"][data-mode] {
+  --text-primary:#fafaff;
+  --text-secondary:color-mix(in srgb,var(--t-gb) 28%,white);
+  --surface-border:#ffffff1f;
+  --primary-gradient: linear-gradient(165deg, color-mix(in srgb, #c4b0ff 86%, white), color-mix(in srgb, #c4b0ff 90%, #453883) 54%, color-mix(in srgb, #c4b0ff 70%, #453883));
+  --text-muted:var(--text-secondary);
+  --semantic-muted:var(--text-secondary);
+  --semantic-emphasis:var(--text-primary);
+  --page-ambient:linear-gradient(155deg,var(--bg-app),var(--bg-app-deep));
+  --cm-offer: linear-gradient(135deg, #453883, #100e20 62%, color-mix(in srgb, #453883 62%, #c4b0ff));
+  --surface-glass: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+  --surface-gradient: var(--cm-panel);
+  --surface-hover: var(--surface-4);
+  --surface-selected: var(--surface-active);
+  --text-primary:var(--t-ga);
+  --text-secondary:color-mix(in srgb,var(--t-ga) 68%,white);
+  --bg-app-deep:color-mix(in srgb,var(--t-active) 10%,white);
+  --bg-surface:color-mix(in srgb,#fbfcfd 98%,var(--t-active));
+  --bg-surface-2:color-mix(in srgb,#edf1f3 97%,var(--t-active));
+  --bg-input:var(--bg-app-deep);
+  --card-solid:var(--bg-surface);
+  --card-solid-2:var(--bg-surface-2);
+  --inner-card-gray:color-mix(in srgb,var(--t-active) 16%,white);
+  --inner-card-gray-border:color-mix(in srgb,var(--t-active) 28%,white);
+  --surface-border:color-mix(in srgb,var(--t-active) 18%,transparent);
+  --bg-nav: var(--bg-surface);
+  --surface-4: var(--inner-card-gray);
+  --surface-active: color-mix(in srgb, #56409c 22%, white);
+  --cm-panel: linear-gradient(153deg, color-mix(in srgb, #ffffff 80%, #ffffff), color-mix(in srgb, #fbfcfd 80%, #fcfbff) 35%, color-mix(in srgb, #f4f6f8 80%, #f5f3fc) 82%);
+  --cm-edge: linear-gradient(145deg, color-mix(in srgb, #c5d2dc 80%, #c9c3de), color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #c9c3de) 50%, white) 16%, color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #c9c3de) 36%, color-mix(in srgb, #fbfcfd 80%, #fcfbff)) 48%, color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #c9c3de) 68%, color-mix(in srgb, #fbfcfd 80%, #fcfbff)));
+  --cm-tile: linear-gradient(152deg, color-mix(in srgb, #f8f7fc 78%, #ebe7f7), color-mix(in srgb, #ebe7f7 62%, color-mix(in srgb, #c5d2dc 80%, #c9c3de)) 40%, color-mix(in srgb, #ebe7f7 44%, color-mix(in srgb, #c5d2dc 80%, #c9c3de)) 86%);
+  --cm-inner-edge: linear-gradient(145deg, color-mix(in srgb, #c5d2dc 80%, #c9c3de), color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #c9c3de) 34%, #ebe7f7), color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #c9c3de) 76%, #ebe7f7));
+  --cm-row: color-mix(in srgb, #edebf6 85%, white);
+  --cm-row-hover: color-mix(in srgb, #c5d2dc 80%, #c9c3de);
+}
+
+html[data-theme="crimson"][data-mode] {
+  --text-primary:#fafaff;
+  --text-secondary:color-mix(in srgb,var(--t-gb) 28%,white);
+  --surface-border:#ffffff1f;
+  --primary-gradient: linear-gradient(162deg, #d21a43, #b60732 48%, #810827);
+  --text-muted:var(--text-secondary);
+  --semantic-muted:var(--text-secondary);
+  --semantic-emphasis:var(--text-primary);
+  --page-ambient:linear-gradient(155deg,var(--bg-app),var(--bg-app-deep));
+  --bg-surface: color-mix(in srgb, #171a1c 92%, #13253b);
+  --bg-surface-2: color-mix(in srgb, #0e1012 92%, #060f1d);
+  --card-solid: var(--bg-surface);
+  --card-solid-2: var(--bg-surface-2);
+  --bg-nav: var(--bg-surface);
+  --cm-offer: linear-gradient(135deg, #a51036, #18060e 62%, color-mix(in srgb, #a51036 62%, #ff546d));
+  --surface-glass: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+  --surface-gradient: var(--cm-panel);
+  --surface-hover: var(--surface-4);
+  --surface-selected: var(--surface-active);
+  --cm-panel: linear-gradient(153deg, color-mix(in srgb, #293237 90%, #293643), color-mix(in srgb, #161d20 90%, #161f29) 35%, color-mix(in srgb, #0d1214 90%, #0d141d) 82%);
+  --cm-edge: linear-gradient(145deg, color-mix(in srgb, #596467 90%, #5b758b), color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 50%, white) 16%, color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 36%, color-mix(in srgb, #161d20 90%, #161f29)) 48%, color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 68%, color-mix(in srgb, #161d20 90%, #161f29)));
+  --cm-tile: linear-gradient(152deg, color-mix(in srgb, #603044 78%, #321c27), #321c27 40%, color-mix(in srgb, #321c27 45%, color-mix(in srgb, #0d1214 90%, #0d141d)) 86%);
+  --cm-inner-edge: linear-gradient(145deg, color-mix(in srgb, #596467 90%, #5b758b), color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 34%, #321c27), color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 76%, #321c27));
+  --cm-row: color-mix(in srgb, color-mix(in srgb, #0d1214 90%, #0d141d) 66%, black);
+  --cm-row-hover: #321c27;
+}
+
+html[data-theme="crimson-light"][data-mode] {
+  --text-primary:#fafaff;
+  --text-secondary:color-mix(in srgb,var(--t-gb) 28%,white);
+  --surface-border:#ffffff1f;
+  --primary-gradient: linear-gradient(165deg, color-mix(in srgb, #ff546d 86%, white), color-mix(in srgb, #ff546d 90%, #a51036) 54%, color-mix(in srgb, #ff546d 70%, #a51036));
+  --text-muted:var(--text-secondary);
+  --semantic-muted:var(--text-secondary);
+  --semantic-emphasis:var(--text-primary);
+  --page-ambient:linear-gradient(155deg,var(--bg-app),var(--bg-app-deep));
+  --cm-offer: linear-gradient(135deg, #a51036, #18060e 62%, color-mix(in srgb, #a51036 62%, #ff546d));
+  --surface-glass: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+  --surface-gradient: var(--cm-panel);
+  --surface-hover: var(--surface-4);
+  --surface-selected: var(--surface-active);
+  --text-primary:var(--t-ga);
+  --text-secondary:color-mix(in srgb,var(--t-ga) 68%,white);
+  --bg-app-deep:color-mix(in srgb,var(--t-active) 10%,white);
+  --bg-surface:color-mix(in srgb,#fbfcfd 98%,var(--t-active));
+  --bg-surface-2:color-mix(in srgb,#edf1f3 97%,var(--t-active));
+  --bg-input:var(--bg-app-deep);
+  --card-solid:var(--bg-surface);
+  --card-solid-2:var(--bg-surface-2);
+  --inner-card-gray:color-mix(in srgb,var(--t-active) 16%,white);
+  --inner-card-gray-border:color-mix(in srgb,var(--t-active) 28%,white);
+  --surface-border:color-mix(in srgb,var(--t-active) 18%,transparent);
+  --bg-nav: var(--bg-surface);
+  --surface-4: var(--inner-card-gray);
+  --surface-active: color-mix(in srgb, #c00836 22%, white);
+  --cm-panel: linear-gradient(153deg, color-mix(in srgb, #ffffff 80%, #ffffff), color-mix(in srgb, #fbfcfd 80%, #fffafb) 35%, color-mix(in srgb, #f4f6f8 80%, #fcf4f6) 82%);
+  --cm-edge: linear-gradient(145deg, color-mix(in srgb, #c5d2dc 80%, #e2bbc5), color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #e2bbc5) 50%, white) 16%, color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #e2bbc5) 36%, color-mix(in srgb, #fbfcfd 80%, #fffafb)) 48%, color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #e2bbc5) 68%, color-mix(in srgb, #fbfcfd 80%, #fffafb)));
+  --cm-tile: linear-gradient(152deg, color-mix(in srgb, #fff8fa 78%, #f7e4ea), color-mix(in srgb, #f7e4ea 62%, color-mix(in srgb, #c5d2dc 80%, #e2bbc5)) 40%, color-mix(in srgb, #f7e4ea 44%, color-mix(in srgb, #c5d2dc 80%, #e2bbc5)) 86%);
+  --cm-inner-edge: linear-gradient(145deg, color-mix(in srgb, #c5d2dc 80%, #e2bbc5), color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #e2bbc5) 34%, #f7e4ea), color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #e2bbc5) 76%, #f7e4ea));
+  --cm-row: color-mix(in srgb, #f9eaee 85%, white);
+  --cm-row-hover: color-mix(in srgb, #c5d2dc 80%, #e2bbc5);
+}
+
+html[data-theme="gold"][data-mode] {
+  --text-primary:#fafaff;
+  --text-secondary:color-mix(in srgb,var(--t-gb) 28%,white);
+  --surface-border:#ffffff1f;
+  --primary-gradient: linear-gradient(162deg, #ffdd63, #f6b919 48%, #c88905);
+  --text-muted:var(--text-secondary);
+  --semantic-muted:var(--text-secondary);
+  --semantic-emphasis:var(--text-primary);
+  --page-ambient:linear-gradient(155deg,var(--bg-app),var(--bg-app-deep));
+  --bg-surface: color-mix(in srgb, #171a1c 92%, #13253b);
+  --bg-surface-2: color-mix(in srgb, #0e1012 92%, #060f1d);
+  --card-solid: var(--bg-surface);
+  --card-solid-2: var(--bg-surface-2);
+  --bg-nav: var(--bg-surface);
+  --cm-offer: linear-gradient(135deg, #926100, #170f03 62%, color-mix(in srgb, #926100 62%, #ffcf24));
+  --surface-glass: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+  --surface-gradient: var(--cm-panel);
+  --surface-hover: var(--surface-4);
+  --surface-selected: var(--surface-active);
+  --cm-panel: linear-gradient(153deg, color-mix(in srgb, #293237 90%, #293643), color-mix(in srgb, #161d20 90%, #161f29) 35%, color-mix(in srgb, #0d1214 90%, #0d141d) 82%);
+  --cm-edge: linear-gradient(145deg, color-mix(in srgb, #596467 90%, #5b758b), color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 50%, white) 16%, color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 36%, color-mix(in srgb, #161d20 90%, #161f29)) 48%, color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 68%, color-mix(in srgb, #161d20 90%, #161f29)));
+  --cm-tile: linear-gradient(152deg, color-mix(in srgb, #544630 78%, #2d2419), #2d2419 40%, color-mix(in srgb, #2d2419 45%, color-mix(in srgb, #0d1214 90%, #0d141d)) 86%);
+  --cm-inner-edge: linear-gradient(145deg, color-mix(in srgb, #596467 90%, #5b758b), color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 34%, #2d2419), color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 76%, #2d2419));
+  --cm-row: color-mix(in srgb, color-mix(in srgb, #0d1214 90%, #0d141d) 66%, black);
+  --cm-row-hover: #2d2419;
+}
+
+html[data-theme="gold-light"][data-mode] {
+  --text-primary:#fafaff;
+  --text-secondary:color-mix(in srgb,var(--t-gb) 28%,white);
+  --surface-border:#ffffff1f;
+  --primary-gradient: linear-gradient(165deg, color-mix(in srgb, #ffcf24 86%, white), color-mix(in srgb, #ffcf24 90%, #926100) 54%, color-mix(in srgb, #ffcf24 70%, #926100));
+  --text-muted:var(--text-secondary);
+  --semantic-muted:var(--text-secondary);
+  --semantic-emphasis:var(--text-primary);
+  --page-ambient:linear-gradient(155deg,var(--bg-app),var(--bg-app-deep));
+  --cm-offer: linear-gradient(135deg, #926100, #170f03 62%, color-mix(in srgb, #926100 62%, #ffcf24));
+  --surface-glass: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+  --surface-gradient: var(--cm-panel);
+  --surface-hover: var(--surface-4);
+  --surface-selected: var(--surface-active);
+  --text-primary:var(--t-ga);
+  --text-secondary:color-mix(in srgb,var(--t-ga) 68%,white);
+  --bg-app-deep:color-mix(in srgb,var(--t-active) 10%,white);
+  --bg-surface:color-mix(in srgb,#fbfcfd 98%,var(--t-active));
+  --bg-surface-2:color-mix(in srgb,#edf1f3 97%,var(--t-active));
+  --bg-input:var(--bg-app-deep);
+  --card-solid:var(--bg-surface);
+  --card-solid-2:var(--bg-surface-2);
+  --inner-card-gray:color-mix(in srgb,var(--t-active) 16%,white);
+  --inner-card-gray-border:color-mix(in srgb,var(--t-active) 28%,white);
+  --surface-border:color-mix(in srgb,var(--t-active) 18%,transparent);
+  --bg-nav: var(--bg-surface);
+  --surface-4: var(--inner-card-gray);
+  --surface-active: color-mix(in srgb, #775000 22%, white);
+  --cm-panel: linear-gradient(153deg, color-mix(in srgb, #ffffff 80%, #ffffff), color-mix(in srgb, #fbfcfd 80%, #fffdf6) 35%, color-mix(in srgb, #f4f6f8 80%, #fbf6e9) 82%);
+  --cm-edge: linear-gradient(145deg, color-mix(in srgb, #c5d2dc 80%, #e1ce96), color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #e1ce96) 50%, white) 16%, color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #e1ce96) 36%, color-mix(in srgb, #fbfcfd 80%, #fffdf6)) 48%, color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #e1ce96) 68%, color-mix(in srgb, #fbfcfd 80%, #fffdf6)));
+  --cm-tile: linear-gradient(152deg, color-mix(in srgb, #fffbec 78%, #f7eecd), color-mix(in srgb, #f7eecd 62%, color-mix(in srgb, #c5d2dc 80%, #e1ce96)) 40%, color-mix(in srgb, #f7eecd 44%, color-mix(in srgb, #c5d2dc 80%, #e1ce96)) 86%);
+  --cm-inner-edge: linear-gradient(145deg, color-mix(in srgb, #c5d2dc 80%, #e1ce96), color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #e1ce96) 34%, #f7eecd), color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #e1ce96) 76%, #f7eecd));
+  --cm-row: color-mix(in srgb, #f7f0d6 85%, white);
+  --cm-row-hover: color-mix(in srgb, #c5d2dc 80%, #e1ce96);
+}
+
+html[data-theme="orange"][data-mode] {
+  --text-primary:#fafaff;
+  --text-secondary:color-mix(in srgb,var(--t-gb) 28%,white);
+  --surface-border:#ffffff1f;
+  --primary-gradient: linear-gradient(162deg, #c54906, #ad3600 48%, #812300);
+  --text-muted:var(--text-secondary);
+  --semantic-muted:var(--text-secondary);
+  --semantic-emphasis:var(--text-primary);
+  --page-ambient:linear-gradient(155deg,var(--bg-app),var(--bg-app-deep));
+  --bg-surface: color-mix(in srgb, #171a1c 92%, #13253b);
+  --bg-surface-2: color-mix(in srgb, #0e1012 92%, #060f1d);
+  --card-solid: var(--bg-surface);
+  --card-solid-2: var(--bg-surface-2);
+  --bg-nav: var(--bg-surface);
+  --cm-offer: linear-gradient(135deg, #b73d04, #1a0b04 62%, color-mix(in srgb, #b73d04 62%, #ff8524));
+  --surface-glass: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+  --surface-gradient: var(--cm-panel);
+  --surface-hover: var(--surface-4);
+  --surface-selected: var(--surface-active);
+  --cm-panel: linear-gradient(153deg, color-mix(in srgb, #293237 90%, #293643), color-mix(in srgb, #161d20 90%, #161f29) 35%, color-mix(in srgb, #0d1214 90%, #0d141d) 82%);
+  --cm-edge: linear-gradient(145deg, color-mix(in srgb, #596467 90%, #5b758b), color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 50%, white) 16%, color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 36%, color-mix(in srgb, #161d20 90%, #161f29)) 48%, color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 68%, color-mix(in srgb, #161d20 90%, #161f29)));
+  --cm-tile: linear-gradient(152deg, color-mix(in srgb, #603822 78%, #332116), #332116 40%, color-mix(in srgb, #332116 45%, color-mix(in srgb, #0d1214 90%, #0d141d)) 86%);
+  --cm-inner-edge: linear-gradient(145deg, color-mix(in srgb, #596467 90%, #5b758b), color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 34%, #332116), color-mix(in srgb, color-mix(in srgb, #596467 90%, #5b758b) 76%, #332116));
+  --cm-row: color-mix(in srgb, color-mix(in srgb, #0d1214 90%, #0d141d) 66%, black);
+  --cm-row-hover: #332116;
+}
+
+html[data-theme="orange-light"][data-mode] {
+  --text-primary:#fafaff;
+  --text-secondary:color-mix(in srgb,var(--t-gb) 28%,white);
+  --surface-border:#ffffff1f;
+  --primary-gradient: linear-gradient(165deg, color-mix(in srgb, #ff8524 86%, white), color-mix(in srgb, #ff8524 90%, #b73d04) 54%, color-mix(in srgb, #ff8524 70%, #b73d04));
+  --text-muted:var(--text-secondary);
+  --semantic-muted:var(--text-secondary);
+  --semantic-emphasis:var(--text-primary);
+  --page-ambient:linear-gradient(155deg,var(--bg-app),var(--bg-app-deep));
+  --cm-offer: linear-gradient(135deg, #b73d04, #1a0b04 62%, color-mix(in srgb, #b73d04 62%, #ff8524));
+  --surface-glass: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+  --surface-gradient: var(--cm-panel);
+  --surface-hover: var(--surface-4);
+  --surface-selected: var(--surface-active);
+  --text-primary:var(--t-ga);
+  --text-secondary:color-mix(in srgb,var(--t-ga) 68%,white);
+  --bg-app-deep:color-mix(in srgb,var(--t-active) 10%,white);
+  --bg-surface:color-mix(in srgb,#fbfcfd 98%,var(--t-active));
+  --bg-surface-2:color-mix(in srgb,#edf1f3 97%,var(--t-active));
+  --bg-input:var(--bg-app-deep);
+  --card-solid:var(--bg-surface);
+  --card-solid-2:var(--bg-surface-2);
+  --inner-card-gray:color-mix(in srgb,var(--t-active) 16%,white);
+  --inner-card-gray-border:color-mix(in srgb,var(--t-active) 28%,white);
+  --surface-border:color-mix(in srgb,var(--t-active) 18%,transparent);
+  --bg-nav: var(--bg-surface);
+  --surface-4: var(--inner-card-gray);
+  --surface-active: color-mix(in srgb, #b73700 22%, white);
+  --cm-panel: linear-gradient(153deg, color-mix(in srgb, #ffffff 80%, #ffffff), color-mix(in srgb, #fbfcfd 80%, #fffcf8) 35%, color-mix(in srgb, #f4f6f8 80%, #fcf4ed) 82%);
+  --cm-edge: linear-gradient(145deg, color-mix(in srgb, #c5d2dc 80%, #eac3a2), color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #eac3a2) 50%, white) 16%, color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #eac3a2) 36%, color-mix(in srgb, #fbfcfd 80%, #fffcf8)) 48%, color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #eac3a2) 68%, color-mix(in srgb, #fbfcfd 80%, #fffcf8)));
+  --cm-tile: linear-gradient(152deg, color-mix(in srgb, #fff8f0 78%, #fce9d8), color-mix(in srgb, #fce9d8 62%, color-mix(in srgb, #c5d2dc 80%, #eac3a2)) 40%, color-mix(in srgb, #fce9d8 44%, color-mix(in srgb, #c5d2dc 80%, #eac3a2)) 86%);
+  --cm-inner-edge: linear-gradient(145deg, color-mix(in srgb, #c5d2dc 80%, #eac3a2), color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #eac3a2) 34%, #fce9d8), color-mix(in srgb, color-mix(in srgb, #c5d2dc 80%, #eac3a2) 76%, #fce9d8));
+  --cm-row: color-mix(in srgb, #fcedde 85%, white);
+  --cm-row-hover: color-mix(in srgb, #c5d2dc 80%, #eac3a2);
+}

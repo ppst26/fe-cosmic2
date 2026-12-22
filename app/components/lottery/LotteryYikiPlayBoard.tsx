@@ -2,10 +2,12 @@
 
 import React, { useMemo } from "react";
 import { EmptyState } from "../ui/StatusState";
-import { YikiBetBoard } from "./yiki/YikiBetBoard";
+import { ClassicBoard } from "./ClassicBoard";
 import { LotteryBetResultDialog } from "./LotteryBetResultDialog";
 import { useYikiBoard } from "@/app/hooks/api/lottery";
 import { LoadingState } from "../ui/StatusState";
+import { snapshotMarket } from "@/lib/lottery/memberMarkets";
+import { isMockMode } from "@/lib/api/mock";
 import { lotteryPlayMarketMeta, resolveLotteryPlayRound } from "@/lib/lottery/resolvePlayRound";
 import { useYikiStyleBetSubmit } from "@/app/hooks/useLotteryBetSubmit";
 import { useLotteryI18n } from "./useLotteryI18n";
@@ -30,7 +32,12 @@ export function LotteryYikiPlayBoard({
   const yikiBoardResource = useYikiBoard();
   const yikiBoard = yikiBoardResource.data;
   const playRound = useMemo(
-    () => resolveLotteryPlayRound(marketSlug, roundId),
+    () => {
+      const row = resolveLotteryPlayRound(marketSlug, roundId);
+      const market = snapshotMarket(marketSlug, new Date());
+      if (!row || !isMockMode() || !market.closeAt || market.round !== roundId) return row;
+      return { ...row, closeAt: market.closeAt };
+    },
     [marketSlug, roundId],
   );
   const marketMeta = useMemo(() => lotteryPlayMarketMeta(marketSlug), [marketSlug]);
@@ -69,20 +76,13 @@ export function LotteryYikiPlayBoard({
 
   return (
     <>
-      <YikiBetBoard
-        round={round}
-        groups={yikiBoard.groups}
-        betTypes={yikiBoard.betTypes}
-        settlementTypes={yikiBoard.settlement}
-        backHref={backHref}
-        marketTitle={t(marketMeta.titleKey)}
-        flagLabel={marketMeta.flagLabel}
-        flagTone={marketMeta.flagTone}
-        marketSlug={marketSlug}
-        onStepChange={onStepChange}
-        onSubmit={onSubmit}
-        isSubmitting={isSubmitting}
-      />
+      <ClassicBoard key={round.id} closeAt={round.closeAt} marketSlug={marketSlug} title={t(marketMeta.titleKey)}
+        types={Object.values(yikiBoard.settlement).map(type => ({
+          id: type.id, label: t(type.labelKey), rate: type.payoutRate,
+          digits: yikiBoard.betTypes.find(b => b.settlementTypeIds.includes(type.id))?.digits ?? 3,
+        }))}
+        backHref={backHref} onStepChange={onStepChange} busy={isSubmitting}
+        onSubmit={rows => onSubmit(rows.map(r => ({ ...r, settlementTypeId: r.typeKey })))}/>
       <LotteryBetResultDialog state={dialog} onClose={closeDialog} />
     </>
   );

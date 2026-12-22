@@ -1,5 +1,6 @@
 "use client";
 
+import { useFeatureChromeMode } from "@/components/layout/FeatureChromeContext";
 import React from "react";
 import { PageSubHeader } from "@/components/layout/PageSubHeader";
 import { HeaderWithGameNav } from "@/components/layout/HeaderWithGameNav";
@@ -10,6 +11,9 @@ import { useT } from "@/lib/i18n/I18nProvider";
 
 export default function ShopPage() {
   const t = useT("rewards");
+
+  const mode = useFeatureChromeMode();
+  if (mode === "hub") return <GemsStorePageContent embedded />;
 
   return (
     <div className="min-h-screen page text-white flex flex-col selection:bg-purple-500 selection:text-[#0d141d]">

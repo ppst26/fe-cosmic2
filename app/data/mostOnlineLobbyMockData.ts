@@ -59,4 +59,13 @@ export const MOST_ONLINE_LOBBY_ITEMS: MostOnlineLobbyItem[] = [
     onlineCount: 14_320,
     showHot: true,
   },
+  {
+    id: "most-online-jili",
+    brandName: "JILI",
+    tagline: "JILI GAMES",
+    href: "/slots/jili",
+    coverSrc: "/slots/JILI.webp",
+    onlineCount: 6_850,
+    showHot: true,
+  },
 ];

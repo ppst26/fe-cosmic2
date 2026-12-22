@@ -1,0 +1,177 @@
+/* Opaque member surfaces. Tint neutrals lightly so that the accent stays legible. */
+html[data-theme][data-mode="light"] {
+  --member-shell: #fff;
+  --member-card: #edf2f8;
+  --member-card-gradient: linear-gradient(153deg, #f2f6fa, var(--member-card) 70%);
+  --page-card-gradient: linear-gradient(153deg, #fff, #f9fbfe);
+  --member-inset: #fff;
+  --member-control: #e4ecf4;
+  --member-heading: #dfe9f3;
+  --member-row: #f9fbfe;
+  --member-row-alt: #edf3f9;
+  --member-secondary: #405164;
+  --member-danger: #ac2637;
+  --member-danger-bg: #fcecef;
+  --member-pending: #78410b;
+  --member-pending-bg: #f8e7c9;
+  --member-success: #116038;
+  --member-success-bg: #cfeada;
+}
+html[data-theme][data-mode="dark"] {
+  --member-shell: #0d1116;
+  --member-card: color-mix(in srgb, #192029 98%, var(--t-active));
+  --member-card-gradient: linear-gradient(153deg, var(--member-card), #121820 85%);
+  --page-card-gradient: var(--member-card-gradient);
+  --member-inset: color-mix(in srgb, #242d37 98%, var(--t-active));
+  --member-control: #303c48;
+  --member-heading: #2c3742;
+  --member-row: #171e26;
+  --member-row-alt: #202933;
+  --member-secondary: #c6d2dc;
+  --member-danger: #ffb3bb;
+  --member-danger-bg: #442731;
+  --member-pending: #ffd085;
+  --member-pending-bg: #453524;
+  --member-success: #79efb6;
+  --member-success-bg: #163e34;
+}
+
+/* Remove elevation without losing keyboard focus indicators. */
+html[data-theme][data-mode] body {
+  &, *, *::before, *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  [class*="drop-shadow"], [style*="drop-shadow"] { filter: none !important }
+  :focus-visible {
+    outline: 2px solid var(--t-active) !important;
+    outline-offset: 2px;
+  }
+}
+
+/* Panels outside of the standard dialog shell, including portalled menu content. */
+html[data-theme][data-mode] {
+  :is(.member-menu .menu-grid, .member-menu .menu-account, .drawer-aside .dialog-surface, .theme-menu-entry) {
+    background: var(--member-card-gradient);
+  }
+  .theme-menu-entry { color: var(--text-primary); cursor: pointer }
+  .drawer-aside .theme-menu-entry { margin-top: 1rem }
+  .theme-menu-entry:is(:hover, :focus-visible) { background: var(--member-control) }
+  .notification-popover .dialog-surface, .member-status { background: var(--member-card-gradient) }
+  .drawer-aside a.dialog-surface:hover { background: var(--dr-hover) }
+}
+
+html[data-theme][data-mode="light"] .feature-chrome-body:has(.member-content) {
+  background-color: var(--member-shell);
+}
+
+/* Standalone pages use the page palette outside the member sections. */
+html[data-theme][data-mode] .feature-chrome-body {
+  :is(.surface, .surface-tab:not([aria-selected=true]), .tx-history-panel:not(.tx-history-panel--embedded)) {
+    background: var(--page-card-gradient);
+    border: 0;
+  }
+  .dialog-surface { background: var(--member-card-gradient) }
+  .surface .dialog-surface { background: var(--member-inset) }
+  .surface-tab::before { content: none }
+}
+
+html[data-theme][data-mode] :is([role="dialog"], [role="alertdialog"], dialog,
+  .m-dialog-panel, .cosmic-modal-shell, .cosmic-mobile-sheet, .cosmic-bottom-sheet, .theme-drawer, .member-content) {
+  --bg-surface: var(--member-card);
+  --bg-surface-2: var(--member-card);
+  --bg-nav: var(--member-card);
+  --card-solid: var(--member-card);
+  --card-solid-2: var(--member-inset);
+  --surface-1: var(--member-card);
+  --surface-2: var(--member-card);
+  --surface-3: var(--member-control);
+  --surface-4: var(--member-control);
+  --surface-gradient: var(--member-card-gradient);
+  --text-secondary: var(--member-secondary);
+  --text-muted: var(--member-secondary);
+  --semantic-reward: var(--t-active);
+  --semantic-success: var(--member-success);
+  --semantic-neutral: var(--member-secondary);
+  --semantic-muted: var(--member-secondary);
+  --semantic-warning: var(--member-pending);
+  --semantic-danger: var(--member-danger);
+  --cta-primary-highlight: none;
+  --cta-primary-rim: none;
+  --cash-track: var(--member-card);
+  --cash-control: var(--member-control);
+
+  &:is(.m-dialog-panel, .cosmic-modal-shell, .cosmic-mobile-sheet, .cosmic-bottom-sheet,
+        .theme-drawer, .notification-popover, .cb-dialog, dialog) {
+    background: var(--member-shell) !important;
+    border: 0;
+  }
+  /* Only card containers get an image. Nested content keeps opaque color tokens. */
+  :is(.surface, .dialog-surface, .wallet-surface-card, .surface-tab:not([aria-selected=true]),
+      .check-day, .tx-history-panel:not(.tx-history-panel--embedded)) {
+    background: var(--member-card-gradient);
+    border: 0;
+    --bg-nav: var(--member-inset);
+    --surface-1: var(--member-inset);
+    --surface-2: var(--member-inset);
+    --surface-3: var(--member-inset);
+    --bg-surface: var(--member-inset);
+    --bg-surface-2: var(--member-inset);
+    --cash-control: var(--member-inset);
+    --surface-gradient: var(--member-inset);
+    :is(.surface, .dialog-surface, .wallet-surface-card, .member-status, .surface-tab:not([aria-selected=true])) {
+      background: var(--member-inset);
+    }
+  }
+  :is(.surface, .surface-tab, .wallet-surface-card, .dialog-surface)::before { content: none }
+  .referral-link-well { background: var(--member-inset); border: 0 }
+  :is(.text-zinc-400, .text-zinc-500, .text-zinc-600) { color: var(--member-secondary) }
+  :is(.member-logout, .member-logout:hover) {
+    color: var(--member-danger);
+    background: var(--member-danger-bg);
+    font-weight: 600;
+  }
+  .dialog-date { font-weight: 700 }
+  :is(.member-status, .member-status > div, .btn-primary, .button-dark-purple, .cosmic-cta-primary) {
+    border: 0;
+  }
+  :is([role="tablist"], .dialog-tabs) { background: var(--member-card); border: 0 }
+  .cosmic-line-tablist { border-radius: var(--radius-control); padding: 4px; gap: 4px }
+  .cosmic-line-tab { border-radius: calc(var(--radius-control) - 3px) }
+  .cosmic-line-tablist::before, .cosmic-line-tab.is-active::after, .cosmic-line-tab-thumb { display: none }
+  .dialog-tabs > button[aria-pressed="true"],
+  &.cashier-panel button[aria-pressed="true"],
+  :is([role="tab"][aria-selected="true"], .primary-badge, .gold-tab:not(:disabled)) {
+    background: var(--primary-gradient);
+    color: var(--primary-text) !important;
+  }
+  :is(.text-display-accent, .text-display-reward, .cosmic-value--reward, [class*="text-[var(--gold-"]) {
+    color: var(--t-active);
+  }
+  .check-day--claimed { background: var(--member-success-bg) }
+  .check-day--available { background: color-mix(in srgb, var(--member-card) 84%, var(--t-active)) }
+  .check-day > div:last-child > span:not(.gold-tab) {
+    background: var(--member-inset);
+    color: var(--text-primary);
+  }
+}
+
+/* Shared by native tables, the referral grids, history, and the lottery board. */
+html[data-theme][data-mode] {
+  :is(thead tr, .data-heading, [role="row"]:has([role="columnheader"]), .dialog-date) {
+    background: var(--member-heading) !important;
+    color: var(--text-primary);
+  }
+  :is(tbody tr, .data-rows > *, [role="rowgroup"] > [role="row"], .dialog-row, .hof-table__row) {
+    background: var(--member-row) !important;
+    border-block: 0;
+    &:nth-child(even) { background: var(--member-row-alt) !important }
+    &:hover { background: var(--member-control) !important }
+  }
+  table :is(th, td) {
+    background: inherit;
+    border-block: 0;
+  }
+  table thead th { color: var(--text-primary) }
+  .hof-table__row .text-emerald-400 { color: var(--member-success) }
+}

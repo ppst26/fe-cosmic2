@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, type RefObject } from "react";
 
 const DEFAULT_INTERVAL_MS = 5500;
 
-/** ช่วงรอระหว่างสไลด์แบนเนอร์ hero (มือถือ + desktop peek) */
+/** ช่วงรอระหว่างสไลด์แบนเนอร์ hero (มือถือ + desktop) */
 export const HERO_CAROUSEL_AUTOPLAY_MS = 4000;
 
 type UseCarouselAutoplayOptions = {
@@ -14,7 +14,7 @@ type UseCarouselAutoplayOptions = {
 };
 
 /**
- * เลื่อนสไลด์อัตโนมัติวนลูป — ใช้ใน WelcomeBanner และ HomeDesktopPeekCarousel
+ * เลื่อนสไลด์อัตโนมัติวนลูป — ใช้ร่วมกันบนมือถือและเดสก์ท็อป
  */
 export function useCarouselAutoplay(
   enabled: boolean,
@@ -24,7 +24,9 @@ export function useCarouselAutoplay(
   const intervalMs = options?.intervalMs ?? DEFAULT_INTERVAL_MS;
   const rootRef = options?.rootRef;
   const onAdvanceRef = useRef(onAdvance);
-  onAdvanceRef.current = onAdvance;
+  useEffect(() => {
+    onAdvanceRef.current = onAdvance;
+  }, [onAdvance]);
 
   const pausedUntilRef = useRef(0);
   const hoverPausedRef = useRef(false);

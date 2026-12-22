@@ -16,14 +16,14 @@ export function ProviderLogoMarquee({ items }: ProviderLogoMarqueeProps) {
 
   const renderGroup = (groupKey: string, ariaHidden?: boolean) => (
     <div
-      className="provider-logo-marquee__group flex shrink-0 items-center gap-12 px-6 sm:gap-[4.5rem] sm:px-9"
+      className="provider-logo-marquee__group flex shrink-0 items-center gap-5 pr-5"
       aria-hidden={ariaHidden || undefined}
     >
       {items.map((item) => (
         <Link
           key={`${groupKey}-${item.id}`}
           href={item.href}
-          className="provider-logo-marquee__link flex h-10 w-[clamp(6.25rem,13vw,9.5rem)] shrink-0 items-center justify-center"
+          className="provider-logo-marquee__link flex h-14 w-[clamp(6.5rem,13vw,9.5rem)] shrink-0 items-center justify-center px-4 py-2.5"
           aria-label={t("providers.logoAriaLabel", { name: item.name })}
           tabIndex={ariaHidden ? -1 : undefined}
         >

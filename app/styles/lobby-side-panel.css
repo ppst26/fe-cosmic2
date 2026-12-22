@@ -1,8 +1,94 @@
-/* วิดเจ็ตข้างหน้าแรก — มุมตรง (ทับ --radius-card ของ .surface) */
+/* แผงกิจกรรมและโปรโมชั่นในหน้าล็อบบี้ */
 .lobby-side-panel {
-  border-radius: 0 !important;
+  border-radius: var(--radius-panel);
 }
 
 .lobby-side-panel .card-head {
-  border-radius: 0 !important;
+  border-radius: var(--radius-panel);
+}
+
+/* ---- หัวแผง: ไอคอนวงกลมทอง + ขีดทองบางๆ ใต้หัว ---- */
+.lobby-side-panel {
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.45);
+  border: 1px solid color-mix(in srgb, var(--border-gold) 22%, transparent) !important;
+}
+
+.lobby-side-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: -0.25rem -0.25rem 0.75rem;
+  padding: 0.25rem 0.25rem 0.75rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--border-gold) 35%, transparent);
+}
+
+.lobby-side-panel__icon {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--t-action);
+  color: var(--t-at);
+  box-shadow: var(--shadow-gold-strong, 0 0 12px rgba(255, 200, 80, 0.35));
+}
+
+.lobby-side-panel__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  flex-shrink: 0;
+  padding: 0.25rem 0.5rem 0.25rem 0.75rem;
+  border: 1px solid color-mix(in srgb, white 14%, transparent);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary, #d4d4d8);
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.lobby-side-panel__more:hover {
+  color: #fff;
+  border-color: var(--border-gold);
+  background: color-mix(in srgb, var(--border-gold) 12%, transparent);
+}
+
+/* ---- การ์ด/แถว ---- */
+.lobby-side-panel__card,
+.lobby-side-panel__hero {
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, white 8%, transparent);
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.lobby-side-panel__card:hover,
+.lobby-side-panel__hero:hover {
+  border-color: var(--border-gold);
+  box-shadow: 0 8px 22px -6px rgba(0, 0, 0, 0.6), 0 0 0 1px color-mix(in srgb, var(--border-gold) 40%, transparent);
+}
+
+.lobby-side-panel__row {
+  border-radius: var(--radius-card);
+  background: var(--cm-row, var(--bg-app));
+  border: 1px solid color-mix(in srgb, white 6%, transparent);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.lobby-side-panel__row:hover {
+  background: var(--cm-row-hover, var(--bg-surface-2));
+  border-color: color-mix(in srgb, var(--border-gold) 60%, transparent);
+}
+
+/* ปุ่ม CTA ทองบนการ์ดฮีโร่ */
+.lobby-side-panel__cta {
+  padding: 0.375rem 0.875rem;
+  border-radius: 999px;
+  background: var(--primary-gradient);
+  color: var(--primary-text);
+  font-size: 0.75rem;
+  font-weight: 800;
+  box-shadow: var(--shadow-gold-strong, 0 0 12px rgba(255, 200, 80, 0.35));
 }

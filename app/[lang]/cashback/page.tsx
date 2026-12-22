@@ -1,5 +1,6 @@
 "use client";
 
+import { useFeatureChromeMode } from "@/components/layout/FeatureChromeContext";
 import React, { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import type { CashbackTabId } from "@/app/types/cashback";
@@ -9,6 +10,7 @@ import { useT } from "@/lib/i18n/I18nProvider";
 
 function CashbackPageInner() {
   const searchParams = useSearchParams();
+  const mode = useFeatureChromeMode();
   const t = useT("cashback");
 
   const tabParam = searchParams.get("tab");
@@ -16,7 +18,7 @@ function CashbackPageInner() {
 
   return (
     <LoggedInStandaloneShell title={t("pageTitle")} breadcrumbLabel={t("pageTitle")} activeCat="home">
-      <CashbackPageContent initialTab={initialTab} />
+      <CashbackPageContent initialTab={initialTab} embedded={mode === "hub"} />
     </LoggedInStandaloneShell>
   );
 }

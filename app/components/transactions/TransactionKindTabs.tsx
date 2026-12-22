@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "@/lib/i18n/navigation";
 import { useMemo } from "react";
 import type { TransactionKind, TransactionKindTab } from "@/app/types/transaction";
 import { CosmicLineTabs } from "../ui/CosmicLineTabs";
@@ -16,14 +17,17 @@ interface TransactionKindTabsProps {
  */
 export function TransactionKindTabs({ tabs, activeKind, onSelect }: TransactionKindTabsProps) {
   const t = useT("transactions");
-  const items = useMemo(() => tabs.map((tab) => ({ id: tab.id, label: t(tab.labelKey) })), [tabs, t]);
+  const feature = usePathname() !== "/";
+  const items = useMemo(() => tabs
+    .filter(tab => !feature || tab.id === "deposit" || tab.id === "withdraw" || activeKind === tab.id)
+    .map(tab => ({ id: tab.id, label: t(tab.labelKey) })), [tabs, t, feature, activeKind]);
   return (
     <CosmicLineTabs
       tabs={items}
       activeId={activeKind}
       onSelect={onSelect}
       ariaLabel={t("kindTabs.aria")}
-      columns={4}
+      columns={items.length === 2 ? 2 : items.length === 3 ? 3 : 4}
     />
   );
 }

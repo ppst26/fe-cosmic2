@@ -1,5 +1,6 @@
 "use client";
 
+import { useCosmicDesign } from "@/lib/theme";
 import React from "react";
 import Link from "@/lib/i18n/navigation";
 import { HeroSection } from "@/components/HeroBanner";
@@ -27,15 +28,16 @@ function viewAllLink(href: string | undefined): string | null {
 /**
  * เนื้อหากลางหน้าแรก (hero · marquee · เกม · Hall of Fame) — header/nav/footer อยู่ใน LobbyShell ที่คงอยู่ข้ามหมวด
  */
-export function HomePageBody({ content }: { content: LobbyContent }) {
+export function HomePageBody({ content, children }: React.PropsWithChildren<{ content: LobbyContent }>) {
   const t = useT("home");
-  const { banners, games } = content;
-  const heroItems = banners.peek.length > 0 ? banners.peek : banners.promoCarousel;
+  const cosmic = useCosmicDesign();
+  if (cosmic) return <GameLobbySection content={content}>{children}</GameLobbySection>;
+  const { games } = content;
 
   return (
     <>
       {/* 2. Hero Carousel Banner */}
-      <HeroSection items={heroItems} welcomeItems={banners.welcomeSlides} />
+      <HeroSection />
 
       {/* 3. Marquee Announcement */}
       <MarqueeTicker messages={content.announcements} />
@@ -50,20 +52,14 @@ export function HomePageBody({ content }: { content: LobbyContent }) {
 
       {/* 5. Main Content Layout Grid (Desktop Only) */}
       <main className="hidden md:block flex-1 w-full max-w-[var(--lobby-content-max)] mx-auto px-4 lg:px-6 py-4 space-y-6">
-        {/* แถบบน: ทางลัด + แนะนำเกมแตกดี | กิจกรรมที่น่าสนใจ */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6">
-          <div className="lg:col-span-8 xl:col-span-9 space-y-4">
-            <QuickActionCards />
-            <HotJackpotRecommend data={content.hotJackpots} />
-          </div>
-          <div className="lg:col-span-4 xl:col-span-3">
-            <LobbyActivitiesWidget tournaments={content.tournaments} />
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6">
-          {/* Main Feed Column (75%) */}
+          {/* คอลัมน์หลัก: ทางลัด + แนะนำเกมแตกดี + ฟีดเกม */}
           <div className="lg:col-span-8 xl:col-span-9 space-y-6">
+            <div className="space-y-4">
+              <QuickActionCards />
+              <HotJackpotRecommend data={content.hotJackpots} />
+            </div>
+
             <Reveal>
               <MostOnlineSection items={content.mostOnline} />
             </Reveal>
@@ -119,12 +115,11 @@ export function HomePageBody({ content }: { content: LobbyContent }) {
             })}
           </div>
 
-          {/* Right Sidebar Widgets Column (25%) */}
-          <div className="lg:col-span-4 xl:col-span-3">
-            <Reveal>
-              <LobbyPromotionsWidget />
-            </Reveal>
-          </div>
+          {/* รางขวาเดียว (sticky): กิจกรรม + โปรโมชั่น — ไม่เหลือช่องว่างระหว่างแผง */}
+          <aside className="space-y-4 self-start lg:sticky lg:top-[6.5rem] lg:col-span-4 xl:col-span-3">
+            <LobbyActivitiesWidget tournaments={content.tournaments} />
+            <LobbyPromotionsWidget />
+          </aside>
         </div>
       </main>
 

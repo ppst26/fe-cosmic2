@@ -13,14 +13,13 @@ type HubNavLinkProps = Omit<LinkProps, "href"> & {
   className?: string;
   children: React.ReactNode;
   title?: string;
+  style?: React.CSSProperties;
   /** ตัวเลือกเปิด hub บน desktop (override parse จาก query) */
   openOptions?: OpenHubOptions;
   onClick?: React.MouseEventHandler<HTMLAnchorElement>;
 };
 
-/**
- * ลิงก์ hub — มือถือไป route ปกติ · desktop (lg+) เปิด modal กลางจอ
- */
+/** Promotions and activities open in a dialog at every breakpoint. */
 export function HubNavLink({
   href,
   className,
@@ -34,11 +33,10 @@ export function HubNavLink({
 
   const handleClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     onClick?.(event);
-    if (event.defaultPrevented) return;
-
-    if (!getIsDesktopViewport()) return;
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
     const parsed = parseHubFromHref(href);
+    if (!getIsDesktopViewport() && parsed.id !== "promotions" && parsed.id !== "activities") return;
     if (!parsed.id) return;
 
     event.preventDefault();

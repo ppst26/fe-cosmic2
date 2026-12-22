@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "@/lib/i18n/navigation";
-import { useLotterySlipFirstPage } from "@/app/hooks/api/lotterySlips";
+import { useMemberSlips } from "@/app/hooks/api/pendingSlipRange";
 import { PromoTicketIcon } from "../ui/Icons";
 import { cn } from "@/lib/utils";
 import { useLotteryI18n } from "./useLotteryI18n";
@@ -10,15 +10,11 @@ import { useLotteryI18n } from "./useLotteryI18n";
 /**
  * ปุ่ม "โพยของฉัน" บนหัวหน้าแรกหวย (/lottery) — ไปหน้ารายการโพย /lottery/slips
  * ป้ายตัวเลข = จำนวนโพยที่กำลังดำเนินการ (เฉพาะผู้ใช้ที่ login · ผู้เยี่ยมชมกดแล้ว proxy พาไปเปิด login)
- * ใช้ cache key เดียวกับแท็บ "กำลังดำเนินการ" ของหน้าโพย → กดเข้าไปแล้วรายการขึ้นทันที
  */
 export function LotterySlipsEntryButton({ className }: { className?: string }) {
   const { t } = useLotteryI18n();
-  const pending = useLotterySlipFirstPage(
-    { scope: "pending", market: "", result: "", range: "" },
-    () => ({ scope: "pending" }),
-  );
-  const count = pending.data?.summary.count ?? 0;
+  const slips = useMemberSlips();
+  const count = slips.data?.filter(row => row.status === "submitted").length ?? 0;
 
   return (
     <Link

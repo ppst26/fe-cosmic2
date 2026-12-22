@@ -42,7 +42,7 @@ function JackpotCard({ item, className = "" }: { item: HotJackpotRecommendItem; 
     <Link
       href={item.href}
       data-hot-jackpot-card
-      className={`hot-jackpot-card group flex h-[5.75rem] w-[min(100%,17.5rem)] shrink-0 snap-start items-stretch gap-0 rounded-none border border-[var(--t-ga,var(--primary-start))] bg-[radial-gradient(ellipse_90%_80%_at_50%_100%,color-mix(in_srgb,var(--t-ga,var(--primary-start))_38%,transparent),transparent_75%)] bg-[color:var(--bg-surface)] p-0 transition hover:border-[var(--t-gb,var(--primary-end))] hover:brightness-105 no-underline sm:h-24 sm:w-72 ${className}`}
+      className={`hot-jackpot-card group flex h-[5.75rem] w-[min(100%,17.5rem)] shrink-0 snap-start items-stretch gap-0 rounded-[var(--radius-card)] border-0 bg-[radial-gradient(ellipse_90%_80%_at_50%_100%,color-mix(in_srgb,var(--t-ga,var(--primary-start))_38%,transparent),transparent_75%)] bg-[color:var(--bg-surface)] p-0 transition hover:brightness-105 no-underline sm:h-24 sm:w-72 ${className}`}
     >
       <div className="hot-jackpot-card__cover relative h-full w-[5.75rem] shrink-0 bg-[var(--bg-nav)] sm:w-24">
         <Image src={item.coverSrc} alt="" fill sizes="96px" className="object-cover object-center" />
@@ -146,10 +146,6 @@ export function HotJackpotRecommend({ data, className = "" }: { data: HotJackpot
           {t("hotJackpot.title")}
         </h2>
       </div>
-      <div
-        className="h-px w-full bg-gradient-to-r from-transparent via-[var(--t-ga,var(--primary-start))] to-transparent"
-        aria-hidden="true"
-      />
       <div
         ref={trackRef}
         className="hot-jackpot-track -mx-1 mt-3 flex gap-3 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden snap-x snap-mandatory"

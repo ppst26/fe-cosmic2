@@ -1,5 +1,7 @@
 "use client";
 
+import { isMockMode } from "@/lib/api/mock";
+import { useLocale, usePathname } from "@/lib/i18n/navigation";
 import React from "react";
 import dynamic from "next/dynamic";
 import { OverlayPanel } from "./OverlayPanel";
@@ -39,7 +41,8 @@ const DailyCheckInPageContent = dynamic(() =>
 
 interface DesktopHubModalProps {
   hubId: DesktopHubId | null;
-  options: OpenHubOptions | undefined;
+  options?: OpenHubOptions;
+  children?: React.ReactNode;
   onClose: () => void;
 }
 
@@ -70,6 +73,7 @@ function HubModalBody({
           initialKind={options?.transactionKind ?? "deposit"}
         />
       ) : null}
+      {hubId === "held" ? <HeldBalance /> : null}
       {hubId === "account" ? <ProfileAccountPageContent embedded /> : null}
       {hubId === "referral" ? <ReferralPageContent embedded /> : null}
       {hubId === "gems-store" ? <GemsStorePageContent embedded /> : null}
@@ -89,13 +93,39 @@ function HubModalBody({
 /**
  * Modal hub บน desktop — โฮสต์เนื้อหาหน้าเดิมของ black-purple แบบ embedded ครบทุก hub
  */
-export function DesktopHubModal({ hubId, options, onClose }: DesktopHubModalProps) {
+function HeldBalance() {
+  const en = useLocale() === "en";
+  return <section className="space-y-5 py-3 text-center">
+    <div className="space-y-2 rounded-[var(--radius-card)] dialog-surface p-4">
+      <p>{en ? "Held funds" : "ยอดเงินค้าง"}</p>
+      <strong className="text-2xl">{isMockMode() ? "฿ 0.00" : "—"}</strong>
+      <p className="text-sm text-[var(--text-secondary)]">{en ? "Deposits made during an active promotion have not yet reached your main wallet." : "เงินที่โอนเข้ามาระหว่างติดโปรโมชั่น ยังไม่เข้ากระเป๋าหลัก"}</p>
+    </div>
+    <p>{isMockMode() ? en ? "No held funds" : "ไม่มียอดเงินค้าง" : en ? "Balance unavailable" : "ยังไม่มีข้อมูลยอดค้าง"}</p>
+  </section>;
+}
+
+const featureSizes: Partial<Record<DesktopHubId,string>> = {
+  held: "md:max-w-[440px] md:h-[min(90dvh,320px)]",
+  transactions: "md:max-w-[1040px] md:h-[min(88dvh,792px)]",
+  vip: "md:max-w-[1040px] md:h-[min(88dvh,701px)]",
+  referral: "md:max-w-[1040px] md:h-[min(88dvh,708px)]",
+  "check-in": "h-[min(88dvh,741px)] md:max-w-[640px] md:h-[min(88dvh,661px)]",
+  "gems-store": "md:max-w-[640px] md:h-[min(88dvh,660px)]",
+};
+
+export function DesktopHubModal({ hubId, options, onClose, children }: DesktopHubModalProps) {
   const t = useT("nav");
+  const feature = usePathname() !== "/";
+  const en = useLocale() === "en";
+  const heldTitle = en ? "Held wallet" : "กระเป๋ายอดค้าง";
   const hosted = hubId != null;
 
   const size = hubId ? getHubSheetSize(hubId) : "compact";
   const panelClassName =
-    size === "wide"
+    hubId === "account" ? "md:max-w-[min(92vw,480px)] md:h-[min(90dvh,680px)]"
+      : hubId === "transactions" || hubId === "vip" ? "md:max-w-[min(94vw,1040px)] md:h-[min(92dvh,752px)]"
+      : size === "wide"
       ? "md:max-w-[min(94vw,1040px)] md:min-h-[min(70dvh,560px)]"
       : "md:max-w-[min(92vw,720px)]";
 
@@ -104,11 +134,12 @@ export function DesktopHubModal({ hubId, options, onClose }: DesktopHubModalProp
       <OverlayPanel
         open={hosted}
         onClose={onClose}
-        title={hubId ? t(HUB_MODAL_TITLE_KEYS[hubId]) : ""}
-        panelClassName={panelClassName}
+        title={hubId === "held" ? heldTitle : hubId ? t(HUB_MODAL_TITLE_KEYS[hubId]) : ""}
+        closeAriaLabel={hubId === "held" ? (en ? "Close held wallet" : "ปิดกระเป๋ายอดค้าง") : undefined}
+        panelClassName={feature && hubId ? featureSizes[hubId] ?? panelClassName : panelClassName}
         zClassName="z-[85]"
       >
-        {hubId && hosted ? <HubModalBody hubId={hubId} options={options} /> : null}
+        {children ?? (hubId ? <HubModalBody hubId={hubId} options={options} /> : null)}
       </OverlayPanel>
     </>
   );

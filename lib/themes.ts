@@ -2,307 +2,281 @@
  * รายการธีม (สร้างจาก scripts/themes/gen-themes.js — อย่าแก้มือ) — colors/bgColor ใช้วาดการ์ดตัวอย่างใน ThemeCustomizerModal
  * ค่า token จริงอยู่ใน app/styles/themes.css
  */
-export const DEFAULT_THEME = "black-purple";
+export const DEFAULT_THEME = "doom";
 export const THEME_STORAGE_KEY = "themeColor";
 
 export interface ThemeOption {
   key: string;
   name: string;
   isDark: boolean;
-  /** solid = navbar เรียบ · gradient = ไล่สี */
-  group: "solid" | "gradient";
-  /** solid: tonal | complementary · gradient: mono | duo */
-  style: "tonal" | "complementary" | "mono" | "duo";
   colors: string[];
   bgColor: string;
 }
 
 export const THEMES: ThemeOption[] = [
   {
-    "key": "black-purple",
-    "name": "Black Purple",
+    "key": "doom",
+    "name": "Doom",
     "isDark": true,
-    "group": "gradient",
-    "style": "mono",
     "colors": [
-      "#4a1fc4",
-      "#0d1527",
-      "#1383b8"
+      "#171a1c",
+      "#060809",
+      "#c6ff0f"
     ],
-    "bgColor": "#090909"
+    "bgColor": "#060809"
   },
   {
-    "key": "thunder-x",
-    "name": "Thunder X",
-    "isDark": true,
-    "group": "gradient",
-    "style": "mono",
+    "key": "matcha",
+    "name": "Matcha",
+    "isDark": false,
     "colors": [
-      "#202020",
-      "#0b0d11",
-      "#ffd600"
+      "#c8d5dc",
+      "#f7f8fa",
+      "#b8f817"
     ],
-    "bgColor": "#0c0303"
-  },
-  {
-    "key": "sanim",
-    "name": "Sanim",
-    "isDark": true,
-    "group": "gradient",
-    "style": "mono",
-    "colors": [
-      "#202020",
-      "#0b0d11",
-      "#df6709"
-    ],
-    "bgColor": "#0c0303"
-  },
-  {
-    "key": "gatsby",
-    "name": "Gatsby",
-    "isDark": true,
-    "group": "gradient",
-    "style": "mono",
-    "colors": [
-      "#101421",
-      "#002830",
-      "#fef1cf"
-    ],
-    "bgColor": "#000000"
-  },
-  {
-    "key": "emerald-night",
-    "name": "Emerald Night",
-    "isDark": true,
-    "group": "gradient",
-    "style": "mono",
-    "colors": [
-      "#0f5c43",
-      "#052e22",
-      "#34d399"
-    ],
-    "bgColor": "#040b09"
-  },
-  {
-    "key": "crimson-noir",
-    "name": "Crimson Noir",
-    "isDark": true,
-    "group": "gradient",
-    "style": "mono",
-    "colors": [
-      "#9f1239",
-      "#4c0519",
-      "#fb7185"
-    ],
-    "bgColor": "#0b0506"
-  },
-  {
-    "key": "ocean-deep",
-    "name": "Ocean Deep",
-    "isDark": true,
-    "group": "gradient",
-    "style": "mono",
-    "colors": [
-      "#0e5a8a",
-      "#052a45",
-      "#38bdf8"
-    ],
-    "bgColor": "#03080d"
+    "bgColor": "#ecf1f4"
   },
   {
     "key": "graphite",
     "name": "Graphite",
     "isDark": true,
-    "group": "gradient",
-    "style": "mono",
     "colors": [
-      "#2b3038",
-      "#0e1013",
-      "#e2e8f0"
+      "#171a1c",
+      "#edf0f5",
+      "#b7c1cd"
     ],
-    "bgColor": "#07080a"
+    "bgColor": "#090a0b"
   },
   {
-    "key": "orchid",
-    "name": "Orchid",
-    "isDark": true,
-    "group": "gradient",
-    "style": "mono",
+    "key": "graphite-light",
+    "name": "Graphite",
+    "isDark": false,
     "colors": [
-      "#a21caf",
-      "#4a044e",
-      "#e879f9"
+      "#35383e",
+      "#f1f2f4",
+      "#edf0f5"
     ],
-    "bgColor": "#0c0610"
+    "bgColor": "#f1f2f4"
   },
   {
-    "key": "solid-violet",
-    "name": "Violet Solid",
+    "key": "navy",
+    "name": "Navy",
     "isDark": true,
-    "group": "solid",
-    "style": "tonal",
     "colors": [
-      "#2a1660",
-      "#4527a0",
-      "#a78bfa"
+      "#171a1c",
+      "#fff0c8",
+      "#ecc584"
     ],
-    "bgColor": "#17171b"
+    "bgColor": "#090f19"
   },
   {
-    "key": "solid-teal",
-    "name": "Teal Solid",
-    "isDark": true,
-    "group": "solid",
-    "style": "tonal",
+    "key": "navy-light",
+    "name": "Navy",
+    "isDark": false,
     "colors": [
-      "#0b3b3a",
-      "#0f766e",
-      "#2dd4bf"
+      "#123650",
+      "#f2f6fa",
+      "#fff0c8"
     ],
-    "bgColor": "#17171b"
+    "bgColor": "#f2f6fa"
   },
   {
-    "key": "solid-rose",
-    "name": "Rose Solid",
+    "key": "cosmic",
+    "name": "Cosmic",
     "isDark": true,
-    "group": "solid",
-    "style": "tonal",
     "colors": [
-      "#5b1230",
-      "#be185d",
-      "#f472b6"
+      "#171a1c",
+      "#b9b1ff",
+      "#749dff"
     ],
-    "bgColor": "#17171b"
+    "bgColor": "#0d0917"
   },
   {
-    "key": "solid-azure",
-    "name": "Azure Solid",
-    "isDark": true,
-    "group": "solid",
-    "style": "tonal",
+    "key": "cosmic-light",
+    "name": "Cosmic",
+    "isDark": false,
     "colors": [
-      "#0c2a5c",
-      "#1d4ed8",
-      "#60a5fa"
+      "#4831b4",
+      "#f5f3ff",
+      "#b9b1ff"
     ],
-    "bgColor": "#17171b"
+    "bgColor": "#f5f3ff"
   },
   {
-    "key": "solid-violet-gold",
-    "name": "Violet + Gold",
+    "key": "fjord",
+    "name": "Fjord",
     "isDark": true,
-    "group": "solid",
-    "style": "complementary",
     "colors": [
-      "#3b1a7a",
-      "#facc15",
-      "#facc15"
+      "#13253b",
+      "#194776",
+      "#84d8ff"
     ],
-    "bgColor": "#111114"
+    "bgColor": "#060f1d"
   },
   {
-    "key": "solid-teal-coral",
-    "name": "Teal + Coral",
-    "isDark": true,
-    "group": "solid",
-    "style": "complementary",
+    "key": "fjord-light",
+    "name": "Fjord",
+    "isDark": false,
     "colors": [
-      "#0b4a47",
-      "#fb7185",
-      "#fb7185"
+      "#155283",
+      "#edf6ff",
+      "#84d8ff"
     ],
-    "bgColor": "#111114"
+    "bgColor": "#edf6ff"
   },
   {
-    "key": "solid-navy-orange",
-    "name": "Navy + Orange",
+    "key": "mulberry",
+    "name": "Mulberry",
     "isDark": true,
-    "group": "solid",
-    "style": "complementary",
     "colors": [
-      "#14306e",
-      "#f97316",
-      "#fb923c"
+      "#301d2d",
+      "#692948",
+      "#ffacc7"
     ],
-    "bgColor": "#1d1d22"
+    "bgColor": "#190d19"
   },
   {
-    "key": "solid-crimson-mint",
-    "name": "Crimson + Mint",
-    "isDark": true,
-    "group": "solid",
-    "style": "complementary",
+    "key": "mulberry-light",
+    "name": "Mulberry",
+    "isDark": false,
     "colors": [
-      "#6b0f2c",
-      "#34d399",
-      "#34d399"
+      "#872952",
+      "#fff1f5",
+      "#ffacc7"
     ],
-    "bgColor": "#111114"
+    "bgColor": "#fff1f5"
   },
   {
-    "key": "grad-mocha",
-    "name": "Mocha",
+    "key": "terracotta",
+    "name": "Terracotta",
     "isDark": true,
-    "group": "gradient",
-    "style": "mono",
     "colors": [
-      "#78350f",
-      "#271405",
-      "#e0b184"
+      "#30201b",
+      "#703c29",
+      "#ffb17b"
     ],
-    "bgColor": "#17171b"
+    "bgColor": "#180f0d"
   },
   {
-    "key": "duo-violet-gold",
-    "name": "Violet → Gold",
-    "isDark": true,
-    "group": "gradient",
-    "style": "duo",
+    "key": "terracotta-light",
+    "name": "Terracotta",
+    "isDark": false,
     "colors": [
-      "#4c1d95",
-      "#2a1660",
-      "#facc15"
+      "#893914",
+      "#fff4e9",
+      "#ffb17b"
     ],
-    "bgColor": "#111114"
+    "bgColor": "#fff4e9"
   },
   {
-    "key": "duo-wine-teal",
-    "name": "Wine → Teal",
+    "key": "lagoon",
+    "name": "Lagoon",
     "isDark": true,
-    "group": "gradient",
-    "style": "duo",
     "colors": [
-      "#7a1236",
-      "#3a0f22",
-      "#2dd4bf"
+      "#102c2d",
+      "#105254",
+      "#64efd2"
     ],
-    "bgColor": "#17171b"
+    "bgColor": "#061616"
   },
   {
-    "key": "duo-navy-coral",
-    "name": "Navy → Coral",
-    "isDark": true,
-    "group": "gradient",
-    "style": "duo",
+    "key": "lagoon-light",
+    "name": "Lagoon",
+    "isDark": false,
     "colors": [
-      "#1b2f7a",
-      "#14214f",
-      "#fb7185"
+      "#00635c",
+      "#ecfaf5",
+      "#64efd2"
     ],
-    "bgColor": "#17171b"
+    "bgColor": "#ecfaf5"
   },
   {
-    "key": "duo-forest-amber",
-    "name": "Forest → Amber",
+    "key": "iris",
+    "name": "Iris",
     "isDark": true,
-    "group": "gradient",
-    "style": "duo",
     "colors": [
-      "#14532d",
-      "#0f3a22",
-      "#fbbf24"
+      "#211d39",
+      "#453883",
+      "#c4b0ff"
     ],
-    "bgColor": "#17171b"
+    "bgColor": "#100e20"
+  },
+  {
+    "key": "iris-light",
+    "name": "Iris",
+    "isDark": false,
+    "colors": [
+      "#56409c",
+      "#f4f1ff",
+      "#c4b0ff"
+    ],
+    "bgColor": "#f4f1ff"
+  },
+  {
+    "key": "crimson",
+    "name": "Crimson",
+    "isDark": true,
+    "colors": [
+      "#311220",
+      "#a51036",
+      "#ff546d"
+    ],
+    "bgColor": "#18060e"
+  },
+  {
+    "key": "crimson-light",
+    "name": "Crimson",
+    "isDark": false,
+    "colors": [
+      "#c00836",
+      "#fff2f4",
+      "#ff546d"
+    ],
+    "bgColor": "#fff2f4"
+  },
+  {
+    "key": "gold",
+    "name": "Gold",
+    "isDark": true,
+    "colors": [
+      "#30230f",
+      "#926100",
+      "#ffcf24"
+    ],
+    "bgColor": "#170f03"
+  },
+  {
+    "key": "gold-light",
+    "name": "Gold",
+    "isDark": false,
+    "colors": [
+      "#775000",
+      "#fff9e7",
+      "#ffcf24"
+    ],
+    "bgColor": "#fff9e7"
+  },
+  {
+    "key": "orange",
+    "name": "Orange",
+    "isDark": true,
+    "colors": [
+      "#361c0f",
+      "#b73d04",
+      "#ff8524"
+    ],
+    "bgColor": "#1a0b04"
+  },
+  {
+    "key": "orange-light",
+    "name": "Orange",
+    "isDark": false,
+    "colors": [
+      "#b73700",
+      "#fff4e9",
+      "#ff8524"
+    ],
+    "bgColor": "#fff4e9"
   }
 ];
 

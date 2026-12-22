@@ -15,7 +15,7 @@ export const MarqueeTicker: React.FC<MarqueeTickerProps> = ({ messages }) => {
   const noticeText = messages.join(" • ");
 
   return (
-    <div className="w-full" aria-label={t("announcement.ariaLabel")}>
+    <div className="mx-auto w-full max-w-[var(--lobby-content-max)] lg:px-6" aria-label={t("announcement.ariaLabel")}>
       <div className="relative flex items-center h-8 sm:h-10 px-3 sm:px-6 rounded-none bg-[var(--bg-surface)] overflow-hidden border-0">
         {/* Left Speaker Icon Badge */}
         <div className="flex items-center gap-2 pr-2 sm:pr-3 flex-shrink-0 z-10 bg-[var(--bg-surface)]">

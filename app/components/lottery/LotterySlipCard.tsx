@@ -1,7 +1,9 @@
 "use client";
 
+import { rejectedSlip } from "@/lib/lottery/memberSlips";
+
 import React from "react";
-import Link from "@/lib/i18n/navigation";
+import Link, { useLocale } from "@/lib/i18n/navigation";
 import type { LotterySubmittedSlip } from "@/app/types/lotterySlip";
 import { slipPendingState } from "@/lib/lottery/slipFilters";
 import { lotteryPlayMarketMeta } from "@/lib/lottery/resolvePlayRound";
@@ -37,6 +39,7 @@ export function formatSignedBaht(value: number): string {
  */
 export function LotterySlipCard({ slip, now }: { slip: LotterySubmittedSlip; now: Date }) {
   const { t, dateTime } = useLotteryI18n();
+  const en = useLocale() === "en";
   const meta = lotteryPlayMarketMeta(slip.market);
   const status = slipStatusKey(slip, now);
   const isSettled = slip.status !== "submitted";
@@ -44,7 +47,7 @@ export function LotterySlipCard({ slip, now }: { slip: LotterySubmittedSlip; now
   return (
     <Link
       href={`/lottery/slips/${slip.id}`}
-      className="lottery-slips-list__card flex flex-col gap-2 px-4 py-[0.85rem]"
+      className="lottery-slips-list__card flex min-h-41 flex-col justify-between gap-2 px-4 py-[0.85rem]"
     >
       <div className="flex items-center gap-2.5">
         <LotteryMarketIcon
@@ -56,31 +59,24 @@ export function LotterySlipCard({ slip, now }: { slip: LotterySubmittedSlip; now
         />
         <div className="min-w-0 flex-1">
           <p className="lottery-slips-list__id m-0 truncate">{t(meta.titleKey)}</p>
-          <p className="lottery-slips-list__meta m-0 truncate">{slip.drawLabel || t("round.current")}</p>
+          <p className="lottery-slips-list__meta m-0 truncate">{en ? "Draw " : "งวด "}{dateTime(slip.drawAt)}</p>
         </div>
-        <span className={valueClass(STATUS_ROLE[status], "shrink-0 text-xs font-medium")}>
-          {t(`slips.status.${status}`)}
+        <span className={valueClass(STATUS_ROLE[status], "shrink-0 rounded-full bg-[var(--surface-4)] px-2 py-1 text-xs font-bold")}>
+          {rejectedSlip(slip) ? (en ? "Rejected" : "ถูกปฏิเสธ") : slip.status === "submitted" && !en ? "รอตรวจสอบ" : t(`slips.status.${status}`)}
         </span>
       </div>
 
-      <p className="lottery-slips-list__meta m-0">
-        {isSettled && slip.settledAt
-          ? t("slips.card.settledAt", { date: dateTime(slip.settledAt) })
-          : t("slips.card.drawAt", { date: dateTime(slip.drawAt) })}
-      </p>
 
-      <div className="flex items-end justify-between gap-3 border-t border-[var(--border-subtle)]/50 pt-2">
-        <div className="min-w-0">
-          <p className="lottery-slips-list__meta m-0">{t("slip.itemCount", { count: slip.lines.length })}</p>
-          <p className="lottery-slips-list__stake m-0 tabular-nums">
-            {t("slips.stake", { amount: formatBaht(slip.totalStake) })}
-          </p>
+      <dl className="lotto-split">
+        <div><dt>{en ? "Stake" : "ยอดแทง"}</dt><dd className="text-lg font-bold">{formatBaht(slip.totalStake)}</dd></div>
+        <div className="text-center"><dt>{isSettled ? en ? "Net" : "ได้ / เสีย" : en ? "Result" : "ผลรางวัล"}</dt>
+          {isSettled && slip.winLoss !== null ? <dd className={signedMoneyValueClass(slip.winLoss,"text-lg font-bold")}>{formatSignedBaht(slip.winLoss)}</dd>
+            : <dd>{isSettled ? "–" : en ? "Awaiting result" : "รอผล"}</dd>}
         </div>
-        {isSettled && slip.winLoss !== null ? (
-          <span className={signedMoneyValueClass(slip.winLoss, "shrink-0 text-base font-medium tabular-nums")}>
-            {formatSignedBaht(slip.winLoss)}
-          </span>
-        ) : null}
+      </dl>
+      <div className="lottery-slips-list__meta flex items-center justify-between gap-2">
+        <span>{en ? "Purchased" : "ซื้อ"} {dateTime(slip.purchasedAt)}</span>
+        <span className="font-bold text-[var(--t-active)]">#{slip.shortId.replace(/^#/, "")}</span>
       </div>
     </Link>
   );

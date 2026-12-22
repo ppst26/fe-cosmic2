@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import { useLocale, usePathname } from "@/lib/i18n/navigation";
+import { referralProgram } from "@/lib/api/memberPreview";
 import Image from "next/image";
 import {
   Copy,
@@ -24,7 +26,7 @@ import { useUrlTab } from "@/app/hooks/useUrlTab";
 import { ResourceGate } from "@/app/components/ui/ResourceGate";
 import { LoginPrompt } from "@/app/components/ui/LoginPrompt";
 import { claimReferralEarnings, type ReferralEarningsData, type ReferralOverviewData } from "@/lib/api/referral";
-import { useWallet } from "@/app/hooks/api/account";
+import { useMemberWallet } from "@/app/hooks/api/memberWallet";
 import type { ReferralEarningPeriodId } from "@/app/types/referral";
 import { buildReferralLink, filterReferralEarningHistoryByPeriod } from "@/lib/domain/referral";
 import { formatReferralCurrency, formatReferralEarningDateTime, formatReferralRegisteredAt } from "@/lib/format";
@@ -32,7 +34,7 @@ import { REFERRAL_EARNING_PAGE_SIZE, REFERRAL_USERS_PAGE_SIZE } from "@/lib/uiCo
 import { useT } from "@/lib/i18n/I18nProvider";
 import { useFormat } from "@/lib/i18n/useFormat";
 
-type ReferralTab = "earning" | "users";
+type ReferralTab = "overview" | "earning" | "users";
 
 const parseReferralTab = (value: string | null): ReferralTab => (value === "users" ? "users" : "earning");
 
@@ -57,7 +59,7 @@ function Pager({
 }) {
   if (totalPages <= 1) return null;
   const btn =
-    "px-3 py-1 rounded-lg bg-[var(--bg-surface-2)] text-xs font-bold text-zinc-300 border border-white/[0.06] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed";
+    "px-3 py-1 rounded-lg bg-[var(--bg-surface-2)] text-xs font-bold text-zinc-300 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed";
   return (
     <div className="flex items-center justify-center gap-3 py-3" role="navigation" aria-label={label}>
       <button type="button" className={btn} disabled={page <= 1} onClick={() => onChange(page - 1)}>
@@ -100,13 +102,23 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
   const fmt = useFormat();
   const { showToast } = useToast();
   const { requireAuth } = useRequireAuthAction();
-  const earnings = useReferralEarnings();
-  const wallet = useWallet();
+  const resource = useReferralEarnings();
+  const feature = usePathname() !== "/";
+  const locale = useLocale();
+  const en = locale === "en";
+  const wallet = useMemberWallet();
+  const claim = wallet.rewards.data.events.find(row => row.id === "referral");
+  const earnings = claim && resource.data ? {
+    ...resource, data: { ...resource.data, summary: {
+      ...resource.data.summary, bonusClaimableThb: 0,
+      bonusReceivedThb: resource.data.summary.bonusReceivedThb + claim.credits,
+    } },
+  } : resource;
   const [claimingEarnings, setClaimingEarnings] = useState(false);
 
   /** รับรายได้แนะนำเพื่อน — claimReferralEarnings (mock → POST /api/referral/claim) แล้วรีเซ็ตยอดที่รับได้ */
   const handleClaimEarnings = async (data: ReferralEarningsData) => {
-    if (claimingEarnings || data.summary.bonusClaimableThb <= 0) return;
+    if (claimingEarnings || data.summary.bonusClaimableThb <= 0 || (feature && data.summary.bonusClaimableThb < referralProgram.minimum)) return;
     if (!requireAuth()) return;
     setClaimingEarnings(true);
     const res = await claimReferralEarnings({ claimableThb: data.summary.bonusClaimableThb });
@@ -115,14 +127,22 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
       showToast(res.error, "error");
       return;
     }
-    earnings.setData({ ...data, summary: { ...data.summary, bonusClaimableThb: 0 } });
+    if (wallet.rewards.feature) {
+      await wallet.rewards.update(state => ({ ...state, credits: state.credits + data.summary.bonusClaimableThb }), "referral", "referral");
+      showToast(en ? "Credits added to your wallet" : "รับเครดิตเข้ากระเป๋าแล้ว", "success");
+      return;
+    }
+    earnings.setData({ ...data, summary: { ...data.summary, ...(feature && { bonusReceivedThb: data.summary.bonusReceivedThb + data.summary.bonusClaimableThb }), bonusClaimableThb: 0 } });
     wallet.refresh();
   };
   const users = useReferralUsers();
 
   // embedded: แท็บเป็น local state ไม่เขียน URL
-  const [urlTab, setUrlTab] = useUrlTab<ReferralTab>("tab", parseReferralTab, "earning");
-  const [localTab, setLocalTab] = useState<ReferralTab>("earning");
+  const initialTab = feature ? "overview" : "earning";
+  const [urlTab, setUrlTab] = useUrlTab<ReferralTab>("tab", feature
+    ? value => value === "users" ? value : "overview"
+    : parseReferralTab, initialTab);
+  const [localTab, setLocalTab] = useState<ReferralTab>(initialTab);
   const tab = embedded ? localTab : urlTab;
   const setTab = embedded ? setLocalTab : setUrlTab;
   const [period, setPeriod] = useState<ReferralEarningPeriodId>("all");
@@ -145,21 +165,51 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
     }
   };
 
+  const stats = (
+        <div className={feature ? "grid gap-2 text-center max-sm:[&>div]:flex max-sm:[&>div]:flex-wrap max-sm:[&>div]:items-center max-sm:[&>div]:justify-between sm:grid-cols-3 sm:gap-3 sm:[&>div]:flex sm:[&>div]:min-h-[104px] sm:[&>div]:flex-col sm:[&>div]:justify-center sm:[&>div>span]:text-sm sm:[&>div>span:last-child]:text-xl" : "grid gap-2 text-center max-sm:[&>div]:flex max-sm:[&>div]:flex-wrap max-sm:[&>div]:items-center max-sm:[&>div]:justify-between sm:grid-cols-3"}>
+          <div className="rounded-xl bg-[var(--bg-surface-2)] p-2.5">
+            <span className="text-[10px] font-bold text-zinc-400 block">{t("stats.friends")}</span>
+            <span className="cosmic-value cosmic-value--emphasis text-sm font-black font-mono">
+              {fmt.people(overview.stats.friendsCount)}
+            </span>
+          </div>
+          <div className="rounded-xl bg-[var(--bg-surface-2)] p-2.5">
+            <span className="text-[10px] font-bold text-zinc-400 block">{feature ? (en ? "Link clicks" : "คลิกลิงก์") : t("stats.totalTurnover")}</span>
+            <span className="cosmic-value cosmic-value--emphasis text-sm font-black font-mono">
+              {feature ? referralProgram.clicks : formatReferralCurrency(overview.stats.totalTurnoverThb)}
+            </span>
+          </div>
+          <div className="rounded-xl bg-[var(--bg-surface-2)] p-2.5">
+            <span className="text-[10px] font-bold text-zinc-400 block">{t("stats.totalEarnings")}</span>
+            <span className="cosmic-value cosmic-value--reward text-sm font-black font-mono">
+              {feature ? fmt.credits(overview.stats.totalEarningsThb) : formatReferralCurrency(overview.stats.totalEarningsThb)}
+            </span>
+          </div>
+        </div>
+  );
+
   const tabBtn = (active: boolean) =>
-    `!h-10 !min-w-0 !gap-0 !px-1.5 !py-0 whitespace-nowrap text-center !rounded-xl !text-[11px] min-[400px]:!text-xs sm:!text-[13px] !font-semibold !shadow-none transition-colors cursor-pointer border-0 active:scale-95 ${
-      active ? "button-dark-purple shadow-none" : "bg-transparent text-zinc-400 hover:text-white"
+    `!h-10 !min-w-0 !gap-0 !px-1.5 !py-0 whitespace-nowrap text-center !rounded-xl !text-[11px] min-[400px]:!text-xs sm:!text-[13px] !font-semibold transition-colors cursor-pointer border-0 active:scale-95 ${
+      active ? "button-dark-purple" : "bg-transparent text-zinc-400 hover:text-white"
     }`;
 
   return (
     <>
-      <div className={embedded ? "space-y-4" : "space-y-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-5 lg:space-y-0"}>
-      <div className="space-y-4">
+      {feature && (
+        <div role="tablist" aria-label={t("tabs.ariaLabel")} className="mb-4 dialog-tabs grid grid-cols-2 gap-1 p-1 rounded-2xl bg-[var(--bg-surface)]">
+          {(["overview", "users"] as const).map(id => (
+            <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={tabBtn(tab === id)}>
+              {t(`tabs.${id}`)}
+            </button>
+          ))}
+        </div>
+      )}
+      <div className={embedded || feature ? "member-content space-y-4" : "member-content space-y-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-5 lg:space-y-0"}>
+      {(!feature || tab === "overview") && <div className="space-y-4">
       {/* B. HERO CARD */}
-      <div className="relative rounded-[24px] bg-[var(--card-solid)] border border-white/[0.08] p-4 sm:p-5 shadow-[0_10px_35px_rgba(0,0,0,0.6)] overflow-hidden">
-        <div className="absolute top-0 right-0 w-44 h-44 bg-purple-600/15 rounded-full filter blur-2xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-32 h-32 bg-purple-600/10 rounded-full filter blur-xl pointer-events-none" />
+      <div className="relative surface rounded-[var(--radius-panel)] p-4 sm:p-5 overflow-hidden">
 
-        <div className="relative z-10 flex items-start justify-between gap-3 mb-4">
+        {!feature && <div className="relative z-10 flex items-start justify-between gap-3 mb-4">
           <div className="flex-1 min-w-0 pr-1">
             <h2 className="text-xl sm:text-2xl font-black text-white leading-tight tracking-tight">
               {t("promo.title")}
@@ -170,7 +220,7 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
             </p>
 
             {topRate && (
-              <div className="inline-flex items-center gap-1.5 mt-2.5 px-2.5 py-1 rounded-full bg-purple-400 border border-purple-500/30 text-[11px] font-extrabold text-[#0d141d]">
+              <div className="inline-flex items-center gap-1.5 mt-2.5 px-2.5 py-1 rounded-full primary-badge text-[11px] font-extrabold">
                 <Flame className="w-3.5 h-3.5 text-amber-400" />
                 <span>
                   {topRate} {t("tiers.rateHint")}
@@ -188,7 +238,7 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
               className="object-contain transform hover:scale-105 transition-transform duration-300"
             />
           </div>
-        </div>
+        </div>}
 
         <div className="relative z-10 pt-1">
           <span className="text-xs font-bold text-zinc-400 block mb-1.5">{t("link.title")}</span>
@@ -212,7 +262,7 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
                   <span>{t("link.copied")}</span>
                 </>
               ) : (
-                <Copy className="w-3.5 h-3.5" />
+                <><Copy className="w-3.5 h-3.5" />{feature && (locale === "en" ? "Copy" : "คัดลอก")}</>
               )}
             </button>
           </div>
@@ -220,27 +270,28 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
       </div>
 
       {/* C. CARD: รายได้จากเครือข่าย */}
-      <div className="rounded-[22px] surface p-4 sm:p-5 border border-white/[0.04] space-y-3.5 shadow-sm">
+      <div className="rounded-[var(--radius-panel)] surface p-4 sm:p-5 space-y-3.5">
         <div className="text-center pb-0.5">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-[var(--bg-surface-2)] border border-white/[0.06] text-xs sm:text-sm font-black text-white tracking-wide">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-[var(--bg-surface-2)] text-xs sm:text-sm font-black text-white tracking-wide">
             {t("stats.title")}
           </span>
         </div>
 
+        {feature && stats}
         <ResourceGate
           resource={earnings}
           loadingLabel={t("status.earningsLoading")}
           errorTitle={t("status.earningsError")}
         >
           {(data) => (
-            <div className="rounded-2xl bg-[var(--bg-nav)] p-3.5 sm:p-4 flex items-center justify-between border border-white/[0.04]">
+            <div className="rounded-2xl bg-[var(--bg-nav)] p-3.5 sm:p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <span className="text-[11px] sm:text-xs font-bold text-zinc-400 block">
                   {t("earning.claimableIncome")}
                 </span>
                 <div className="mt-1 flex items-center gap-1.5">
                   <span className="cosmic-value cosmic-value--reward text-2xl sm:text-3xl font-black font-mono tracking-tight">
-                    {formatReferralCurrency(data.summary.bonusClaimableThb)}
+                    {feature ? fmt.credits(data.summary.bonusClaimableThb) : formatReferralCurrency(data.summary.bonusClaimableThb)}
                   </span>
                   <button
                     type="button"
@@ -253,13 +304,17 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
                     <RotateCw className="w-3.5 h-3.5" />
                   </button>
                 </div>
+                {feature && <p className="mt-2 text-xs text-[var(--text-secondary)]">
+                  {en ? "Available from " : "รับได้เมื่อถึง "}{fmt.credits(referralProgram.minimum)}
+                  {en ? " · Total claimed " : " · รับสะสม "}{fmt.credits(data.summary.bonusReceivedThb)}
+                </p>}
               </div>
 
               <button
                 type="button"
-                disabled={claimingEarnings || data.summary.bonusClaimableThb <= 0}
+                disabled={claimingEarnings || data.summary.bonusClaimableThb <= 0 || (feature && data.summary.bonusClaimableThb < referralProgram.minimum)}
                 onClick={() => void handleClaimEarnings(data)}
-                className="button-dark-purple py-2.5 px-4 sm:px-5 rounded-xl text-xs sm:text-[13px] font-extrabold flex items-center gap-1.5 border-0 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
+                className="button-dark-purple shrink-0 whitespace-nowrap py-2.5 px-4 sm:px-5 rounded-xl text-xs sm:text-[13px] font-extrabold flex items-center gap-1.5 border-0 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
               >
                 <span>{t("earning.claim")}</span>
               </button>
@@ -267,51 +322,55 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
           )}
         </ResourceGate>
 
-        {/* สถิติเครือข่าย */}
-        <div className="grid grid-cols-3 gap-2 text-center">
-          <div className="rounded-xl bg-[var(--bg-surface-2)] p-2.5 border border-white/[0.02]">
-            <span className="text-[10px] font-bold text-zinc-400 block">{t("stats.friends")}</span>
-            <span className="cosmic-value cosmic-value--emphasis text-sm font-black font-mono">
-              {fmt.people(overview.stats.friendsCount)}
-            </span>
-          </div>
-          <div className="rounded-xl bg-[var(--bg-surface-2)] p-2.5 border border-white/[0.02]">
-            <span className="text-[10px] font-bold text-zinc-400 block">{t("stats.totalTurnover")}</span>
-            <span className="cosmic-value cosmic-value--emphasis text-sm font-black font-mono">
-              {formatReferralCurrency(overview.stats.totalTurnoverThb)}
-            </span>
-          </div>
-          <div className="rounded-xl bg-[var(--bg-surface-2)] p-2.5 border border-white/[0.02]">
-            <span className="text-[10px] font-bold text-zinc-400 block">{t("stats.totalEarnings")}</span>
-            <span className="cosmic-value cosmic-value--reward text-sm font-black font-mono">
-              {formatReferralCurrency(overview.stats.totalEarningsThb)}
-            </span>
-          </div>
-        </div>
+        {!feature && stats}
+        {feature ? (
+          <section className="space-y-3 text-xs sm:text-[13px] leading-relaxed">
+            <h3 className="font-extrabold">{t("tiers.title")}</h3>
+            <p>{t("tiers.description")}</p>
+            <div className="grid grid-cols-2 gap-3">
+              {referralProgram.tiers.map(tier => (
+                <div key={tier.level} className="p-3 rounded-2xl dialog-surface space-y-1">
+                  <strong>{en ? "Level " : "ชั้น "}{tier.level}</strong>
+                  <p>{fmt.people(tier.level === 2 ? overview.stats.friendsCount : 0)}</p>
+                  <p>{en ? "Loss rebate " : "คืนยอดเสีย "}{tier.loss}%</p>
+                  <p>{en ? "Turnover " : "ยอดเล่น "}{tier.turnover}%</p>
+                </div>
+              ))}
+            </div>
+            <h3 className="font-extrabold">{t("steps.title")}</h3>
+              {overview.steps.map((step, index) => (
+                <div key={step.id} className="p-3 rounded-2xl dialog-surface space-y-1">
+                  <span className="font-black text-display-accent block">
+                    {String(index + 1).padStart(2, "0")} {t(step.labelKey)}
+                  </span>
+                </div>
+              ))}
 
-        {/* วิธีการสร้างเครือข่าย */}
+          </section>
+        ) : (
         <div
           onClick={() => setIsGuideModalOpen(true)}
-          className="rounded-xl bg-[var(--bg-surface-2)] hover:bg-[var(--bg-surface-2)] p-3 flex items-center justify-between cursor-pointer transition-colors border border-white/[0.02]"
+          className="rounded-xl bg-[var(--bg-surface-2)] hover:bg-[var(--bg-surface-2)] p-3 flex items-center justify-between cursor-pointer transition-colors"
         >
           <span className="text-xs sm:text-[13px] font-extrabold text-white">{t("steps.title")}</span>
           <div className="w-6 h-6 rounded-full bg-white/5 flex items-center justify-center text-zinc-300 hover:text-white">
             <ArrowRight className="w-3.5 h-3.5" />
           </div>
         </div>
+        )}
       </div>
 
-      </div>
-      <div className="space-y-4">
-      {/* Tab: earning / users */}
-      <div className="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-[var(--bg-surface)] border border-white/[0.04]">
+      </div>}
+      {tab !== "overview" && <div className="space-y-4">
+      {!feature &&
+      <div className="dialog-tabs grid grid-cols-2 gap-1 p-1 rounded-2xl bg-[var(--bg-surface)]">
         <button type="button" onClick={() => setTab("earning")} className={tabBtn(tab === "earning")}>
           {t("tabs.earning")}
         </button>
         <button type="button" onClick={() => setTab("users")} className={tabBtn(tab === "users")}>
           {t("tabs.users")}
         </button>
-      </div>
+      </div>}
 
       {tab === "earning" ? (
         <ResourceGate
@@ -353,17 +412,17 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
                   <h3 className="text-sm sm:text-base font-extrabold text-white">{t("tabs.users")}</h3>
                   <span className="text-xs font-bold text-zinc-400">{fmt.people(rows.length)}</span>
                 </div>
-                <div className="rounded-[22px] surface overflow-hidden border border-white/[0.04] shadow-sm">
-                  <div className="grid grid-cols-2 bg-[var(--bg-surface-2)] px-4 py-3 text-xs font-black text-zinc-300">
-                    <div className="text-left">Username</div>
+                <div className="rounded-[var(--radius-panel)] surface overflow-hidden">
+                  <div className="data-heading grid grid-cols-2 px-4 py-3 text-xs font-black text-zinc-300">
+                    <div className="text-left">{feature && !en ? "ชื่อผู้ใช้" : "Username"}</div>
                     <div className="text-right">{t("users.registeredAt")}</div>
                   </div>
                   {pageRows.length > 0 ? (
-                    <div className="divide-y divide-white/[0.04]">
+                    <div className="data-rows">
                       {pageRows.map((row) => (
                         <div
                           key={row.id}
-                          className="grid grid-cols-2 px-4 py-3.5 items-center hover:bg-[var(--bg-surface)] transition-colors text-xs"
+                          className="grid grid-cols-2 gap-2 px-4 py-3.5 items-center [overflow-wrap:anywhere] hover:bg-[var(--bg-surface)] transition-colors text-xs"
                         >
                           <div className="text-left font-extrabold text-white">{row.username}</div>
                           <div className="text-right font-mono text-zinc-400">
@@ -388,7 +447,7 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
         </ResourceGate>
       )}
 
-      </div>
+      </div>}
       </div>
 
       {/* Modal: วิธีการสร้างเครือข่าย */}
@@ -415,14 +474,14 @@ function ReferralContent({ overview, embedded }: { overview: ReferralOverviewDat
 
             <div className="space-y-3 text-xs sm:text-[13px] leading-relaxed">
               {overview.steps.map((step, index) => (
-                <div key={step.id} className="p-3 rounded-2xl bg-[var(--bg-surface-2)] border border-white/[0.04] space-y-1">
+                <div key={step.id} className="p-3 rounded-2xl dialog-surface space-y-1">
                   <span className="font-black text-display-accent block">
                     {index + 1}. {t(step.labelKey)}
                   </span>
                 </div>
               ))}
               {overview.tiers.map((tier) => (
-                <div key={tier.id} className="p-3 rounded-2xl bg-[var(--bg-surface-2)] border border-white/[0.04] space-y-1">
+                <div key={tier.id} className="p-3 rounded-2xl dialog-surface space-y-1">
                   <span className="font-black text-display-accent block">
                     {t(tier.titleKey)} — {tier.rateLabel} {t(tier.rateHintKey)}
                   </span>
@@ -498,7 +557,7 @@ function EarningSection({
     <>
       {/* TIME FILTER TABS */}
       <div
-        className="grid grid-cols-4 gap-1 p-1 rounded-2xl bg-[var(--bg-surface)] border border-white/[0.04]"
+        className="dialog-tabs grid grid-cols-4 gap-1 p-1 rounded-2xl bg-[var(--bg-surface)]"
         role="group"
         aria-label={t("periods.ariaLabel")}
       >
@@ -510,7 +569,7 @@ function EarningSection({
       </div>
 
       {/* รายได้ตามช่วงเวลาที่เลือก */}
-      <div className="rounded-[20px] surface p-4 flex items-center justify-between border border-white/[0.04] shadow-sm">
+      <div className="rounded-[20px] surface p-4 flex items-center justify-between">
         <div>
           <span className="text-xs font-bold text-zinc-400 block">{t("earning.networkIncomePeriod")}</span>
           <span className="cosmic-value cosmic-value--reward text-2xl sm:text-3xl font-black font-mono tracking-tight block mt-0.5">
@@ -531,18 +590,18 @@ function EarningSection({
           <h3 className="text-sm sm:text-base font-extrabold text-white">{t("earning.historyTitle")}</h3>
         </div>
 
-        <div className="rounded-[22px] surface overflow-hidden border border-white/[0.04] shadow-sm">
-          <div className="grid grid-cols-2 bg-[var(--bg-surface-2)] px-4 py-3 text-xs font-black text-zinc-300">
+        <div className="rounded-[var(--radius-panel)] surface overflow-hidden">
+          <div className="data-heading grid grid-cols-2 px-4 py-3 text-xs font-black text-zinc-300">
             <div className="text-left">{t("earning.date")}</div>
             <div className="text-right">{t("earning.bonusAmount")}</div>
           </div>
 
           {pageRows.length > 0 ? (
-            <div className="divide-y divide-white/[0.04]">
+            <div className="data-rows">
               {pageRows.map((item) => (
                 <div
                   key={item.id}
-                  className="grid grid-cols-2 px-4 py-3.5 items-center hover:bg-[var(--bg-surface)] transition-colors text-xs"
+                  className="grid grid-cols-2 gap-2 px-4 py-3.5 items-center [overflow-wrap:anywhere] hover:bg-[var(--bg-surface)] transition-colors text-xs"
                 >
                   <div className="text-left font-mono text-zinc-400">
                     {formatReferralEarningDateTime(item.occurredAt)}
@@ -553,7 +612,7 @@ function EarningSection({
                 </div>
               ))}
 
-              <div className="grid grid-cols-2 bg-[var(--bg-nav)] px-4 py-3 text-xs font-black text-white">
+              <div className="data-heading grid grid-cols-2 px-4 py-3 text-xs font-black text-white">
                 <div className="text-left text-zinc-300">
                   {t("pagination.showing", {
                     start: (current - 1) * REFERRAL_EARNING_PAGE_SIZE + 1,

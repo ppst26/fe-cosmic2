@@ -1,8 +1,10 @@
 "use client";
 
 import React, { createContext, useCallback, useContext, useMemo, useState } from "react";
+import { ThemeCustomizerModal } from "@/components/ThemeCustomizerModal";
 
 interface MenuUIContextValue {
+  openTheme: () => void;
   isMobileMenuOpen: boolean;
   openMobileMenu: () => void;
   closeMobileMenu: () => void;
@@ -12,6 +14,8 @@ interface MenuUIContextValue {
 const MenuUIContext = createContext<MenuUIContextValue | null>(null);
 
 export function MenuUIProvider({ children }: { children: React.ReactNode }) {
+  const [themeOpen, setThemeOpen] = useState(false);
+  const openTheme = useCallback(() => setThemeOpen(true), []);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const openMobileMenu = useCallback(() => setIsMobileMenuOpen(true), []);
@@ -20,15 +24,21 @@ export function MenuUIProvider({ children }: { children: React.ReactNode }) {
 
   const value = useMemo(
     () => ({
+      openTheme,
       isMobileMenuOpen,
       openMobileMenu,
       closeMobileMenu,
       toggleMobileMenu,
     }),
-    [isMobileMenuOpen, openMobileMenu, closeMobileMenu, toggleMobileMenu],
+    [openTheme, isMobileMenuOpen, openMobileMenu, closeMobileMenu, toggleMobileMenu],
   );
 
-  return <MenuUIContext.Provider value={value}>{children}</MenuUIContext.Provider>;
+  return (
+    <MenuUIContext.Provider value={value}>
+      {children}
+      <ThemeCustomizerModal isOpen={themeOpen} onClose={() => setThemeOpen(false)} />
+    </MenuUIContext.Provider>
+  );
 }
 
 export function useMenuUI(): MenuUIContextValue {

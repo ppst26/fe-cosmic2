@@ -1,5 +1,6 @@
 "use client";
 
+import { useFeatureChromeMode } from "@/components/layout/FeatureChromeContext";
 import React from "react";
 import { PageSubHeader } from "@/components/layout/PageSubHeader";
 import { HeaderWithGameNav } from "@/components/layout/HeaderWithGameNav";
@@ -10,6 +11,9 @@ import { useT } from "@/lib/i18n/I18nProvider";
 
 export default function CheckInPage() {
   const t = useT("rewards");
+
+  const mode = useFeatureChromeMode();
+  if (mode === "hub") return <DailyCheckInPageContent embedded />;
 
   return (
     <div className="flex min-h-screen flex-col bg-[var(--surface-0)] text-white selection:bg-[var(--Main-Primary)] selection:text-[var(--cta-gold-fg)]">

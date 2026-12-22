@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemberDialog } from "@/app/hooks/useMemberDialog";
 import { usePresence } from "@/lib/usePresence";
 import React from "react";
 import { ArrowDownLeft, ArrowUpRight, Landmark, X } from "lucide-react";
@@ -35,6 +36,7 @@ export function WalletConfirmDialog({
 }: WalletConfirmDialogProps) {
   const t = useT("wallet");
   const tc = useT("common");
+  const panel = useMemberDialog(open, () => { if (!loading) onClose(); });
   const presence = usePresence(open);
   if (!presence.render) return null;
 
@@ -56,7 +58,9 @@ export function WalletConfirmDialog({
       }}
     >
       <div
+        ref={panel}
         role="alertdialog"
+        aria-modal="true"
         aria-labelledby="wallet-confirm-title"
         aria-describedby="wallet-confirm-desc"
         className="m-dialog-panel relative w-full max-w-[360px] rounded-[24px] p-5 sm:p-6 text-white"
@@ -88,7 +92,7 @@ export function WalletConfirmDialog({
           <p id="wallet-confirm-desc" className="text-xs text-zinc-400 mt-0.5">{subtitle}</p>
         </div>
 
-        <div className="my-3 p-3.5 rounded-2xl bg-[var(--bg-nav)] space-y-2.5 text-xs sm:text-[13px]">
+        <div className="my-3 p-3.5 rounded-2xl dialog-surface space-y-2.5 text-xs sm:text-[13px]">
           <div className="flex items-center justify-between text-zinc-400">
             <span>{isDeposit ? "ช่องทางฝาก" : "โอนเข้าบัญชี"}</span>
             <span className="font-bold text-white flex items-center gap-1">

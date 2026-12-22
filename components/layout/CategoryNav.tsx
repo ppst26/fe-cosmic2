@@ -82,7 +82,7 @@ export const CategoryNav: React.FC<CategoryNavProps> = () => {
 
   return (
     <nav className="category-nav-desktop hidden md:block" aria-label={t("categoryNav.ariaLabel")}>
-      <div className="mx-auto max-w-[var(--lobby-content-max)] px-1 lg:px-4">
+      <div className="mx-auto max-w-[var(--lobby-content-max)] px-1 lg:px-6">
         <div className="category-nav-desktop__track">
           {items.map((cat) => (
             <CategoryNavItem

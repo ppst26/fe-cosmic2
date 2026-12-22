@@ -43,6 +43,7 @@ import { mockResult } from "./mock";
  */
 
 export interface HomeBannersData {
+  backgroundUrl?: string;
   welcomeSlides: WelcomeBannerSlide[];
   promoCarousel: PromoItem[];
   peek: PromoItem[];

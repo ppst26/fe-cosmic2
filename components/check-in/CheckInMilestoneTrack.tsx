@@ -19,7 +19,7 @@ export function CheckInMilestoneTrack({ milestones, streakDays, onSelect }: Chec
   const fillPercent = Math.min(100, (streakDays / maxDays) * 100);
 
   return (
-    <div className="wallet-surface-card border border-white/[0.04] bg-[var(--surface-2)]">
+    <div className="wallet-surface-card">
       <div className="text-center">
         <h2 className="flex items-center justify-center gap-2 text-sm font-black text-white sm:text-base">
           <Gift className="h-4 w-4 text-[var(--gold-400)]" aria-hidden="true" />
@@ -55,7 +55,7 @@ export function CheckInMilestoneTrack({ milestones, streakDays, onSelect }: Chec
                     isActiveTarget
                       ? "bg-[var(--gold-400)]/15 text-[var(--gold-300)] ring-1 ring-[var(--gold-400)]/40"
                       : reached
-                        ? "bg-emerald-500/15 text-emerald-300"
+                        ? "bg-[var(--member-success-bg)] text-[var(--member-success)]"
                         : "bg-[var(--surface-3)] text-zinc-500"
                   }`}
                 >
@@ -63,12 +63,12 @@ export function CheckInMilestoneTrack({ milestones, streakDays, onSelect }: Chec
                 </span>
 
                 <div
-                  className={`grid h-11 w-11 place-items-center rounded-full border transition-all ${
+                  className={`grid h-11 w-11 place-items-center rounded-full transition-colors ${
                     isActiveTarget
-                      ? "border-[var(--gold-400)]/50 bg-[var(--surface-3)] "
+                      ? "bg-[var(--member-inset)]"
                       : reached
-                        ? "border-emerald-500/40 bg-[var(--surface-3)] text-emerald-400"
-                        : "border-white/[0.06] bg-[var(--surface-1)] text-zinc-600"
+                        ? "bg-[var(--member-success-bg)] text-[var(--member-success)]"
+                        : "bg-[var(--member-inset)] text-[var(--member-secondary)]"
                   }`}
                 >
                   {reached ? (

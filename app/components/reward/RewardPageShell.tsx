@@ -1,5 +1,8 @@
 "use client";
 
+import { useFeatureChromeMode } from "@/components/layout/FeatureChromeContext";
+import { FeatureRouteDialog } from "@/components/layout/FeatureRouteDialog";
+
 import React from "react";
 import { PageSubHeader } from "@/components/layout/PageSubHeader";
 import { HeaderWithGameNav } from "@/components/layout/HeaderWithGameNav";
@@ -17,6 +20,12 @@ export function RewardPageShell({
   parent?: boolean;
   children: React.ReactNode;
 }) {
+  const mode = useFeatureChromeMode();
+  if (mode === "hub") return <>{children}</>;
+  if (mode === "dialog") {
+    return <FeatureRouteDialog title={title}>{children}</FeatureRouteDialog>;
+  }
+
   return (
     <div className="min-h-screen page text-white flex flex-col selection:bg-purple-500 selection:text-[#0d141d]">
       <HeaderWithGameNav />

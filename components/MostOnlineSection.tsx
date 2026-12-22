@@ -1,14 +1,15 @@
 "use client";
 
-import React from "react";
+import { useRef } from "react";
 import Image from "next/image";
 import Link from "@/lib/i18n/navigation";
-import { Zap, Users, Flame } from "lucide-react";
+import { ChevronLeft, ChevronRight, Zap, Users, Flame } from "lucide-react";
 import "@/app/styles/most-online.css";
 import { useT } from "@/lib/i18n/I18nProvider";
 import { useFluctuatingOnlineCount } from "@/app/hooks/useFluctuatingOnlineCount";
 import type { MostOnlineLobbyItem } from "@/app/types/lobby";
-import { ScrollRow } from "@/components/ScrollRow";
+import { useCarouselAutoplay } from "@/app/hooks/useCarouselAutoplay";
+import { useLocale } from "@/lib/i18n/navigation";
 
 interface MostOnlineSectionProps {
   /** รายการจาก lobby API (fetchHomeMostOnline) */
@@ -24,30 +25,52 @@ function MostOnlineCount({ item }: { item: MostOnlineLobbyItem }) {
 
 export function MostOnlineSection({ items, className = "" }: MostOnlineSectionProps) {
   const t = useT("home");
+  const en = useLocale() === "en";
+  const root = useRef<HTMLElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+
+  function move(direction: 1 | -1) {
+    const row = track.current;
+    if (!row || row.children.length < 2) return;
+    const end = row.scrollWidth - row.clientWidth;
+    if (end <= 1) return;
+    const step = row.children[1].getBoundingClientRect().left - row.children[0].getBoundingClientRect().left;
+    if (step <= 0) return;
+    const x = row.scrollLeft;
+    const next = direction === 1
+      ? x >= end - 1 ? 0 : (Math.floor((x + 1) / step) + 1) * step
+      : x <= 1 ? end : (Math.ceil((x - 1) / step) - 1) * step;
+    row.scrollTo({ left: next });
+  }
+
+  const { pauseFor } = useCarouselAutoplay(items.length > 1, () => {
+    if (!root.current?.matches(":focus-within, :active")) move(1);
+  }, { intervalMs: 4500, rootRef: root });
+
   if (items.length === 0) return null;
 
   return (
-    <section className={`w-full ${className}`}>
-      {/* 1. Header Bar: Thrill Borderless & Solid Style */}
-      <div className="card-head mb-2 sm:mb-3 flex items-center justify-between gap-2 rounded-md border-0 bg-[var(--bg-surface)] px-2.5 py-1.5 sm:px-4 sm:py-2.5 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]">
-        <div className="flex min-w-0 items-center gap-1.5 sm:gap-2.5">
-          <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-[#f59e0b] flex items-center justify-center flex-shrink-0 text-white">
-            <Zap className="w-3.5 h-3.5 sm:w-4.5 sm:h-4.5 fill-white text-white" />
-          </div>
-          <h2 className="min-w-0 text-[13px] sm:text-base md:text-lg font-extrabold text-white tracking-wide flex items-center gap-2">
-            <span className="truncate">{t("mostOnline.title")}</span>
-          </h2>
-        </div>
-
-        {/* Live status badge (Solid pill, no drop shadow) */}
-        <div className="flex shrink-0 items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-[var(--bg-app)] text-emerald-400 text-[10px] sm:text-xs font-bold border-0">
-          <span className="w-1.5 sm:w-2 h-1.5 sm:h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span>สดเรียลไทม์</span>
-        </div>
+    <section ref={root} aria-label={t("mostOnline.title")} className={`panel min-w-0 w-full ${className}`}>
+      <div className="heading flex items-center gap-2">
+        <Zap className="shrink-0 text-[var(--accent-primary)]" size={18} fill="currentColor" />
+        <h2 className="min-w-0 flex-1 font-bold text-[var(--text-primary)]">{t("mostOnline.title")}</h2>
+        <span className="flex shrink-0 items-center gap-1 text-xs font-semibold text-[var(--semantic-success)]">
+          <span className="size-1.5 rounded-full bg-current motion-safe:animate-pulse" />
+          {en ? "Live" : "สด"}
+        </span>
+        {items.length > 1 && <div className={items.length <= 7 ? "flex shrink-0 gap-1 lg:hidden" : "flex shrink-0 gap-1"}>
+          {([-1, 1] as const).map(direction => (
+            <button key={direction} type="button"
+              aria-label={direction === -1 ? en ? "Previous" : "ก่อนหน้า" : en ? "Next" : "ถัดไป"}
+              className="tile grid size-8 place-items-center"
+              onClick={() => { pauseFor(8000); move(direction); }}>
+              {direction === -1 ? <ChevronLeft size={17}/> : <ChevronRight size={17}/>}
+            </button>
+          ))}
+        </div>}
       </div>
-
-      {/* 2. Card Grid */}
-      <ScrollRow desktopFillCols={6} gridClassName="grid-cols-2 md:grid-cols-2 gap-1.5 sm:gap-3.5">
+      <div ref={track} className="most-online-track" onPointerDown={() => pauseFor(8000)}
+        onTouchMove={() => pauseFor(8000)} onWheel={() => pauseFor(8000)}>
         {items.map((item) => {
           return (
           <Link
@@ -62,12 +85,12 @@ export function MostOnlineSection({ items, className = "" }: MostOnlineSectionPr
                 src={item.coverSrc}
                 alt=""
                 fill
-                sizes="(max-width: 1023px) 50vw, 16vw"
+                sizes="(max-width: 639px) 44vw, (max-width: 1023px) 30vw, 12vw"
                 className="object-cover object-center"
               />
               {item.showHot ? (
                 <div
-                  className="absolute top-1.5 right-1.5 z-10 flex shrink-0 items-center gap-0.5 rounded-full bg-[#ef4444] px-1.5 py-0.5 text-[9px] font-black tracking-wider text-white sm:top-2 sm:right-2 sm:gap-1 sm:px-2.5 sm:py-1 sm:text-[11px]"
+                  className="absolute top-1.5 right-1.5 z-10 flex shrink-0 items-center gap-0.5 rounded-full bg-[#ef4444] px-1.5 py-0.5 text-[9px] font-black tracking-wider text-[#ffffff] sm:top-2 sm:right-2 sm:gap-1 sm:px-2.5 sm:py-1 sm:text-[11px]"
                 >
                   <Flame className="h-2.5 w-2.5 sm:h-3 sm:w-3" aria-hidden="true" />
                   <span>HOT</span>
@@ -76,23 +99,20 @@ export function MostOnlineSection({ items, className = "" }: MostOnlineSectionPr
             </div>
 
             {/* แถบออนไลน์ — อยู่ใต้รูปเท่านั้น */}
-            <div className="most-online-card__meta relative z-[2] flex shrink-0 items-center justify-between gap-1 border-t border-white/[0.06] bg-[var(--bg-nav)] px-2 py-1.5 sm:px-3.5 sm:py-2.5">
-              {/* Left: Online Status */}
-              <div className="flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-[13px] font-bold text-[#ffd6d6]">
-                <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#ef4444] animate-pulse" />
-                <span>ออนไลน์</span>
-              </div>
-
-              {/* Right: User Count Pill */}
-              <div className="flex items-center gap-1 text-[10px] sm:text-[13px] font-extrabold text-[#ffd6d6] bg-[#ef4444]/10 px-1.5 sm:px-2 py-0.5 rounded-full">
-                <Users className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#ffd6d6]" />
+            <div className="most-online-card__meta">
+              <span className="flex items-center gap-1">
+                <span className="size-1.5 rounded-full bg-[var(--semantic-success)]" />
+                <span className="most-online-status">{en ? "Online" : "ออนไลน์"}</span>
+              </span>
+              <div className="flex items-center gap-1 rounded-full bg-[var(--bg-surface-2)] px-1.5 py-1 font-bold tabular-nums text-[var(--accent-primary)]">
+                <Users size={12} />
                 <MostOnlineCount item={item} />
               </div>
             </div>
           </Link>
         );
         })}
-      </ScrollRow>
+      </div>
     </section>
   );
 }

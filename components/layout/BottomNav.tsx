@@ -1,8 +1,10 @@
 "use client";
 
+import { useCosmicDesign } from "@/lib/theme";
+import { Wallet, Banknote, LayoutGrid, Coins, Headset } from "lucide-react";
 import React from "react";
 import Image from "next/image";
-import { usePathname, useRouter } from "@/lib/i18n/navigation";
+import { useLocale, usePathname, useRouter } from "@/lib/i18n/navigation";
 import { useDeposit } from "@/context/DepositContext";
 import { cn } from "@/lib/utils";
 import { BOTTOM_NAV_ICON } from "@/lib/menuIconGold";
@@ -53,7 +55,7 @@ function SideNavButton({
       className={cn(
         "relative flex h-full min-w-0 flex-1 flex-col items-center justify-center gap-1 border-0 bg-transparent px-1 pt-1 cursor-pointer",
         "transition-colors duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--border-gold)]",
-        selected ? "text-white" : "text-zinc-400 hover:text-zinc-200",
+        selected ? "text-white" : "text-zinc-200 hover:text-white",
       )}
       aria-current={selected ? "page" : undefined}
     >
@@ -67,9 +69,10 @@ function SideNavButton({
       />
       <NavGoldIcon
         id={id}
-        className={cn("transition-[transform,opacity] duration-200", selected ? "scale-110 opacity-100" : "opacity-70")}
+        className={cn("transition-[transform,opacity] duration-200", "drop-shadow-[0_1px_3px_rgba(0,0,0,0.7)]",
+          selected ? "scale-110" : "opacity-100")}
       />
-      <span className="whitespace-nowrap text-[11px] font-semibold leading-none">{label}</span>
+      <span className="whitespace-nowrap text-[12px] font-bold leading-none">{label}</span>
     </button>
   );
 }
@@ -108,7 +111,7 @@ function CenterMenuButton({
           </span>
         </span>
       </button>
-      <span className={cn("text-[11px] font-semibold leading-none", open ? "text-white" : "text-zinc-300")}>
+      <span className={cn("text-[12px] font-bold leading-none", open ? "text-white" : "text-zinc-100")}>
         {label}
       </span>
     </div>
@@ -137,6 +140,8 @@ export function BottomNav({
         ? "cashback"
         : null;
 
+  const cosmic = useCosmicDesign();
+  const en = useLocale() === "en";
   const handleAction = (id: NavId) => {
     onAction?.(id);
 
@@ -156,6 +161,8 @@ export function BottomNav({
       case "contact":
         if (onContactClick) {
           onContactClick();
+        } else if (cosmic) {
+          window.dispatchEvent(new Event("member-support"));
         } else {
           alert("เชื่อมต่อฝ่ายบริการลูกค้า 24 ชั่วโมง");
         }
@@ -168,6 +175,15 @@ export function BottomNav({
 
   return (
     <>
+      {cosmic ? <>
+        {showSpacer && <div className="lg:hidden" style={{height:spacerHeight}}/>}
+        <nav className="cm2 cm2-dock lg:hidden"><div className="bottom flex">
+          {NAV_ITEMS.map(({id,label}) => {
+            const Icon = {deposit:Wallet,withdraw:Banknote,menu:LayoutGrid,cashback:Coins,contact:Headset}[id];
+            return <button key={id} onClick={() => handleAction(id)}><Icon size={21}/>{en ? {deposit:"Deposit",withdraw:"Withdraw",menu:"Menu",cashback:"Cashback",contact:"Contact"}[id] : label}</button>;
+          })}
+        </div></nav>
+      </> : <>
       {showSpacer && <div className="lg:hidden" style={{ height: spacerHeight }} aria-hidden="true" />}
 
       <nav
@@ -214,6 +230,7 @@ export function BottomNav({
           </div>
         </div>
       </nav>
+      </>}
     </>
   );
 }

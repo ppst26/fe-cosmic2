@@ -1,11 +1,11 @@
-/* แนะนำเกมแตกดี — รูปเต็มความสูงการ์ด มุมตรง · clip เฉพาะ cover ไม่ตัดข้อความ */
 .hot-jackpot-card {
-  overflow: visible;
+  border-radius: var(--radius-card);
+  overflow: hidden;
 }
 
 .hot-jackpot-card__cover {
   overflow: hidden;
-  border-radius: 0;
+  border-radius: var(--radius-card) 0 0 var(--radius-card);
 }
 
 .hot-jackpot-card__body {
@@ -13,7 +13,7 @@
 }
 
 .hot-jackpot-card__cover img {
-  border-radius: 0 !important;
+  border-radius: inherit;
 }
 
 .hot-jackpot-track {

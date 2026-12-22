@@ -1,12 +1,17 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "@/lib/i18n/navigation";
+import { PasswordDialog } from "./PasswordDialog";
+import { useLogoutConfirm } from "@/app/hooks/useLogoutConfirm";
+import Link, { useLocale, usePathname } from "@/lib/i18n/navigation";
 import { Copy, Check, Edit3, ChevronRight, Landmark, Share2, Crown } from "lucide-react";
 import { PageSubHeader } from "@/components/layout/PageSubHeader";
+import { useDesktopHubModal } from "@/app/components/hub/DesktopHubModalProvider";
 import { HubNavLink } from "@/app/components/hub/HubNavLink";
 import { useToast } from "@/context/ToastContext";
 import { useProfile } from "@/app/hooks/api/account";
+import { isMockMode } from "@/lib/api/mock";
+import { memberRank } from "@/lib/api/memberPreview";
 import { useReferralOverview, useVipPlayer } from "@/app/hooks/api/member";
 import { useUrlTab } from "@/app/hooks/useUrlTab";
 import { ResourceGate } from "@/app/components/ui/ResourceGate";
@@ -33,6 +38,10 @@ function formatBankAccountForDisplay(accountNumber: string): string {
 
 export function ProfileAccountPageContent({ embedded = false }: { embedded?: boolean }) {
   const t = useT("profile");
+  const feature = usePathname() !== "/";
+  const en = useLocale() === "en";
+  const [passwordOpen, setPasswordOpen] = useState(false);
+  const { openLogoutConfirm, LogoutConfirmDialog } = useLogoutConfirm();
   const profileResource = useProfile();
   const { setData: setProfile } = profileResource;
   const vipPlayer = useVipPlayer();
@@ -45,6 +54,7 @@ export function ProfileAccountPageContent({ embedded = false }: { embedded?: boo
   const [localTab, setLocalTab] = useState<ProfileTab>("info");
   const activeTab = embedded ? localTab : urlTab;
   const setActiveTab = embedded ? setLocalTab : setUrlTab;
+  const { openHub } = useDesktopHubModal();
   const NavLink = embedded ? HubNavLink : Link;
 
   // Copy feedback state
@@ -71,7 +81,7 @@ export function ProfileAccountPageContent({ embedded = false }: { embedded?: boo
     setProfile(updated);
   };
 
-  const vipRankLabel = vipPlayer.data ? getVipRankTier(vipPlayer.data.currentRankId).label : "—";
+  const vipRankLabel = feature && isMockMode() ? "VIP " + getVipRankTier(memberRank.currentRankId).vipLevel : vipPlayer.data ? getVipRankTier(vipPlayer.data.currentRankId).label : "—";
   const refCode = overview.data?.refCode ?? null;
   const refLinkVal = refCode ? buildReferralLink(refCode) : null;
 
@@ -90,37 +100,29 @@ export function ProfileAccountPageContent({ embedded = false }: { embedded?: boo
 
 
   return (
-    <div className="space-y-4">
+    <div className="member-content space-y-4">
       {!embedded && (
         <PageSubHeader title={t("account.title")} backHref="/" className="-mx-4 -mt-3 sm:-mx-5 sm:-mt-5 md:hidden" />
       )}
 
         {/* Top Segmented Tabs: [ข้อมูลส่วนตัว]  [บัญชีธนาคาร] */}
-        <div className="relative flex border-b border-white/[0.08] mb-1">
+        <div className="dialog-tabs flex gap-1 rounded-[var(--radius-control)] p-1">
           <button
             type="button"
             onClick={() => setActiveTab("info")}
-            className={`flex-1 py-3 text-center text-sm sm:text-base font-extrabold transition-all cursor-pointer border-0 relative ${
-              activeTab === "info" ? "text-white" : "text-zinc-400 hover:text-zinc-200"
-            }`}
+            aria-pressed={activeTab === "info"}
+            className="flex-1 rounded-lg py-2.5 text-sm font-semibold text-[var(--text-secondary)] cursor-pointer"
           >
             {t("account.tabs.personal")}
-            {activeTab === "info" && (
-              <span className="absolute bottom-0 inset-x-6 sm:inset-x-12 h-[2.5px] bg-purple-400 rounded-full" />
-            )}
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab("bank")}
-            className={`flex-1 py-3 text-center text-sm sm:text-base font-extrabold transition-all cursor-pointer border-0 relative ${
-              activeTab === "bank" ? "text-white" : "text-zinc-400 hover:text-zinc-200"
-            }`}
+            aria-pressed={activeTab === "bank"}
+            className="flex-1 rounded-lg py-2.5 text-sm font-semibold text-[var(--text-secondary)] cursor-pointer"
           >
             {t("account.tabs.bank")}
-            {activeTab === "bank" && (
-              <span className="absolute bottom-0 inset-x-6 sm:inset-x-12 h-[2.5px] bg-purple-400 rounded-full" />
-            )}
           </button>
         </div>
 
@@ -163,7 +165,7 @@ export function ProfileAccountPageContent({ embedded = false }: { embedded?: boo
                 />
 
                 {/* Card ข้อมูลบัญชีสมาชิก */}
-                <div className="rounded-[22px] surface p-2.5 sm:p-3 border border-white/[0.04] space-y-2 shadow-sm">
+                <div className="rounded-[22px] surface p-2.5 sm:p-3 space-y-2">
                   {/* ยูสเซอร์เข้าเกม (memberId) */}
                   <div className="rounded-xl bg-[var(--bg-surface-2)] p-3 flex items-center justify-between">
                     <span className="text-xs sm:text-[13px] font-bold text-zinc-300">
@@ -201,8 +203,9 @@ export function ProfileAccountPageContent({ embedded = false }: { embedded?: boo
                       </span>
                       <button
                         type="button"
-                        disabled
-                        className="text-zinc-400 p-1 rounded-md bg-transparent border-0 opacity-40 cursor-not-allowed"
+                        disabled={!feature}
+                        onClick={() => setPasswordOpen(true)}
+                        className="text-zinc-400 p-1 rounded-md bg-transparent border-0 disabled:opacity-40 disabled:cursor-not-allowed"
                         title={t("account.changePassword")}
                         aria-label={t("account.changePassword")}
                       >
@@ -211,11 +214,17 @@ export function ProfileAccountPageContent({ embedded = false }: { embedded?: boo
                     </div>
                   </div>
 
-                  {/* LINE — แสดงผลอย่างเดียว (ไม่มี API) */}
+                  {feature && <NavLink href="/transactions" className="flex items-center justify-between rounded-[var(--radius-card)] bg-[var(--bg-surface-2)] p-3 text-sm">
+                    <span>{en ? "Transaction history" : "ประวัติธุรกรรม"}<small className="block text-[var(--text-secondary)]">{en ? "Deposits · Withdrawals · Bets" : "ฝาก · ถอน · เดิมพัน"}</small></span><ChevronRight size={18}/>
+                  </NavLink>}
+                  {feature && <button type="button" className="flex w-full items-center justify-between gap-2 rounded-[var(--radius-card)] bg-[var(--bg-surface-2)] p-3 text-sm" onClick={() => openHub("held")}>
+                    {en ? "Held funds" : "ยอดเงินค้าง"}<span className="ml-auto">{isMockMode() ? "฿ 0.00" : "—"}</span><ChevronRight size={18}/>
+                  </button>}
+                  {!feature && (
                   <div className="rounded-xl bg-[var(--bg-surface-2)] p-3 flex items-center justify-between">
                     <span className="text-xs sm:text-[13px] font-bold text-zinc-300">LINE</span>
                     <span className="text-xs sm:text-[13px] font-medium text-zinc-400">—</span>
-                  </div>
+                  </div>)}
 
                   {/* VIP — ระดับจาก useVipPlayer */}
                   <NavLink
@@ -224,7 +233,7 @@ export function ProfileAccountPageContent({ embedded = false }: { embedded?: boo
                   >
                     <span className="text-xs sm:text-[13px] font-bold text-zinc-300">VIP</span>
                     <div className="flex items-center gap-2">
-                      <div className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500/20 to-purple-500/20 border border-purple-500/30 text-zinc-300 text-xs font-black">
+                      <div className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[var(--member-card)] text-zinc-300 text-xs font-black">
                         <Crown className="w-3.5 h-3.5 text-amber-400" />
                         <span>{vipRankLabel}</span>
                       </div>
@@ -234,11 +243,12 @@ export function ProfileAccountPageContent({ embedded = false }: { embedded?: boo
                 </div>
 
                 {/* Card ชวนเพื่อนรับโบนัส */}
-                <div className="rounded-[22px] surface p-4 border border-white/[0.04] space-y-3 shadow-sm">
+                <div className="rounded-[22px] surface p-4 space-y-3">
                   <h3 className="text-sm sm:text-base font-extrabold text-white">
                     {t("referralInvite.title")}
                   </h3>
 
+                  {feature && <p className="text-sm text-[var(--text-secondary)]">{en ? "Share your link and earn a share of your friends’ turnover." : "แชร์ลิงก์ให้เพื่อนสมัคร รับส่วนแบ่งรายได้จากยอดเล่น"}</p>}
                   {/* ลิงก์ชวนเพื่อน */}
                   <div className="rounded-xl bg-[var(--bg-surface-2)] p-3 flex items-center justify-between">
                     <span className="text-xs sm:text-[13px] font-bold text-zinc-300">
@@ -274,7 +284,7 @@ export function ProfileAccountPageContent({ embedded = false }: { embedded?: boo
                       className="cta-w-md w-full h-12 rounded-xl button-dark-purple flex items-center justify-center gap-2 text-sm sm:text-[15px] font-extrabold cursor-pointer border-0 active:scale-98 disabled:opacity-50"
                     >
                       <Share2 className="w-4 h-4" />
-                      <span>แชร์รับรายได้</span>
+                      <span>{feature && en ? "Share referral link" : "แชร์รับรายได้"}</span>
                     </button>
                   </div>
 
@@ -293,10 +303,10 @@ export function ProfileAccountPageContent({ embedded = false }: { embedded?: boo
             ) : (
               /* บัญชีธนาคาร — อ่านอย่างเดียวจาก ProfileUser (glass ไม่มี API เพิ่ม/เปลี่ยนบัญชี) */
               <div className="space-y-4 animate-fade-in">
-                <div className="rounded-[22px] surface p-3.5 sm:p-4 border border-white/[0.04] space-y-3 shadow-sm">
-                  <div className="relative rounded-2xl bg-[var(--bg-surface-2)] p-3.5 flex items-center gap-3 border border-purple-500/50 ring-1 ring-purple-500/30">
+                <div className="rounded-[22px] surface p-3.5 sm:p-4 space-y-3">
+                  <div className="relative rounded-2xl bg-[var(--bg-surface-2)] p-3.5 flex items-center gap-3">
                     <div
-                      className={`w-11 h-11 rounded-full ${bankToneClass} flex items-center justify-center text-white shrink-0 shadow-sm`}
+                      className={`w-11 h-11 rounded-full bg-[var(--member-card)] ${bankToneClass} flex items-center justify-center text-[var(--text-primary)] shrink-0`}
                       aria-hidden="true"
                     >
                       {bankMarkLabel ? (
@@ -310,7 +320,7 @@ export function ProfileAccountPageContent({ embedded = false }: { embedded?: boo
                         {profile.bankLabel}
                       </span>
                       <span className="text-sm sm:text-base font-black text-white font-mono tracking-wider block mt-0.5 leading-tight">
-                        {formatBankAccountForDisplay(profile.bankAccountNumber)}
+                        {feature ? "•••• " + profile.bankAccountNumber.replace(/\D/g, "").slice(-4) : formatBankAccountForDisplay(profile.bankAccountNumber)}
                       </span>
                       <span className="text-[11px] text-zinc-400 block truncate mt-0.5 leading-tight">
                         {profile.displayName}
@@ -322,6 +332,11 @@ export function ProfileAccountPageContent({ embedded = false }: { embedded?: boo
             );
           }}
         </ResourceGate>
+        {feature && <>
+          <button className="member-logout w-full rounded-[var(--radius-control)] p-3" onClick={openLogoutConfirm}>{en ? "Log out" : "ออกจากระบบ"}</button>
+          {passwordOpen && <PasswordDialog close={() => setPasswordOpen(false)}/>}
+          <LogoutConfirmDialog/>
+        </>}
     </div>
   );
 }

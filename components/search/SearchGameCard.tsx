@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import { favoriteScope } from "@/lib/memberGameLink";
+import { useFavorites } from "@/app/hooks/api/favorites";
 import type { ProviderGameItem } from "@/app/types/providers";
 import { ProviderGameListCard } from "@/components/gaming/ProviderGameListCard";
 
@@ -13,14 +14,14 @@ interface SearchGameCardProps {
 
 /** การ์ดเกมในหน้า /search — ใช้ layout เดียวกับลิสต์ในค่าย (กดแล้วเข้า /play/[id]) */
 export function SearchGameCard({ game, providerLabel, index = 0 }: SearchGameCardProps) {
-  const [liked, setLiked] = useState(false);
+  const { selected, toggle } = useFavorites(favoriteScope(game));
 
   return (
     <ProviderGameListCard
       game={game}
       providerLabel={providerLabel}
-      favorite={liked}
-      onToggleFavorite={() => setLiked((v) => !v)}
+      favorite={selected(game.id,game.isFavorite)}
+      onToggleFavorite={() => toggle(game.id,game.isFavorite)}
       index={index}
     />
   );

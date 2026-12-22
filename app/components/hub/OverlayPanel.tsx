@@ -1,6 +1,8 @@
 "use client";
 
-import React, { useEffect, useId } from "react";
+import { usePathname } from "@/lib/i18n/navigation";
+import { useMemberDialog } from "@/app/hooks/useMemberDialog";
+import React, { useId } from "react";
 import { X } from "lucide-react";
 import { usePresence } from "@/lib/usePresence";
 import { useT } from "@/lib/i18n/I18nProvider";
@@ -37,20 +39,14 @@ export function OverlayPanel({
   slideUp = false,
   children,
 }: OverlayPanelProps) {
+  const feature = usePathname() !== "/";
   const tc = useT("common");
   const titleId = useId();
   const descId = useId();
   const presence = usePresence(open);
   useBottomNavSuppress(open);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open, onClose]);
+  const panel = useMemberDialog(open, onClose);
 
   if (!presence.render) return null;
 
@@ -65,17 +61,20 @@ export function OverlayPanel({
       onClick={onClose}
     >
       <div
+        ref={panel}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={description ? descId : undefined}
         className={cn(
           slideUp && "m-sheet-up",
-          "m-dialog-panel relative flex max-h-[min(92dvh,720px)] min-h-[min(52dvh,420px)] w-full flex-col rounded-t-[24px] px-4 pb-[max(1.25rem,env(safe-area-inset-bottom,0px))] pt-4 text-white md:min-h-0 md:max-h-[min(90dvh,800px)] md:max-w-[440px] md:rounded-[24px] md:px-6 md:pb-6",
+          "m-dialog-panel relative flex min-h-[min(52dvh,420px)] w-full flex-col rounded-t-[24px] px-4 pb-[max(1.25rem,env(safe-area-inset-bottom,0px))] pt-4 text-white md:min-h-0 md:max-h-[min(90dvh,800px)] md:max-w-[440px] md:rounded-[24px] md:px-6 md:pb-6",
+          feature ? "max-h-[88dvh]" : "max-h-[min(92dvh,720px)]",
           panelClassName,
         )}
         onClick={(e) => e.stopPropagation()}
       >
+        {feature && <div aria-hidden className="mx-auto mb-3 h-1 w-10 shrink-0 rounded-full bg-[var(--border-default)] md:hidden" />}
         <div className="mb-3 flex shrink-0 items-start justify-between gap-3">
           <div className="min-w-0">
             <h2 id={titleId} className="text-lg font-black text-white md:text-xl">

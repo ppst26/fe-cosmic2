@@ -1,11 +1,13 @@
 "use client";
 
+import { useRequireAuthAction } from "@/app/hooks/useRequireAuthAction";
+
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { usePathname } from "@/lib/i18n/navigation";
+import Link, { usePathname, useLocale } from "@/lib/i18n/navigation";
 import { Search, X } from "lucide-react";
 import { useT } from "@/lib/i18n/I18nProvider";
-import { useGameSearch } from "@/app/hooks/api/games";
+import { useProviderSearch, useMemberGameSearch } from "@/app/hooks/api/featureProviders";
 import { SearchGameCard } from "./SearchGameCard";
 
 const MIN_QUERY_LENGTH = 3;
@@ -13,6 +15,7 @@ const MIN_QUERY_LENGTH = 3;
 const SEARCH_DEBOUNCE_MS = 250;
 
 export function GameSearchView() {
+  const { requireAuth } = useRequireAuthAction();
   const t = useT("home");
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -25,7 +28,9 @@ export function GameSearchView() {
 
   // sync คำค้นหาลง URL (?q=) โดยไม่ navigate
   useEffect(() => {
-    const url = query ? `${pathname}?q=${encodeURIComponent(query)}` : pathname;
+    const url = new URL(window.location.href);
+    if (query) url.searchParams.set("q", query);
+    else url.searchParams.delete("q");
     window.history.replaceState(null, "", url);
   }, [query, pathname]);
 
@@ -36,19 +41,20 @@ export function GameSearchView() {
   const [debouncedTerm, setDebouncedTerm] = useState(isSearching ? trimmed : "");
   useEffect(() => {
     const next = isSearching ? trimmed : "";
-    if (next === "") {
-      setDebouncedTerm("");
-      return;
-    }
+    if (!next) return;
     const timer = window.setTimeout(() => setDebouncedTerm(next), SEARCH_DEBOUNCE_MS);
     return () => window.clearTimeout(timer);
   }, [isSearching, trimmed]);
 
-  const searchApi = useGameSearch(debouncedTerm);
+  const en = useLocale() === "en";
+  const providers = useProviderSearch(isSearching ? debouncedTerm : "");
+  const searchApi = useMemberGameSearch(isSearching ? debouncedTerm : "");
+  const [page, setPage] = useState({ term: "", limit: 48 });
+  const limit = page.term === debouncedTerm ? page.limit : 48;
   const results = useMemo(() => searchApi.data?.items ?? [], [searchApi.data]);
 
   return (
-    <div className="mx-auto w-full max-w-[720px]">
+    <div className="mx-auto w-full max-w-[1146px]">
       <form role="search" aria-label={t("search.formAriaLabel")} onSubmit={(e) => e.preventDefault()}>
         <label htmlFor="game-search-page-input" className="sr-only">
           {t("search.label")}
@@ -83,22 +89,33 @@ export function GameSearchView() {
         </div>
         <p className="mt-3 text-xs font-medium text-zinc-400" aria-live="polite">
           {isSearching
-            ? `พบ ${results.length.toLocaleString("en-US")} เกม`
-            : "พิมพ์อย่างน้อย 3 ตัวอักษรเพื่อค้นหา"}
+            ? (en ? results.length + " games · " + providers.length + " providers" : "พบ " + results.length + " เกม · " + providers.length + " ค่าย")
+            : en ? "Enter at least 3 characters to search" : "พิมพ์อย่างน้อย 3 ตัวอักษรเพื่อค้นหา"}
         </p>
       </form>
 
-      {results.length > 0 ? (
-        <div className="mt-5 grid grid-cols-3 gap-x-2.5 gap-y-4 sm:gap-x-3">
-          {results.map(({ game, provider }, i) => (
-            <SearchGameCard key={game.id} game={game} providerLabel={provider} index={i} />
-          ))}
+      {providers.length > 0 && (
+        <div className="mt-4 flex flex-wrap gap-2">
+          {providers.map(item => <Link key={item.href} href={item.href} prefetch={false} onClick={e => { if (item.href.startsWith("/play/") && !requireAuth()) e.preventDefault(); }} className="rounded-[var(--radius-control)] bg-[var(--bg-surface-2)] px-3 py-2 text-sm">
+            {item.title} · {item.category}
+          </Link>)}
         </div>
-      ) : (
+      )}
+      {results.length > 0 ? (
+        <div className="mt-5 grid grid-cols-3 gap-x-2.5 gap-y-4 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8 sm:gap-x-3">
+          {results.slice(0, limit).map(({ game, provider }, i) => (
+            <SearchGameCard key={game.providerId + ":" + game.id} game={game} providerLabel={provider} index={i} />
+          ))}
+          {limit < results.length && <button className="button-dark-purple col-span-full h-11"
+            onClick={() => setPage({term: debouncedTerm, limit: limit+48})}>
+            {en ? "Load more" : "ดูเพิ่มเติม"}
+          </button>}
+        </div>
+      ) : providers.length || searchApi.status === "loading" || !isSearching ? null : (
         <div className="m-fade mt-10 grid place-items-center rounded-3xl bg-[var(--surface-2)] px-6 py-14 text-center">
           <Search className="mb-3 h-10 w-10 text-zinc-600" aria-hidden="true" />
-          <p className="text-sm font-bold text-white">ไม่พบเกมที่ตรงกับ “{trimmed}”</p>
-          <p className="mt-1 text-xs text-zinc-400">ลองค้นหาด้วยชื่อเกมหรือชื่อค่ายเกมอื่น</p>
+          <p className="text-sm font-bold text-white">{en ? "No games found for" : "ไม่พบเกมที่ตรงกับ"} “{trimmed}”</p>
+          <p className="mt-1 text-xs text-zinc-400">{en ? "Try another game or provider name" : "ลองค้นหาด้วยชื่อเกมหรือชื่อค่ายเกมอื่น"}</p>
         </div>
       )}
     </div>

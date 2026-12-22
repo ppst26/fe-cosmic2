@@ -1,26 +1,18 @@
 "use client";
 
+import { useIsDesktop } from "@/app/components/hub/useIsDesktop";
+import { LotteryHubContent } from "@/app/components/lottery/LotteryHubContent";
+import { useCosmicDesign } from "@/lib/theme";
 import React from "react";
 import { HeaderBar, Footer, CategoryNav, FloatingControls } from "@/components/layout";
-import { ThemeCustomizerModal } from "@/components/ThemeCustomizerModal";
 import { GamingCategoryBody, navCatFromCategory } from "@/components/gaming/GamingCategoryLayout";
 import { HomePageBody } from "@/app/[lang]/(lobby)/HomePageClient";
 import { usePathname, useRouter } from "@/lib/i18n/navigation";
 import { useAuthUI } from "@/context/AuthUIContext";
 import { useDeposit } from "@/context/DepositContext";
-import { GAMING_CATEGORIES, type GamingCategoryId } from "@/lib/gamingCategories";
+import { lobbyCategoryForPath } from "@/lib/gamingCategories";
 import type { LobbyContent } from "@/lib/api/lobby";
 
-/** หา category จาก pathname (ไม่รวม locale) — "/" = home · ไม่ตรงหมวดเกม = null */
-function resolveShellRoute(pathname: string): { kind: "home" } | { kind: "category"; id: GamingCategoryId } | { kind: "other" } {
-  if (pathname === "/") return { kind: "home" };
-  for (const meta of Object.values(GAMING_CATEGORIES)) {
-    if (pathname === meta.basePath || pathname.startsWith(`${meta.basePath}/`)) {
-      return { kind: "category", id: meta.id };
-    }
-  }
-  return { kind: "other" };
-}
 
 /**
  * Shell ร่วมของกลุ่ม (lobby) — หน้าแรก + สล็อต/คาสิโน/กีฬา/ยิงปลา/เกมไพ่
@@ -28,46 +20,53 @@ function resolveShellRoute(pathname: string): { kind: "home" } | { kind: "catego
  * (เหมือน glass app/[lang]/(lobby)/layout.tsx) จึงไม่กระพริบ/ขยับตอนกดเมนู
  * เนื้อหากลางหน้าสลับตาม pathname · หน้าที่มี shell ของตัวเอง (เช่น /lottery) ส่งผ่าน children ตรง ๆ
  */
-export function LobbyShell({ content, children }: { content: LobbyContent; children: React.ReactNode }) {
+export function LobbyShell({ content, children, backdrop = false }: { content: LobbyContent; children: React.ReactNode; backdrop?: boolean }) {
   const pathname = usePathname();
   const router = useRouter();
   const { openLogin, openRegister } = useAuthUI();
   const { openDeposit, openWithdraw } = useDeposit();
-  const [isThemeModalOpen, setIsThemeModalOpen] = React.useState(false);
 
-  const route = resolveShellRoute(pathname);
-  if (route.kind === "other") return <>{children}</>;
-
-  const isHome = route.kind === "home";
-  const activeCat = isHome ? "home" : navCatFromCategory(route.id);
+  const cosmic = useCosmicDesign();
+  const category = lobbyCategoryForPath(pathname);
+  const desktop = useIsDesktop();
+  const lottery = cosmic && desktop && pathname === "/lottery";
+  const wheel = pathname === "/wheel";
+  if (!backdrop && !category && !lottery && !wheel && pathname !== "/") return <>{children}</>;
+  const wallpaper = content.banners.backgroundUrl;
+  const background = wallpaper && /^(?:https:\/\/|\/(?!\/))/.test(wallpaper)
+    ? { "--lobby-wallpaper": "url(" + JSON.stringify(wallpaper) + ")" } as React.CSSProperties
+    : undefined;
+  const activeCat = category ? navCatFromCategory(category.id) : "home";
 
   return (
-    <div className="flex min-h-screen flex-col page text-white selection:bg-purple-600 selection:text-[#0d141d]">
+    <div style={background} data-lobby-frame={cosmic && (!wheel || desktop) ? "" : undefined} className="flex min-h-screen flex-col page text-white selection:bg-purple-600 selection:text-[#0d141d]">
       <HeaderBar
         activeCat={activeCat}
         onSelectCat={() => {}}
         onOpenLogin={openLogin}
         onOpenRegister={openRegister}
-        onOpenTheme={isHome ? () => setIsThemeModalOpen(true) : undefined}
         onOpenDeposit={openDeposit}
         onOpenWithdraw={openWithdraw}
       />
 
-      <CategoryNav />
+      {!cosmic && <CategoryNav />}
 
-      {isHome ? (
-        <HomePageBody content={content} />
+      {wheel && (!desktop || !cosmic) ? (
+        <main className="feature-page-container flex-1 px-3.5 py-1.5 sm:px-5 sm:py-5">{children}</main>
+      ) : cosmic || !category ? (
+        <HomePageBody content={content}>
+          {lottery ? <LotteryHubContent /> : category || wheel ? children : null}
+        </HomePageBody>
       ) : (
-        <GamingCategoryBody categoryId={route.id} content={content}>
+        <GamingCategoryBody categoryId={category.id} content={content}>
           {children}
         </GamingCategoryBody>
       )}
 
       <Footer />
 
-      {/* ปุ่มลอย: เปลี่ยนสีธีม + live chat (mock → /support) */}
-      <FloatingControls onOpenTheme={() => setIsThemeModalOpen(true)} onOpenChat={() => router.push("/support")} />
-      <ThemeCustomizerModal isOpen={isThemeModalOpen} onClose={() => setIsThemeModalOpen(false)} />
+      {/* ปุ่มลอย: live chat (mock → /support) */}
+      <FloatingControls onOpenChat={() => router.push("/support")} />
     </div>
   );
 }

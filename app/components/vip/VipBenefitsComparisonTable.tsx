@@ -1,4 +1,7 @@
 "use client";
+import { isMockMode } from "@/lib/api/mock";
+import { usePathname } from "@/lib/i18n/navigation";
+import { benefitValue } from "@/lib/api/memberPreview";
 
 import React, { useEffect, useRef } from "react";
 import type { VipRankId } from "@/app/types/vip";
@@ -24,6 +27,7 @@ const COL_MIN = "min-w-[5.75rem] w-[5.75rem]";
  * ตารางสิทธิประโยชน์ — คอลัมน์แรก sticky เลื่อนแรงค์ซ้าย–ขวาได้
  */
 export function VipBenefitsComparisonTable({ currentRankId }: VipBenefitsComparisonTableProps) {
+  const feature = usePathname() !== "/" && isMockMode();
   const t = useT("vip");
   const benefits = useVipBenefits();
   const ranks = useVipRanks();
@@ -84,11 +88,11 @@ export function VipBenefitsComparisonTable({ currentRankId }: VipBenefitsCompari
                     >
                       <div className="flex flex-col items-center gap-1 pb-0.5">
                         <VipRankEmblem rankId={tier.id} size="sm" />
-                        <span className="text-xs font-medium tracking-wide" style={{ color: tier.accent }}>
-                          {tier.label}
+                        <span className="text-xs font-semibold tracking-wide">
+                          {feature ? "VIP " + tier.vipLevel : tier.label}
                         </span>
                         {isCurrent && (
-                          <span className="rounded-full bg-[var(--cta-white-bg)] px-2 py-0.5 text-xs font-medium text-[var(--cta-white-fg)]">
+                          <span className="primary-badge rounded-full px-2 py-0.5 text-xs font-medium">
                             {t("tabs.myLevel")}
                           </span>
                         )}
@@ -99,13 +103,13 @@ export function VipBenefitsComparisonTable({ currentRankId }: VipBenefitsCompari
               </tr>
             </thead>
             <tbody>
-              {benefitRows.map((row, rowIndex) => (
+              {benefitRows.filter(row => !feature || row.id !== "vip-manager").map((row, rowIndex) => (
                 <tr key={row.id} className={rowIndex % 2 === 0 ? s.benRowAlt : undefined}>
                   <td className={s.benStickyCell}>{t(row.labelKey)}</td>
                   {vipRankTiers.map((tier) => {
                     const isCurrent = tier.id === currentRankId;
                     const locked = getVipRankIndex(tier.id) > getVipRankIndex(currentRankId);
-                    const cell = getVipBenefitCellValue(row.id, tier.id, benefitValues);
+                    const cell = feature ? benefitValue(row.id, tier.vipLevel) : getVipBenefitCellValue(row.id, tier.id, benefitValues);
                     const display = typeof cell === "string" ? cell : t(cell.labelKey);
                     return (
                       <td

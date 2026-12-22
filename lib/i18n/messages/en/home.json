@@ -70,7 +70,9 @@
   "sidePanel": {
     "activitiesTitle": "Featured events",
     "promotionsTitle": "Featured promotions",
-    "viewAll": "View all"
+    "viewAll": "View all",
+    "claim": "Claim",
+    "hot": "HOT"
   },
   "announcement": {
     "ariaLabel": "System announcements",

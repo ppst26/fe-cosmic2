@@ -1,8 +1,11 @@
 "use client";
 
+import { ThemeMenuEntry } from "@/components/layout/ThemeMenuEntry";
 import { usePresence } from "@/lib/usePresence";
-import React, { useState } from "react";
+import React from "react";
+import { useMemberDialog } from "@/app/hooks/useMemberDialog";
 import Image from "next/image";
+import { useDesktopHubModal } from "@/app/components/hub/DesktopHubModalProvider";
 import Link from "@/lib/i18n/navigation";
 import { useRouter } from "@/lib/i18n/navigation";
 import {
@@ -52,13 +55,12 @@ type MobileMenuListItem = {
   Icon?: LucideIcon;
   /** ธงภาษา (แทน emoji) */
   locale?: Locale;
-  tag?: string;
   href?: string;
   action?: () => void;
 };
 
 const MOBILE_MENU_VERTICAL_ROW_CLASS =
-  "m-pop m-press group flex w-full min-h-9 items-center gap-2 rounded-lg border border-white/[0.06] bg-[var(--surface-2)] px-2.5 py-1 text-left transition-colors hover:border-[color-mix(in_srgb,var(--accent-primary)_35%,transparent)] hover:bg-[var(--surface-3)] cursor-pointer";
+  "menu-entry m-pop m-press group flex w-full min-h-12 items-center gap-3 rounded-[var(--radius-control)] px-3 py-2.5 text-left transition-colors cursor-pointer";
 
 /** แถวเมนูบนใน MobileMenuDialog — แยกไฟล์ระดับโมดูลเพื่อลดปัญหา HMR อ้างตัวแปรที่ถูกลบ */
 function MobileMenuVerticalRow({
@@ -87,19 +89,12 @@ function MobileMenuVerticalRow({
     <>
       {iconBox}
       <div className="flex min-w-0 flex-1 items-center gap-2">
-        <span className="min-w-0 truncate text-[13px] font-semibold leading-snug text-zinc-100 transition-colors group-hover:text-white sm:text-sm">
+        <span className="min-w-0 truncate text-[13px] font-semibold leading-snug text-[var(--text-primary)] sm:text-sm">
           {title}
         </span>
-        {item.tag ? (
-          <span
-            className="menu-row-tag inline-flex shrink-0 items-center rounded-md px-1.5 py-px text-[10px] font-semibold leading-tight"
-          >
-            {item.tag}
-          </span>
-        ) : null}
       </div>
       <span
-        className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-white/[0.06] bg-[var(--surface-1)] text-zinc-500 transition-colors group-hover:border-[color-mix(in_srgb,var(--accent-primary)_40%,transparent)] group-hover:text-[var(--accent-primary)]"
+        className="flex size-6 shrink-0 items-center justify-center text-[var(--text-secondary)] transition-transform group-hover:translate-x-0.5"
         aria-hidden="true"
       >
         <ChevronRight className="h-3.5 w-3.5" strokeWidth={2.5} />
@@ -142,6 +137,7 @@ export function MobileMenuDialog({
   onOpenCoupon,
 }: MobileMenuDialogProps) {
   const router = useRouter();
+  const { openHub } = useDesktopHubModal();
   const { isAuthenticated: isLoggedIn } = useAuth();
   const { openLogoutConfirm, LogoutConfirmDialog } = useLogoutConfirm(onClose);
   const { openNotifications } = useNotifications();
@@ -151,6 +147,7 @@ export function MobileMenuDialog({
   const wallet = useWallet();
 
   const presence = usePresence(isOpen);
+  const panel = useMemberDialog(isOpen, onClose);
   if (!presence.render) return null;
 
   // 1. เมนูแนวยาว (Card 1: 5 รายการ)
@@ -160,7 +157,6 @@ export function MobileMenuDialog({
       title: "ระดับสมาชิก VIP",
       icon: "/menu-icon/vip.webp",
       Icon: Crown,
-      tag: "VIP",
       href: "/vip",
       action: () => {
         onClose();
@@ -172,7 +168,6 @@ export function MobileMenuDialog({
       title: "รายได้คอมมิชชั่น",
       icon: "/menu-icon/casino.webp",
       Icon: Coins,
-      tag: "0.8%",
       href: "/cashback",
       action: () => {
         onClose();
@@ -184,7 +179,6 @@ export function MobileMenuDialog({
       title: "แนะนำเพื่อน",
       icon: "/menu-icon/refferal.webp",
       Icon: Users,
-      tag: "รับ 10%",
       href: "/referral",
       action: () => {
         onClose();
@@ -196,7 +190,6 @@ export function MobileMenuDialog({
       title: "คูปอง",
       icon: "/menu-icon/coupon.webp",
       Icon: Ticket,
-      tag: "โค้ดฟรี",
       action: () => {
         onClose();
         if (onOpenCoupon) {
@@ -211,7 +204,6 @@ export function MobileMenuDialog({
       title: "ร้านค้าเพชร",
       icon: "/menu-icon/diamond.webp",
       Icon: Gem,
-      tag: "HOT",
       href: "/gems-store",
       action: () => {
         onClose();
@@ -227,10 +219,9 @@ export function MobileMenuDialog({
       label: "โปรโมชั่น",
       icon: "/menu-icon/promotion.webp",
       Icon: Gift,
-      href: "/promotions",
       action: () => {
         onClose();
-        router.push("/promotions");
+        openHub("promotions");
       },
     },
     {
@@ -238,10 +229,9 @@ export function MobileMenuDialog({
       label: "กิจกรรม",
       icon: "/menu-icon/event.webp",
       Icon: Package,
-      href: "/event",
       action: () => {
         onClose();
-        router.push("/event");
+        openHub("activities");
       },
     },
     {
@@ -308,7 +298,7 @@ export function MobileMenuDialog({
   type MenuGridItem = MobileMenuListItem;
 
   const gridCellClass =
-    "m-pop m-press flex flex-col items-center justify-center gap-1.5 p-2 rounded-xl hover:bg-[var(--bg-surface-2)] transition-colors cursor-pointer group border-0 text-center";
+    "menu-shortcut m-pop m-press flex min-w-0 flex-col items-center justify-center gap-2 px-1 py-3 rounded-[var(--radius-control)] transition-colors cursor-pointer group border-0 text-center";
 
   function renderMenuIcon(item: MenuGridItem, size: "sm" | "md" = "md") {
     const box =
@@ -349,14 +339,9 @@ export function MobileMenuDialog({
     const inner = (
       <>
         {renderMenuIcon(item, "sm")}
-        <span className="line-clamp-2 text-[11px] font-bold leading-tight text-zinc-300 transition-colors group-hover:text-zinc-200 sm:text-[11.5px]">
+        <span className="line-clamp-2 text-[11px] font-bold leading-tight text-[var(--text-primary)] sm:text-[11.5px]">
           {text}
         </span>
-        {item.tag ? (
-          <span className="badge-pill-accent rounded-md px-1.5 py-0.5 text-[9px] font-extrabold leading-none">
-            {item.tag}
-          </span>
-        ) : null}
       </>
     );
 
@@ -397,16 +382,17 @@ export function MobileMenuDialog({
       />
 
       {/* 2. Slideover Panel (Dark Purple & Black Theme) */}
-      <div className="theme-drawer m-slide-in-right bg-[var(--bg-app)] bg-[image:var(--page-ambient)] relative z-[101] flex h-full w-full max-w-[340px] flex-col overflow-y-auto border-0 border-l border-white/[0.04] p-4 text-white shadow-[-12px_0_35px_rgba(0,0,0,0.85)] sm:max-w-[380px] sm:p-5 pb-28 sm:pb-28">
+      <div ref={panel} role="dialog" aria-modal="true" aria-label={locale === "en" ? "Menu" : "เมนู"}
+        className="theme-drawer member-menu m-slide-in-right relative z-[101] flex h-full w-full max-w-[340px] flex-col gap-4 overflow-y-auto overscroll-contain p-4 sm:max-w-[380px] sm:p-5">
         {/* Top Header: Brand Logo & Close Button */}
-        <div className="theme-brand-surface flex items-center justify-between pb-3.5 mb-2 border-b border-white/[0.04]">
+        <div className="flex items-center justify-between">
           <CosmicLogoLink size="lg" onClick={onClose} />
 
           <button
             type="button"
             onClick={onClose}
             aria-label="ปิดเมนู"
-            className="w-8 h-8 rounded-full bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-2)] text-zinc-300 hover:text-white flex items-center justify-center transition-all cursor-pointer border-0 active:scale-95"
+            className="menu-entry size-9 rounded-full text-[var(--text-primary)] flex items-center justify-center transition-all cursor-pointer border-0 active:scale-95"
           >
             <X className="w-5 h-5" />
           </button>
@@ -414,13 +400,9 @@ export function MobileMenuDialog({
 
         {/* Member Status Pill if Logged In */}
         {isLoggedIn && (
-          <div className="mb-2 flex items-center justify-between rounded-xl border-0 bg-[var(--bg-surface)] px-2.5 py-1.5">
-            <div
-              onClick={() => {
-                onClose();
-                router.push("/profile/account");
-              }}
-              className="flex cursor-pointer items-center gap-2.5 transition-opacity hover:opacity-85"
+          <div className="menu-account flex items-center justify-between gap-2 rounded-[var(--radius-panel)] p-3">
+            <Link href="/profile/account" onClick={onClose}
+              className="flex min-w-0 cursor-pointer items-center gap-2.5 transition-opacity hover:opacity-85"
             >
               <div className="relative h-6 w-6 shrink-0">
                 <Image
@@ -431,33 +413,33 @@ export function MobileMenuDialog({
                   className="object-contain"
                 />
               </div>
-              <div className="flex flex-col text-left">
-                <span className="text-xs font-bold leading-tight text-white">
+              <div className="flex min-w-0 flex-col gap-1 text-left">
+                <span className="truncate text-sm font-bold leading-tight text-[var(--text-primary)]">
                   {profile.data?.displayName ?? ""}
                 </span>
-                <span className="font-mono text-[10px] text-zinc-400">
+                <span className="tabular-nums text-xs text-[var(--text-secondary)]">
                   ฿{(wallet.data?.amount ?? 0).toFixed(2)}
                 </span>
               </div>
-            </div>
+            </Link>
             <button
               type="button"
               onClick={openLogoutConfirm}
-              className="cursor-pointer rounded-lg border-0 bg-rose-500/10 px-2.5 py-1 text-[11px] font-bold text-rose-400 hover:text-rose-300"
+              className="shrink-0 cursor-pointer rounded-lg bg-[var(--destructive)]/10 px-2.5 py-2 text-[11px] font-bold text-[var(--destructive)]"
             >
               ออกจากระบบ
             </button>
           </div>
         )}
 
-        <div className="mb-3 flex flex-col gap-1">
+        <div className="menu-list flex flex-col gap-2.5">
           {verticalListItems.map((item, idx) => (
             <MobileMenuVerticalRow key={item.id} item={item} animIndex={idx} onClose={onClose} />
           ))}
         </div>
 
-        <div className="mb-3 rounded-3xl border-0 bg-[var(--surface-2)] p-3 sm:p-3.5">
-          <div className="grid grid-cols-4 gap-x-1 gap-y-3">
+        <div className="menu-grid rounded-[var(--radius-panel)] p-2">
+          <div className="grid grid-cols-4 gap-2">
             {gridMenuItems.map((item, gIdx) => renderGridItem(item, gIdx + 6))}
           </div>
         </div>
@@ -465,8 +447,7 @@ export function MobileMenuDialog({
         {/* ========================================================= */}
         {/* Section 3: ปุ่มกดด้านล่าง (2 คอลัมน์ grid-cols-2)             */}
         {/* ========================================================= */}
-        <div className="pt-1 grid grid-cols-2 gap-2 sm:gap-2.5">
-          {/* ปุ่ม 1: เติมเงินด่วน / สมัครสมาชิก (Primary Button สไตล์ Electric Vivid Purple) */}
+        <div className="grid grid-cols-2 gap-3">
           <button
             type="button"
             onClick={() => {
@@ -477,12 +458,11 @@ export function MobileMenuDialog({
                 onOpenRegister?.();
               }
             }}
-            className="w-full h-12 rounded-full button-dark-purple flex items-center justify-center text-sm sm:text-[15px] font-extrabold cursor-pointer border-0 active:scale-98 transition-all px-2 whitespace-nowrap shadow-[0_4px_16px_rgba(249,201,60,0.3)]"
+            className="w-full h-12 rounded-full button-dark-purple flex items-center justify-center text-sm sm:text-[15px] font-extrabold cursor-pointer border-0 active:scale-98 transition-all px-2 whitespace-nowrap"
           >
-            <span>{isLoggedIn ? "เติมเงินด่วน" : "สมัครสมาชิก"}</span>
+            <span>{isLoggedIn ? "ฝากเงิน" : "สมัครสมาชิก"}</span>
           </button>
 
-          {/* ปุ่ม 2: ถอนเงิน / เข้าสู่ระบบ (Secondary Button โทนสีมืดขอบนีออน) */}
           <button
             type="button"
             onClick={() => {
@@ -493,11 +473,12 @@ export function MobileMenuDialog({
                 onOpenLogin?.();
               }
             }}
-            className="w-full h-12 rounded-full bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-2)] text-zinc-400 hover:text-zinc-200 border border-white/10 flex items-center justify-center text-sm sm:text-[15px] font-extrabold cursor-pointer active:scale-98 transition-all px-2 whitespace-nowrap shadow-[0_4px_16px_rgba(0,0,0,0.3)]"
+            className="menu-entry w-full h-12 rounded-full text-[var(--text-primary)] flex items-center justify-center text-sm sm:text-[15px] font-extrabold cursor-pointer active:scale-98 transition-all px-2 whitespace-nowrap"
           >
             <span>{isLoggedIn ? "ถอนเงิน" : "เข้าสู่ระบบ"}</span>
           </button>
         </div>
+        <ThemeMenuEntry onClose={onClose} />
       </div>
       <LogoutConfirmDialog />
     </div>

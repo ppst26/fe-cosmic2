@@ -83,7 +83,7 @@ export function VipRankCarousel({ focusIndex, onFocusChange, playerRankId, vipRa
             </span>
             <span
               className={s.rankName}
-              style={focused && !locked ? { color: tier.accent } : undefined}
+              style={focused && !locked ? { color: "var(--t-active)" } : undefined}
             >
               {tier.label}
             </span>

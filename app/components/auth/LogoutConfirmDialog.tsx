@@ -1,4 +1,5 @@
 "use client";
+import { useMemberDialog } from "@/app/hooks/useMemberDialog";
 
 import React from "react";
 import { LogOut } from "lucide-react";
@@ -22,6 +23,7 @@ export function LogoutConfirmDialogView({
   onConfirm,
 }: LogoutConfirmDialogViewProps) {
   const t = useT("auth");
+  const panel = useMemberDialog(open, () => { if (!loading) onOpenChange(false); });
   const presence = usePresence(open);
   if (!presence.render) return null;
 
@@ -37,10 +39,12 @@ export function LogoutConfirmDialogView({
       onClick={close}
     >
       <div
+        ref={panel}
+        aria-modal="true"
         role="alertdialog"
         aria-labelledby="logout-confirm-title"
         aria-describedby="logout-confirm-desc"
-        className="m-dialog-panel relative w-full max-w-[360px] rounded-[24px] p-5 sm:p-6 text-white"
+        className="m-dialog-panel relative w-full max-w-[400px] rounded-[24px] p-5 sm:p-6 text-white"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="text-center pb-3">

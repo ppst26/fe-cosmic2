@@ -15,10 +15,6 @@ export interface GamingListHeaderProps {
   searchPlaceholder: string;
 }
 
-/**
- * แถวหัวรายการค่าย/เกม (เหมือน glass): [ปุ่มกลับวงกลม · ชื่อ (จำนวน)] ชิดซ้าย · ช่องค้นหาชิดขวา
- * มือถือมีเมนูหมวดข้างซ้ายกินความกว้าง → ชื่อ/จำนวนเรียงสองบรรทัด + ช่องค้นหากะทัดรัด (กว้างขึ้นเมื่อจอใหญ่)
- */
 export function GamingListHeader({
   title,
   countLabel,
@@ -29,41 +25,41 @@ export function GamingListHeader({
   searchPlaceholder,
 }: GamingListHeaderProps) {
   return (
-    <div className="flex min-w-0 items-center justify-between gap-2 py-1 sm:gap-3">
+    <div className="gaming-list-bar flex min-w-0 items-center gap-2 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] p-1 mb-1">
       <div className="flex min-w-0 flex-1 items-center gap-2">
-        <Link href={backHref} className="cosmic-back-btn !h-8 !w-8 sm:!h-9 sm:!w-9" aria-label={backLabel}>
+        <Link href={backHref} className="grid size-9 shrink-0 place-items-center rounded-full bg-[var(--bg-surface-2)] hover:text-[var(--accent-primary)] sm:size-10" aria-label={backLabel}>
           <ArrowLeft className="h-4 w-4 sm:h-5 sm:w-5" />
         </Link>
-        <div className="flex min-w-0 flex-col sm:flex-row sm:items-baseline sm:gap-1.5">
-          <h2 className="m-0 line-clamp-2 break-words text-sm font-medium leading-tight text-[var(--text-primary)] sm:text-lg">
+        <div className="flex min-w-0 items-baseline gap-1.5">
+          <h2 className="m-0 truncate text-sm font-bold text-[var(--text-primary)] sm:text-lg" title={title}>
             {title}
           </h2>
-          <span className="whitespace-nowrap text-[11px] leading-tight text-[var(--text-muted)] sm:text-xs">{countLabel}</span>
+          <span className="shrink-0 whitespace-nowrap text-[11px] leading-tight text-[var(--text-muted)] sm:text-xs">{countLabel}</span>
         </div>
       </div>
 
       <form
         role="search"
         onSubmit={(e) => e.preventDefault()}
-        className="flex h-9 w-[9.25rem] shrink-0 items-center gap-1.5 rounded-xl border border-white/[0.08] bg-[var(--surface-1)] px-2.5 focus-within:border-[var(--border-gold-soft)] sm:w-48 lg:w-72"
+        className="flex h-9 w-[38%] max-w-80 shrink-0 items-center gap-1.5 rounded-full bg-[color-mix(in_srgb,var(--text-primary)_12%,var(--bg-surface))] px-2.5 focus-within:ring-2 focus-within:ring-[var(--focus-ring)] sm:h-10 sm:px-4"
       >
-        <Search className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)]" aria-hidden />
+        <Search className="size-4 shrink-0 text-[var(--text-muted)]" aria-hidden />
         <input
-          type="text"
+          type="search"
           value={searchValue}
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder={searchPlaceholder}
           aria-label={searchPlaceholder}
           autoComplete="off"
           spellCheck={false}
-          className="h-full min-w-0 flex-1 border-0 bg-transparent text-xs text-[var(--text-primary)] outline-none placeholder:text-[var(--text-muted)]"
+          className="h-full min-w-0 flex-1 text-ellipsis border-0 bg-transparent text-xs sm:text-sm text-[var(--text-primary)] outline-none placeholder:text-[var(--text-muted)]"
         />
         {searchValue ? (
           <button
             type="button"
             onClick={() => onSearchChange("")}
             aria-label="clear"
-            className="shrink-0 cursor-pointer rounded-full border-0 bg-transparent p-0.5 text-[var(--text-muted)] hover:text-white"
+            className="shrink-0 cursor-pointer rounded-full border-0 bg-transparent p-0.5 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
           >
             <X className="h-3.5 w-3.5" aria-hidden />
           </button>

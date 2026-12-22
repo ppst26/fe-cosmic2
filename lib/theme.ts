@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useSyncExternalStore } from "react";
+import { useCallback, useLayoutEffect, useSyncExternalStore } from "react";
 import { DEFAULT_THEME, LIGHT_THEME_KEYS, THEME_KEYS, THEME_STORAGE_KEY } from "@/lib/themes";
 
 const THEME_EVENT = "cosmic-theme-change";
@@ -44,4 +44,25 @@ export function useTheme() {
   const theme = useSyncExternalStore(subscribe, readTheme, () => DEFAULT_THEME);
   const select = useCallback((key: string) => setTheme(key), []);
   return { theme, setTheme: select };
+}
+
+// A client-side locale change can replace <html> without executing the pre-paint script again.
+export function RestoreTheme() {
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    if (root.dataset.theme && root.dataset.mode) return;
+    let saved: string | null = null;
+    try { saved = localStorage.getItem(THEME_STORAGE_KEY); } catch { /* storage disabled */ }
+    const key = saved && THEME_KEYS.includes(saved) ? saved : DEFAULT_THEME;
+    root.dataset.theme = key;
+    root.dataset.mode = LIGHT_THEME_KEYS.includes(key) ? "light" : "dark";
+    syncThemeColorMeta();
+    window.dispatchEvent(new Event(THEME_EVENT));
+  }, []);
+  return null;
+}
+
+export function useCosmicDesign() {
+  const { theme } = useTheme();
+  return THEME_KEYS.includes(theme);
 }

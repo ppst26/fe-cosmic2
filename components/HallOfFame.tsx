@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useId, useState } from "react";
 import { Crown } from "lucide-react";
 import Image from "next/image";
 import { useT } from "@/lib/i18n/I18nProvider";
@@ -14,7 +14,7 @@ interface HallOfFameProps {
   className?: string;
 }
 
-/** ชุดตาราง 2 คอลัมน์ (แสดงพร้อมกัน ไม่ต้องสลับแท็บ) */
+/** ตารางที่เลือกแสดงใน Top Performance */
 const TABLES: { id: HallOfFameTabId; label: string }[] = [
   { id: "latest-winner", label: "Latest Winner" },
   { id: "top-win-multiple", label: "Top Win Multiple" },
@@ -46,9 +46,6 @@ function HallOfFameTable({
 
   return (
     <section className="min-w-0" aria-label={title}>
-      <h5 className="px-1 text-sm font-extrabold tracking-wide text-[color-mix(in_srgb,var(--t-active,color-mix(in_srgb,var(--primary-start)_45%,#fff))_72%,#fff)] sm:text-[15px]">
-        {title}
-      </h5>
 
       {/* Table Column Headers */}
       <div className="mt-1.5 grid grid-cols-12 gap-2 px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs font-bold text-zinc-400 uppercase tracking-wider">
@@ -60,7 +57,7 @@ function HallOfFameTable({
 
       {/* Rows — min-height คงที่ กัน CLS ตอนสุ่มอัปเดต */}
       <div
-        className="hof-table__rows mt-1 space-y-2 sm:space-y-2.5"
+        className="hof-table__rows mt-1 space-y-1"
         style={{ "--hof-row-count": HALL_OF_FAME_ROW_LIMIT } as React.CSSProperties}
       >
         {rows.length === 0 ? (
@@ -69,11 +66,11 @@ function HallOfFameTable({
           rows.map((row) => (
             <div
               key={row.id}
-              className="hof-table__row group grid min-h-11 grid-cols-12 items-center gap-2 rounded-full border-0 bg-[var(--bg-surface)] px-4 py-2.5 shadow-[0_4px_18px_rgba(0,0,0,0.35)] transition-colors duration-300 sm:min-h-[3.25rem] sm:px-5 sm:py-3 hover:bg-[var(--bg-surface-2)]"
+              className="hof-table__row group grid min-h-11 grid-cols-12 items-center gap-2 rounded-[var(--radius-card)] px-3 sm:px-4 py-1.5 transition-colors"
             >
               {/* Col 1: Game thumb + name */}
               <div className="col-span-4 flex items-center gap-2.5 min-w-0">
-                <span className="relative h-8 w-8 sm:h-9 sm:w-9 shrink-0 overflow-hidden rounded-full bg-[var(--bg-surface-2)]">
+                <span className="relative h-7 w-7 shrink-0 overflow-hidden rounded-full bg-[var(--bg-surface-2)]">
                   {row.coverSrc ? (
                     <Image src={row.coverSrc} alt="" fill sizes="40px" className="object-cover object-center" />
                   ) : (
@@ -129,6 +126,9 @@ export function HallOfFame({ datasets, className = "" }: HallOfFameProps) {
   const t = useT("home");
 
   /** เริ่มจาก datasets (เหมือนกันทั้ง SSR/client) แล้วสุ่มเพิ่มบนสุดทุก HALL_OF_FAME_TICK_MS */
+  const groupId = useId();
+  const [active, setActive] = useState(0);
+  const selected = TABLES[active];
   const [rowsByTab, setRowsByTab] = useState<Record<HallOfFameTabId, HallOfFameRow[]>>(() => ({
     "latest-winner": (datasets["latest-winner"] ?? []).slice(0, HALL_OF_FAME_ROW_LIMIT),
     "top-win-multiple": (datasets["top-win-multiple"] ?? []).slice(0, HALL_OF_FAME_ROW_LIMIT),
@@ -164,16 +164,28 @@ export function HallOfFame({ datasets, className = "" }: HallOfFameProps) {
         <h4 className="text-base sm:text-lg font-black text-white tracking-wide">Top Performance</h4>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-6">
-        {TABLES.map((table) => (
-          <HallOfFameTable
-            key={table.id}
-            tab={table.id}
-            title={table.label}
-            rows={rowsByTab[table.id]}
-            emptyLabel={t("hallOfFame.empty")}
-          />
+      <div role="tablist" aria-label="Top Performance" className="inline-grid max-w-full grid-cols-2 gap-1 rounded-[var(--radius-control)] bg-[var(--bg-surface-2)] p-1">
+        {TABLES.map((table, index) => (
+          <button key={table.id} type="button" role="tab" id={groupId + table.id}
+            aria-selected={active === index} aria-controls={groupId} tabIndex={active === index ? 0 : -1}
+            className={`min-h-8 rounded-[var(--radius-control)] px-2 sm:px-4 text-xs font-bold ${
+              active === index ? "[background:var(--primary-gradient)] text-[var(--primary-text)]" : "text-[var(--text-secondary)]"
+            }`}
+            onClick={() => setActive(index)}
+            onKeyDown={event => {
+              if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+              event.preventDefault();
+              const next = event.key === "Home" ? 0 : event.key === "End" ? TABLES.length - 1
+                : (index + (event.key === "ArrowLeft" ? -1 : 1) + TABLES.length) % TABLES.length;
+              setActive(next);
+              document.getElementById(groupId + TABLES[next].id)?.focus();
+            }}>
+            {table.label}
+          </button>
         ))}
+      </div>
+      <div role="tabpanel" id={groupId} aria-labelledby={groupId + selected.id} tabIndex={0}>
+        <HallOfFameTable tab={selected.id} title={selected.label} rows={rowsByTab[selected.id]} emptyLabel={t("hallOfFame.empty")} />
       </div>
     </div>
   );

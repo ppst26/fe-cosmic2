@@ -1,5 +1,7 @@
 "use client";
 
+import { usePathname } from "@/lib/i18n/navigation";
+
 import React, { useState } from "react";
 import {
   NOTIFICATION_EMPTY_MESSAGE_KEY,
@@ -18,8 +20,12 @@ export function NotificationCenterPanel() {
   const [activeTab, setActiveTab] = useState<NotificationTabId>("all");
   const feed = useNotificationFeed();
   const visibleItems = (feed.data?.items ?? []).filter((item) => activeTab === "all" || item.kind === activeTab);
+  const feature = usePathname() !== "/";
   const t = useT("common");
 
+  if (feature && feed.data && feed.data.items.length === 0) return (
+    <div className="grid min-h-60 place-items-center"><NotificationEmptyState message={t(NOTIFICATION_EMPTY_MESSAGE_KEY)} /></div>
+  );
   return (
     <div className="notification-center-panel flex min-h-0 flex-col">
       <div
@@ -57,7 +63,7 @@ export function NotificationCenterPanel() {
             {visibleItems.map((item) => (
               <li
                 key={item.id}
-                className="rounded-xl bg-[var(--bg-surface-2)] px-3.5 py-3 text-left"
+                className="rounded-xl dialog-surface px-3.5 py-3 text-left"
               >
                 <div className="flex items-start justify-between gap-2">
                   <p className="text-sm font-semibold text-[var(--text-primary)]">{item.title}</p>

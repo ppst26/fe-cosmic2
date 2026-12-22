@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import Link from "@/lib/i18n/navigation";
+import { HubNavLink } from "@/app/components/hub/HubNavLink";
 import { useAuth } from "@/app/components/auth/AuthProvider";
 import { useReferralOverview } from "@/app/hooks/api/member";
 import { buildReferralLink } from "@/lib/domain/referral";
@@ -24,7 +24,7 @@ export const QuickActionCards: React.FC = () => {
   return (
     <div className="m-stagger w-full grid grid-cols-1 md:grid-cols-12 gap-3 lg:gap-4">
       {/* Card 1: Promotions Shortcut (Thrill Borderless + Solid Style) */}
-      <Link
+      <HubNavLink
         href="/promotions"
         className="md:col-span-3 group relative rounded-md border-0 bg-[var(--bg-surface)] p-4 sm:p-5 cursor-pointer transition-colors duration-300 hover:bg-[var(--bg-surface-2)] flex flex-col justify-end min-h-[140px] mt-10 md:mt-12 no-underline"
       >
@@ -50,10 +50,10 @@ export const QuickActionCards: React.FC = () => {
             โบนัสจัดเต็มทุกยอดฝาก
           </p>
         </div>
-      </Link>
+      </HubNavLink>
 
       {/* Card 2: Events / Activities Shortcut (Thrill Borderless + Solid Style) */}
-      <Link
+      <HubNavLink
         href="/event"
         className="md:col-span-3 group relative rounded-md border-0 bg-[var(--bg-surface)] p-4 sm:p-5 cursor-pointer transition-colors duration-300 hover:bg-[var(--bg-surface-2)] flex flex-col justify-end min-h-[140px] mt-10 md:mt-12 no-underline"
       >
@@ -78,7 +78,7 @@ export const QuickActionCards: React.FC = () => {
             ภารกิจสะสมแต้มแลกทอง
           </p>
         </div>
-      </Link>
+      </HubNavLink>
 
       {/* Card 3: Referral / Affiliate Card (Thrill Solid Surface) */}
       <div className="md:col-span-6 relative mt-10 md:mt-12 rounded-md border-0 surface p-4 lg:p-5 flex items-center justify-between !overflow-visible">
@@ -95,13 +95,13 @@ export const QuickActionCards: React.FC = () => {
                 className="object-contain"
               />
             </div>
-            <Link
+            <HubNavLink
               href="/referral"
               className="text-base sm:text-lg font-extrabold text-white hover:text-zinc-400 transition-colors no-underline flex items-center gap-1.5"
             >
               <span>ชวนเพื่อนรับรายได้</span>
               <span className="text-xs text-zinc-500 font-bold">➔</span>
-            </Link>
+            </HubNavLink>
             {isLoggedIn && (
               <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[var(--bg-surface-2)] text-zinc-400">
                 สมาชิก VIP

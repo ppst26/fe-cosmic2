@@ -145,7 +145,7 @@
  * และตรงกับพื้นแถบ dock ล่างที่ใช้ token เดียวกัน · ขอบปุ่มเป็นเส้นขาวโปร่งเพื่อแยกปุ่มแต่ละตัว
  */
 :is(.thai-lotto-layout, .yiki-layout) {
-  --lottery-panel-fill: var(--surface-solid-inner);
+  --lottery-panel-fill: var(--page-card-gradient);
   --lottery-control-border: rgb(255 255 255 / 0.22);
 }
 
@@ -481,7 +481,7 @@
 .lottery-play-round-card {
   border: 0;
   border-radius: var(--radius-panel);
-  background: var(--surface-solid-inner);
+  background: var(--page-card-gradient);
 }
 
 @media (min-width: 640px) {
@@ -1610,23 +1610,6 @@ a.thai-lotto-draw:focus-visible {
   transform: translateY(-1px);
 }
 
-.provider-logo-marquee__img {
-  /* โลโก้โมโนโครม — ทุกค่ายเป็นสีเทาอ่อนเท่ากัน อ่านชัดบนการ์ดมืด (โลโก้สีเข้ม/ดำเดิมมองไม่เห็น) */
-  opacity: 0.8;
-  filter: grayscale(1) brightness(0) invert(1);
-  transition: opacity var(--motion-fast) ease;
-}
-
-.provider-logo-marquee__link:hover .provider-logo-marquee__img,
-.provider-logo-marquee__link:focus-visible .provider-logo-marquee__img {
-  opacity: 1;
-}
-
-/* ธีมสว่าง: การ์ดสว่าง → โลโก้เป็นเทาเข้ม */
-[data-mode="light"] .provider-logo-marquee__img {
-  filter: grayscale(1) brightness(0);
-  opacity: 0.7;
-}
 
 @keyframes provider-logo-marquee-scroll {
   from {
@@ -2000,7 +1983,6 @@ main.page-shell.lottery-page-main.lottery-slips-page {
   --text-muted: rgb(246 244 251 / 0.66);
   --border-subtle: rgb(255 255 255 / 0.1);
   --brand-strong: color-mix(in srgb, var(--lottery-rules-accent) 55%, #ffffff);
-  --lottery-rules-chip: rgb(255 255 255 / 0.06);
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -2024,7 +2006,6 @@ html[data-mode="light"] .lottery-rules-sheet {
   --text-muted: rgb(27 27 34 / 0.62);
   --border-subtle: rgb(0 0 0 / 0.1);
   --brand-strong: color-mix(in srgb, var(--lottery-rules-accent) 80%, #000000);
-  --lottery-rules-chip: rgb(0 0 0 / 0.05);
   box-shadow: 0 -14px 44px rgb(0 0 0 / 0.28);
 }
 .lottery-rules-backdrop[data-state="closed"] .lottery-rules-sheet {
@@ -2069,7 +2050,7 @@ html[data-mode="light"] .lottery-rules-sheet {
   padding: 1rem 1rem 0.25rem;
 }
 .lottery-rules-sheet__body .rounded-xl {
-  background: var(--lottery-rules-chip);
+  background: var(--member-card-gradient);
 }
 .lottery-rules-sheet__foot {
   display: flex;

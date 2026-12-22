@@ -70,7 +70,9 @@
   "sidePanel": {
     "activitiesTitle": "กิจกรรมที่น่าสนใจ",
     "promotionsTitle": "โปรโมชั่นที่น่าสนใจ",
-    "viewAll": "ดูทั้งหมด"
+    "viewAll": "ดูทั้งหมด",
+    "claim": "รับโปร",
+    "hot": "HOT"
   },
   "announcement": {
     "ariaLabel": "ประกาศจากระบบ",

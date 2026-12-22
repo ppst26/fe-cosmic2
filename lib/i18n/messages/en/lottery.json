@@ -130,6 +130,7 @@
     "round": "Round {n}",
     "doneAt": "Drawn {time}",
     "waitAt": "Pending {time}",
+    "showAll": "Show all ({count} rounds)",
     "showMore": "Show {count} more rounds",
     "showLess": "Show less",
     "dateLabel": "Results for",

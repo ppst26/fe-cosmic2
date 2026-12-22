@@ -55,7 +55,7 @@ export function LotteryRulesContent({ marketSlug }: { marketSlug: string }) {
             <h3 className="m-0 text-lg font-bold text-[var(--text-primary)]">{doc.resultHeading}</h3>
             <BulletList items={doc.result} />
             {doc.example ? (
-              <div className="rounded-xl bg-white/[0.06] px-3 py-2 text-sm leading-relaxed text-[var(--text-primary)]">
+              <div className="rounded-xl bg-[image:var(--page-card-gradient)] px-3 py-2 text-sm leading-relaxed text-[var(--text-primary)]">
                 {doc.example.map((line) => (
                   <p key={line} className="m-0">
                     {line}

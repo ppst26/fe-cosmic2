@@ -1,14 +1,19 @@
 "use client";
 
 import React from "react";
-import { usePathname } from "@/lib/i18n/navigation";
+import dynamic from "next/dynamic";
+import { useIsDesktop } from "@/app/components/hub/useIsDesktop";
+import { DesktopHubModal } from "@/app/components/hub/DesktopHubModal";
+import { hrefToHubId } from "@/app/components/hub/hubModalRegistry";
+import { usePathname, useRouter } from "@/lib/i18n/navigation";
 import { useAuthUI } from "@/context/AuthUIContext";
 import { useDeposit } from "@/context/DepositContext";
-import { ThemeCustomizerModal } from "@/components/ThemeCustomizerModal";
 import { HeaderWithGameNav } from "./HeaderWithGameNav";
 import { Footer } from "./Footer";
 import { FloatingControls } from "./FloatingControls";
 import { FeatureChromeProvider } from "./FeatureChromeContext";
+
+const FeatureDialogBackdrop = dynamic(() => import("./FeatureDialogBackdrop"), { ssr: false });
 
 /** หน้าฟีเจอร์แบบ standalone ที่ใช้ header + footer ชุดเดียวกัน (ไม่รวม lobby / lottery / play ซึ่งมี shell ของตัวเอง) */
 const FEATURE_PREFIXES = [
@@ -23,43 +28,53 @@ const FEATURE_PREFIXES = [
   "/profile",
   "/referral",
   "/reward",
-  "/wheel",
 ] as const;
 
 function isFeaturePath(pathname: string): boolean {
   return FEATURE_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
 }
 
-/**
- * Shell ร่วมของหน้าฟีเจอร์ (vip · cashback · promotions · reward · wheel ฯลฯ)
- * วาด HeaderBar · CategoryNav · Footer · ปุ่มลอย ครั้งเดียวและคงอยู่ข้ามหน้า — สลับระหว่างหน้าเหล่านี้แล้ว chrome ไม่ remount จึงไม่กระพริบ
- * หน้าเดิมยังเรียก HeaderWithGameNav / Footer / FloatingControls ของตัวเองได้ตามเดิม แต่จะ render เป็น null เมื่ออยู่ใน shell นี้
- */
+/** Desktop keeps the original route (including its tabs) inside the same modal used by the menu.
+ *  Mobile keeps the shared standalone header and footer. */
 export function FeatureChromeShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const desktop = useIsDesktop();
+  const router = useRouter();
   const { openLogin, openRegister } = useAuthUI();
   const { openDeposit, openWithdraw } = useDeposit();
-  const [isThemeModalOpen, setIsThemeModalOpen] = React.useState(false);
 
   if (!isFeaturePath(pathname)) return <>{children}</>;
+  if (desktop) {
+    const hubId = hrefToHubId(pathname);
+    return (
+      <>
+        <FeatureDialogBackdrop />
+        <FeatureChromeProvider value={hubId ? "hub" : "dialog"}>
+          {hubId ? (
+            <DesktopHubModal key={pathname} hubId={hubId} onClose={() => router.replace("/")}>
+              {children}
+            </DesktopHubModal>
+          ) : children}
+        </FeatureChromeProvider>
+      </>
+    );
+  }
 
   return (
-    <div className="feature-chrome-shell flex min-h-screen flex-col page text-white selection:bg-purple-600 selection:text-[#0d141d]">
+    <div className="feature-chrome-shell flex lg:hidden min-h-screen flex-col page text-white selection:bg-purple-600 selection:text-[#0d141d]">
       <HeaderWithGameNav
         activeCat={pathname.startsWith("/vip") ? "vip" : "home"}
         onSelectCat={() => {}}
         onOpenLogin={openLogin}
         onOpenRegister={openRegister}
-        onOpenTheme={() => setIsThemeModalOpen(true)}
         onOpenDeposit={openDeposit}
         onOpenWithdraw={openWithdraw}
       />
       <div className="feature-chrome-body flex min-w-0 flex-1 flex-col">
-        <FeatureChromeProvider value={true}>{children}</FeatureChromeProvider>
+        <FeatureChromeProvider value="page">{children}</FeatureChromeProvider>
       </div>
       <Footer />
-      <FloatingControls onOpenTheme={() => setIsThemeModalOpen(true)} onOpenChat={() => {}} />
-      <ThemeCustomizerModal isOpen={isThemeModalOpen} onClose={() => setIsThemeModalOpen(false)} />
+      <FloatingControls onOpenChat={() => {}} />
     </div>
   );
 }

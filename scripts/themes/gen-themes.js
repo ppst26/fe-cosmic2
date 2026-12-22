@@ -1,68 +1,154 @@
 /**
  * ตัวสร้างธีม — รัน: node scripts/themes/gen-themes.js (จาก root โปรเจกต์ไหนก็ได้ ไม่ต้องติดตั้งอะไรเพิ่ม)
- * เขียนทับ 2 ไฟล์: app/styles/themes.css และ lib/themes.ts — ห้ามแก้สองไฟล์นั้นมือ ให้แก้ที่นี่แล้วรันใหม่
+ * เขียนทับ app/styles/themes.css, app/styles/lobby-palettes.css และ lib/themes.ts — ห้ามแก้ไฟล์ที่สร้างด้วยมือ ให้แก้ที่นี่แล้วรันใหม่
  * กฎ CSS ที่ใช้ร่วมทุกธีมอยู่ใน scripts/themes/themes-static.css (ถูกต่อท้าย themes.css อัตโนมัติ)
  * ดูคู่มือ: docs/THEME-SWITCH-GUIDE.md
  */
 const fs = require("fs");
 const path = require("path");
-const { loadSharedPresets, extraTokens } = require("./lib/shared-presets");
 process.chdir(path.resolve(__dirname, "../.."));
 
-// สีตัวอย่าง (colors/bgColor) มาจาก array ใน setTheme ของ demo-legend-pro
-// page/nav/card/card2/inner = พื้นผิว · ps/pe = ปุ่มหลักเริ่ม/จบ · accent = สีเน้น · on = ตัวอักษรบนปุ่ม
-const DARK_SURF = { // thunder-x / sanim
-  page: "#06070a", nav: "#0b0d11", card: "#17181b", card2: "#121316", inner: "#202020",
-};
 const T = [
-  { key: "thunder-x", name: "Thunder X", dark: true, colors: ["#202020", "#0b0d11", "#ffd600"], bg: "#0c0303", ...DARK_SURF, ps: "#ffd600", pe: "#d9a800", accent: "#ffd600", on: "#111111" },
-  { key: "sanim", name: "Sanim", dark: true, colors: ["#202020", "#0b0d11", "#df6709"], bg: "#0c0303", ...DARK_SURF, ps: "#df6709", pe: "#b34f00", accent: "#df6709", on: "#ffffff" },
-  { key: "gatsby", name: "Gatsby", dark: true, colors: ["#101421", "#002830", "#fef1cf"], bg: "#000000", page: "#04060b", nav: "#0a0d18", card: "#101421", card2: "#0c101b", inner: "#0b2229", ps: "#fef1cf", pe: "#e2c98f", accent: "#fef1cf", on: "#1a1405" },
-  { key: "emerald-night", name: "Emerald Night", dark: true, colors: ["#0f5c43", "#052e22", "#34d399"], bg: "#040b09", page: "#040b09", nav: "#07130f", card: "#0d1c17", card2: "#0a1612", inner: "#12271f", accent: "#34d399" },
-  { key: "crimson-noir", name: "Crimson Noir", dark: true, colors: ["#9f1239", "#4c0519", "#fb7185"], bg: "#0b0506", page: "#0b0506", nav: "#14080a", card: "#1d0d10", card2: "#170a0c", inner: "#261216", accent: "#fb7185" },
-  { key: "ocean-deep", name: "Ocean Deep", dark: true, colors: ["#0e5a8a", "#052a45", "#38bdf8"], bg: "#03080d", page: "#03080d", nav: "#061018", card: "#0b1a26", card2: "#08141e", inner: "#102536", accent: "#38bdf8" },
-  { key: "graphite", name: "Graphite", dark: true, colors: ["#2b3038", "#0e1013", "#e2e8f0"], bg: "#07080a", page: "#07080a", nav: "#0e1013", card: "#16191d", card2: "#121418", inner: "#1e2228", accent: "#e2e8f0" },
-  { key: "orchid", name: "Orchid", dark: true, colors: ["#a21caf", "#4a044e", "#e879f9"], bg: "#0c0610", page: "#0c0610", nav: "#150a1b", card: "#1e1026", card2: "#190d20", inner: "#281634", accent: "#e879f9" },
+  { key: "doom", name: "Doom", dark: true, colors: ["#171a1c", "#060809", "#c6ff0f"], bg: "#060809", page: "#060809", nav: "#141719", card: "#171a1c", card2: "#0e1012", inner: "#1c2022", accent: "#c4fc20",
+    ga: "#141719", gb: "#07090a", icon: "#c4fc20", action: "#c6ff0f", at: "#101302", active: "#c6ff0f", act: "#101302" },
+  { key: "matcha", name: "Matcha", dark: false, glow: false,
+    colors: ["#c8d5dc", "#f7f8fa", "#b8f817"], bg: "#ecf1f4", ga: "#14231a", gb: "#203b21",
+    icon: "#416e00", action: "#b8f817", at: "#0b1205", active: "#356500", act: "#ffffff", accent: "#356500"
+  },
 ];
 
-// บทบาทสี: ga→gb ไล่สี header/footer/หัวการ์ด · icon/outline = ไอคอน+ขอบปุ่ม · action = ปุ่มหลัก (ฝาก/ถอน) · active = แท็บ active/line tab
-const ROLES = {
-  "thunder-x": { ga: "#202020", gb: "#0b0d11", icon: "#ffd600", action: "#ffd600", at: "#111111", active: "#ffd600", act: "#111111" },
-  sanim: { ga: "#202020", gb: "#0b0d11", icon: "#df6709", action: "#df6709", at: "#ffffff", active: "#df6709", act: "#ffffff" },
-  gatsby: { ga: "#101421", gb: "#002830", icon: "#fef1cf", action: "#fef1cf", at: "#1a1405", active: "#fef1cf", act: "#1a1405" },
-  "emerald-night": { ga: "#0f5c43", gb: "#052e22", icon: "#6ee7b7", action: "#34d399", at: "#03241a", active: "#0f766e", act: "#ffffff" },
-  "crimson-noir": { ga: "#9f1239", gb: "#4c0519", icon: "#fda4af", action: "#fb7185", at: "#2a0309", active: "#be123c", act: "#ffffff" },
-  "ocean-deep": { ga: "#0e5a8a", gb: "#052a45", icon: "#7dd3fc", action: "#38bdf8", at: "#04202f", active: "#0369a1", act: "#ffffff" },
-  "graphite": { ga: "#2b3038", gb: "#0e1013", icon: "#cbd5e1", action: "#e2e8f0", at: "#0f172a", active: "#475569", act: "#ffffff" },
-  "orchid": { ga: "#a21caf", gb: "#4a044e", icon: "#f0abfc", action: "#e879f9", at: "#2e0430", active: "#a21caf", act: "#ffffff" },
+// Each pair shares an accent. Dark navigation uses the neutral frame in cm2-lobby.css.
+const pairs = [
+  // key, name, night, panel, raised, artwork, action, daylight, light accent
+  ["graphite", "Graphite", "#090a0b", "#171a1c", "#252e37", "#101215", "#edf0f5", "#f1f2f4", "#35383e"],
+  ["navy", "Navy", "#090f19", "#171a1c", "#252e37", "#032c36", "#fff0c8", "#f2f6fa", "#123650"],
+  ["cosmic", "Cosmic", "#0d0917", "#171a1c", "#252e37", "#3b24b5", "#b9b1ff", "#f5f3ff", "#4831b4"],
+  ["fjord", "Fjord", "#060f1d", "#13253b", "#203750", "#194776", "#84d8ff", "#edf6ff", "#155283"],
+  ["mulberry", "Mulberry", "#190d19", "#301d2d", "#46263e", "#692948", "#ffacc7", "#fff1f5", "#872952"],
+  ["terracotta", "Terracotta", "#180f0d", "#30201b", "#493129", "#703c29", "#ffb17b", "#fff4e9", "#893914"],
+  ["lagoon", "Lagoon", "#061616", "#102c2d", "#1b4140", "#105254", "#64efd2", "#ecfaf5", "#00635c"],
+  ["iris", "Iris", "#100e20", "#211d39", "#342e53", "#453883", "#c4b0ff", "#f4f1ff", "#56409c"],
+  ["crimson", "Crimson", "#18060e", "#311220", "#4b1b2c", "#a51036", "#ff546d", "#fff2f4", "#c00836"],
+  ["gold", "Gold", "#170f03", "#30230f", "#473418", "#926100", "#ffcf24", "#fff9e7", "#775000"],
+  ["orange", "Orange", "#1a0b04", "#361c0f", "#502713", "#b73d04", "#ff8524", "#fff4e9", "#b73700"],
+];
+// Use Doom's neutral surfaces. Only the action, icon and artwork carry the accent.
+const doomAccents = {
+  graphite: { start: "#ffffff", end: "#b7c1cd" },
+  navy: { start: "#fff9e6", end: "#ecc584" },
+  cosmic: { start: "#d6c7ff", end: "#749dff" },
 };
-for (const t of T) Object.assign(t, ROLES[t.key], { group: "gradient", style: "mono", glow: true });
-
-// พื้นหลังหลังสุดอ่อนลง ~7% (การ์ด/ช่องยกขึ้นน้อยกว่า เพื่อให้ page < card ยังห่างกัน เลเยอร์ไม่กลืน) — เฉพาะพรีเซ็ตเดิม พรีเซ็ตกลางกำหนดค่าเองใน presets.shared.json
-const lift = (hex, p) => {
-  const n = parseInt(hex.slice(1), 16);
-  const ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => Math.round(v + (255 - v) * p));
-  return "#" + ch.map((v) => v.toString(16).padStart(2, "0")).join("");
+// Keep bright accents for icons and flat badges. These deeper fills need their own ink.
+const warmPrimary = {
+  crimson: { start: "#d21a43", mid: "#b60732", end: "#810827", ink: "#ffffff" },
+  gold: { start: "#ffdd63", mid: "#f6b919", end: "#c88905", ink: "#170f03" },
+  orange: { start: "#c54906", mid: "#ad3600", end: "#812300", ink: "#ffffff" },
 };
-for (const t of T) {
-  t.page = lift(t.page, 0.07);
-  t.nav = lift(t.nav, 0.05);
-  t.card = lift(t.card, 0.05);
-  t.card2 = lift(t.card2, 0.045);
-  t.inner = lift(t.inner, 0.04);
+for (const [key, name, night, card, inner, gb, action, daylight, accent] of pairs) {
+  const shared = { paired: true, name, ga: night, gb, action, at: night };
+  T.push(
+    { ...shared, key, dark: true, colors: doomAccents[key] ? [card, action, doomAccents[key].end] : [card, gb, action], bg: night, page: night,
+      nav: card, card, card2: doomAccents[key] ? "#0e1012" : night, inner, accent: action, icon: action, active: action, act: night },
+    { ...shared, key: key + "-light", dark: false, glow: false, colors: [accent, daylight, action],
+      bg: daylight, icon: accent, active: accent, act: "#ffffff", accent },
+  );
 }
-
-// preset กลาง (solid / gradient) — scripts/themes/presets.shared.json (ไฟล์เดียวกันทุกโปรเจกต์)
-const shared = loadSharedPresets(__dirname);
-// bp ใช้ ps/pe = ปุ่มหลัก — preset กลางใช้สี action
-// bp ใช้ --t-ga/--t-gb เป็นสี chrome โดยตรง (พื้น panel ใช้ token bg-* ที่เข้มอยู่แล้ว) → พรีเซ็ตพาสเทลใช้ค่า chrome จริง (cga/cgb) ไม่ใช้เฉดเข้ม
-T.push(...shared.rows.map((r) => ({ ...r, ga: r.cga, gb: r.cgb, ps: r.action, pe: r.action, on: r.at })));
-if (process.env.THEME_REPORT) console.table(shared.report);
 
 const mix = (a, pa, b) => `color-mix(in srgb, ${a} ${pa}%, ${b})`;
 
+// Independent neutral ramps keep large surfaces quieter than actions and artwork.
+// Panel highlight / body / base, tile highlight, row, control, outline.
+const surfaces = {
+  doom: ["#293237", "#161d20", "#0d1214", "#383f40", "#292f30", "#20282c", "#596467"],
+  "graphite-light": ["#ffffff", "#fbfbfc", "#f3f4f6", "#f7f8fa", "#e9eaec", "#e5e7ea", "#c4c8ce"],
+  "navy-light": ["#ffffff", "#fbfcfe", "#eff3f8", "#f6f9fd", "#e8eef5", "#e1e9f2", "#b3c6d8"],
+  "cosmic-light": ["#ffffff", "#fcfaff", "#f3f1ff", "#f8f6ff", "#efecfa", "#eae6fa", "#c2bae3"],
+  fjord: ["#293643", "#161f29", "#0d141d", "#405163", "#2a3847", "#1c2937", "#5b758b"],
+  mulberry: ["#392c36", "#241a22", "#180f16", "#57434f", "#3d2e38", "#2e212a", "#886478"],
+  terracotta: ["#39302b", "#251e1a", "#171210", "#58483e", "#40332c", "#2c231e", "#886e5e"],
+  lagoon: ["#253939", "#142323", "#0b1616", "#3a5553", "#253d3b", "#182c2b", "#557c78"],
+  iris: ["#322f42", "#1e1c2b", "#12111d", "#4b4762", "#353249", "#262438", "#736c93"],
+  crimson: ["#39212b", "#23141d", "#180c12", "#603044", "#432233", "#321c27", "#89465f"],
+  gold: ["#383126", "#221d14", "#17130e", "#544630", "#3c301e", "#2d2419", "#846b43"],
+  orange: ["#3d2c23", "#261b14", "#1a100b", "#603822", "#452615", "#332116", "#955537"],
+  matcha: ["#ffffff", "#fbfcfd", "#f4f6f8", "#f7f8fa", "#eef1f3", "#e7edf0", "#c5d2dc"],
+  "fjord-light": ["#ffffff", "#fafcff", "#f1f6fb", "#f5f9fd", "#e8f0f8", "#e2ecf6", "#b9cddd"],
+  "mulberry-light": ["#ffffff", "#fffafc", "#fbf3f6", "#fdf7fa", "#f4ebf0", "#f4e5ed", "#dbc1ce"],
+  "terracotta-light": ["#ffffff", "#fffdfa", "#faf5f0", "#fdf9f5", "#f5ede6", "#f4e8df", "#dac7b7"],
+  "lagoon-light": ["#ffffff", "#f9fdfc", "#f1f8f6", "#f4faf9", "#e7f1ee", "#e1eeea", "#b5d0ca"],
+  "crimson-light": ["#ffffff", "#fffafb", "#fcf4f6", "#fff8fa", "#f9eaee", "#f7e4ea", "#e2bbc5"],
+  "gold-light": ["#ffffff", "#fffdf6", "#fbf6e9", "#fffbec", "#f7f0d6", "#f7eecd", "#e1ce96"],
+  "orange-light": ["#ffffff", "#fffcf8", "#fcf4ed", "#fff8f0", "#fcedde", "#fce9d8", "#eac3a2"],
+  "iris-light": ["#ffffff", "#fcfbff", "#f5f3fc", "#f8f7fc", "#edebf6", "#ebe7f7", "#c9c3de"],
+};
+
+// Use the approved Fjord neutrals across paired dark themes, independent of the accent.
+const darkFrame = T.find((theme) => theme.key === "fjord");
+
+function cardTokens(t) {
+  // Large panels follow Doom / Matcha. Keep the full tint on smaller controls.
+  const reference = t.dark ? surfaces.doom : surfaces.matcha;
+  const [top, body, base, shine, raised, control, edge] = doomAccents[t.key] ? reference : surfaces[t.key].map((color, i) =>
+    t.paired && (i < 3 || i === 6) ? mix(reference[i], t.dark ? 90 : 80, t.dark ? surfaces[darkFrame.key][i] : color) : color
+  );
+  return `
+  --cm-panel: linear-gradient(153deg, ${top}, ${body} 35%, ${base} 82%);
+  --cm-edge: linear-gradient(145deg, ${edge}, ${mix(edge, 50, "white")} 16%, ${mix(edge, 36, body)} 48%, ${mix(edge, 68, body)});
+  --cm-tile: linear-gradient(152deg, ${mix(shine, 78, control)}, ${t.dark ? control : mix(control, 62, edge)} 40%, ${t.dark ? mix(control, 45, base) : mix(control, 44, edge)} 86%);
+  --cm-inner-edge: linear-gradient(145deg, ${edge}, ${mix(edge, 34, control)}, ${mix(edge, 76, control)});
+  --cm-row: ${t.dark ? mix(base, 66, "black") : mix(raised, 85, "white")};
+  --cm-row-hover: ${t.dark ? control : edge};`;
+}
+
+function lobbyTokens(t) {
+  if (!t.paired) return "";
+  const ramp = doomAccents[t.key];
+  const warm = warmPrimary[t.key];
+  const primary = warm
+    ? `linear-gradient(162deg, ${warm.start}, ${warm.mid} 48%, ${warm.end})`
+    : ramp
+      ? `linear-gradient(170deg, ${ramp.start}, var(--t-action) 48%, ${ramp.end})`
+      : `linear-gradient(165deg, ${mix(t.action, 86, "white")}, ${mix(t.action, 90, t.gb)} 54%, ${mix(t.action, t.dark ? 75 : 70, t.gb)})`;
+  const light = t.dark ? "" : `
+  --text-primary:var(--t-ga);
+  --text-secondary:color-mix(in srgb,var(--t-ga) 68%,white);
+  --bg-app-deep:color-mix(in srgb,var(--t-active) 10%,white);
+  --bg-surface:color-mix(in srgb,#fbfcfd 98%,var(--t-active));
+  --bg-surface-2:color-mix(in srgb,#edf1f3 97%,var(--t-active));
+  --bg-input:var(--bg-app-deep);
+  --card-solid:var(--bg-surface);
+  --card-solid-2:var(--bg-surface-2);
+  --inner-card-gray:color-mix(in srgb,var(--t-active) 16%,white);
+  --inner-card-gray-border:color-mix(in srgb,var(--t-active) 28%,white);
+  --surface-border:color-mix(in srgb,var(--t-active) 18%,transparent);
+  --bg-nav: var(--bg-surface);
+  --surface-4: var(--inner-card-gray);
+  --surface-active: ${mix(t.active, 22, "white")};`;
+  return `
+  --text-primary:#fafaff;
+  --text-secondary:color-mix(in srgb,var(--t-gb) 28%,white);
+  --surface-border:#ffffff1f;
+  --primary-gradient: ${primary};
+  --text-muted:var(--text-secondary);
+  --semantic-muted:var(--text-secondary);
+  --semantic-emphasis:var(--text-primary);
+  --page-ambient:linear-gradient(155deg,var(--bg-app),var(--bg-app-deep));
+${t.dark ? `  --bg-surface: ${ramp ? t.card : mix("#171a1c", 92, darkFrame.card)};
+  --bg-surface-2: ${ramp ? t.card2 : mix("#0e1012", 92, darkFrame.card2)};
+  --card-solid: var(--bg-surface);
+  --card-solid-2: var(--bg-surface-2);
+  --bg-nav: var(--bg-surface);
+` : ""}  --cm-offer: ${ramp
+    ? `linear-gradient(140deg, ${mix(t.gb, 38, "#263137")}, #101518 58%, ${mix(ramp.end, 40, "#101518")})`
+    : `linear-gradient(135deg, ${t.gb}, ${t.ga} 62%, ${mix(t.gb, 62, t.action)})`};
+  --surface-glass: ${mix("var(--bg-surface)", 92, "transparent")};
+  --surface-gradient: var(--cm-panel);
+  --surface-hover: var(--surface-4);
+  --surface-selected: var(--surface-active);${light}`;
+}
+
 function common(t) {
-  let css = `  --t-ps: ${t.action};
+  const css = `  --t-ps: ${t.action};
   --t-pe: ${mix(t.action, 80, "black")};
   --t-ga: ${t.ga};
   --icon-accent: var(--t-icon);
@@ -81,7 +167,7 @@ function common(t) {
   --primary-start: var(--t-ps);
   --primary-mid: ${mix("var(--t-ps)", 50, "var(--t-pe)")};
   --primary-end: var(--t-pe);
-  --primary-text: ${t.at};
+  --primary-text: ${warmPrimary[t.key]?.ink ?? t.at};
   --primary-border: ${mix("var(--t-pe)", 80, "transparent")};
   --primary-glow-purple: ${mix("var(--t-ps)", 34, "transparent")};
   --primary-glow-blue: ${mix("var(--t-pe)", 16, "transparent")};
@@ -113,64 +199,7 @@ function common(t) {
   --sheet-soft-fill-hover: linear-gradient(145deg, ${mix("var(--surface-4)", 90, "transparent")}, ${mix("var(--bg-surface)", 92, "transparent")});
   --sheet-row-fill: linear-gradient(145deg, ${mix("var(--bg-surface)", 92, "transparent")}, ${mix("var(--bg-surface-2)", 95, "transparent")});
   --sheet-row-fill-hover: linear-gradient(145deg, var(--surface-4), var(--bg-surface));`;
-  const extra = extraTokens(t);
-  if (t.glow === false) extra.push("--t-page-glow: 0;");
-  if (t.group === "solid") {
-    // solid = ปุ่ม/แท็บเรียบสีเดียว (ไม่ไล่เข้มลง)
-    extra.push(
-      "--t-pe: var(--t-ps);",
-      "--primary-glow-blue: transparent;",
-      "--tab-active-bg: linear-gradient(var(--t-active), var(--t-active));",
-      "--chrome-bg: linear-gradient(var(--t-ga), var(--t-ga));",
-    );
-  }
-  return extra.length ? css + "\n  " + extra.join("\n  ") : css;
-}
-
-/** แถบหมวดเกม (desktop CategoryNav + sidebar มือถือ .tab-btn--sidebar) ตามสี rail ของ preset กลาง — ธีมเดิมไม่มี rail จึงไม่ได้กฎนี้ */
-function railRules(t) {
-  if (!t.rail) return "";
-  const k = `[data-theme="${t.key}"]`;
-  const d = `html${k}[data-mode="dark"]:not([data-none])`;
-  return `
-${d} .category-nav-desktop {
-  background: var(--t-rail-bg);
-  border-top-color: transparent;
-  border-bottom-color: transparent;
-}
-${d} .category-nav-desktop__item {
-  color: var(--t-rail-fg);
-}
-${d} .category-nav-desktop__item:hover {
-  color: var(--t-rail-fg);
-  background: var(--t-rail-item-bg);
-}
-${d} .category-nav-desktop__item.is-active {
-  color: var(--t-rail-active-fg);
-  background: var(--t-rail-active-bg);
-}
-${d} .category-nav-desktop__glow {
-  display: none;
-}
-${d} .category-nav-desktop__indicator {
-  background: var(--t-rail-active-fg);
-}
-html${k} .tab-btn--sidebar {
-  background: var(--t-rail-item-bg);
-  color: var(--t-rail-fg);
-  border-color: transparent;
-}
-html${k} .tab-btn--sidebar .label {
-  color: var(--t-rail-fg);
-}
-html${k} .tab-btn--sidebar.active {
-  background: var(--t-rail-active-bg);
-  border-color: transparent;
-}
-html${k} .tab-btn--sidebar.active .label,
-html${k} .tab-btn--sidebar.active .icon {
-  color: var(--t-rail-active-fg);
-}`;
+  return css + (t.glow === false ? "\n  --t-page-glow: 0;" : "");
 }
 
 function darkBlock(t) {
@@ -183,7 +212,7 @@ function darkBlock(t) {
   --bg-surface-2: ${t.card2};
   --bg-input: ${t.card2};
   --surface-4: ${mix(t.card2, 88, "white")};
-  --surface-active: ${mix(t.card2, 78, t.ps)};
+  --surface-active: ${mix(t.card2, 78, t.action)};
   --card-solid: ${t.card};
   --card-solid-2: ${t.card2};
   --inner-card-gray: ${t.inner};
@@ -289,6 +318,8 @@ const LIGHT_BASE = `  color-scheme: light;
 function lightBlock(t) {
   return `[data-theme="${t.key}"] {
 ${LIGHT_BASE}
+  --bg-app: ${t.bg};
+  --action-fill: linear-gradient(165deg, ${mix(t.action, 72, "white")}, ${t.action} 54%, ${mix(t.action, 76, t.gb)});
   --tab-active-bg: linear-gradient(180deg, ${t.active}, ${mix(t.active, 84, "black")});
 ${common(t)}
 }`;
@@ -296,36 +327,34 @@ ${common(t)}
 
 const header = `/**
  * Themes — สลับด้วย <html data-theme="key"> (ดู lib/theme.ts)
- * ไฟล์นี้สร้างจาก scripts/themes/gen-themes.js (อย่าแก้มือ) — ธีมเริ่มต้น (black-purple) อยู่ใน tokens.css
+ * ไฟล์นี้สร้างจาก scripts/themes/gen-themes.js (อย่าแก้มือ) — ธีม black-purple อยู่ใน tokens.css
  * มืด: เปลี่ยนพื้นผิว + สีปุ่มหลัก · สว่าง: กลับสเกลตัวอักษร/เส้น และกลับสเกล --color-white/zinc ของ Tailwind
  */
 `;
-fs.writeFileSync("app/styles/themes.css", header + T.map((t) => (t.dark ? darkBlock(t) : lightBlock(t))).join("\n\n") + "\n" + fs.readFileSync(__dirname + "/themes-static.css", "utf8") + "\n/* ---- แถบหมวดเกมของ preset กลาง (solid / duo) — สร้างจาก presets.shared.json ---- */" + T.map(railRules).join("\n") + "\n");
+// Load lobby palettes directly so updates don't depend on Tailwind's nested CSS imports.
+fs.writeFileSync("app/styles/lobby-palettes.css", header + T.map((t) =>
+  `html[data-theme="${t.key}"][data-mode] {${lobbyTokens(t)}${cardTokens(t)}\n}`
+).join("\n\n") + "\n");
+
+fs.writeFileSync("app/styles/themes.css", header + T.map((t) => (t.dark ? darkBlock(t) : lightBlock(t))).join("\n\n") + "\n" + fs.readFileSync(__dirname + "/themes-static.css", "utf8").trimEnd() + "\n");
 
 const ts = `/**
  * รายการธีม (สร้างจาก scripts/themes/gen-themes.js — อย่าแก้มือ) — colors/bgColor ใช้วาดการ์ดตัวอย่างใน ThemeCustomizerModal
  * ค่า token จริงอยู่ใน app/styles/themes.css
  */
-export const DEFAULT_THEME = "black-purple";
+export const DEFAULT_THEME = "doom";
 export const THEME_STORAGE_KEY = "themeColor";
 
 export interface ThemeOption {
   key: string;
   name: string;
   isDark: boolean;
-  /** solid = navbar เรียบ · gradient = ไล่สี */
-  group: "solid" | "gradient";
-  /** solid: tonal | complementary · gradient: mono | duo */
-  style: "tonal" | "complementary" | "mono" | "duo";
   colors: string[];
   bgColor: string;
 }
 
 export const THEMES: ThemeOption[] = ${JSON.stringify(
-  [
-    { key: "black-purple", name: "Black Purple", isDark: true, group: "gradient", style: "mono", colors: ["#4a1fc4", "#0d1527", "#1383b8"], bgColor: "#090909" },
-    ...T.map((t) => ({ key: t.key, name: t.name, isDark: t.dark, group: t.group, style: t.style, colors: t.colors, bgColor: t.bg })),
-  ],
+  T.map((t) => ({ key: t.key, name: t.name, isDark: t.dark, colors: t.colors, bgColor: t.bg })),
   null,
   2
 )};

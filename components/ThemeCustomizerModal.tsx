@@ -1,164 +1,124 @@
 "use client";
 
-import { usePresence } from "@/lib/usePresence";
-import React, { useState } from "react";
-import { Crown } from "lucide-react";
+import { useState } from "react";
+import { Check, Crown, Moon, Sun, X } from "lucide-react";
+import { useMemberDialog } from "@/app/hooks/useMemberDialog";
+import { useLocale, usePathname } from "@/lib/i18n/navigation";
 import { useTheme } from "@/lib/theme";
-import { THEMES, type ThemeOption } from "@/lib/themes";
-
-type ThemeGroup = ThemeOption["group"];
-type ThemeStyle = ThemeOption["style"];
-
-/** กลุ่มใหญ่ → กลุ่มย่อยตามลำดับที่แสดง (ตรงกับ group/style ใน scripts/themes/presets.shared.json) */
-const GROUPS: { id: ThemeGroup; label: string; styles: { id: ThemeStyle; label: string }[] }[] = [
-  {
-    id: "solid",
-    label: "สีเรียบ (Solid)",
-    styles: [
-      { id: "tonal", label: "โทนเดียวกัน เข้ม-อ่อน" },
-      { id: "complementary", label: "สีตรงข้าม" },
-    ],
-  },
-  {
-    id: "gradient",
-    label: "ไล่สี (Gradient)",
-    styles: [
-      { id: "mono", label: "ไล่เฉดสีเดียว" },
-      { id: "duo", label: "ไล่สีคู่แมทช์" },
-    ],
-  },
-];
+import { THEMES } from "@/lib/themes";
+import { usePresence } from "@/lib/usePresence";
 
 interface ThemeCustomizerModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-function ThemeGrid({
-  title,
-  themes,
-  activeTheme,
-  onSelect,
-}: {
-  title: string;
-  themes: ThemeOption[];
-  activeTheme: string;
-  onSelect: (key: string) => void;
-}) {
+export function ThemeCustomizerModal({ isOpen, onClose }: ThemeCustomizerModalProps) {
+  const home = usePathname() === "/";
+  const en = useLocale() === "en";
+  const presence = usePresence(isOpen);
+  if (home ? !presence.render : !isOpen) return null;
+
+  const title = home ? "Cosmic Theme" : en ? "Choose theme" : "เลือกธีมสี";
   return (
-    <div className="mt-5">
-      <div className="flex items-center gap-2 mb-3">
-        <span className="w-1.5 h-4 rounded-full bg-[var(--accent-primary)]" />
-        <h3 className="text-sm font-bold uppercase tracking-wider text-[var(--text-secondary)]">{title}</h3>
-      </div>
-
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-        {themes.map((theme) => {
-          const isSelected = activeTheme === theme.key;
-          return (
-            <button
-              key={theme.key}
-              type="button"
-              onClick={() => onSelect(theme.key)}
-              aria-pressed={isSelected}
-              className={`group relative rounded-[16px] border-0 p-0 overflow-hidden cursor-pointer text-left transition-all duration-200 ${
-                isSelected ? "ring-2 ring-[var(--accent-primary)]" : "hover:scale-[1.02]"
-              }`}
-            >
-              <div className="flex h-10 w-full">
-                {theme.colors.map((c, i) => (
-                  <div key={i} className="flex-1 h-full" style={{ backgroundColor: c }} />
-                ))}
-              </div>
-
-              <div className="p-2.5 flex items-center justify-between" style={{ backgroundColor: theme.bgColor }}>
-                <div>
-                  <h4 className="text-xs font-bold" style={{ color: theme.isDark ? "#ffffff" : "#1f2937" }}>
-                    {theme.name}
-                  </h4>
-                  <p className="text-[10px]" style={{ color: theme.isDark ? "#a1a1aa" : "#6b7280" }}>
-                    {theme.isDark ? "Dark theme" : "Light theme"}
-                  </p>
-                </div>
-
-                {isSelected && (
-                  <span
-                    className="w-5 h-5 rounded-full flex items-center justify-center text-xs font-black"
-                    style={{ backgroundColor: theme.colors[0], color: "#ffffff" }}
-                  >
-                    ✓
-                  </span>
-                )}
-              </div>
-            </button>
-          );
-        })}
-      </div>
+    <div
+      data-presence={presence.state}
+      className={`fixed inset-0 z-[105] flex justify-center bg-[var(--dialog-overlay-bg)] ${
+        home ? "items-center p-4 animate-fade-in" : "items-end md:items-center"
+      }`}
+      onClick={onClose}
+    >
+      <ThemePanel title={title} home={home} onClose={onClose}>
+        <ThemeSwatches onClose={onClose} />
+      </ThemePanel>
     </div>
   );
 }
 
-export const ThemeCustomizerModal: React.FC<ThemeCustomizerModalProps> = ({ isOpen, onClose }) => {
-  const presence = usePresence(isOpen);
+function ThemeSwatches({ onClose }: { onClose: () => void }) {
+  const en = useLocale() === "en";
   const { theme, setTheme } = useTheme();
-  const [group, setGroup] = useState<ThemeGroup>(() => THEMES.find((x) => x.key === theme)?.group ?? "gradient");
-  const pick = (key: string) => {
-    setTheme(key);
-    onClose();
-  };
-  if (!presence.render) return null;
-
-  const current = GROUPS.find((g) => g.id === group) ?? GROUPS[1];
-
+  const [dark, setDark] = useState(() => THEMES.find((item) => item.key === theme)?.isDark ?? true);
   return (
-    <div data-presence={presence.state} className="fixed inset-0 z-[105] flex items-center justify-center p-4 bg-black/80 animate-fade-in">
-      <div className="m-dialog-panel relative w-full max-w-2xl border-0 rounded-3xl shadow-[0_10px_40px_rgba(0,0,0,0.8)] p-6 max-h-[90vh] overflow-y-auto">
-        {/* Modal Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-white/10">
-          <div className="flex items-center gap-2">
-            <Crown className="h-5 w-5 text-zinc-400" aria-hidden="true" />
-            <h2 className="text-xl font-extrabold text-white tracking-wide">Cosmic Theme</h2>
-          </div>
-          <button
-            onClick={onClose}
-            aria-label="Close"
-            className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer transition-colors border-0"
-          >
-            ✕
-          </button>
-        </div>
-
-        <div role="tablist" aria-label="Cosmic Theme" className="mt-4 grid grid-cols-2 gap-1 rounded-xl bg-[var(--bg-surface-2)] p-1">
-          {GROUPS.map((g) => (
+    <>
+      <div className="mb-4 flex gap-1 rounded-xl bg-[var(--bg-surface-2)] p-1">
+        {[true, false].map((mode) => {
+          const Icon = mode ? Moon : Sun;
+          return (
             <button
-              key={g.id}
               type="button"
-              role="tab"
-              aria-selected={group === g.id}
-              onClick={() => setGroup(g.id)}
-              className={`h-9 cursor-pointer rounded-lg border-0 text-sm font-semibold transition-colors ${
-                group === g.id
-                  ? "bg-[var(--t-ps,var(--accent-primary))] text-[var(--t-at,#fff)]"
-                  : "bg-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-              }`}
+              key={String(mode)}
+              aria-pressed={mode === dark}
+              onClick={() => setDark(mode)}
+              className="flex h-10 flex-1 items-center justify-center gap-2 rounded-lg text-sm font-bold"
+              style={mode === dark ? { background: "var(--primary-gradient)", color: "var(--primary-text)" } : undefined}
             >
-              {g.label}
+              <Icon size={16} aria-hidden="true" />
+              {mode ? (en ? "Dark" : "โทนเข้ม") : (en ? "Light" : "โทนอ่อน")}
             </button>
-          ))}
-        </div>
-
-        {current.styles.map((st) => {
-          const themes = THEMES.filter((t) => t.isDark && t.group === group && t.style === st.id);
-          if (themes.length === 0) return null;
-          return <ThemeGrid key={st.id} title={st.label} themes={themes} activeTheme={theme} onSelect={pick} />;
+          );
         })}
-
-        <div className="mt-6 pt-4 border-t border-white/10 text-center">
-          <p className="text-xs text-zinc-400 font-medium">
-            เลือกธีมที่ต้องการเพื่อทดสอบการเปลี่ยนบรรยากาศภาพและสีของเว็บได้ทันที
-          </p>
-        </div>
       </div>
+      <div className="grid grid-cols-2 gap-2 min-[360px]:grid-cols-3 sm:gap-3">
+        {THEMES.filter((option) => option.isDark === dark).map((option) => {
+          const selected = option.key === theme;
+          return (
+            <button
+              key={option.key}
+              type="button"
+              aria-pressed={selected}
+              onClick={() => {
+                setTheme(option.key);
+                onClose();
+              }}
+              className={`relative min-w-0 overflow-hidden rounded-[var(--radius-control)] text-left transition-shadow ${
+                selected ? "ring-2 ring-[var(--accent-primary)]" : "ring-1 ring-[var(--border-default)] hover:ring-[var(--accent-primary)]"
+              }`}
+              style={{ backgroundColor: option.bgColor, color: option.isDark ? "#f6f7f8" : "#302619" }}
+            >
+              <span aria-hidden="true" className="flex h-8 sm:h-10">
+                {option.colors.map((color) => <span key={color} className="flex-1" style={{ backgroundColor: color }} />)}
+              </span>
+              <span className="flex items-center justify-between gap-0.5 px-1.5 py-2 text-xs font-bold sm:px-2.5 sm:py-3 sm:text-sm">
+                {option.name}
+                {selected && <Check className="size-3.5 shrink-0 sm:size-4" aria-hidden="true" />}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
+function ThemePanel({ title, home, onClose, children }: {
+  title: string;
+  home: boolean;
+  onClose: () => void;
+  children: React.ReactNode;
+}) {
+  const panel = useMemberDialog(true, onClose);
+  const en = useLocale() === "en";
+  return (
+    <div
+      ref={panel}
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+      onClick={(event) => event.stopPropagation()}
+      className={`m-dialog-panel max-h-[92dvh] w-full max-w-[500px] overflow-y-auto p-5 text-[var(--text-primary)] md:p-6 ${
+        home ? "rounded-3xl" : "m-sheet-up rounded-t-[var(--radius-panel)] md:rounded-[var(--radius-panel)]"
+      }`}
+    >
+      <header className="mb-5 flex items-center gap-2 border-b border-[var(--surface-border)] pb-4">
+        <Crown className="text-[var(--accent-primary)]" size={20} aria-hidden="true" />
+        <h2 className="text-lg font-bold">{title}</h2>
+        <button type="button" onClick={onClose} aria-label={en ? "Close" : "ปิด"}
+          className="ml-auto grid size-9 place-items-center rounded-full bg-[var(--bg-surface-2)]">
+          <X size={18} />
+        </button>
+      </header>
+      {children}
     </div>
   );
-};
+}

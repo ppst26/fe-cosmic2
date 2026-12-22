@@ -53,7 +53,7 @@
   border-left: 11px solid transparent;
   border-right: 11px solid transparent;
   border-top: 18px solid #f9c93c;
-  filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.4));
+  filter: none;
 }
 
 .lucky-wheel__disc {
@@ -242,7 +242,7 @@
 
 /* ───── ตารางผู้ได้รับรางวัล (LuckyWheelLiveWinners) — การ์ดเทาเข้ม · แท็บโฟลเดอร์ · แถวการ์ด ───── */
 .wheel-winners {
-  --ww-card: linear-gradient(180deg, #232327 0%, #0e0e10 100%);
+  --ww-card: var(--member-card-gradient);
   --ww-panel: #2a2a2d;
   --ww-tab-off: #151517;
   --ww-row: #161618;
@@ -446,7 +446,6 @@ html[data-mode="light"] .wheel-winners__list:hover::-webkit-scrollbar-thumb {
   height: 2.5rem;
 }
 html[data-mode="light"] .wheel-winners {
-  --ww-card: linear-gradient(180deg, #ffffff 0%, #e6e6ec 100%);
   --ww-panel: #f3f3f6;
   --ww-tab-off: #dcdce2;
   --ww-row: #ffffff;

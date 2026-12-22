@@ -1,6 +1,8 @@
 "use client";
 
 import React from "react";
+import { ResourceGate } from "@/app/components/ui/ResourceGate";
+import { useRecordGame } from "@/app/hooks/api/recentGames";
 import { useParams, useSearchParams } from "next/navigation";
 import { HeaderBar } from "@/components/layout/HeaderBar";
 import { MockGameViewport } from "@/app/components/game/MockGameViewport";
@@ -21,18 +23,23 @@ export default function GamePlayMockPage() {
   const title = searchParams.get("title")?.trim() || gameId;
   const provider = searchParams.get("provider")?.trim() || undefined;
   // ขอ launchUrl จาก API (mock = null → แสดงพื้นที่ mock) · title/provider มาจาก query ระหว่างรอ
-  const launch = useGameLaunch(gameId, title, provider);
+  const code = searchParams.get("gameCode");
+  const launch = useGameLaunch(code && code !== "lobby" ? gameId + ":" + code : gameId, title, provider);
+
+  useRecordGame(gameId, code, !!launch.data);
 
   return (
     <div className="game-play-page flex h-dvh max-h-dvh flex-col overflow-hidden bg-[var(--bg-app)] text-white">
       <HeaderBar />
       <main className="game-play-page__main min-h-0 flex-1" style={{ paddingBottom: navClearance }}>
-        <MockGameViewport
+        <ResourceGate resource={launch}>
+          {(game) => <MockGameViewport
           gameId={gameId}
           title={title}
           provider={provider}
-          launchUrl={launch.data?.launchUrl ?? null}
-        />
+          launchUrl={game.launchUrl ?? null}
+          />}
+        </ResourceGate>
       </main>
     </div>
   );

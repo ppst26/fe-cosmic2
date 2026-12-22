@@ -1,6 +1,11 @@
 "use client";
 
+import { rejectedSlip } from "@/lib/lottery/memberSlips";
+
 import React from "react";
+import { lotteryPlayMarketMeta } from "@/lib/lottery/resolvePlayRound";
+import { lotteryRulesHref } from "@/lib/lottery/rules";
+import { LotteryMarketIcon } from "./LotteryMarketIcon";
 import { useToast } from "@/context/ToastContext";
 import Link from "@/lib/i18n/navigation";
 import type { LotterySlipLine, LotterySubmittedSlip } from "@/app/types/lotterySlip";
@@ -40,7 +45,7 @@ function groupSlipLines(lines: LotterySlipLine[]) {
  */
 export function LotterySlipSummary({ slip, continuePlayHref }: LotterySlipSummaryProps) {
   const { showToast } = useToast();
-  const { t, dateTime } = useLotteryI18n();
+  const { t, dateTime, locale } = useLotteryI18n();
   const groups = groupSlipLines(slip.lines);
   const playHref = continuePlayHref ?? slip.continuePlayHref;
   const drawSchedule = dateTime(slip.drawAt);
@@ -57,112 +62,61 @@ export function LotterySlipSummary({ slip, continuePlayHref }: LotterySlipSummar
     }
   };
 
+  const en = locale === "en";
+  const meta = lotteryPlayMarketMeta(slip.market);
+  const headings = isSettled ? en ? ["Number","Stake","Rate","Result","Draw"] : ["เลข","แทง","จ่าย","ผล","เลขออก"]
+    : en ? ["Number","Stake","Rate","To win"] : ["เลข","แทง","จ่าย","ถูกได้"];
   return (
-    <article
-      className="lottery-slip-summary flex flex-col gap-4 pb-3 pt-1"
-      aria-label={t("summary.aria")}
-    >
-      <div className="lottery-slip-summary__info flex flex-col gap-3 px-3.5 py-3.5 sm:px-4">
-      <header className="lottery-slip-summary__head flex flex-col gap-2">
-        <div className="lottery-slip-summary__head-row flex items-start justify-between gap-3">
-          <p className="lottery-slip-summary__meta m-0">
-            {t("summary.drawDate", { date: drawSchedule })}
-          </p>
-          <button
-            type="button"
-            className="lottery-slip-summary__slip-id inline-flex items-center gap-[0.35rem] m-0 p-0"
-            onClick={() => void handleCopyId()}
-            aria-label={t("summary.copyAria")}
-          >
-            <span>{t("summary.slipId", { id: slip.shortId })}</span>
-            <CopyIcon className="h-3.5 w-3.5 shrink-0 opacity-80" />
-          </button>
+    <article className="mx-auto flex w-full max-w-3xl flex-col gap-3 py-3" aria-label={t("summary.aria")}>
+      <header className="rounded-[var(--radius-panel)] bg-[image:var(--page-card-gradient)] p-3">
+        <div className="flex items-center justify-between gap-2 text-sm">
+          <Link href="/lottery/slips">{en ? "Back" : "ย้อนกลับ"}</Link>
+          <Link className="underline" href={lotteryRulesHref(slip.market)}>{en ? "Rules" : "กติกา"}</Link>
         </div>
-        <div className="lottery-slip-summary__head-row flex items-start justify-between gap-3">
-          <p className="lottery-slip-summary__meta m-0">{t("summary.purchased", { date: purchasedLabel })}</p>
-          <p className="lottery-slip-summary__status m-0 whitespace-nowrap">
-            {slip.status === "submitted" && statusKey === "waitingDraw" ? (
-              t("summary.submitted")
-            ) : (
-              <span className={valueClass(statusKey === "won" ? "success" : statusKey === "waitingSettle" ? "warning" : "neutral")}>
-                {t(`slips.status.${statusKey}`)}
-              </span>
-            )}
-          </p>
+        <div className="my-2 flex items-center gap-2">
+          <LotteryMarketIcon marketSlug={slip.market} size="sm" fallbackLabel={meta.flagLabel} fallbackTone={meta.flagTone}/>
+          <h1 className="flex-1 text-base! font-bold">{t(meta.titleKey)}</h1>
+          <span className={valueClass(statusKey === "won" ? "success" : statusKey === "waitingSettle" ? "warning" : "neutral")}>
+            {rejectedSlip(slip) ? en ? "Rejected" : "ถูกปฏิเสธ" : t(`slips.status.${statusKey}`)}
+          </span>
         </div>
-        {isSettled && slip.settledAt ? (
-          <p className="lottery-slip-summary__meta m-0">{t("slips.card.settledAt", { date: dateTime(slip.settledAt) })}</p>
-        ) : null}
+        <button onClick={handleCopyId} aria-label={t("summary.copyAria")} className="inline-flex items-center gap-2 text-sm">
+          {t("summary.slipId", { id: slip.shortId })}<CopyIcon className="size-4"/>
+        </button>
+        <div className="my-3 grid grid-cols-2 rounded-xl bg-[var(--surface-1)] p-3 text-sm">
+          <div>{en ? "Stake" : "ยอดแทง"} · {t("slip.itemCount",{count:slip.lines.length})}
+            <strong className="block text-xl">{formatBaht(slip.totalStake)}</strong>
+          </div>
+          <div className="text-right">{isSettled ? en ? "Net" : "ได้ / เสีย" : en ? "Result" : "ผลรางวัล"}
+            {slip.winLoss === null ? <strong className="block">–</strong> :
+              <strong className={signedMoneyValueClass(slip.winLoss,"block text-xl")}>{formatSignedBaht(slip.winLoss)}</strong>}
+          </div>
+        </div>
+        <dl className="grid grid-cols-2 gap-2 text-sm">
+          <div><dt>{en ? "Draw" : "งวด"}</dt><dd>{drawSchedule}</dd></div>
+          <div className="text-right"><dt>{en ? "Purchased" : "ซื้อเมื่อ"}</dt><dd>{purchasedLabel}</dd></div>
+        </dl>
+        {slip.note?.trim() && <p>{t("summary.note",{note:slip.note})}</p>}
       </header>
-
-      <p className="lottery-slip-summary__note m-0">
-        {t("summary.note", { note: slip.note?.trim() ? slip.note : t("summary.noNote") })}
-      </p>
+      <div className="overflow-x-auto rounded-[var(--radius-panel)] border border-[var(--border-subtle)] bg-[var(--surface-2)]">
+        <table className="w-full text-center text-sm tabular-nums">
+          <thead><tr>{headings.map(label => <th key={label} scope="col" className="h-10">{label}</th>)}</tr></thead>
+          {groups.map(group => <tbody key={group.typeLabelKey}>
+            <tr><th scope="rowgroup" colSpan={headings.length} className="bg-[var(--surface-3)] px-3 py-2 text-left">
+              {t(group.typeLabelKey)} <small>{t("slip.itemCount",{count:group.items.length})}</small>
+            </th></tr>
+            {group.items.map((line,i) => <tr key={i} className="h-10 border-b border-[var(--border-subtle)]">
+              <td className="font-bold">{formatLotteryDigitsDisplay(line.number)}</td>
+              <td>{formatBaht(line.amount)}</td><td>x{line.payoutRate}</td>
+              {isSettled ? <>
+                <td>{line.won ? formatBaht(line.payout ?? line.potentialWin) : line.won === false ? en ? "Lost" : "ไม่ถูก" : "—"}</td>
+                <td>—</td>
+              </> : <td>{formatBaht(line.potentialWin)}</td>}
+            </tr>)}
+          </tbody>)}
+        </table>
       </div>
-
-      <div className="lottery-slip-summary__groups flex flex-col gap-2.5">
-        {groups.map((group) => (
-          <section
-            key={group.typeLabelKey}
-            className="lottery-slip-summary__group overflow-hidden"
-          >
-            <div className="lottery-slip-summary__group-head flex items-center justify-between gap-3 px-3.5 py-2.5 sm:px-4">
-              <span className="lottery-slip-summary__group-title">{t(group.typeLabelKey)}</span>
-              <span className="lottery-slip-summary__group-count shrink-0">
-                {t("slip.itemCount", { count: group.items.length })}
-              </span>
-            </div>
-            <ul className="lottery-slip-summary__rows m-0 px-3 pb-2.5 pt-1.5 sm:px-3.5">
-              {group.items.map((line) => (
-                <li
-                  key={`${line.typeKey}-${line.number}-${line.amount}`}
-                  className="lottery-slip-summary__row grid grid-cols-[minmax(0,1fr)_auto_auto_minmax(4.25rem,auto)] items-center gap-1.5 py-2"
-                >
-                  <span className="lottery-slip-summary__number">
-                    {formatLotteryDigitsDisplay(line.number)}
-                  </span>
-                  <span className="lottery-slip-summary__pill lottery-slip-summary__pill--stake min-w-[3rem] px-2 py-1 text-center">
-                    {formatBaht(line.amount)}
-                  </span>
-                  <span className="lottery-slip-summary__pill min-w-[3.25rem] px-2 py-1 text-center">
-                    x{line.payoutRate.toLocaleString("th-TH")}
-                  </span>
-                  <span
-                    className={`lottery-slip-summary__pill lottery-slip-summary__pill--win min-w-0 px-2 py-1 text-center${
-                      line.won === false ? " opacity-60" : ""
-                    }`}
-                  >
-                    {line.won === undefined ? (
-                      formatBaht(line.potentialWin)
-                    ) : (
-                      <span className={valueClass(line.won ? "success" : "muted")}>{formatBaht(line.payout ?? 0)}</span>
-                    )}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-      </div>
-
-      <footer className="lottery-slip-summary__totals grid grid-cols-2 gap-3 px-3.5 py-3.5 sm:px-4">
-        <div className="lottery-slip-summary__total-cell flex flex-col items-center gap-[0.35rem] text-center">
-          <span className="lottery-slip-summary__total-label">{t("summary.stake")}</span>
-          <strong className="lottery-slip-summary__total-value">{formatBaht(slip.totalStake)}</strong>
-        </div>
-        <div className="lottery-slip-summary__total-cell flex flex-col items-center gap-[0.35rem] text-center">
-          <span className="lottery-slip-summary__total-label">{t("summary.winLoss")}</span>
-          {slip.winLoss === null ? (
-            <span className="lottery-slip-summary__total-muted">—</span>
-          ) : (
-            <span className={signedMoneyValueClass(slip.winLoss, "lottery-slip-summary__total-signed tabular-nums")}>
-              {formatSignedBaht(slip.winLoss)}
-            </span>
-          )}
-        </div>
-      </footer>
-
-      <div className="lottery-slip-summary__actions grid grid-cols-2 gap-2.5">
+      <div className="grid grid-cols-[2fr_3fr] gap-2">
         <Link
           href="/lottery/slips"
           className="lottery-slip-summary__back grid place-items-center px-3 text-center no-underline"

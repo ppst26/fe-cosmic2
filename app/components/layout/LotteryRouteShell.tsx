@@ -4,9 +4,9 @@ import React, { useState } from "react";
 import Link from "@/lib/i18n/navigation";
 import { ArrowLeft } from "lucide-react";
 import { HeaderBar, FloatingControls, FeaturePageTitle } from "@/components/layout";
-import { LoginModal } from "@/components/LoginModal";
-import { WalletModal } from "@/components/WalletModal";
-import { ThemeCustomizerModal } from "@/components/ThemeCustomizerModal";
+import { useAuthUI } from "@/context/AuthUIContext";
+import { useDeposit } from "@/context/DepositContext";
+import { LotteryLobbySidebar } from "@/components/GameLobbySection";
 import { cn } from "@/lib/utils";
 
 export interface LotteryRouteShellProps {
@@ -25,17 +25,12 @@ export function LotteryRouteShell({
   hideBottomNav = false,
 }: LotteryRouteShellProps) {
   const [activeCat, setActiveCat] = useState(activeCategoryId);
-  const [isLoginOpen, setIsLoginOpen] = useState(false);
-  const [isRegisterOpen, setIsRegisterOpen] = useState(false);
-  const [isThemeModalOpen, setIsThemeModalOpen] = useState(false);
-  const [walletModal, setWalletModal] = useState<{
-    isOpen: boolean;
-    tab?: "deposit-withdraw" | "promo" | "history";
-    subTab?: "deposit" | "withdraw";
-  }>({ isOpen: false, tab: "deposit-withdraw", subTab: "deposit" });
+  const { openLogin, openRegister } = useAuthUI();
+  const { openDeposit, openWithdraw } = useDeposit();
 
   const isLotteryShell = activeCategoryId === "lottery" || activeCategoryId === "lotto";
   /** หน้าหมวดหวย (/lottery) — ใส่ bg รูปหมวดแบบเดียวกับหมวดเกม */
+  const hasOwnHeading = mainClassName?.includes("lottery-hub-page") || mainClassName?.includes("lottery-results-page") || mainClassName?.includes("lottery-slips-page") || mainClassName?.includes("classic-play") || mainClassName?.includes("classic-detail");
   const isLotteryHub = Boolean(mainClassName?.includes("lottery-hub-page"));
   const isSlipsPage = mainClassName?.includes("lottery-slips-page");
   const isScrollableLotteryPage =
@@ -44,33 +39,21 @@ export function LotteryRouteShell({
     isSlipsPage;
 
   return (
-    <div className="lobby-desktop-shell lobby-desktop-shell--lottery min-h-screen flex flex-col page text-white selection:bg-purple-600 selection:text-[#0d141d]">
+    <div data-lobby-frame={isLotteryShell && !isLotteryHub ? "" : undefined} className="lobby-desktop-shell lobby-desktop-shell--lottery min-h-screen flex flex-col page text-white selection:bg-purple-600 selection:text-[#0d141d]">
       <div className="lobby-desktop-shell__header-band shrink-0">
+      {isLotteryShell && !isLotteryHub && <LotteryLobbySidebar/>}
       {/* 1. Global Header Bar */}
       <HeaderBar
         activeCat={activeCat}
         onSelectCat={setActiveCat}
-        onOpenLogin={() => setIsLoginOpen(true)}
-        onOpenRegister={() => setIsRegisterOpen(true)}
-        onOpenTheme={() => setIsThemeModalOpen(true)}
-        onOpenDeposit={() =>
-          setWalletModal({
-            isOpen: true,
-            tab: "deposit-withdraw",
-            subTab: "deposit",
-          })
-        }
-        onOpenWithdraw={() =>
-          setWalletModal({
-            isOpen: true,
-            tab: "deposit-withdraw",
-            subTab: "withdraw",
-          })
-        }
+        onOpenLogin={openLogin}
+        onOpenRegister={openRegister}
+        onOpenDeposit={openDeposit}
+        onOpenWithdraw={openWithdraw}
       />
 
       {/* 2. Breadcrumb & SubHeader Bar */}
-      <div className="md:hidden w-full border-b border-white/[0.06] bg-[var(--bg-nav)] sticky top-[var(--mobile-chrome-height,56px)] md:top-[64px] z-30">
+      {!hasOwnHeading && <div className="md:hidden w-full border-b border-white/[0.06] bg-[var(--bg-nav)] sticky top-[var(--mobile-chrome-height,56px)] md:top-[64px] z-30">
         <div className="max-w-[var(--lobby-content-max)] mx-auto flex items-center gap-2 px-3 py-2 sm:gap-3 sm:px-4 lg:px-6">
           <div className="flex min-w-0 flex-1 items-center gap-2">
             {subHeader?.backHref ? (
@@ -90,7 +73,7 @@ export function LotteryRouteShell({
             ) : null}
           </div>
         </div>
-      </div>
+      </div>}
       </div>
 
       <div
@@ -119,7 +102,7 @@ export function LotteryRouteShell({
                       mainClassName,
                     )}
                   >
-                    {subHeader?.title ? (
+                    {subHeader?.title && !hasOwnHeading ? (
                       <header className="lottery-route-page-head relative mb-3 hidden shrink-0 md:mb-4 md:block">
                         {subHeader.backHref ? (
                           <Link
@@ -151,32 +134,7 @@ export function LotteryRouteShell({
       </div>
 
       {/* 5. Floating Controls */}
-      <FloatingControls
-        onOpenTheme={() => setIsThemeModalOpen(true)}
-        onOpenChat={() => alert("เชื่อมต่อฝ่ายบริการลูกค้า 24 ชั่วโมง")}
-      />
-
-      {/* 6. Modals */}
-      <LoginModal
-        isOpen={isLoginOpen}
-        onClose={() => setIsLoginOpen(false)}
-        onSwitchToRegister={() => {
-          setIsLoginOpen(false);
-          setIsRegisterOpen(true);
-        }}
-      />
-
-      <ThemeCustomizerModal
-        isOpen={isThemeModalOpen}
-        onClose={() => setIsThemeModalOpen(false)}
-      />
-
-      <WalletModal
-        isOpen={walletModal.isOpen}
-        onClose={() => setWalletModal((prev) => ({ ...prev, isOpen: false }))}
-        initialTab={walletModal.tab}
-        initialSubTab={walletModal.subTab}
-      />
+      <FloatingControls />
     </div>
   );
 }

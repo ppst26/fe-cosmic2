@@ -17,6 +17,7 @@ interface CosmicFortuneWheelProps {
   segments: WheelSegment[];
   rotationDeg: number;
   spinning: boolean;
+  onSpin?: () => void;
   /** ธีมจาก API (GET /api/wheel -> theme) — ไม่ส่ง = ดีไซน์เริ่มต้น */
   theme?: WheelTheme;
 }
@@ -44,6 +45,7 @@ export function CosmicFortuneWheel({
   segments,
   rotationDeg,
   spinning,
+  onSpin,
   theme,
 }: CosmicFortuneWheelProps) {
   const uid = useId().replace(/:/g, "");
@@ -180,7 +182,9 @@ export function CosmicFortuneWheel({
         <img src={th.frameImageUrl} alt="" className="lucky-wheel__frame-img" draggable={false} />
       ) : null}
 
-      {/* โลโก้กลางวง — ตกแต่งอย่างเดียว กดไม่ได้ · หมุนจากปุ่มด้านล่างเท่านั้น */}
+      {onSpin ? (
+        <button type="button" className="lucky-wheel__hub-btn !pointer-events-auto !cursor-pointer" disabled={spinning} onClick={onSpin}>SPIN</button>
+      ) : (
       <div
         className="lucky-wheel__hub-btn"
         aria-hidden="true"
@@ -192,7 +196,7 @@ export function CosmicFortuneWheel({
         ) : (
           th.hubLabel
         )}
-      </div>
+      </div>)}
     </div>
   );
 }

@@ -1,8 +1,6 @@
 import { localizedRedirect } from "@/lib/i18n/server";
 
-/**
- * โปรไฟล์ hub อยู่ใน popover — หน้า /profile ยัง redirect lobby
- */
+/** Keep direct profile links on the account page. */
 export default async function ProfilePage() {
-  await localizedRedirect("/");
+  await localizedRedirect("/profile/account");
 }

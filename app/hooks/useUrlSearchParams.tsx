@@ -1,6 +1,8 @@
 "use client";
 
 import React, { Suspense, createContext, useContext, useLayoutEffect, useState } from "react";
+import { featureParams } from "@/lib/featureOverlay";
+import { usePathname } from "@/lib/i18n/navigation";
 import { useSearchParams } from "next/navigation";
 
 const EMPTY_PARAMS = new URLSearchParams();
@@ -33,5 +35,7 @@ export function UrlSearchParamsProvider({ children }: { children: React.ReactNod
 }
 
 export function useUrlSearchParams(): URLSearchParams {
-  return useContext(UrlSearchParamsContext);
+  const params = useContext(UrlSearchParamsContext);
+  const path = usePathname();
+  return React.useMemo(() => featureParams(path, params), [params, path]);
 }

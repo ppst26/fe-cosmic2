@@ -1,6 +1,8 @@
 "use client";
+import { useMemberDialog } from "@/app/hooks/useMemberDialog";
 
-import React, { useEffect } from "react";
+import React from "react";
+import { useLocale } from "@/lib/i18n/navigation";
 import { X } from "lucide-react";
 import { AVATAR_PRESETS, avatarPresetImageUrl } from "@/app/data/avatarPresets";
 import { Presence } from "@/components/Presence";
@@ -22,47 +24,43 @@ export function ProfileAvatarPicker({
   currentPresetId,
   onSelect,
 }: ProfileAvatarPickerProps) {
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onOpenChange(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open, onOpenChange]);
+  const panel = useMemberDialog(open, () => onOpenChange(false));
+  const en = useLocale() === "en";
+  const title = en ? "Choose profile picture" : "เลือกรูปโปรไฟล์";
 
   return (
     <Presence show={open}>
       <div className="fixed inset-0 z-[120] flex items-end justify-center lg:items-center">
         <button
           type="button"
-          aria-label="ปิด"
+          aria-label={en ? "Close" : "ปิด"}
           onClick={() => onOpenChange(false)}
           className="cosmic-dialog-overlay m-fade absolute inset-0 border-0 cursor-pointer"
         />
         <div
+          ref={panel}
           role="dialog"
           aria-modal="true"
-          aria-label="เลือกรูปโปรไฟล์"
-          className="cosmic-mobile-sheet cosmic-modal-shell animate-slide-up relative z-10 flex max-h-[min(88dvh,640px)] w-full max-w-[460px] min-h-0 flex-col gap-3 rounded-b-none px-4 pb-5 pt-4 lg:rounded-b-[var(--radius-panel)]"
+          aria-label={title}
+          className="cosmic-mobile-sheet cosmic-modal-shell animate-slide-up relative z-10 flex max-h-[min(88dvh,640px)] w-full max-w-[440px] h-[min(88dvh,432px)] min-h-0 flex-col gap-3 rounded-b-none px-4 pb-5 pt-4 lg:rounded-b-[var(--radius-panel)]"
         >
           <div className="flex items-start justify-between gap-2">
-            <h2 className="text-lg font-medium text-white">เลือกรูปโปรไฟล์</h2>
+            <h2 className="text-lg font-medium text-white">{title}</h2>
             <button
               type="button"
               onClick={() => onOpenChange(false)}
-              aria-label="ปิด"
+              aria-label={en ? "Close" : "ปิด"}
               className="flex h-8 w-8 items-center justify-center rounded-full border-0 bg-white/[0.06] text-zinc-300 cursor-pointer hover:bg-white/10"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
           <p className="text-xs text-zinc-400">
-            เลือกรูปจากชุดตัวละคร — บันทึกทันทีเมื่อแตะ
+            {en ? "Select an avatar to save it immediately" : "แตะรูปที่ต้องการเพื่อบันทึกทันที"}
           </p>
 
           <ul
-            className="grid min-h-0 flex-1 grid-cols-4 content-start gap-2.5 overflow-y-auto py-1"
+            className="grid min-h-0 flex-1 grid-cols-5 content-start gap-2.5 overflow-y-auto py-1"
             role="list"
           >
             {AVATAR_PRESETS.map((preset) => {
@@ -90,7 +88,7 @@ export function ProfileAvatarPicker({
                       loading="lazy"
                     />
                     <span className="text-[10px] font-medium text-zinc-400">
-                      ตัวละคร {preset.number}
+                      {en ? "Avatar" : "ตัวละคร"} {preset.number}
                     </span>
                   </button>
                 </li>

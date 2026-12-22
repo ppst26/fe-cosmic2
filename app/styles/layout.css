@@ -25,16 +25,8 @@
 /** Hall of Fame — ความสูงลิสต์คงที่ตามจำนวนแถว (สุ่มอัปเดตแบบ in-place) */
 .hof-table__rows {
   min-height: calc(
-    var(--hof-row-count, 5) * 2.75rem + (var(--hof-row-count, 5) - 1) * 0.5rem
+    var(--hof-row-count, 5) * 2.75rem + (var(--hof-row-count, 5) - 1) * 0.25rem
   );
-}
-
-@media (min-width: 640px) {
-  .hof-table__rows {
-    min-height: calc(
-      var(--hof-row-count, 5) * 3.25rem + (var(--hof-row-count, 5) - 1) * 0.625rem
-    );
-  }
 }
 
 .hof-table__row {

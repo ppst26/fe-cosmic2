@@ -1,8 +1,10 @@
 "use client";
 
+import { useMemberPreview } from "@/app/hooks/api/memberPreview";
+import { spin, wheelPreview } from "@/lib/api/memberPreview";
 import React, { useCallback, useState } from "react";
 import Image from "next/image";
-import Link from "@/lib/i18n/navigation";
+import Link, { usePathname } from "@/lib/i18n/navigation";
 import { ArrowLeft, Gem, Ticket } from "lucide-react";
 import { useWheel } from "@/app/hooks/api/member";
 import { spinWheel, type WheelData } from "@/lib/api/wheel";
@@ -30,13 +32,18 @@ export function LuckyWheelPageContent({ embedded = false }: { embedded?: boolean
   );
 }
 
-function LuckyWheelPlay({ wheel, embedded }: { wheel: WheelData; embedded: boolean }) {
+function LuckyWheelPlay({ wheel: source, embedded }: { wheel: WheelData; embedded: boolean }) {
   const t = useT("rewards");
+  const wide = usePathname() !== "/" && !embedded;
+  const { feature, en, data, update } = useMemberPreview();
+  const wheel = feature ? wheelPreview(source, en) : source;
   const segmentDeg = 360 / wheel.segments.length;
   /** เวลาหมุนจากธีม — ใช้ทั้ง transition ของวงและจังหวะประกาศผล */
   const spinDurationMs = resolveWheelTheme(wheel.theme).spinDurationMs;
-  const [gemsBalance, setGemsBalance] = useState(wheel.initialGems);
-  const [ticketCount, setTicketCount] = useState(wheel.initialTickets);
+  const [legacyGems, setGemsBalance] = useState(wheel.initialGems);
+  const [legacyTickets, setTicketCount] = useState(wheel.initialTickets);
+  const gemsBalance = feature ? data.gems : legacyGems;
+  const ticketCount = feature ? data.tickets : legacyTickets;
   const [rotation, setRotation] = useState(0);
   const [spinning, setSpinning] = useState(false);
   const [lastWin, setLastWin] = useState<string | null>(null);
@@ -54,7 +61,10 @@ function LuckyWheelPlay({ wheel, embedded }: { wheel: WheelData; embedded: boole
     if (spinning) return;
     // ต้องล็อกอินก่อน — ไม่ล็อกอินเปิด login sheet แล้วหยุด
     if (!requireAuth()) return;
-    if (!(spinMethod === "gems" ? canAffordGems : canAffordTicket)) return;
+    if (!(spinMethod === "gems" ? canAffordGems : canAffordTicket)) {
+      if (feature) showToast(t(spinMethod === "ticket" ? "wheel.noTickets" : "wheel.notEnoughGems"), "error");
+      return;
+    }
 
     // ล็อกปุ่มทันทีระหว่างรอผลจาก spinWheel (mock → POST /api/wheel/spin) กันกดซ้ำ
     setSpinning(true);
@@ -72,7 +82,16 @@ function LuckyWheelPlay({ wheel, embedded }: { wheel: WheelData; embedded: boole
     const delta = (targetAngle - currentMod + 360) % 360;
     const nextRotation = rotation + extraTurns + delta;
 
-    if (spinMethod === "gems") {
+    if (feature) {
+      await update(state => spin(state, {
+        id: "ph-" + Date.now(),
+        atLabel: new Date().toLocaleString(en ? "en-GB" : "th-TH", { dateStyle: "short", timeStyle: "short" }),
+        prizeKind: segment.kind,
+        prizeName: t(`wheel.prizeKind.${segment.kind}`),
+        amount: segment.label.replace(/[^\d.]/g, ""),
+        method: spinMethod,
+      }), "wheel");
+    } else if (spinMethod === "gems") {
       setGemsBalance((b) => Math.max(0, b - currentGemsCost));
     } else {
       setTicketCount((tc) => Math.max(0, tc - currentTicketCost));
@@ -83,6 +102,7 @@ function LuckyWheelPlay({ wheel, embedded }: { wheel: WheelData; embedded: boole
     window.setTimeout(() => {
       setSpinning(false);
       setLastWin(t("wheel.winMessage", { prize: segment.label }));
+      if (feature) return;
       const row: WheelPrizeHistoryRow = {
         id: `ph-${Date.now()}`,
         atLabel: t("wheel.justNow"),
@@ -93,7 +113,7 @@ function LuckyWheelPlay({ wheel, embedded }: { wheel: WheelData; embedded: boole
       };
       setRecentHistoryRows((prev) => [row, ...prev].slice(0, 5));
     }, spinDurationMs);
-  }, [t, showToast, requireAuth, spinDurationMs, canAffordGems, canAffordTicket, currentGemsCost, currentTicketCost, rotation, segmentDeg, spinning, wheel.segments]);
+  }, [t, showToast, requireAuth, spinDurationMs, canAffordGems, canAffordTicket, currentGemsCost, currentTicketCost, rotation, segmentDeg, spinning, wheel.segments, feature, en, update]);
 
   return (
     <div className={`lucky-wheel-page ${embedded ? "lucky-wheel-page--embedded" : ""}`}>
@@ -112,7 +132,8 @@ function LuckyWheelPlay({ wheel, embedded }: { wheel: WheelData; embedded: boole
 
       </div>
 
-      <div className="flex w-full flex-col items-center">
+      <div className={wide ? "mx-auto grid w-full max-w-[1146px] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_minmax(0,1fr)] lg:items-start" : "contents"}>
+      <div className={wide ? "flex min-w-0 flex-col items-center lg:col-start-2 lg:row-start-1" : "flex w-full flex-col items-center"}>
         <div className="relative flex w-full max-w-[420px] sm:max-w-[460px] flex-col items-center justify-center pt-2">
           {/* การ์ดยอดคงเหลือ — เพชร (ซ้าย, กดไปร้านเพชร) · ตั๋ว (ขวา) */}
           <div className="wheel-balance-row">
@@ -132,6 +153,7 @@ function LuckyWheelPlay({ wheel, embedded }: { wheel: WheelData; embedded: boole
             </div>
           </div>
           <CosmicFortuneWheel
+            onSpin={feature ? () => void handleSpin(canAffordGems || !canAffordTicket ? "gems" : "ticket") : undefined}
             segments={wheel.segments}
             rotationDeg={rotation}
             spinning={spinning}
@@ -189,9 +211,10 @@ function LuckyWheelPlay({ wheel, embedded }: { wheel: WheelData; embedded: boole
         </div>
       </div>
 
-      <div className="mx-auto flex w-full max-w-[640px] flex-col gap-4 pt-4 lg:max-w-none lg:grid lg:grid-cols-2 lg:gap-5">
-        <LuckyWheelPrizeHistory extraRows={recentHistoryRows} />
-        <LuckyWheelLiveWinners />
+      <div className={wide ? "contents" : "mx-auto flex w-full max-w-[640px] flex-col gap-4 pt-4 lg:max-w-none lg:grid lg:grid-cols-2 lg:gap-5"}>
+        <LuckyWheelPrizeHistory variant={wide ? "sidebar" : "default"} extraRows={feature ? data.history : recentHistoryRows} />
+        <LuckyWheelLiveWinners variant={wide ? "sidebar" : "default"} />
+      </div>
       </div>
 
       <p className="pt-2 text-center text-xs text-zinc-500">{t("wheel.sampleNote")}</p>

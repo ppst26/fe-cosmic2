@@ -1,6 +1,8 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
+import { usePresence } from "@/lib/usePresence";
+import { useLotteryDialog } from "./useLotteryDialog";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { LotteryRulesContent } from "./LotteryRulesContent";
@@ -21,32 +23,10 @@ const EXIT_MS = 240;
  */
 export function LotteryRulesModal({ open, onClose, marketSlug }: LotteryRulesModalProps) {
   const { t } = useLotteryI18n();
-  const [mounted, setMounted] = useState(open);
+  const presence = usePresence(open, EXIT_MS);
+  const panel = useLotteryDialog(open, onClose);
 
-  useEffect(() => {
-    if (open) {
-      setMounted(true);
-      return;
-    }
-    const id = window.setTimeout(() => setMounted(false), EXIT_MS);
-    return () => window.clearTimeout(id);
-  }, [open]);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prevOverflow;
-    };
-  }, [open, onClose]);
-
-  if (!mounted || typeof document === "undefined") return null;
+  if (!presence.render || typeof document === "undefined") return null;
 
   return createPortal(
     <div
@@ -56,6 +36,8 @@ export function LotteryRulesModal({ open, onClose, marketSlug }: LotteryRulesMod
       onClick={onClose}
     >
       <div
+        ref={panel}
+        inert={!open}
         className="lottery-rules-sheet"
         role="dialog"
         aria-modal="true"

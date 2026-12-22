@@ -1,20 +1,24 @@
 "use client";
 
+import { useMemberWallet } from "@/app/hooks/api/memberWallet";
+
+
+import { validBankDeposit, maskedAccount } from "@/lib/cashierLimits";
 import { usePresence } from "@/lib/usePresence";
-import React, { useState, useEffect, useRef } from "react";
+import { useLocale } from "@/lib/i18n/navigation";
+import { useDeposit } from "@/context/DepositContext";
+import { MemberCashier } from "./MemberCashier";
+import { BankDepositDialog } from "./BankDepositDialog";
+import { useProfile } from "@/app/hooks/api/account";
+import React, { useState } from "react";
 import {
   X,
   ChevronLeft,
   Landmark,
   QrCode,
   Smartphone,
-  Copy,
-  Check,
   Bell,
   ChevronRight,
-  ImageIcon,
-  Plus,
-  CheckCircle2,
   ArrowUpRight,
 } from "lucide-react";
 import { useAuth } from "@/app/components/auth/AuthProvider";
@@ -26,15 +30,12 @@ import { WalletMyPromotions } from "@/app/components/promotions/WalletMyPromotio
 import { MONEY_AMOUNT_MAX_DIGITS, sanitizeMoneyAmount } from "@/lib/fieldInput";
 import {
   formatDepositAmount,
-  formatDepositTransferAmount,
   formatWithdrawAmount,
   formatWithdrawMoney,
 } from "@/lib/format";
 import { submitDeposit } from "@/lib/api/deposit";
 import { submitWithdraw } from "@/lib/api/withdraw";
-import { useWallet } from "@/app/hooks/api/account";
 import {
-  useDepositBankAccount,
   useDepositMethods,
   useDepositQuickAmounts,
   useWithdrawAccount,
@@ -92,11 +93,17 @@ export function WalletModal({
   // โหลดตั้งแต่ mount (WalletModal ถูก mount ไว้ใน DepositProvider) — useApi { auth: true } ไม่ยิงถ้ายังไม่ login
   const depositMethods = useDepositMethods();
   const depositQuick = useDepositQuickAmounts();
-  const bankAccount = useDepositBankAccount();
+  const profile = useProfile();
   const withdrawQuick = useWithdrawQuickAmounts();
   const withdrawAccount = useWithdrawAccount();
   const withdrawBalance = useWithdrawBalance();
-  const wallet = useWallet();
+  const wallet = useMemberWallet();
+  const { history } = wallet;
+  const en = useLocale() === "en";
+  const feature = isAuthenticated;
+  const { openDeposit, openWithdraw } = useDeposit();
+  const [bankSelected, setBankSelected] = useState(false);
+  const cashierTitle = en ? "Cashier" : "แคชเชียร์";
 
   // Top level tabs: "deposit-withdraw" | "promo" | "history"
   const [activeMainTab, setActiveMainTab] = useState<"deposit-withdraw" | "promo" | "history">(initialTab);
@@ -111,7 +118,7 @@ export function WalletModal({
   const [historyDatePickerOpen, setHistoryDatePickerOpen] = useState(false);
 
   // Deposit: ช่องทาง · ยอด (ตัวเลขล้วน) · ชื่อไฟล์สลิป
-  const defaultDepositAmount = depositQuick.data?.defaultAmount ?? 0;
+  const defaultDepositAmount = feature ? 0 : depositQuick.data?.defaultAmount ?? 0;
   const [depositChannel, setDepositChannel] = useState<DepositMethodId>("bank");
   const [depositAmount, setDepositAmount] = useState(defaultDepositAmount);
   const [depositInput, setDepositInput] = useState(defaultDepositAmount ? String(defaultDepositAmount) : "");
@@ -122,20 +129,16 @@ export function WalletModal({
     setDepositAmount(defaultDepositAmount);
     setDepositInput(String(defaultDepositAmount));
   }
-  const [copiedBank, setCopiedBank] = useState(false);
 
   // Deposit Steps: 1 (ช่องทาง + ยอด) -> 2 (ยืนยัน + แนบสลิป)
   const [depositStep, setDepositStep] = useState<1 | 2>(1);
-  const [attachedSlip, setAttachedSlip] = useState<string | null>(null);
-  const [attachedSlipFile, setAttachedSlipFile] = useState<File | null>(null);
   const [isSubmittingDeposit, setIsSubmittingDeposit] = useState(false);
   const [depositMessage, setDepositMessage] = useState<string | null>(null);
-  const slipInputRef = useRef<HTMLInputElement>(null);
 
   // Withdraw
   /** ยังโหลดยอดถอนได้ไม่เสร็จ = 0 → ปุ่มยืนยันกดไม่ได้ */
-  const available = withdrawBalance.data ?? 0;
-  const defaultWithdrawAmount = withdrawQuick.data?.defaultAmount ?? 0;
+  const available = wallet.available(withdrawBalance.data);
+  const defaultWithdrawAmount = feature ? 0 : withdrawQuick.data?.defaultAmount ?? 0;
   const [withdrawAmount, setWithdrawAmount] = useState(defaultWithdrawAmount);
   const [withdrawInput, setWithdrawInput] = useState(defaultWithdrawAmount ? String(defaultWithdrawAmount) : "");
   const [seededWithdraw, setSeededWithdraw] = useState(defaultWithdrawAmount);
@@ -151,9 +154,6 @@ export function WalletModal({
     setDepositStep(1);
     setDepositAmount(defaultDepositAmount);
     setDepositInput(defaultDepositAmount ? String(defaultDepositAmount) : "");
-    setAttachedSlip(null);
-    setAttachedSlipFile(null);
-    setCopiedBank(false);
     setIsSubmittingDeposit(false);
     setDepositMessage(null);
     setWithdrawAmount(defaultWithdrawAmount);
@@ -163,9 +163,12 @@ export function WalletModal({
     setConfirmKind(null);
   };
 
-  // Synchronize state when modal is opened / reset when closed
-  useEffect(() => {
+  const request = [isOpen, initialTab, initialSubTab, initialHistorySubTab].join(":");
+  const [lastRequest, setLastRequest] = useState<string | null>(null);
+  if (request !== lastRequest) {
+    setLastRequest(request);
     if (isOpen) {
+      setBankSelected(false);
       setActiveMainTab(initialTab);
       setActiveActionTab(initialSubTab);
       setHistoryKind(initialHistorySubTab === "withdraw-history" ? "withdraw" : "deposit");
@@ -175,17 +178,13 @@ export function WalletModal({
       resetForms();
       setHistoryDatePickerOpen(false);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isOpen, initialTab, initialSubTab, initialHistorySubTab]);
+  }
 
-  const depositChannelLabel = (() => {
-    const method = depositMethods.data?.find((m) => m.id === depositChannel);
-    return method ? t(method.titleKey) : "";
-  })();
-
+  const validAmount = feature ? validBankDeposit(depositAmount) : depositAmount > 0;
   const canConfirmWithdraw = withdrawAmount > 0 && withdrawAmount <= available;
-  const depositQuickAmounts = depositQuick.data?.amounts ?? [];
-  const withdrawQuickAmounts = withdrawQuick.data?.amounts ?? [];
+  const amounts = [100, 300, 500, 1000, 5000, 10000];
+  const depositQuickAmounts = feature ? amounts : depositQuick.data?.amounts ?? [];
+  const withdrawQuickAmounts = feature ? amounts : withdrawQuick.data?.amounts ?? [];
 
   const applyWithdrawAmount = (value: number) => {
     const capped = Math.min(Math.max(0, value), available);
@@ -206,40 +205,19 @@ export function WalletModal({
   };
 
   const presence = usePresence(isOpen);
-  if (!presence.render) return null;
-
-  const handleCopyAccount = async (text: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopiedBank(true);
-      window.setTimeout(() => setCopiedBank(false), 2000);
-    } catch {
-      /* clipboard ไม่พร้อม */
-    }
-  };
-
-  const handleSlipUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0] ?? null;
-    setAttachedSlip(file?.name ?? null);
-    setAttachedSlipFile(file);
-  };
+  if (!presence.render || (feature && !isOpen)) return null;
 
   const requestWithdrawConfirm = () => {
     if (!canConfirmWithdraw) return;
     setConfirmKind("withdraw");
   };
 
-  const requestDepositConfirm = () => {
-    if (depositAmount <= 0) return;
-    setConfirmKind("deposit");
-  };
-
-  const handleConfirmDeposit = async () => {
+  const handleConfirmDeposit = async (file: File) => {
     const amount = depositAmount;
-    if (amount <= 0) return;
+    if (!validAmount || isSubmittingDeposit) return;
     setIsSubmittingDeposit(true);
     setDepositMessage(null);
-    const result = await submitDeposit({ amount, methodId: depositChannel, slip: attachedSlipFile });
+    const result = await submitDeposit({ amount, methodId: depositChannel, slip: file });
     setIsSubmittingDeposit(false);
     setConfirmKind(null);
     if (!result.ok) {
@@ -248,9 +226,10 @@ export function WalletModal({
     }
     wallet.refresh();
     resetForms();
+    const record = history.record("deposit", amount);
     onDepositCompleted?.(amount);
     onClose();
-    showPendingDeposit(amount);
+    showPendingDeposit(amount, record);
   };
 
   const handleConfirmWithdraw = async () => {
@@ -268,14 +247,42 @@ export function WalletModal({
     wallet.refresh();
     withdrawBalance.refresh();
     resetForms();
+    const record = history.record("withdraw", amount);
     onWithdrawCompleted?.(amount);
     onClose();
-    showPendingWithdraw(amount);
+    showPendingWithdraw(amount, record);
   };
+
+  if (isOpen && activeMainTab === "deposit-withdraw" && activeActionTab === "deposit" && depositStep === 2) {
+    return <BankDepositDialog balance={wallet.data?.amount} amount={depositAmount}
+      busy={isSubmittingDeposit} error={depositMessage} submit={handleConfirmDeposit} close={onClose}
+      back={() => { setDepositStep(1); setDepositMessage(null); }} />;
+  }
 
   return (
     <>
-    <div data-presence={presence.state} className="fixed inset-0 z-[110] flex items-center justify-center p-3 sm:p-4 select-none animate-fade-in">
+    {feature && activeMainTab !== "promo" ? (
+      <MemberCashier active={activeMainTab === "history" ? "history" : activeActionTab}
+        select={id => {
+          setBankSelected(false);
+          if (id === "history") {
+            setHistoryKind(activeActionTab);
+            setActiveMainTab("history");
+          } else {
+            setActiveActionTab(id);
+            setActiveMainTab("deposit-withdraw");
+            if (id !== initialSubTab) (id === "deposit" ? openDeposit : openWithdraw)();
+          }
+        }}
+        historyKind={historyKind === "withdraw" ? "withdraw" : "deposit"} setHistory={setHistoryKind}
+        bank={bankSelected} setBank={selected => {setBankSelected(selected); setDepositChannel("bank");}}
+        amount={bankSelected ? depositInput : withdrawInput} change={bankSelected ? handleDepositInput : handleWithdrawInput}
+        all={() => applyWithdrawAmount(available)} balance={wallet.data?.amount}
+        valid={bankSelected ? validAmount : canConfirmWithdraw} suspended={confirmKind !== null}
+        next={() => { if (bankSelected) { setDepositMessage(null); setDepositStep(2); } else requestWithdrawConfirm(); }}
+        close={onClose} error={bankSelected ? depositMessage : withdrawMessage} />
+    ) : (
+    <div data-presence={presence.state} className={cn("fixed inset-0 z-[110] flex justify-center select-none animate-fade-in", feature ? "items-end sm:items-center sm:p-4" : "items-center p-3 sm:p-4")}>
       {/* 1. Backdrop */}
       <div
         className="fixed inset-0 bg-black/80 transition-opacity"
@@ -284,44 +291,45 @@ export function WalletModal({
 
       {/* 2. Modal Container (Black-Purple Theme & Thrill Borderless Aesthetic) */}
       <div
+        role={feature ? "dialog" : undefined}
+        aria-modal={feature || undefined}
+        aria-label={feature ? (bankSelected ? (en ? "Bank" : "ธนาคาร") : cashierTitle) : undefined}
         className={cn(
           "m-dialog-panel wallet-modal-panel relative z-10 flex w-full max-w-[440px] flex-col border-0 rounded-[26px] shadow-[0_20px_60px_rgba(0,0,0,0.85)] sm:rounded-[30px]",
+          feature && "max-sm:rounded-b-none",
           historyDatePickerOpen
             ? "max-h-none overflow-visible"
             : "max-h-[92vh] overflow-y-auto",
         )}
       >
-        {/* ========================================================= */}
-        {/* Step 2 Header: สำหรับฝากเงิน Step 2                          */}
-        {/* ========================================================= */}
-        {activeMainTab === "deposit-withdraw" && activeActionTab === "deposit" && depositStep === 2 ? (
-          <div className="relative flex items-center justify-between pb-3 mb-2 border-b border-white/[0.05]">
-            <button
-              type="button"
-              onClick={() => {
-                setDepositStep(1);
-                setCopiedBank(false);
-                setDepositMessage(null);
-              }}
-              aria-label={t("deposit.confirm.back")}
-              className="w-8 h-8 rounded-full bg-[var(--bg-surface-2)] hover:bg-[var(--surface-4)] text-zinc-300 hover:text-white flex items-center justify-center transition-all cursor-pointer border-0 active:scale-95"
-            >
-              <ChevronLeft className="w-5 h-5 stroke-[2.5]" />
-            </button>
-
-            <div className="text-center">
-              <h3 className="text-base font-semibold text-white leading-tight">
-                {t("deposit.confirm.title")}
-              </h3>
-              <span className="text-[11px] text-zinc-400 font-medium">
-                {t("deposit.confirm.step", { current: 2, total: 2 })}
-              </span>
-            </div>
-
-            <div className="w-8 h-8" />
-          </div>
-        ) : (
-          /* ========================================================= */
+        {feature && activeMainTab !== "promo" ? (
+            <>
+              <header className="mb-4 flex items-center justify-between gap-3">
+                {bankSelected && <button aria-label={en ? "Back" : "ย้อนกลับ"} onClick={() => setBankSelected(false)}><ChevronLeft/></button>}
+                <h2 className="text-lg font-bold">{bankSelected ? (en ? "Bank" : "ธนาคาร") : cashierTitle}</h2>
+                <span className="ml-auto text-sm">{en ? "Balance" : "คงเหลือ"} ฿ {wallet.data ? (wallet.data.amount).toFixed(2) : "—"}</span>
+                <button aria-label={en ? "Close cashier" : "ปิดแคชเชียร์"} onClick={onClose}><X/></button>
+              </header>
+              {!bankSelected && <div role="tablist" aria-label={cashierTitle} className="mb-4 grid grid-cols-3 gap-1 rounded-[var(--radius-control)] bg-[var(--bg-input)] p-1">
+                {(["deposit", "withdraw", "history"] as const).map((id, i) => {
+                  const selected = activeMainTab === "history" ? id === "history" : activeActionTab === id;
+                  return <button key={id} role="tab" aria-selected={selected}
+                    className="rounded-[var(--radius-control)] py-2 text-sm font-semibold text-[var(--tab-text-muted)] aria-selected:bg-[var(--tab-active-bg)] aria-selected:text-[var(--text-primary)]"
+                    onClick={() => {
+                      if (selected) return;
+                      if (id === "history") {
+                        setHistoryKind(activeActionTab);
+                        setActiveMainTab("history");
+                      } else {
+                        setActiveMainTab("deposit-withdraw");
+                        setActiveActionTab(id);
+                        if (id !== initialSubTab) (id === "deposit" ? openDeposit : openWithdraw)();
+                      }
+                    }}>{(en ? ["Deposit", "Withdraw", "History"] : ["ฝากเงิน", "ถอนเงิน", "ประวัติ"])[i]}</button>;
+                })}
+              </div>}
+            </>
+          ) : (
           /* Standard Header & Tabs                                    */
           /* ========================================================= */
           <>
@@ -402,7 +410,7 @@ export function WalletModal({
         {activeMainTab === "deposit-withdraw" && (
           <div key="tab-dw" className="wallet-modal-stack m-fade-up flex-1">
             {/* ซ่อนแถบ Sub-tabs ถ้าอยู่ใน Step 2 ของฝาก */}
-            {!(activeActionTab === "deposit" && depositStep === 2) && (
+            {!feature && !(activeActionTab === "deposit" && depositStep === 2) && (
               <div
                 className="wallet-sub-tabs m-line-slider relative grid grid-cols-2 border-b border-white/[0.08]"
                 style={{
@@ -472,10 +480,10 @@ export function WalletModal({
                             {bank.bankShortName}
                           </span>
                           <span className="text-xs text-zinc-300 font-mono tracking-wider block leading-tight mt-0.5">
-                            {bank.accountNumberDisplay}
+                            {feature ? maskedAccount(bank.accountNumberDisplay) : bank.accountNumberDisplay}
                           </span>
                           <span className="text-[11px] text-zinc-400 block truncate leading-tight mt-0.5">
-                            {bank.holderLabel}
+                            {feature ? (en ? "Withdraw to your registered account only" : "ถอนเข้าบัญชีที่ลงทะเบียนไว้เท่านั้น") : bank.holderLabel}
                           </span>
                         </div>
                       </div>
@@ -531,7 +539,7 @@ export function WalletModal({
                     onClick={() => applyWithdrawAmount(available)}
                     className="text-zinc-300 hover:text-white font-bold text-xs cursor-pointer border-0 bg-transparent transition-colors"
                   >
-                    {t("withdraw.withdrawAll")}
+                    {feature ? (en ? "All" : "ทั้งหมด") : t("withdraw.withdrawAll")}
                   </button>
                 </div>
 
@@ -567,6 +575,10 @@ export function WalletModal({
                   </p>
                 )}
 
+                {feature && <button className="text-sm text-[var(--text-secondary)] underline" onClick={() => {
+                  setHistoryKind("withdraw");
+                  setActiveMainTab("history");
+                }}>{en ? "Withdrawal history" : "ประวัติการถอนเงิน"}</button>}
                 {/* 5. Action Button: ยืนยันถอนเงิน (Electric Vivid Purple) */}
                 <div className="pt-2">
                   <button
@@ -596,7 +608,31 @@ export function WalletModal({
             {/* ----------------------------------------------------- */}
             {activeActionTab === "deposit" && depositStep === 1 && (
               <div className="wallet-modal-stack">
-                {/* เลือกช่องทางฝาก */}
+                {feature && !bankSelected && (<>
+                  <ResourceGate resource={depositMethods} loadingLabel={t("deposit.methodsLoading")} errorTitle={t("deposit.methodsError")}>
+                    {methods => <ul className="space-y-3" aria-label={t("deposit.methodsAria")}>
+                      {methods.filter(method => method.id !== "gateway").map(method => {
+                        const bank = method.id === "bank";
+                        const { Icon } = METHOD_ICON[method.id];
+                        return <li key={method.id}>
+                          <button disabled={!bank} className="flex w-full items-center gap-3 rounded-[var(--radius-card)] dialog-surface p-4 text-left disabled:opacity-50" onClick={() => {
+                            setDepositChannel("bank");
+                            setBankSelected(true);
+                          }}>
+                            <Icon/><span className="flex-1"><strong>{bank ? (en ? "Bank" : "ธนาคาร") : "TrueMoney"}</strong>
+                            <small className="block text-[var(--text-secondary)]">{bank ? (en ? "Transfer and attach a slip for automatic credit" : "โอนเงิน แนบสลิป ยอดเข้าอัตโนมัติ") : (en ? "TrueMoney accounts only" : "ใช้ได้กับบัญชี TrueMoney เท่านั้น")}</small></span>
+                            {bank && <ChevronRight/>}
+                          </button>
+                        </li>;
+                      })}
+                    </ul>}
+                  </ResourceGate>
+                  <div className="space-y-1 text-center text-xs text-[var(--text-secondary)]">
+                    <strong>{en ? "Secure account" : "บัญชีปลอดภัย"}</strong>
+                    <p>{en ? "Demo only • No funds transferred" : "ระบบจำลอง • ไม่มีการโอนเงินจริง"}</p>
+                  </div>
+                </>)}
+                {!feature && (
                 <ResourceGate
                   resource={depositMethods}
                   loadingLabel={t("deposit.methodsLoading")}
@@ -624,12 +660,18 @@ export function WalletModal({
                       })}
                     </div>
                   )}
-                </ResourceGate>
+                </ResourceGate>)}
 
-                {/* กล่องจำนวนเงินที่ต้องการฝาก */}
+                {(!feature || bankSelected) && <>
+                {feature && <ResourceGate resource={profile} loadingLabel={t("withdraw.accountLoading")} errorTitle={t("withdraw.accountError")}>
+                  {bank => <div className="wallet-surface-card space-y-1 p-3 text-sm">
+                    <p>{en ? "Transfer only from" : "โอนจากบัญชี"}</p>
+                    <strong>{bank.bankLabel} {maskedAccount(bank.bankAccountNumber)} {en ? "" : "เท่านั้น"}</strong>
+                  </div>}
+                </ResourceGate>}
                 <div className="wallet-surface-card border-0 bg-[var(--bg-surface)]">
                   <span className="mb-2.5 block text-xs font-bold text-zinc-400">
-                    {t("deposit.bank.quickAmountHint")}
+                    {feature ? (en ? "Amount · ฿ 100.00 – ฿ 1,000,000.00" : "จำนวน · ฝากได้ ฿ 100.00 – ฿ 1,000,000.00") : t("deposit.bank.quickAmountHint")}
                   </span>
 
                   <div className="mb-3 grid grid-cols-3 gap-2">
@@ -661,7 +703,7 @@ export function WalletModal({
                       value={depositInput}
                       maxLength={MONEY_AMOUNT_MAX_DIGITS}
                       onChange={(e) => handleDepositInput(e.target.value)}
-                      aria-label={t("deposit.bank.amountLabel")}
+                      aria-label={feature ? (en ? "Amount" : "จำนวน") : t("deposit.bank.amountLabel")}
                       placeholder={t("deposit.bank.amountLabel")}
                       className={`h-11 w-full rounded-xl pl-9 pr-3 font-mono text-sm font-bold text-white focus:outline-none focus:ring-1 focus:ring-[var(--t-active,var(--primary-start))] ${WALLET_AMOUNT_FIELD_CLASS}`}
                     />
@@ -670,175 +712,26 @@ export function WalletModal({
 
                 <button
                   type="button"
-                  disabled={depositAmount <= 0 || depositChannel !== "bank"}
+                  disabled={!validAmount || depositChannel !== "bank"}
                   onClick={() => {
                     // เหมือน glass: มีเฉพาะช่องทางธนาคาร (gateway / truemoney ยังไม่มี step ถัดไป)
-                    if (depositAmount <= 0 || depositChannel !== "bank") return;
+                    if (!validAmount || depositChannel !== "bank") return;
                     setDepositStep(2);
                     setDepositMessage(null);
                   }}
                   className="wallet-cta-gold gold-tab gold-tab--cta m-press flex cursor-pointer items-center justify-center gap-2 border-0 active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed"
                 >
-                  <span>{t("deposit.bank.next")}</span>
+                  <span>{feature ? (en ? "Next" : "ต่อไป") : t("deposit.bank.next")}</span>
                   <ChevronRight className="h-4 w-4" />
                 </button>
+                {feature && <button className="p-2 text-sm text-[var(--text-secondary)] underline" onClick={() => {
+                  onClose();
+                  window.dispatchEvent(new Event("member-support"));
+                }}>{en ? "Customer service" : "ฝ่ายบริการลูกค้า"}</button>}
+                </>}
               </div>
             )}
 
-            {/* ----------------------------------------------------- */}
-            {/* 1.3 โหมด "ฝาก" - STEP 2 (ยืนยันและแนบสลิป)             */}
-            {/* ----------------------------------------------------- */}
-            {activeActionTab === "deposit" && depositStep === 2 && (
-              <div className="wallet-modal-stack animate-fade-in">
-                {/* 1. การ์ดยอดเงินที่ต้องโอน */}
-                <div className="rounded-[22px] surface p-4 text-center border-0">
-                  <span className="text-xs sm:text-[13px] font-bold text-zinc-400 block mb-1">
-                    {t("deposit.confirm.transferAmount")}
-                  </span>
-                  <div className="inline-flex items-baseline justify-center gap-1.5 my-1">
-                    <span className="text-xl sm:text-2xl font-black text-display-accent">
-                      ฿
-                    </span>
-                    <span className="text-3xl sm:text-4xl font-black text-white font-mono tracking-tight">
-                      {formatDepositTransferAmount(depositAmount)}
-                    </span>
-                  </div>
-                </div>
-
-                {/* 2. การ์ดข้อมูลบัญชีรับเงินของระบบ */}
-                <ResourceGate
-                  resource={bankAccount}
-                  loadingLabel={t("deposit.bankAccountLoading")}
-                  errorTitle={t("deposit.bankAccountError")}
-                >
-                  {(bank) => (
-                    <div className="rounded-[22px] surface p-4 border-0">
-                      <div className="flex items-start gap-3">
-                        <div className="w-12 h-12 rounded-2xl bg-[#12803b] flex items-center justify-center flex-shrink-0 border border-white/10">
-                          <Landmark className="w-6 h-6 text-white" />
-                        </div>
-
-                        <div className="flex-1 min-w-0">
-                          <h4 className="text-sm sm:text-[15px] font-semibold text-white leading-tight">
-                            {bank.bankName}
-                          </h4>
-                          <p className="text-xs text-zinc-300 font-medium mt-0.5 truncate">
-                            {t("deposit.confirm.accountNameLabel")}
-                            {bank.accountName}
-                          </p>
-
-                          <div className="flex items-center gap-2 mt-2">
-                            <span className="text-sm sm:text-base font-black text-white font-mono tracking-wider select-all">
-                              {bank.accountNumberDisplay}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => handleCopyAccount(bank.accountNumberCopy)}
-                              className="p-1 rounded-lg hover:bg-white/10 text-zinc-300 hover:text-white transition-colors cursor-pointer border-0"
-                              title={t("shared.copyAccountNumber")}
-                              aria-label={t("shared.copyAccountNumber")}
-                            >
-                              {copiedBank ? (
-                                <Check className="w-4 h-4 text-emerald-400" />
-                              ) : (
-                                <Copy className="w-4 h-4" />
-                              )}
-                            </button>
-                          </div>
-                          {copiedBank && (
-                            <p className="mt-1 text-[11px] text-emerald-400" role="status">
-                              {t("shared.copied")}
-                            </p>
-                          )}
-                        </div>
-                      </div>
-
-                      <div className="mt-3 pt-2 border-t border-white/[0.04] text-center">
-                        <span className="text-[10px] text-zinc-500 font-medium">
-                          {bank.sampleBadgeLabel || t("deposit.confirm.sampleNote")}
-                        </span>
-                      </div>
-                    </div>
-                  )}
-                </ResourceGate>
-
-                {/* 3. ส่วนแนบสลิปการโอน */}
-                <div>
-                  <label className="text-xs sm:text-[13px] font-semibold text-white mb-2 block">
-                    {t("deposit.confirm.slipTitle")}
-                  </label>
-
-                  <label
-                    htmlFor="slip-upload-input"
-                    className="relative rounded-[20px] bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-2)] border-2 border-dashed border-purple-500/30 hover:border-purple-500/60 p-3.5 flex items-center justify-between cursor-pointer transition-all group"
-                  >
-                    <input
-                      id="slip-upload-input"
-                      ref={slipInputRef}
-                      type="file"
-                      accept="image/*"
-                      onChange={handleSlipUpload}
-                      className="hidden"
-                    />
-
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-10 h-10 rounded-xl bg-[var(--bg-surface-2)] flex items-center justify-center text-zinc-300 group-hover:text-white transition-colors">
-                        {attachedSlip ? (
-                          <CheckCircle2 className="w-6 h-6 text-emerald-400" />
-                        ) : (
-                          <ImageIcon className="w-6 h-6" />
-                        )}
-                      </div>
-
-                      <div className="min-w-0">
-                        <span className="text-xs sm:text-[13px] font-bold text-white block truncate">
-                          {attachedSlip ?? t("deposit.confirm.slipPick")}
-                        </span>
-                        <span className="text-[10px] text-zinc-400 block truncate">
-                          {attachedSlip ? t("deposit.confirm.slipChange") : t("deposit.confirm.slipFromDevice")}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="w-7 h-7 rounded-full bg-[var(--bg-surface-2)] text-white group-hover:bg-[var(--brand-violet-400)] group-hover:text-[var(--cta-gold-fg)] flex items-center justify-center flex-shrink-0 transition-colors">
-                      <Plus className="w-4 h-4 stroke-[2.5]" />
-                    </div>
-                  </label>
-
-                  <span className="text-[10px] sm:text-[11px] font-medium text-zinc-400 mt-1.5 block">
-                    {t("deposit.confirm.slipHint")}
-                  </span>
-                </div>
-
-                {depositMessage && (
-                  <p
-                    role="alert"
-                    className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs font-medium text-center"
-                  >
-                    {depositMessage}
-                  </p>
-                )}
-
-                {/* 4. Action Button: ยืนยันการฝากเงิน */}
-                <div className="pt-2">
-                  <button
-                    type="button"
-                    disabled={depositAmount <= 0 || isSubmittingDeposit}
-                    onClick={requestDepositConfirm}
-                    className="w-full h-12 rounded-xl button-dark-purple flex items-center justify-center gap-2 text-[15px] font-semibold cursor-pointer border-0 active:scale-98 disabled:opacity-60"
-                  >
-                    {isSubmittingDeposit ? (
-                      <span className="flex items-center gap-2">
-                        <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                        <span>{t("shared.submitting")}</span>
-                      </span>
-                    ) : (
-                      <span>{t("deposit.confirm.submit")}</span>
-                    )}
-                  </button>
-                </div>
-              </div>
-            )}
           </div>
         )}
 
@@ -893,14 +786,14 @@ export function WalletModal({
       </div>
     </div>
 
+    )}
     <WalletConfirmDialog
-      kind={confirmKind ?? "deposit"}
-      amount={confirmKind === "withdraw" ? withdrawAmount : depositAmount}
+      kind="withdraw"
+      amount={withdrawAmount}
       open={confirmKind !== null}
-      loading={confirmKind === "deposit" ? isSubmittingDeposit : isSubmittingWithdraw}
-      channelLabel={depositChannelLabel}
+      loading={isSubmittingWithdraw}
       destination={
-        withdrawAccount.data
+        feature && profile.data ? { bank: profile.data.bankLabel, account: maskedAccount(profile.data.bankAccountNumber) } : withdrawAccount.data
           ? { bank: withdrawAccount.data.bankShortName, account: withdrawAccount.data.accountNumberDisplay }
           : undefined
       }
@@ -908,8 +801,7 @@ export function WalletModal({
         if (!isSubmittingDeposit && !isSubmittingWithdraw) setConfirmKind(null);
       }}
       onConfirm={() => {
-        if (confirmKind === "deposit") void handleConfirmDeposit();
-        else if (confirmKind === "withdraw") void handleConfirmWithdraw();
+        if (confirmKind === "withdraw") void handleConfirmWithdraw();
       }}
     />
     </>

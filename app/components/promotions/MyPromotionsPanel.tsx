@@ -4,7 +4,7 @@ import React from "react";
 import Link from "@/lib/i18n/navigation";
 import { ChevronRight } from "lucide-react";
 import type { MyPromotionItem, MyPromotionStatus } from "@/app/types/promotions";
-import { useMyPromotions } from "@/app/hooks/api/promotions";
+import { useMemberPromotions } from "@/app/hooks/api/memberPromotions";
 import { ResourceGate } from "@/app/components/ui/ResourceGate";
 import { EmptyState } from "@/app/components/ui/StatusState";
 import { promotionDetailHref } from "./promotionDetailHref";
@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils";
  */
 export function MyPromotionsPanel() {
   const t = useT("promotions");
-  const resource = useMyPromotions();
+  const resource = useMemberPromotions();
 
   return (
     <ResourceGate resource={resource} loadingLabel={t("mine.loading")} errorTitle={t("mine.loadError")}>

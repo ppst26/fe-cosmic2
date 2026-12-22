@@ -1,3 +1,4 @@
+import { GamingGamesView } from "@/components/gaming/GamingGamesView";
 import { notFound } from "next/navigation";
 import { SPORT_ITEMS } from "@/app/data/sportProvidersData";
 import { buildGamePlayHref } from "@/lib/gamePlayPaths";
@@ -11,6 +12,9 @@ export default async function SportProviderPage({
 }) {
   const { id } = await params;
   const slug = id.toLowerCase();
+  if (slug === "fb_sport") {
+    return <GamingGamesView categoryId="sport" providerKey={slug} />;
+  }
   const item = SPORT_ITEMS.find((s) => s.href === `/sport/${slug}`);
   if (!item) notFound();
   await localizedRedirect(

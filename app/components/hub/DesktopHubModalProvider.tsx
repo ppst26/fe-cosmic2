@@ -8,6 +8,7 @@ import React, {
   useMemo,
   useState,
 } from "react";
+import { featureHref } from "@/lib/featureOverlay";
 import { usePathname, useRouter } from "@/lib/i18n/navigation";
 import { useUrlSearchParams } from "@/app/hooks/useUrlSearchParams";
 import { useAuth } from "@/app/components/auth/AuthProvider";
@@ -132,7 +133,9 @@ export function DesktopHubModalProvider({ children }: { children: React.ReactNod
       } else {
         params.delete(OVERLAY_VIP_TAB_KEY);
       }
-      router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+      const href = featureHref(pathname, params);
+      if (pathname === "/" || readOverlayLayer(searchParams)) router.replace(href, { scroll: false });
+      else router.push(href, { scroll: false });
       setState({ id, options });
     },
     [isAuthenticated, isLoading, openLogin, pathname, router, searchParams],

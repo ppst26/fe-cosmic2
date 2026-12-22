@@ -77,7 +77,7 @@ export function CashbackClaimRow({
   const t = useT("cashback");
 
   return (
-    <div className="flex items-center justify-between gap-3 rounded-2xl bg-[var(--bg-nav)] p-3.5 sm:gap-4 sm:p-4">
+    <div className="dialog-surface flex items-center justify-between gap-3 rounded-2xl p-3.5 sm:gap-4 sm:p-4">
       <div className="min-w-0 flex-1">
         <p className="text-xs font-medium text-[var(--text-secondary)] sm:text-[13px]">{amountLabel}</p>
         <div className="mt-0.5 flex items-center gap-1.5">
@@ -119,7 +119,7 @@ export function CashbackInsightPeriodTabs({ activeId, onSelect }: CashbackInsigh
   const t = useT("cashback");
   return (
     <div
-      className="grid grid-cols-4 gap-1 rounded-full border-0 bg-[color-mix(in_srgb,var(--text-primary)_10%,var(--bg-surface))] p-1"
+      className="dialog-tabs grid grid-cols-4 gap-1 rounded-full border-0 bg-[var(--bg-surface-2)] p-1"
       role="group"
       aria-label={t("periods.ariaLabel")}
     >
@@ -161,7 +161,7 @@ export function CashbackHighlightCard({
   secondaryHint,
 }: CashbackHighlightCardProps) {
   return (
-    <div className="flex items-start justify-between gap-4 rounded-2xl border border-white/[0.07] px-3.5 py-3 sm:px-4 sm:py-3.5">
+    <div className="dialog-surface flex items-start justify-between gap-4 rounded-2xl px-3.5 py-3 sm:px-4 sm:py-3.5">
       <div className="min-w-0">
         <p className="text-xs text-[var(--text-secondary)]">{primaryLabel}</p>
         <p className={valueClass("emphasis", "mt-1 text-xl leading-tight sm:text-2xl")}>{primaryValue}</p>
@@ -197,7 +197,7 @@ export function CashbackRulesTableSection({
         <h3 className="text-sm font-semibold text-white">{title}</h3>
         {action}
       </div>
-      <div className="overflow-hidden rounded-2xl border border-white/[0.07]">
+      <div className="overflow-hidden rounded-2xl">
         <table className="w-full border-collapse text-sm">
           <thead>
             <tr className="border-b border-white/[0.07]">

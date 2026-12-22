@@ -28,6 +28,7 @@ export function CosmicLogo({ size = "md", priority = false, className }: CosmicL
   const cls = cn("max-w-[9.5rem] object-contain object-left", SIZE_CLASS[size], className);
   return (
     <>
+      <span className={cn("cm2-wordmark", "cm2-wordmark-"+size, className)}>cosmic<b>bet</b><sup>✦</sup></span>
       <Image
         src={COSMIC_LOGO_SRC}
         alt="cosmic"

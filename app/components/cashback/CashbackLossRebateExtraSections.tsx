@@ -199,7 +199,7 @@ function LossRebateSections({
         </div>
       </section>
 
-      <section className={`${COSMIC_PANEL_GLASS} overflow-hidden`}>
+      <section className={`${COSMIC_PANEL_GLASS} dialog-surface overflow-hidden`}>
         <button
           type="button"
           onClick={() => setTermsOpen((open) => !open)}
@@ -236,7 +236,7 @@ function LossRebateSections({
 function LossRebateFormulaSection({ summary }: { summary: LossRebateSummaryMock }) {
   const t = useT("cashback");
   return (
-    <section className={`${COSMIC_PANEL_GLASS} px-4 py-4 sm:px-5`}>
+    <section className={`${COSMIC_PANEL_GLASS} dialog-surface px-4 py-4 sm:px-5`}>
       <h2 className="text-sm font-medium text-[var(--text-primary)]">{t("lossRebate.formula.title")}</h2>
       <div className="mt-4 flex flex-row items-center gap-1.5 sm:gap-2">
         <FormulaBlock

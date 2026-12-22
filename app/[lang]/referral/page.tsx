@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import { useFeatureChromeMode } from "@/components/layout/FeatureChromeContext";
+import React from "react";
 import { PageSubHeader } from "@/components/layout/PageSubHeader";
 import { HeaderWithGameNav, Footer, FloatingControls, FeaturePageTitle } from "@/components/layout";
-import { ThemeCustomizerModal } from "@/components/ThemeCustomizerModal";
 import { useAuthUI } from "@/context/AuthUIContext";
 import { useDeposit } from "@/context/DepositContext";
 import { ReferralPageContent } from "@/app/components/referral/ReferralPageContent";
@@ -11,16 +11,17 @@ import { useT } from "@/lib/i18n/I18nProvider";
 
 export default function ReferralPage() {
   const t = useT("referral");
-  const [isThemeModalOpen, setIsThemeModalOpen] = useState(false);
   const { openLogin, openRegister } = useAuthUI();
   const { openDeposit, openWithdraw } = useDeposit();
+
+  const mode = useFeatureChromeMode();
+  if (mode === "hub") return <ReferralPageContent />;
 
   return (
     <div className="min-h-screen flex flex-col page text-white">
       <HeaderWithGameNav
         onOpenLogin={openLogin}
         onOpenRegister={openRegister}
-        onOpenTheme={() => setIsThemeModalOpen(true)}
         onOpenDeposit={openDeposit}
         onOpenWithdraw={openWithdraw}
       />
@@ -32,12 +33,7 @@ export default function ReferralPage() {
         <ReferralPageContent />
       </main>
 
-      <ThemeCustomizerModal
-        isOpen={isThemeModalOpen}
-        onClose={() => setIsThemeModalOpen(false)}
-      />
-
-      <FloatingControls onOpenTheme={() => setIsThemeModalOpen(true)} onOpenChat={() => {}} />
+      <FloatingControls onOpenChat={() => {}} />
 
       <Footer />
     </div>

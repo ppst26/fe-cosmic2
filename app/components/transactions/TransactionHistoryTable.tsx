@@ -1,8 +1,9 @@
 "use client";
 
 import React from "react";
+import { usePendingTransaction } from "@/context/PendingTransactionContext";
 import { useT } from "@/lib/i18n/I18nProvider";
-import { useLocale } from "@/lib/i18n/navigation";
+import { useLocale, usePathname } from "@/lib/i18n/navigation";
 import type { Locale } from "@/lib/i18n/config";
 import type { MessageKey } from "@/lib/i18n/messages";
 import { intlDateLocale } from "@/app/lib/transactionDateUtils";
@@ -276,7 +277,15 @@ export function TransactionHistoryTable({
 }) {
   const t = useT("transactions");
   const locale = useLocale();
-  const columns = columnsForKind(kind, t, locale);
+  const feature = usePathname() !== "/";
+  const { showPendingDeposit, showPendingWithdraw } = usePendingTransaction();
+  const columns = feature && (kind === "deposit" || kind === "withdraw")
+    ? columnsForKind("withdraw", t, locale)
+        .filter(column => column.key !== "account")
+        .map(column => column.key === "amount" ? {
+          ...column, render: (item: TransactionItem) => <span className="whitespace-nowrap font-medium tabular-nums">฿ {formatAmount(item.amount)}</span>,
+        } : column)
+    : columnsForKind(kind, t, locale);
 
   return (
     <div className="tx-history-table-wrap">
@@ -300,7 +309,15 @@ export function TransactionHistoryTable({
               items.map((item) => (
                 <tr key={item.id}>
                   {columns.map((col) => (
-                    <td key={col.key}>{col.render(item)}</td>
+                    <td key={col.key}>
+                      {feature && col.key === "status" && item.status === "pending" &&
+                        item.reference.startsWith("MOCK-") && (item.kind === "deposit" || item.kind === "withdraw")
+                        ? <button type="button" className="underline underline-offset-4"
+                            onClick={() => (item.kind === "deposit" ? showPendingDeposit : showPendingWithdraw)(item.amount, item)}>
+                            {col.render(item)}
+                          </button>
+                        : col.render(item)}
+                    </td>
                   ))}
                 </tr>
               ))

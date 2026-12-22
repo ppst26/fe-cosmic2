@@ -1,10 +1,12 @@
 "use client";
 
+import { useMemberDialog } from "@/app/hooks/useMemberDialog";
 import { usePresence } from "@/lib/usePresence";
+import { usePathname, useLocale } from "@/lib/i18n/navigation";
 import React, { useState } from "react";
 import { X, Ticket, Sparkles, CheckCircle2, AlertCircle, Copy } from "lucide-react";
 import { useT } from "@/lib/i18n/I18nProvider";
-import { useWallet } from "@/app/hooks/api/account";
+import { useMemberWallet } from "@/app/hooks/api/memberWallet";
 import { submitCoupon } from "@/lib/api/coupon";
 import { COUPON_CODE_MAX_LENGTH, sanitizeCouponCode } from "@/lib/fieldInput";
 
@@ -15,11 +17,14 @@ export interface CouponModalProps {
 
 export function CouponModal({ isOpen, onClose }: CouponModalProps) {
   const t = useT("common");
-  const wallet = useWallet();
+  const en = useLocale() === "en";
+  const feature = usePathname() !== "/";
+  const wallet = useMemberWallet();
   const [code, setCode] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
 
+  const panel = useMemberDialog(feature && isOpen, onClose);
   const presence = usePresence(isOpen);
   if (!presence.render) return null;
 
@@ -33,10 +38,33 @@ export function CouponModal({ isOpen, onClose }: CouponModalProps) {
       return;
     }
 
+    const id = "coupon:" + cleanCode;
+    const duplicate = en ? "This coupon has already been used." : "ใช้คูปองนี้ไปแล้ว";
+    if (wallet.rewards.feature && wallet.rewards.data.events.some(row => row.id === id)) {
+      setStatus("error");
+      setMessage(duplicate);
+      return;
+    }
     setStatus("loading");
     setMessage("");
     const result = await submitCoupon(cleanCode);
     if (result.ok) {
+      if (wallet.rewards.feature) {
+        // Local mock codes only. The server owns redemption in live mode.
+        const credits = cleanCode === "COSMIC100" ? 100 : cleanCode === "WELCOME50" ? 50 : 0;
+        const gems = cleanCode === "FREEGEMS" ? 10 : 0;
+        const saved = await wallet.rewards.update(state => ({
+          ...state, credits: state.credits + credits, gems: state.gems + gems,
+        }), "coupon", id);
+        if (!saved) {
+          setStatus("error");
+          setMessage(en ? "Please sign in" : "กรุณาเข้าสู่ระบบ");
+          return;
+        }
+        setStatus("success");
+        setMessage(credits ? "+" + credits + (en ? " credits" : " เครดิต") : "+" + gems + (en ? " gems" : " เพชร"));
+        return;
+      }
       wallet.refresh();
       setStatus("success");
       setMessage(result.message);
@@ -53,7 +81,7 @@ export function CouponModal({ isOpen, onClose }: CouponModalProps) {
   };
 
   return (
-    <div data-presence={presence.state} className="fixed inset-0 z-[120] flex items-center justify-center p-4 select-none animate-fade-in">
+    <div data-presence={presence.state} className={feature ? "fixed inset-0 z-[120] flex items-end justify-center sm:items-center sm:p-4 animate-fade-in" : "fixed inset-0 z-[120] flex items-center justify-center p-4 select-none animate-fade-in"}>
       {/* 1. Backdrop */}
       <div
         className="fixed inset-0 bg-black/80 transition-opacity"
@@ -61,7 +89,8 @@ export function CouponModal({ isOpen, onClose }: CouponModalProps) {
       />
 
       {/* 2. Modal Card (Black-Purple Theme) */}
-      <div className="m-dialog-panel relative z-10 w-full max-w-[380px] rounded-[24px] border-0 p-5 sm:p-6 shadow-[-4px_20px_50px_rgba(0,0,0,0.85)] text-white">
+      <div ref={panel} role={feature ? "dialog" : undefined} aria-label={feature ? t("coupon.title") : undefined} aria-modal={feature || undefined} className={feature ? "m-dialog-panel m-sheet-up relative z-10 max-h-[90dvh] min-h-[min(385px,90dvh)] w-full max-w-[440px] overflow-y-auto rounded-t-[var(--radius-panel)] p-4 sm:rounded-[var(--radius-panel)] sm:p-6" : "m-dialog-panel relative z-10 w-full max-w-[380px] rounded-[24px] border-0 p-5 sm:p-6 shadow-[-4px_20px_50px_rgba(0,0,0,0.85)] text-white"}>
+        {feature && <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[var(--text-secondary)] opacity-40 sm:hidden"/>}
         {/* Header */}
         <div className="flex items-center justify-between pb-3 mb-4 border-b border-white/[0.06]">
           <div className="flex items-center gap-2.5">
@@ -113,6 +142,7 @@ export function CouponModal({ isOpen, onClose }: CouponModalProps) {
           /* Form View */
           <form onSubmit={handleRedeem} className="space-y-4">
             {/* Input Box */}
+            {feature && <p className="text-sm text-[var(--text-secondary)]">{t("coupon.description")}</p>}
             <div className="space-y-1.5">
               <label htmlFor="coupon-input" className="text-xs font-bold text-zinc-300">
                 {t("coupon.codeLabel")}
@@ -156,10 +186,10 @@ export function CouponModal({ isOpen, onClose }: CouponModalProps) {
             <div className="pt-2">
               <button
                 type="submit"
-                disabled={!code.trim() || status === "loading"}
+                disabled={(!feature && !code.trim()) || status === "loading"}
                 className="button-dark-purple flex h-12 w-full cursor-pointer items-center justify-center rounded-xl border-0 text-[15px] font-extrabold transition-all active:scale-98 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                {status === "loading" ? t("coupon.submitting") : t("coupon.submit")}
+                {status === "loading" ? t("coupon.submitting") : feature ? (en ? "Redeem free credits" : "แลกเครดิตฟรี") : t("coupon.submit")}
               </button>
             </div>
           </form>

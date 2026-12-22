@@ -1,8 +1,9 @@
 "use client";
 
+import { useMemberWallet } from "@/app/hooks/api/memberWallet";
+
 import React from "react";
 import Image from "next/image";
-import { useWallet } from "@/app/hooks/api/account";
 import { GEMS_STORE_GEM_ASSET } from "@/app/data/gemsStoreMockData";
 import { formatRewardPoints, formatHeaderWalletBalance } from "@/lib/format";
 import { useT } from "@/lib/i18n/I18nProvider";
@@ -10,7 +11,7 @@ import { useT } from "@/lib/i18n/I18nProvider";
 /** การ์ดยอดเครดิต · พอยท์ — หัว /reward */
 export function RewardHubSummaryCard({ pointsBalance }: { pointsBalance: number }) {
   const t = useT("rewards");
-  const wallet = useWallet();
+  const wallet = useMemberWallet();
 
   return (
     <aside
@@ -28,7 +29,7 @@ export function RewardHubSummaryCard({ pointsBalance }: { pointsBalance: number 
         <div className="flex shrink-0 items-center gap-2 rounded-full border border-[var(--border-default)] bg-[color-mix(in_srgb,var(--bg-app)_60%,transparent)] px-2.5 py-1.5">
           <Image src={GEMS_STORE_GEM_ASSET} alt="" width={22} height={22} className="h-[22px] w-[22px] object-contain" />
           <span className="font-mono text-sm font-bold tabular-nums text-display-accent">
-            {formatRewardPoints(pointsBalance)}
+            {formatRewardPoints(wallet.rewards.feature ? wallet.rewards.data.gems : pointsBalance)}
           </span>
         </div>
       </div>

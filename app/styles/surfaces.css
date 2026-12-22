@@ -148,7 +148,7 @@
 .btn-primary-vivid,
 .theme-primary-button,
 .cosmic-cta-primary {
-  color: var(--cta-gold-fg);
+  color: var(--primary-text);
   border-color: var(--cta-gold-border);
   background: var(--cta-primary-gradient);
   box-shadow: var(--cta-primary-box-shadow);

@@ -11,13 +11,13 @@ export function ProvidersSection() {
   const logos = HOME_PROVIDER_LOGO_MARQUEE;
 
   return (
-    <section className="providers-section mt-12 w-full min-w-0 max-w-full sm:mt-14" aria-label="Providers">
+    <section className="providers-section my-3 w-full min-w-0 max-w-full" aria-label="Providers">
       <div className="mb-3 flex items-center justify-between sm:mb-4">
         <div className="flex items-center gap-2">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/5">
             <Network className="h-5 w-5 text-zinc-400" />
           </div>
-          <h2 className="text-lg font-bold text-white sm:text-xl">Providers</h2>
+          <h2 className="text-lg font-bold text-[var(--text-primary)] sm:text-xl">Providers</h2>
         </div>
       </div>
 

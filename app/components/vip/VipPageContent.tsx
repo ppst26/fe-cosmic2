@@ -1,11 +1,15 @@
 "use client";
 
+import { getVipRankTier } from "@/app/data/vipMockData";
+import { isMockMode } from "@/lib/api/mock";
+import { usePathname } from "@/lib/i18n/navigation";
+import { memberRank } from "@/lib/api/memberPreview";
+
 import React, { useState } from "react";
 import type { VipModalTabId, VipPlayerState, VipRankTier } from "@/app/types/vip";
 import { usePrefetchVipTabs, useVipPlayer, useVipRanks } from "@/app/hooks/api/member";
 import { ResourceGate } from "@/app/components/ui/ResourceGate";
 import { TabPanelTransition } from "@/app/components/ui/TabPanelTransition";
-import { getVipRankTier } from "@/app/data/vipMockData";
 import { cn } from "@/lib/utils";
 import { VipRankEmblem } from "./VipRankEmblem";
 import { VipTabList } from "./VipTabList";
@@ -53,6 +57,7 @@ interface VipPageContentProps {
  * เนื้อหาหน้า VIP standalone — โหลดข้อมูลผู้เล่น + ตารางระดับ แล้วส่งต่อให้ VipPageContentInner
  */
 export function VipPageContent(props: VipPageContentProps) {
+  const feature = usePathname() !== "/" && isMockMode();
   const player = useVipPlayer();
   const ranks = useVipRanks();
   usePrefetchVipTabs();
@@ -62,7 +67,7 @@ export function VipPageContent(props: VipPageContentProps) {
     <ResourceGate resource={player} loadingLabel={t("status.playerLoading")} errorTitle={t("status.playerError")}>
       {(playerData) => (
         <ResourceGate resource={ranks} loadingLabel={t("status.ranksLoading")} errorTitle={t("status.ranksError")}>
-          {(ranksData) => <VipPageContentInner {...props} player={playerData} vipRankTiers={ranksData.tiers} />}
+          {(ranksData) => <VipPageContentInner {...props} player={feature ? { ...playerData, ...memberRank } : playerData} vipRankTiers={feature ? ranksData.tiers.map(tier => ({ ...tier, label: "VIP " + tier.vipLevel })) : ranksData.tiers} />}
         </ResourceGate>
       )}
     </ResourceGate>
@@ -97,8 +102,8 @@ function VipPageContentInner({
         </div>
         <div
           className={s.heroEmblem}
+          style={{ "--vip-tier-accent": currentTier.accent } as React.CSSProperties}
           aria-label={t("level.currentAriaLabel")}
-          style={{ "--vip-glow": currentTier.accent } as React.CSSProperties}
         >
           <span className={s.dust} aria-hidden>
             {HERO_DUST.map((p, i) => (

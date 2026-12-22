@@ -7,7 +7,8 @@ import React, {
   useMemo,
   useState,
 } from "react";
-import type { PendingTransactionPayload } from "@/app/types/transaction";
+import { pendingReceipt } from "@/lib/api/memberLedger";
+import type { TransactionItem, PendingTransactionPayload } from "@/app/types/transaction";
 import {
   buildPendingDepositPayload,
   buildPendingWithdrawPayload,
@@ -15,8 +16,8 @@ import {
 import { PendingTransactionDialog } from "@/components/PendingTransactionDialog";
 
 interface PendingTransactionContextValue {
-  showPendingDeposit: (amount: number) => void;
-  showPendingWithdraw: (amount: number) => void;
+  showPendingDeposit: (amount: number, record?: TransactionItem) => void;
+  showPendingWithdraw: (amount: number, record?: TransactionItem) => void;
 }
 
 const PendingTransactionContext = createContext<PendingTransactionContextValue | null>(null);
@@ -24,12 +25,12 @@ const PendingTransactionContext = createContext<PendingTransactionContextValue |
 export function PendingTransactionProvider({ children }: { children: React.ReactNode }) {
   const [payload, setPayload] = useState<PendingTransactionPayload | null>(null);
 
-  const showPendingDeposit = useCallback((amount: number) => {
-    setPayload(buildPendingDepositPayload(amount));
+  const showPendingDeposit = useCallback((amount: number, record?: TransactionItem) => {
+    setPayload(pendingReceipt(buildPendingDepositPayload(amount), record));
   }, []);
 
-  const showPendingWithdraw = useCallback((amount: number) => {
-    setPayload(buildPendingWithdrawPayload(amount));
+  const showPendingWithdraw = useCallback((amount: number, record?: TransactionItem) => {
+    setPayload(pendingReceipt(buildPendingWithdrawPayload(amount), record));
   }, []);
 
   const closePending = useCallback(() => setPayload(null), []);

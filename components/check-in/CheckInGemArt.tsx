@@ -13,8 +13,8 @@ export function CheckInGemIcon({
 }) {
   const src = variant === "bundle" ? WEEK_BONUS_SRC : DIAMOND_SRC;
   return (
-    <span className={className} aria-hidden="true">
-      <Image src={src} alt="" fill sizes="40px" className="object-contain drop-shadow-[0_4px_12px_rgba(168,85,247,0.35)]" />
+    <span className={`block ${className}`} aria-hidden="true">
+      <Image src={src} alt="" fill sizes="40px" className="object-contain" />
     </span>
   );
 }
@@ -28,7 +28,7 @@ export function CheckInHeroArt({ className = "relative h-[4.5rem] w-[4.5rem] sm:
         alt=""
         fill
         sizes="80px"
-        className="object-contain object-bottom drop-shadow-[0_8px_24px_rgba(0,0,0,0.55)]"
+        className="object-contain object-bottom"
       />
     </span>
   );

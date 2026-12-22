@@ -15,6 +15,8 @@
 }
 
 .provider-logo-marquee__link {
+  /* พื้นการ์ดโลโก้สีอ่อน — ให้โลโก้สีเข้ม (NetEnt, Evoplay) อ่านออก */
+  background: #e9ecf3;
   border-radius: var(--radius-control, 12px);
   transition: transform 150ms ease;
 }

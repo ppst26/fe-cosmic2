@@ -1,4 +1,7 @@
 "use client";
+import { isMockMode } from "@/lib/api/mock";
+import { usePathname } from "@/lib/i18n/navigation";
+
 
 import React from "react";
 import Image from "next/image";
@@ -27,6 +30,7 @@ const NO_BENEFIT_VALUES: Record<string, never> = {};
 export function VipMyLevelBenefitsCard({ player, onViewAll }: { player: VipPlayerState; onViewAll?: () => void }) {
   const t = useT("vip");
   /** ค่าสิทธิประโยชน์จาก API (แท็บสิทธิถูกอุ่น cache ไว้แล้ว) — ยังไม่มีข้อมูลแสดง "—" */
+  const feature = usePathname() !== "/" && isMockMode();
   const benefitValues = useVipBenefits().data?.values ?? NO_BENEFIT_VALUES;
 
   return (
@@ -43,7 +47,7 @@ export function VipMyLevelBenefitsCard({ player, onViewAll }: { player: VipPlaye
       <ul className={s.tiles}>
         {TILES.map((tile) => {
           const cell = getVipBenefitCellValue(tile.id, player.currentRankId, benefitValues);
-          const raw = typeof cell === "string" ? cell : t(cell.labelKey);
+          const raw = feature ? "—" : typeof cell === "string" ? cell : t(cell.labelKey);
           const value = tile.valueKey ? t(tile.valueKey) : raw;
           return (
             <li key={tile.id} className={s.tile}>

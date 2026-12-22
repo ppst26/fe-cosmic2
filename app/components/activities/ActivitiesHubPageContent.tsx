@@ -1,5 +1,7 @@
 "use client";
 
+import { useMemberDialog } from "@/app/hooks/useMemberDialog";
+import { createPortal } from "react-dom";
 import React, { useState } from "react";
 import { X } from "lucide-react";
 import { useActivities } from "@/app/hooks/api/member";
@@ -51,7 +53,7 @@ export function ActivitiesHubPageContent() {
                     type="button"
                     onClick={() => setSelected(item)}
                     aria-label={`${item.title} — ${t("activities.viewDetails")}`}
-                    className="group flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-md border-0 bg-[var(--bg-surface)] p-0 text-left shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] transition duration-300 hover:-translate-y-1"
+                    className="group flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-md border-0 dialog-surface p-0 text-left transition duration-300 hover:-translate-y-1"
                   >
                     <div
                       className="relative aspect-square w-full overflow-hidden bg-[var(--bg-nav)]"
@@ -70,7 +72,7 @@ export function ActivitiesHubPageContent() {
                       ) : null}
                       {item.statusOverlay ? (
                         <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center p-2">
-                          <span className="whitespace-nowrap rounded-full bg-gradient-to-r from-red-600 to-rose-700 px-2.5 py-1 text-center text-[10px] font-extrabold text-[#ffffff] shadow-[0_4px_12px_rgba(220,38,38,0.5)] sm:text-xs">
+                          <span className="whitespace-nowrap rounded-full bg-gradient-to-r from-red-600 to-rose-700 px-2.5 py-1 text-center text-[10px] font-extrabold text-[#ffffff] sm:text-xs">
                             {item.statusOverlay}
                           </span>
                         </div>
@@ -96,19 +98,21 @@ export function ActivitiesHubPageContent() {
         )}
       </ResourceGate>
 
-      {selected ? <ActivityDetailModal item={selected} onClose={() => setSelected(null)} /> : null}
+      {selected ? createPortal(<ActivityDetailModal item={selected} onClose={() => setSelected(null)} />, document.body) : null}
     </div>
   );
 }
 
 function ActivityDetailModal({ item, onClose }: { item: ActivityHubItem; onClose: () => void }) {
   const t = useT("rewards");
+  const panel = useMemberDialog(true, onClose);
   const [category, setCategory] = useState<ActivityHubCategoryTab>(item.categoryTabs?.[0] ?? "slots");
   const tiers = item.detailKind === "turn-tier" ? (item.tiersByCategory?.[category] ?? []) : [];
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/75 animate-fade-in">
-      <div className="m-dialog-panel relative w-full max-w-md max-h-[90vh] overflow-y-auto rounded-[24px] border-0 p-5 text-white sm:p-6">
+    <div className="fixed inset-0 z-[100] flex items-end justify-center bg-[var(--dialog-overlay-bg)] animate-fade-in md:items-center md:p-4" onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
+      <div ref={panel} role="dialog" aria-modal="true" aria-label={item.title} className="m-dialog-panel m-sheet-up relative w-full max-w-[440px] max-h-[90dvh] overflow-y-auto overscroll-contain rounded-t-[var(--radius-panel)] p-4 text-[var(--text-primary)] md:rounded-[var(--radius-panel)] md:p-6">
+        <div aria-hidden className="mx-auto mb-4 h-1 w-10 rounded-full bg-[var(--border-default)] md:hidden" />
         <button
           type="button"
           onClick={onClose}
@@ -137,7 +141,7 @@ function ActivityDetailModal({ item, onClose }: { item: ActivityHubItem; onClose
                   aria-selected={category === tab.id}
                   onClick={() => setCategory(tab.id)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer border-0 ${
-                    category === tab.id ? "bg-purple-600 text-[#0d141d] shadow-sm" : "text-zinc-400 hover:text-white"
+                    category === tab.id ? "bg-[var(--surface-selected)] text-[var(--text-primary)] shadow-sm" : "text-zinc-400 hover:text-white"
                   }`}
                 >
                   {t(tab.labelKey)}
@@ -194,7 +198,7 @@ function ProgressCard({ progress }: { progress: NonNullable<ActivityHubItem["pro
   const fmt = useFormat();
   const pct = progress.bonusCap > 0 ? Math.min(100, (progress.bonusEarned / progress.bonusCap) * 100) : 0;
   return (
-    <section className="rounded-xl bg-[var(--bg-surface)] p-3.5 border border-white/[0.04]">
+    <section className="rounded-xl dialog-surface p-3.5">
       <h4 className="text-center text-sm font-extrabold text-white">{t("activities.progress.title")}</h4>
       <div className="mt-3 grid grid-cols-2 gap-3">
         <div>
@@ -224,7 +228,7 @@ function ProgressCard({ progress }: { progress: NonNullable<ActivityHubItem["pro
 function TierTable({ rows }: { rows: ActivityTierRow[] }) {
   const t = useT("rewards");
   return (
-    <div className="overflow-x-auto rounded-xl bg-[var(--bg-surface)] border border-white/[0.04]">
+    <div className="overflow-x-auto rounded-xl bg-[var(--bg-surface)]">
       <table className="w-full min-w-[360px] border-collapse text-left text-xs">
         <thead>
           <tr className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">

@@ -20,14 +20,14 @@ export function GamingProviderGamesPanel({
   onToggleFavorite,
 }: GamingProviderGamesPanelProps) {
   return (
-    <div className="gaming-lobby-panel min-w-0 flex-1 p-2 sm:p-3">
-      <div className="m-stagger grid grid-cols-3 gap-2 sm:grid-cols-3 sm:gap-2.5 lg:grid-cols-4 xl:grid-cols-5">
+    <div className="min-w-0 flex-1">
+      <div className="m-stagger grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8 xl:gap-3">
         {games.map((game, idx) => (
           <GamingGameCard
             key={game.id}
             game={game}
             providerLabel={providerLabel}
-            favorite={favorites.has(game.id) || Boolean(game.isFavorite)}
+            favorite={favorites.has(game.id)}
             onToggleFavorite={() => onToggleFavorite(game.id)}
             index={idx}
           />

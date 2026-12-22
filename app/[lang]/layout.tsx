@@ -3,6 +3,10 @@ import { Noto_Sans_Thai, Geist, Geist_Mono } from "next/font/google";
 import { lang } from "next/root-params";
 import { notFound } from "next/navigation";
 import "@/app/globals.css";
+import "@/app/styles/lobby-palettes.css";
+import "@/app/styles/cm2-lobby.css";
+import "@/app/styles/member-surfaces.css";
+import { RestoreTheme } from "@/lib/theme";
 import { AppProviders } from "@/components/AppProviders";
 import { FeatureChromeShell } from "@/components/layout/FeatureChromeShell";
 import { LOCALES, hasLocale } from "@/lib/i18n/config";
@@ -15,7 +19,20 @@ import { loadSiteBrand } from "@/lib/api/siteBrand";
 import { DEFAULT_THEME, LIGHT_THEME_KEYS, THEME_KEYS, THEME_STORAGE_KEY } from "@/lib/themes";
 
 /** ตั้ง data-theme ก่อน paint ครั้งแรก (ดู guides/preventing-flash-before-hydration) */
-const THEME_INIT_SCRIPT = `try{var k=localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)});var d=document.documentElement;if(!(k&&${JSON.stringify(THEME_KEYS)}.indexOf(k)>-1))k=${JSON.stringify(DEFAULT_THEME)};d.dataset.theme=k;d.dataset.mode=${JSON.stringify(LIGHT_THEME_KEYS)}.indexOf(k)>-1?"light":"dark"}catch(e){}`;
+const THEME_INIT_SCRIPT = `(function(){
+  var key=${JSON.stringify(THEME_STORAGE_KEY)}, k=${JSON.stringify(DEFAULT_THEME)};
+  try {
+    var saved=localStorage.getItem(key);
+    if(saved && ${JSON.stringify(THEME_KEYS)}.includes(saved)) k=saved;
+    if(!localStorage.getItem(key+":doom")){
+      if(k==="graphite"){k="doom";localStorage.setItem(key,k)}
+      localStorage.setItem(key+":doom","1");
+    }
+  } catch(e){}
+  var d=document.documentElement;
+  d.dataset.theme=k;
+  d.dataset.mode=${JSON.stringify(LIGHT_THEME_KEYS)}.includes(k)?"light":"dark";
+})();`;
 
 /** variable weight — ลด @font-face หลายไฟล์ (แก้ Turbopack build บน Vercel) */
 const notoSansThai = Noto_Sans_Thai({
@@ -61,7 +78,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#070c13",
+  themeColor: "#060809",
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
@@ -90,6 +107,7 @@ export default async function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="min-h-full flex flex-col bg-[var(--bg-app)] text-[var(--text-primary)]">
+        <RestoreTheme key={locale}/>
         <MessagesBoundary namespaces={NAMESPACES}>
           <AppProviders>
             <PwaInstallBanner />

@@ -1,5 +1,10 @@
 "use client";
 
+import { usePathname } from "@/lib/i18n/navigation";
+import { useMemberDialog } from "@/app/hooks/useMemberDialog";
+
+import { useMemberPreview } from "@/app/hooks/api/memberPreview";
+import { limits, redeem, redemptionBlock, storePreview } from "@/lib/api/memberPreview";
 import React, { useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
@@ -48,7 +53,7 @@ function CoinPackArt({
 }) {
   return (
     <span className={boxClassName} aria-hidden="true">
-      <Image src={src} alt="" fill sizes="56px" className="object-contain object-center drop-shadow-[0_6px_12px_rgba(0,0,0,0.35)]" />
+      <Image src={src} alt="" fill sizes="56px" className="object-contain object-center" />
     </span>
   );
 }
@@ -69,17 +74,23 @@ export function GemsStorePageContent({ embedded = false }: { embedded?: boolean 
 }
 
 /** เนื้อหาหลังโหลดเสร็จ — ยอดเพชรเริ่มจาก API แล้วหักในเครื่องหลังแลก (เหมือน glass) */
-function GemsStoreView({ store, embedded }: { store: GemsStoreData; embedded: boolean }) {
+function GemsStoreView({ store: source, embedded }: { store: GemsStoreData; embedded: boolean }) {
   const t = useT("rewards");
   const fmt = useFormat();
-  const [diamonds, setDiamonds] = useState<number>(store.balance);
-  const { dailyUsed: dailyCount, dailyLimit, weeklyUsed: weeklyCount, weeklyLimit } = store.quota;
+  const memberLayout = usePathname() !== "/";
+  const { feature, en, data, update } = useMemberPreview();
+  const store = feature ? storePreview(source, en) : source;
+  const [legacyBalance, setDiamonds] = useState<number>(store.balance);
+  const diamonds = feature ? data.gems : legacyBalance;
+  const { dailyUsed: dailyCount, dailyLimit, weeklyUsed: weeklyCount, weeklyLimit } = feature ? { ...data, dailyLimit: limits.daily, weeklyLimit: limits.weekly } : store.quota;
   const [selectedPkg, setSelectedPkg] = useState<GemsStorePackage | null>(null);
   const [redeemedPkg, setRedeemedPkg] = useState<GemsStorePackage | null>(null);
   const [isRedeeming, setIsRedeeming] = useState(false);
   const { showToast } = useToastOptional();
   const { requireAuth } = useRequireAuthAction();
-  const [isTermsOpen, setIsTermsOpen] = useState(false);
+  const confirmPanel = useMemberDialog(!!selectedPkg, () => { if (!isRedeeming) setSelectedPkg(null); });
+  const successPanel = useMemberDialog(!!redeemedPkg, () => setRedeemedPkg(null));
+  const [isTermsOpen, setIsTermsOpen] = useState(memberLayout);
 
   const handleOpenConfirm = (pkg: GemsStorePackage) => {
     if (!requireAuth()) return;
@@ -88,7 +99,7 @@ function GemsStoreView({ store, embedded }: { store: GemsStoreData; embedded: bo
   };
 
   const handleConfirmExchange = async () => {
-    if (!selectedPkg || diamonds < selectedPkg.gemsCost) return;
+    if (isRedeeming || !selectedPkg || diamonds < selectedPkg.gemsCost || (feature && redemptionBlock(data, selectedPkg.gemsCost))) return;
     setIsRedeeming(true);
     try {
       const res = await redeemGemsPackage({
@@ -100,7 +111,8 @@ function GemsStoreView({ store, embedded }: { store: GemsStoreData; embedded: bo
         showToast(res.error, "error");
         return;
       }
-      setDiamonds((prev) => prev - selectedPkg.gemsCost);
+      if (feature) await update(state => redeem(state, selectedPkg.gemsCost), "store");
+      else setDiamonds((prev) => prev - selectedPkg.gemsCost);
       setSelectedPkg(null);
       setRedeemedPkg(selectedPkg);
     } finally {
@@ -110,7 +122,15 @@ function GemsStoreView({ store, embedded }: { store: GemsStoreData; embedded: bo
 
   return (
     <>
-        {/* 3. Diamonds Overview Banner (Black-Purple Solid Theme) */}
+        {memberLayout ? <aside aria-label={t("gemsStore.summary.balanceLabel")} className="mb-4 flex min-h-[168px] flex-col items-center justify-center gap-1 text-center sm:min-h-[196px]">
+          <DiamondGemIcon boxClassName="relative size-[68px] sm:size-[76px]" sizes="76px" />
+          <strong className="text-3xl font-bold tabular-nums">{formatGemsBalance(diamonds)}</strong>
+          <p className="text-sm">{t("gemsStore.summary.balanceLabel")}</p>
+          <div className="mt-2 flex flex-wrap justify-center gap-4 text-sm text-[var(--text-secondary)]">
+            <span className="inline-flex items-center gap-1"><Calendar size={15}/>{t("gemsStore.summary.today")} {dailyCount}/{dailyLimit}</span>
+            <span className="inline-flex items-center gap-1"><Clock size={15}/>{t("gemsStore.summary.thisWeek")} {weeklyCount}/{weeklyLimit}</span>
+          </div>
+        </aside> : (
         <div className="rounded-[22px] surface-tab p-4 sm:p-5 mt-2 mb-5">
           {/* Top Row: Balance Header */}
           <div className="flex items-start justify-between gap-3">
@@ -155,13 +175,13 @@ function GemsStoreView({ store, embedded }: { store: GemsStoreData; embedded: bo
             </div>
           </div>
 
-          {/* Rules Micro-Text */}
+          {!feature && (
           <div className="mt-3 pt-2.5 border-t border-white/[0.04] text-[11px] text-zinc-400 flex flex-wrap items-center gap-x-2 gap-y-1">
             <span>{store.resetNotice}</span>
             <span>•</span>
             <span className="text-meta-gold font-bold">{store.rateLabel}</span>
-          </div>
-        </div>
+          </div>)}
+        </div>)}
 
         {/* 4. Section Title: แลกเครดิต */}
         <div className="flex items-center justify-between mb-3 px-1">
@@ -172,33 +192,30 @@ function GemsStoreView({ store, embedded }: { store: GemsStoreData; embedded: bo
           </div>
         </div>
 
-        {/* 5. Exchange Packages Grid — 3 คอลัมน์ · แสดงเฉพาะแพ็กเกจไม่เกิน 1,000 เครดิต */}
-        <div className="grid grid-cols-3 gap-2 sm:gap-2.5 mb-5 select-none">
+        <div className={memberLayout ? "mb-5 grid grid-cols-5 gap-1 sm:grid-cols-4 sm:gap-3" : "grid grid-cols-3 gap-2 sm:gap-2.5 mb-5 select-none"}>
           {store.packages.filter((pkg) => pkg.credits <= MAX_DISPLAY_CREDITS).map((pkg) => {
-            const canAfford = diamonds >= pkg.gemsCost;
+            const block = feature ? redemptionBlock(data, pkg.gemsCost) : null;
+            const canAfford = !block && diamonds >= pkg.gemsCost;
 
             return (
               <div
                 key={pkg.id}
-                className={`relative rounded-2xl surface-tab p-2 sm:p-2.5 flex flex-col items-center justify-between text-center transition-all ${
-                  canAfford
-                    ? ""
-                    : "opacity-65"
-                }`}
+                className={memberLayout ? "surface-tab flex min-h-[133px] min-w-0 flex-col items-center justify-between rounded-[var(--radius-card)] p-1 text-center sm:min-h-[206px] sm:p-2.5" : "relative rounded-2xl surface-tab p-2 sm:p-2.5 flex flex-col items-center justify-between text-center transition-all "}
               >
+                {memberLayout && <h3 className="mt-2 text-[9px]! leading-tight font-bold sm:text-sm!">{fmt.credits(pkg.credits)}</h3>}
                 {/* ภาพเครดิตตามระดับยอด (coins1 น้อย → coins4 มาก) */}
                 <div className="my-0.5 flex min-h-[2.5rem] items-center justify-center sm:min-h-[2.75rem]">
                   <CoinPackArt
                     src={pkg.coinSrc}
-                    boxClassName="relative h-10 w-10 shrink-0 sm:h-11 sm:w-11"
+                    boxClassName={memberLayout ? "relative size-9 sm:size-20" : "relative h-10 w-10 shrink-0 sm:h-11 sm:w-11"}
                   />
                 </div>
 
                 {/* Credit Title */}
                 <div className="mt-0.5 w-full min-w-0">
-                  <h3 className="text-[9px] sm:text-[11px] font-black text-white leading-tight">
+                  {!memberLayout && <h3 className="text-[9px] sm:text-[11px] font-black text-white leading-tight">
                     {fmt.credits(pkg.credits)}
-                  </h3>
+                  </h3>}
 
                   {/* Cost in Gems */}
                   <div className="flex items-center justify-center gap-0.5 mt-0.5">
@@ -224,9 +241,12 @@ function GemsStoreView({ store, embedded }: { store: GemsStoreData; embedded: bo
                     <button
                       type="button"
                       disabled
+                      aria-label={feature && block === "balance" ? en ? "Not enough gems" : "เพชรไม่เพียงพอ" : undefined}
                       className="w-full h-7 sm:h-8 rounded-lg bg-[var(--bg-surface-2)] text-zinc-500 text-[10px] sm:text-xs font-extrabold cursor-not-allowed border-0 flex items-center justify-center px-0.5"
                     >
-                      {t("gemsStore.notEnoughShort")}
+                      {!feature ? t("gemsStore.notEnoughShort") : block === "balance"
+                        ? <><span className="sm:hidden">{en ? "Low" : "ไม่พอ"}</span><span className="hidden sm:block">{en ? "Not enough gems" : "เพชรไม่เพียงพอ"}</span></>
+                        : (en ? "Limit" : "ครบสิทธิ์")}
                     </button>
                   )}
                 </div>
@@ -235,7 +255,12 @@ function GemsStoreView({ store, embedded }: { store: GemsStoreData; embedded: bo
           })}
         </div>
 
-        {/* 6. Terms & Conditions Accordion */}
+        {memberLayout ? <section className="space-y-2 py-1 text-sm">
+          <h2 className="text-sm! font-semibold">{t("gemsStore.termsTitle")}</h2>
+          <ul className="list-disc space-y-2 pl-5 text-[var(--text-secondary)]">
+            {store.terms.map(line => <li key={line}>{line}</li>)}
+          </ul>
+        </section> : (
         <div className="rounded-[20px] surface-tab overflow-hidden my-3">
           <button
             type="button"
@@ -264,11 +289,12 @@ function GemsStoreView({ store, embedded }: { store: GemsStoreData; embedded: bo
               </ul>
             </div>
           )}
-        </div>
+        </div>)}
       {/* 8. Exchange Success Modal */}
       {redeemedPkg && renderDialogLayer(embedded, (
         <div
           className={`fixed inset-0 ${"z-[100]"} flex items-center justify-center p-4 bg-black/80 animate-fade-in select-none`}
+          ref={successPanel}
           role="dialog"
           aria-modal="true"
           aria-labelledby="gems-success-title"
@@ -277,7 +303,7 @@ function GemsStoreView({ store, embedded }: { store: GemsStoreData; embedded: bo
             <CoinPackArt src={redeemedPkg.coinSrc} boxClassName="relative mx-auto mb-3 block h-20 w-20" />
             <h3 id="gems-success-title" className="text-lg font-black text-white">{t("gemsStore.confirm.successTitle")}</h3>
             <p className="mt-1 text-xs text-zinc-400">{t("gemsStore.confirm.success", { amount: formatCreditAmount(redeemedPkg.credits) })}</p>
-            <div className="my-3 rounded-[var(--radius-card)] bg-[var(--surface-2)] p-3">
+            <div className="my-3 rounded-[var(--radius-card)] dialog-surface p-3">
               <span className="font-mono text-2xl font-black text-display-accent">+{formatCreditAmount(redeemedPkg.credits)}</span>
             </div>
             <button
@@ -294,7 +320,7 @@ function GemsStoreView({ store, embedded }: { store: GemsStoreData; embedded: bo
       {/* 7. Exchange Confirmation Modal */}
       {selectedPkg && renderDialogLayer(embedded, (
         <div className={`fixed inset-0 ${"z-[100]"} flex items-center justify-center p-4 bg-black/80 animate-fade-in select-none`}>
-          <div className="m-dialog-panel relative w-full max-w-[360px] rounded-[24px] p-5 text-white sm:p-6 animate-scale-up">
+          <div ref={confirmPanel} role="dialog" aria-modal="true" aria-labelledby="exchange-confirm-title" className="m-dialog-panel relative w-full max-w-[360px] rounded-[24px] p-5 text-white sm:p-6 animate-scale-up">
             {/* Close Button */}
             <button
               type="button"
@@ -307,7 +333,7 @@ function GemsStoreView({ store, embedded }: { store: GemsStoreData; embedded: bo
             {/* Header */}
             <div className="text-center pb-3">
               <CoinPackArt src={selectedPkg.coinSrc} boxClassName="relative mx-auto mb-2 block h-16 w-16 sm:h-20 sm:w-20" />
-              <h3 className="text-lg font-black text-white">{t("gemsStore.confirm.title", { amount: formatCreditAmount(selectedPkg.credits) })}</h3>
+              <h3 id="exchange-confirm-title" className="text-lg font-black text-white">{t("gemsStore.confirm.title", { amount: formatCreditAmount(selectedPkg.credits) })}</h3>
               <p className="text-xs text-zinc-400 mt-0.5">
                 {t("gemsStore.confirm.subtitle", {
                   gems: formatGemsBalance(selectedPkg.gemsCost),
@@ -317,7 +343,7 @@ function GemsStoreView({ store, embedded }: { store: GemsStoreData; embedded: bo
             </div>
 
             {/* Details Box */}
-            <div className="my-3 p-3.5 rounded-2xl bg-[var(--bg-nav)] border-0 space-y-2.5 text-xs sm:text-[13px]">
+            <div className="my-3 p-3.5 rounded-2xl dialog-surface border-0 space-y-2.5 text-xs sm:text-[13px]">
               <div className="flex items-center justify-between text-zinc-400">
                 <span>{t("gemsStore.confirm.gemsUsed")}</span>
                 <span className="font-bold text-rose-400 font-mono text-sm">

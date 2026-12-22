@@ -1,10 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import { useFeatureChromeMode } from "@/components/layout/FeatureChromeContext";
+import { FeatureRouteDialog } from "@/components/layout/FeatureRouteDialog";
+
+import React from "react";
 import { HeaderWithGameNav, Footer, FloatingControls, FeaturePageTitle } from "@/components/layout";
 import type { BreadcrumbItem } from "@/components/Breadcrumb";
 import { PageSubHeader } from "@/components/layout/PageSubHeader";
-import { ThemeCustomizerModal } from "@/components/ThemeCustomizerModal";
 import { useAuthUI } from "@/context/AuthUIContext";
 import { useDeposit } from "@/context/DepositContext";
 export interface LoggedInStandaloneShellProps {
@@ -32,7 +34,12 @@ export function LoggedInStandaloneShell({
 }: LoggedInStandaloneShellProps) {
   const { openLogin, openRegister } = useAuthUI();
   const { openDeposit, openWithdraw } = useDeposit();
-  const [isThemeModalOpen, setIsThemeModalOpen] = useState(false);
+  const mode = useFeatureChromeMode();
+  if (mode === "hub") return <>{children}</>;
+  if (mode === "dialog") {
+    return <FeatureRouteDialog title={title}>{children}</FeatureRouteDialog>;
+  }
+
   return (
     <div className="min-h-screen flex flex-col page text-white selection:bg-purple-600 selection:text-[#0d141d]">
       <HeaderWithGameNav
@@ -40,7 +47,6 @@ export function LoggedInStandaloneShell({
         onSelectCat={() => {}}
         onOpenLogin={openLogin}
         onOpenRegister={openRegister}
-        onOpenTheme={() => setIsThemeModalOpen(true)}
         onOpenDeposit={openDeposit}
         onOpenWithdraw={openWithdraw}
       />
@@ -55,12 +61,7 @@ export function LoggedInStandaloneShell({
 
       <Footer />
 
-      <ThemeCustomizerModal
-        isOpen={isThemeModalOpen}
-        onClose={() => setIsThemeModalOpen(false)}
-      />
-      <FloatingControls onOpenTheme={() => setIsThemeModalOpen(true)} onOpenChat={() => {}} />
-
+      <FloatingControls onOpenChat={() => {}} />
     </div>
   );
 }

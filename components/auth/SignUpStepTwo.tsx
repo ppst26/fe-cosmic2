@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useLocale, usePathname } from "@/lib/i18n/navigation";
 import { Building2, ChevronRight, Radio } from "lucide-react";
 import {
   getSignUpBankById,
@@ -123,6 +124,8 @@ export function SignUpStepTwo({
   onOpenChannelPicker,
   isSubmitting = false,
 }: SignUpStepTwoProps) {
+  const locale = useLocale();
+  const en = usePathname() !== "/" && locale === "en";
   const selectedBank = getSignUpBankById(data.bankId);
   const selectedChannel = getSignUpChannelById(data.channelId);
 
@@ -135,25 +138,25 @@ export function SignUpStepTwo({
         onSubmit();
       }}
     >
-      <h3 className="text-lg font-extrabold text-white text-center">ข้อมูลบัญชี</h3>
-      <p className="text-center text-xs text-zinc-400 -mt-2 mb-1">ขั้นตอน 2 จาก 2</p>
+      <h3 className="text-lg font-extrabold text-white text-center">{en ? "Account information" : "ข้อมูลบัญชี"}</h3>
+      <p className="text-center text-xs text-zinc-400 -mt-2 mb-1">{en ? "Step 2 of 2" : "ขั้นตอน 2 จาก 2"}</p>
 
       <div className="grid grid-cols-2 gap-3">
         <SignUpPlainInput
           id="signup-first-name"
-          label="ชื่อจริง"
+          label={en ? "First name" : "ชื่อจริง"}
           value={data.firstName}
           onChange={(firstName) => onChange({ firstName: sanitizePersonName(firstName) })}
-          placeholder="ชื่อจริง"
+          placeholder={en ? "First name" : "ชื่อจริง"}
           autoComplete="given-name"
           maxLength={PERSON_NAME_MAX_LENGTH}
         />
         <SignUpPlainInput
           id="signup-last-name"
-          label="นามสกุล"
+          label={en ? "Last name" : "นามสกุล"}
           value={data.lastName}
           onChange={(lastName) => onChange({ lastName: sanitizePersonName(lastName) })}
-          placeholder="นามสกุล"
+          placeholder={en ? "Last name" : "นามสกุล"}
           autoComplete="family-name"
           maxLength={PERSON_NAME_MAX_LENGTH}
         />
@@ -161,12 +164,12 @@ export function SignUpStepTwo({
 
       <SignUpPlainInput
         id="signup-bank-account"
-        label="เลขที่บัญชีธนาคาร"
+        label={en ? "Bank account number" : "เลขที่บัญชีธนาคาร"}
         value={data.bankAccountNumber}
         onChange={(bankAccountNumber) =>
           onChange({ bankAccountNumber: sanitizeBankAccount(bankAccountNumber) })
         }
-        placeholder="เลขที่บัญชี"
+        placeholder={en ? "Account number" : "เลขที่บัญชี"}
         inputMode="numeric"
         maxLength={BANK_ACCOUNT_MAX_DIGITS}
         autoComplete="off"
@@ -174,8 +177,8 @@ export function SignUpStepTwo({
 
       <SignUpPickerTrigger
         id="signup-bank"
-        label="ธนาคาร"
-        placeholder="เลือกธนาคาร"
+        label={en ? "Bank" : "ธนาคาร"}
+        placeholder={en ? "Choose bank" : "เลือกธนาคาร"}
         valueLabel={selectedBank?.label}
         icon={<Building2 className="h-4 w-4" />}
         onClick={onOpenBankPicker}
@@ -183,8 +186,8 @@ export function SignUpStepTwo({
 
       <SignUpPickerTrigger
         id="signup-channel"
-        label="รู้จักจากช่องทาง"
-        placeholder="เลือกช่องทาง"
+        label={en ? "How did you hear about us?" : "รู้จักจากช่องทาง"}
+        placeholder={en ? "Choose channel" : "เลือกช่องทาง"}
         valueLabel={selectedChannel?.label}
         icon={<Radio className="h-4 w-4" />}
         onClick={onOpenChannelPicker}
@@ -196,14 +199,14 @@ export function SignUpStepTwo({
           onClick={onBack}
           className="h-12 rounded-full bg-[var(--bg-app)] text-sm font-bold text-zinc-300 hover:bg-[var(--bg-surface-2)] hover:text-white transition cursor-pointer border-0"
         >
-          ย้อนกลับ
+          {en ? "Back" : "ย้อนกลับ"}
         </button>
         <button
           type="submit"
           disabled={isSubmitting}
           className="button-dark-purple h-12 !rounded-full text-sm cursor-pointer flex items-center justify-center"
         >
-          {isSubmitting ? "กำลังสมัคร..." : "สมัครสมาชิก"}
+          {isSubmitting ? en ? "Registering…" : "กำลังสมัคร..." : en ? "Register" : "สมัครสมาชิก"}
         </button>
       </div>
     </form>

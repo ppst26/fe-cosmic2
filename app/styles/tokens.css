@@ -358,7 +358,7 @@
   --layout-inline-gutter: var(--page-gutter);
   --content-max: 1200px;
   /** หน้าแรก lobby — main grid, ticker, category nav, footer (กว้างกว่า --content-max เล็กน้อย) */
-  --lobby-content-max: 1680px;
+  --lobby-content-max: 1440px;
   /** แถบหมวดเกม desktop — track กลางจอ (≈1190px) */
   --category-nav-track-max: 74.375rem;
   /** หน้าฟีเจอร์ — กว้างเท่าแถบ category nav */

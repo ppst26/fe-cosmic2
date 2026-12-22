@@ -1,6 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import { usePathname } from "@/lib/i18n/navigation";
+import { useMemberDialog } from "@/app/hooks/useMemberDialog";
+
+import { useMemberPreview } from "@/app/hooks/api/memberPreview";
+import { bangkokDay, weekDay, checkIn as recordDay, milestone } from "@/lib/api/memberPreview";
+import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Calendar, CheckCircle2, ChevronRight, Info, X } from "lucide-react";
 import { ResourceGate } from "@/app/components/ui/ResourceGate";
@@ -38,10 +43,25 @@ export function DailyCheckInPageContent({ embedded = false }: { embedded?: boole
 function CheckInView({ checkIn, embedded }: { checkIn: CheckInData; embedded: boolean }) {
   const t = useT("rewards");
   const fmt = useFormat();
-  const [rewards, setRewards] = useState<DailyCheckInDayReward[]>(checkIn.days);
+  const memberLayout = usePathname() !== "/";
+  const { data, feature, update } = useMemberPreview();
+  const [today, setToday] = useState(() => bangkokDay(Date.now()));
+  useEffect(() => {
+    if (!feature) return;
+    const timer = window.setInterval(() => setToday(bangkokDay(Date.now())), 30000);
+    return () => window.clearInterval(timer);
+  }, [feature]);
+  const [legacyRewards, setRewards] = useState<DailyCheckInDayReward[]>(checkIn.days);
+  const rewards = feature ? checkIn.days.map((item): DailyCheckInDayReward => {
+    const date = today - weekDay(today) + item.day;
+    return { ...item, status: data.days.includes(date) ? "claimed" : date === today ? "today" : "locked" };
+  }) : legacyRewards;
   const [claimSuccessCredits, setClaimSuccessCredits] = useState<number | null>(null);
   const [milestoneDay, setMilestoneDay] = useState<number | null>(null);
-  const [claimedMilestones, setClaimedMilestones] = useState<number[]>([]);
+  const [legacyMilestones, setClaimedMilestones] = useState<number[]>([]);
+  const claimedMilestones = feature ? data.milestones : legacyMilestones;
+  const successPanel = useMemberDialog(claimSuccessCredits !== null, () => setClaimSuccessCredits(null));
+  const milestonePanel = useMemberDialog(milestoneDay !== null, () => setMilestoneDay(null));
   const [claiming, setClaiming] = useState(false);
   const { showToast } = useToastOptional();
   const { requireAuth } = useRequireAuthAction();
@@ -66,7 +86,8 @@ function CheckInView({ checkIn, embedded }: { checkIn: CheckInData; embedded: bo
       showToast(res.error, "error");
       return;
     }
-    setRewards((prev) =>
+    if (feature) await update(state => recordDay(state, today, reward.credits));
+    else setRewards((prev) =>
       prev.map((item) => {
         if (item.day === targetDay && item.status === "today") return { ...item, status: "claimed" };
         if (item.day === nextDay && item.status === "locked") return { ...item, status: "today" };
@@ -89,7 +110,8 @@ function CheckInView({ checkIn, embedded }: { checkIn: CheckInData; embedded: bo
   const milestones = checkIn.milestones.map((m) => ({ days: m.milestoneDay, reward: m.gemsReward }));
   const activeMilestone = milestones.find((m) => m.days === milestoneDay);
   const milestoneClaimed = activeMilestone ? claimedMilestones.includes(activeMilestone.days) : false;
-  const milestoneCanClaim = activeMilestone ? !milestoneClaimed && checkedInCount >= activeMilestone.days : false;
+  const totalDays = feature ? data.days.length : checkedInCount;
+  const milestoneCanClaim = activeMilestone ? !milestoneClaimed && totalDays >= activeMilestone.days : false;
 
   const handleClaimMilestone = async () => {
     if (!activeMilestone || !milestoneCanClaim || claiming) return;
@@ -101,7 +123,8 @@ function CheckInView({ checkIn, embedded }: { checkIn: CheckInData; embedded: bo
       showToast(res.error, "error");
       return;
     }
-    setClaimedMilestones((prev) => [...prev, activeMilestone.days]);
+    if (feature) await update(state => milestone(state, activeMilestone.days, activeMilestone.reward));
+    else setClaimedMilestones((prev) => [...prev, activeMilestone.days]);
     setMilestoneDay(null);
     setClaimSuccessCredits(activeMilestone.reward);
   };
@@ -111,13 +134,13 @@ function CheckInView({ checkIn, embedded }: { checkIn: CheckInData; embedded: bo
 
   return (
     <>
-        <div className={embedded ? "" : "lg:grid lg:grid-cols-2 lg:items-start lg:gap-8"}>
+        <div className={memberLayout ? "member-content mx-auto w-full max-w-[500px]" : embedded ? "member-content" : "member-content lg:grid lg:grid-cols-2 lg:items-start lg:gap-8"}>
         <div>
         {/* หัวข้อ + ความคืบหน้าสัปดาห์ */}
         <section className="mt-2 mb-4">
           <div className="flex items-start justify-between gap-3">
             <div className="flex min-w-0 items-start gap-3">
-              <div className="grid h-11 w-11 shrink-0 place-items-center rounded-[var(--radius-card)] border border-white/[0.06] bg-[var(--surface-2)] text-[var(--Main-Primary)]">
+              <div className="grid h-11 w-11 shrink-0 place-items-center rounded-[var(--radius-card)] bg-[var(--surface-2)] text-[var(--Main-Primary)]">
                 <Calendar className="h-6 w-6" aria-hidden="true" />
               </div>
               <div className="min-w-0">
@@ -151,16 +174,16 @@ function CheckInView({ checkIn, embedded }: { checkIn: CheckInData; embedded: bo
           </div>
         </section>
 
-        {/* กริด 7 วัน — แถวบน 3 · แถวล่าง 4 (ตาม layout อ้างอิง) */}
-        <section className="mb-4 space-y-2 select-none" aria-label={t("checkIn.desktop.progressAria")}>
-          <div className="grid grid-cols-3 gap-2">
+        {/* มือถือจัดกึ่งกลางแถวล่าง 3 วัน เดสก์ท็อปเรียง 7 วัน */}
+        <section className={memberLayout ? "mb-4 grid grid-cols-8 gap-2 select-none sm:grid-cols-7 sm:gap-1 [&>div>*]:col-span-2 sm:[&>div>*]:col-span-1 [&>div:nth-child(2)>:nth-child(2)]:col-start-2 sm:[&>div:nth-child(2)>:nth-child(2)]:col-start-auto" : "mb-4 space-y-2 select-none"} aria-label={t("checkIn.desktop.progressAria")}>
+          <div className={memberLayout ? "contents" : "grid grid-cols-3 gap-2"}>
             {rowTop.map((item) => (
-              <CheckInDayCard key={item.day} item={item.state} onClaim={() => handleClaim(item.day)} />
+              <CheckInDayCard singleControl={memberLayout} key={item.day} item={item.state} onClaim={() => handleClaim(item.day)} />
             ))}
           </div>
-          <div className="grid grid-cols-4 gap-2">
+          <div className={memberLayout ? "contents" : "grid grid-cols-4 gap-2"}>
             {rowBottom.map((item) => (
-              <CheckInDayCard key={item.day} item={item.state} onClaim={() => handleClaim(item.day)} />
+              <CheckInDayCard singleControl={memberLayout} key={item.day} item={item.state} onClaim={() => handleClaim(item.day)} />
             ))}
           </div>
         </section>
@@ -168,17 +191,17 @@ function CheckInView({ checkIn, embedded }: { checkIn: CheckInData; embedded: bo
         </div>
         <div>
         <section className="mb-4 lg:mt-2">
-          <CheckInMilestoneTrack milestones={milestones} streakDays={checkedInCount} onSelect={setMilestoneDay} />
+          <CheckInMilestoneTrack milestones={milestones} streakDays={totalDays} onSelect={setMilestoneDay} />
         </section>
 
         <section className="pb-3">
           <button
             type="button"
             onClick={() => handleClaim()}
-            disabled={isTodayClaimed}
+            disabled={isTodayClaimed || claiming} aria-busy={claiming}
             className={`cta-w-lg flex h-12 w-full items-center justify-center gap-2 rounded-full border-0 text-[15px] font-extrabold transition-transform ${
               isTodayClaimed
-                ? "cursor-not-allowed bg-[var(--surface-2)] text-zinc-500"
+                ? "cursor-not-allowed bg-[var(--member-control)] text-[var(--member-secondary)]"
                 : "gold-tab gold-tab--cta m-press cursor-pointer active:scale-[0.98]"
             }`}
           >
@@ -196,7 +219,7 @@ function CheckInView({ checkIn, embedded }: { checkIn: CheckInData; embedded: bo
           </button>
         </section>
 
-        <section className="my-2 rounded-[var(--radius-card)] border border-white/[0.04] bg-[var(--surface-1)] p-3.5 text-xs text-zinc-400 sm:p-4">
+        {!feature && <section className="my-2 rounded-[var(--radius-card)] dialog-surface p-3.5 text-xs text-zinc-400 sm:p-4">
           <div className="flex items-center gap-1.5 pb-1 text-xs font-bold text-zinc-300">
             <Info className="h-3.5 w-3.5 text-[var(--Main-Primary)]" aria-hidden="true" />
           </div>
@@ -205,7 +228,7 @@ function CheckInView({ checkIn, embedded }: { checkIn: CheckInData; embedded: bo
               <li key={line}>{line}</li>
             ))}
           </ul>
-        </section>
+        </section>}
         </div>
         </div>
 
@@ -214,9 +237,9 @@ function CheckInView({ checkIn, embedded }: { checkIn: CheckInData; embedded: bo
           className={`fixed inset-0 ${"z-[100]"} flex animate-fade-in items-center justify-center bg-black/75 p-4 select-none`}
           role="dialog"
           aria-modal="true"
-          aria-labelledby="checkin-success-title"
+          ref={successPanel} aria-labelledby="checkin-success-title"
         >
-          <div className="m-dialog-panel relative w-full max-w-[340px] rounded-[24px] border-0 p-6 text-center shadow-[0_20px_50px_rgba(0,0,0,0.85)] animate-scale-up">
+          <div className="m-dialog-panel relative w-full max-w-[340px] rounded-[24px] border-0 p-6 text-center animate-scale-up">
             <div className="mx-auto mb-3 grid h-20 w-20 place-items-center rounded-full" style={{ background: "linear-gradient(135deg, var(--t-ga, var(--primary-start)), var(--t-gb, var(--primary-end)))" }}>
               <CheckInGemIcon className="relative h-14 w-14" />
             </div>
@@ -224,7 +247,7 @@ function CheckInView({ checkIn, embedded }: { checkIn: CheckInData; embedded: bo
             <h3 id="checkin-success-title" className="text-lg font-black text-white">{t("checkIn.success.title")}</h3>
             <p className="mt-1 text-xs text-zinc-400">{t("checkIn.success.descBefore")} {fmt.gems(claimSuccessCredits)} {t("checkIn.success.descAfter")}</p>
 
-            <div className="my-3 rounded-[var(--radius-card)] border border-[var(--Main-Primary)]/25 bg-[var(--surface-2)] p-3">
+            <div className="my-3 rounded-[var(--radius-card)] dialog-surface p-3">
               <span className="font-mono text-2xl font-black text-display-accent">+{t("checkIn.milestoneGems", { amount: claimSuccessCredits })}</span>
             </div>
 
@@ -244,9 +267,9 @@ function CheckInView({ checkIn, embedded }: { checkIn: CheckInData; embedded: bo
           className={`fixed inset-0 ${"z-[100]"} flex animate-fade-in items-center justify-center bg-black/75 p-4 select-none`}
           role="dialog"
           aria-modal="true"
-          aria-labelledby="checkin-milestone-title"
+          ref={milestonePanel} aria-labelledby="checkin-milestone-title"
         >
-          <div className="m-dialog-panel relative w-full max-w-[340px] rounded-[24px] border-0 p-6 text-center shadow-[0_20px_50px_rgba(0,0,0,0.85)] animate-scale-up">
+          <div className="m-dialog-panel relative w-full max-w-[340px] rounded-[24px] border-0 p-6 text-center animate-scale-up">
             <button
               type="button"
               onClick={() => setMilestoneDay(null)}
@@ -255,35 +278,35 @@ function CheckInView({ checkIn, embedded }: { checkIn: CheckInData; embedded: bo
             >
               <X className="h-4 w-4" />
             </button>
-            <div className="relative mx-auto mb-3 h-16 w-16">
+            <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center">
               <CheckInGemIcon variant="bundle" className="relative h-16 w-16" />
             </div>
             <h3 id="checkin-milestone-title" className="text-lg font-black text-white">
               {t("checkIn.milestoneDialog.title", { days: activeMilestone.days })}
             </h3>
-            <div className="my-3 rounded-[var(--radius-card)] border border-[var(--Main-Primary)]/25 bg-[var(--surface-2)] p-3">
+            <div className="my-3 rounded-[var(--radius-card)] dialog-surface p-3">
               <span className="font-mono text-2xl font-black text-display-accent">
                 {t("checkIn.milestoneGems", { amount: activeMilestone.reward })}
               </span>
             </div>
             <p className="text-xs text-zinc-400">
-              {t("checkIn.milestoneDialog.progress", { done: checkedInCount, total: activeMilestone.days })}
+              {t("checkIn.milestoneDialog.progress", { done: totalDays, total: activeMilestone.days })}
             </p>
             <button
               type="button"
-              disabled={!milestoneCanClaim}
+              disabled={!milestoneCanClaim || claiming} aria-busy={claiming}
               onClick={handleClaimMilestone}
               className={`mt-4 h-11 w-full rounded-full border-0 text-sm font-extrabold ${
                 milestoneCanClaim
                   ? "gold-tab gold-tab--cta m-press cursor-pointer active:scale-[0.98]"
-                  : "cursor-not-allowed bg-[var(--surface-2)] text-zinc-500"
+                  : "cursor-not-allowed bg-[var(--member-control)] text-[var(--member-secondary)]"
               }`}
             >
               {milestoneClaimed
                 ? t("checkIn.milestoneDialog.claimed")
                 : milestoneCanClaim
                   ? t("checkIn.milestoneDialog.claim")
-                  : t("checkIn.milestoneDialog.daysLeft", { count: activeMilestone.days - checkedInCount })}
+                  : t("checkIn.milestoneDialog.daysLeft", { count: activeMilestone.days - totalDays })}
             </button>
           </div>
         </div>

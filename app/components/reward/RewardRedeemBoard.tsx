@@ -27,7 +27,7 @@ export function RewardRedeemBoard({
   return (
     <section
       className={cn(
-        "relative overflow-hidden rounded-[22px] bg-[var(--card-solid)] p-4 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)]",
+        "relative overflow-hidden rounded-[22px] surface p-4",
         className,
       )}
       aria-label={heading}

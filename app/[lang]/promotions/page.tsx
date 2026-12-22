@@ -1,22 +1,7 @@
-"use client";
+import { localizedRedirect } from "@/lib/i18n/server";
+import { OVERLAY_HUB_KEY, OVERLAY_LAYER_KEY } from "@/lib/overlayUrl";
 
-import React from "react";
-import { LoggedInStandaloneShell } from "@/components/layout/LoggedInStandaloneShell";
-import { PromotionsHubPageContent } from "@/app/components/promotions/PromotionsHubPageContent";
-import { useT } from "@/lib/i18n/I18nProvider";
-
-/** หน้าโปรโมชั่น (/promotions) */
-export default function PromotionsPage() {
-  const t = useT("promotions");
-  return (
-    <LoggedInStandaloneShell
-      title={t("title")}
-      breadcrumbLabel={t("title")}
-      breadcrumbItems={[{ label: t("breadcrumbHome"), href: "/" }, { label: t("title") }]}
-      showBackButton={false}
-      activeCat="home"
-    >
-      <PromotionsHubPageContent />
-    </LoggedInStandaloneShell>
-  );
+export default async function PromotionsPage() {
+  const query = new URLSearchParams({ [OVERLAY_LAYER_KEY]: "hub", [OVERLAY_HUB_KEY]: "promotions" });
+  return localizedRedirect(`/?${query}`);
 }

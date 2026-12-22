@@ -1,9 +1,13 @@
 "use client";
 
+import { useAuth } from "@/app/components/auth/AuthProvider";
+import { isMockMode } from "@/lib/api/mock";
 import React, { useMemo, useState } from "react";
 import Image from "next/image";
-import Link from "@/lib/i18n/navigation";
-import { ChevronRight } from "lucide-react";
+import { useUrlSearchParams } from "@/app/hooks/useUrlSearchParams";
+import Link, { useLocale, usePathname } from "@/lib/i18n/navigation";
+import { useAuthUI } from "@/context/AuthUIContext";
+import { ChevronRight, Inbox } from "lucide-react";
 import type { PromoHubHero, PromoHubMobileListItem } from "@/app/types/promotions";
 import { ErrorState, LoadingState } from "@/app/components/ui/StatusState";
 import { PromotionsCatalogProvider, usePromotionsCatalog } from "./PromotionsCatalogProvider";
@@ -15,22 +19,37 @@ type PromoHubRootTab = "all" | "mine";
 
 /** เนื้อหาหน้า /promotions — แท็บทั้งหมด / ของฉัน + รายการโปร */
 export function PromotionsHubPageContent() {
+  const tab = useUrlSearchParams().get("tab") === "mine" ? "mine" : "all";
   return (
     <PromotionsCatalogProvider>
-      <PromotionsHubInner />
+      <PromotionsHubInner key={tab} initialTab={tab} />
     </PromotionsCatalogProvider>
   );
 }
 
-function PromotionsHubInner() {
+function PromotionsHubInner({ initialTab }: { initialTab: PromoHubRootTab }) {
   const t = useT("promotions");
   const { catalog, loading, error, reload } = usePromotionsCatalog();
-  const [rootTab, setRootTab] = useState<PromoHubRootTab>("all");
+  const feature = usePathname() !== "/";
+  const en = useLocale() === "en";
+  const [rootTab, setRootTab] = useState<PromoHubRootTab>(initialTab);
 
-  const mobileList = catalog?.mobileList;
+  const { isAuthenticated, isLoading } = useAuth();
+  const { openLogin, openRegister } = useAuthUI();
+  // The reference member has no eligible offers. Keep the guest and API catalogues intact.
+  const mobileList = feature && isAuthenticated && isMockMode() ? undefined : catalog?.mobileList;
   const items = useMemo(() => mobileList ?? [], [mobileList]);
 
-  if (loading) return <LoadingState label={t("loading")} />;
+  if (loading || (feature && isLoading)) return <LoadingState label={t("loading")} />;
+  if (feature && !isAuthenticated) {
+    return <section className="surface flex min-h-[200px] flex-col items-center justify-center gap-4 rounded-[var(--radius-panel)] p-5 text-center">
+      <h2 className="font-bold">{en ? "Log in to view promotions" : "เข้าสู่ระบบเพื่อดูโปรโมชั่น"}</h2>
+      <div className="flex gap-3">
+        <button className="rounded-full bg-[var(--bg-surface-2)] px-5 py-2" onClick={openLogin}>{en ? "Log In" : "เข้าสู่ระบบ"}</button>
+        <button className="rounded-full bg-[var(--surface-selected)] px-5 py-2" onClick={openRegister}>{en ? "Register" : "สมัครสมาชิก"}</button>
+      </div>
+    </section>;
+  }
   if (!catalog) {
     return (
       <ErrorState
@@ -41,9 +60,10 @@ function PromotionsHubInner() {
     );
   }
 
+
   return (
     <div className="promo-hub mx-auto w-full max-w-[760px] space-y-3 sm:space-y-3.5 lg:max-w-none">
-      <div className="space-y-3 sm:space-y-3.5 lg:flex lg:justify-center lg:space-y-0">
+      {(!feature || items.length > 0 || rootTab === "mine") && <div className="space-y-3 sm:space-y-3.5 lg:flex lg:justify-center lg:space-y-0">
         <div className="promo-hub-tabs lg:w-[420px]" role="tablist" aria-label={t("hub.tabsAria")}>
           <button
             type="button"
@@ -68,10 +88,16 @@ function PromotionsHubInner() {
             {t("hub.tabMine")}
           </button>
         </div>
-      </div>
+      </div>}
 
       {rootTab === "mine" ? (
         <MyPromotionsPanel />
+      ) : feature && items.length === 0 ? (
+        <section className="surface flex min-h-[200px] flex-col items-center justify-center gap-2 rounded-[var(--radius-panel)] p-5 text-center">
+      <Inbox aria-hidden className="size-8 text-[var(--text-secondary)]" />
+      <h2 className="font-bold">{en ? "No promotions available" : "ยังไม่มีโปรโมชั่นที่รับได้"}</h2>
+      <p className="text-sm text-[var(--text-secondary)]">{en ? "Check back later" : "กลับมาดูใหม่ภายหลัง"}</p>
+    </section>
       ) : (
         <>
           <HeroBanner hero={catalog.hero} />
@@ -136,7 +162,7 @@ function PromoHubGridCard({ item }: { item: PromoHubMobileListItem }) {
     <Link
       href={promotionDetailHref(item.detailId)}
       aria-label={t("mobile.readTermsAria", { title: item.title })}
-      className="group flex h-full flex-col overflow-hidden rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] no-underline shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] transition duration-300 hover:-translate-y-1"
+      className="group flex h-full flex-col overflow-hidden rounded-md dialog-surface no-underline transition duration-300 hover:-translate-y-1"
     >
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--bg-nav)]">
         <Image

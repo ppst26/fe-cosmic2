@@ -9,6 +9,7 @@ export type DesktopHubId =
   | "activities"
   | "cashback"
   | "gems-store"
+  | "held"
   | "account"
   | "referral"
   | "transactions"
@@ -27,6 +28,7 @@ export const HUB_MODAL_TITLE_KEYS: Record<DesktopHubId, MessageKey<"nav">> = {
   activities: "hub.activities",
   cashback: "hub.cashback",
   "gems-store": "hub.gemsStore",
+  held: "hub.account",
   account: "hub.account",
   referral: "hub.referral",
   transactions: "hub.transactions",
@@ -40,6 +42,7 @@ export const HUB_MODAL_ICON_IDS: Record<DesktopHubId, string> = {
   activities: "activities",
   cashback: "cashback",
   "gems-store": "gems",
+  held: "profile",
   account: "profile",
   referral: "referral",
   transactions: "transactions",
@@ -112,13 +115,14 @@ export function hrefToHubId(href: string): DesktopHubId | null {
 }
 
 export function isDesktopHubId(value: string | null): value is DesktopHubId {
-  return value !== null && value in HUB_MODAL_TITLE_KEYS;
+  return value !== null && Object.hasOwn(HUB_MODAL_TITLE_KEYS, value);
 }
 
 /** hub ที่ต้องล็อกอินก่อนเปิด modal */
 /** hub ที่ต้องล็อกอิน — สอดคล้องเมนูมือถือ (โปรโมชัน/กิจกรรม เปิดได้โดยไม่ล็อกอิน) */
 export const HUB_REQUIRES_AUTH: ReadonlySet<DesktopHubId> = new Set([
   "cashback",
+  "held",
   "account",
   "transactions",
   "vip",
@@ -139,6 +143,7 @@ export const RESPONSIVE_SHEET_HUB_IDS: ReadonlySet<DesktopHubId> = new Set([
   "gems-store",
   "referral",
   "check-in",
+  "held",
   "account",
   "transactions",
   "vip",

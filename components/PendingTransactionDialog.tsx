@@ -1,7 +1,8 @@
 "use client";
 
 import { usePresence } from "@/lib/usePresence";
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
+import { useMemberDialog } from "@/app/hooks/useMemberDialog";
 import Link, { useLocale } from "@/lib/i18n/navigation";
 import { Check, Copy, X, Clock } from "lucide-react";
 import type { PendingTransactionPayload } from "@/app/types/transaction";
@@ -19,10 +20,11 @@ export function PendingTransactionDialog({ payload, onClose }: PendingTransactio
   const tTx = useT("transactions");
   const locale = useLocale();
 
-  const lastPayload = useRef(payload);
-  if (payload) lastPayload.current = payload;
+  const [lastPayload, setLastPayload] = useState(payload);
+  if (payload && lastPayload !== payload) setLastPayload(payload);
+  const panel = useMemberDialog(!!payload, onClose);
   const presence = usePresence(Boolean(payload));
-  const data = payload ?? lastPayload.current;
+  const data = payload ?? lastPayload;
   if (!presence.render || !data) return null;
 
   const handleCopyRef = async () => {
@@ -43,7 +45,9 @@ export function PendingTransactionDialog({ payload, onClose }: PendingTransactio
       onClick={onClose}
     >
       <div
+        ref={panel}
         role="dialog"
+        aria-modal="true"
         aria-labelledby="pending-tx-title"
         aria-describedby="pending-tx-desc"
         className="m-dialog-panel relative w-full max-w-[400px] rounded-[24px] px-5 pb-5 pt-4 text-white"

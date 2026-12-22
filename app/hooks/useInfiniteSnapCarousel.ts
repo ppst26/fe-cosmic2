@@ -1,13 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { HERO_CAROUSEL_AUTOPLAY_MS, useCarouselAutoplay } from "@/app/hooks/useCarouselAutoplay";
 
 /**
  * สร้างรายการสไลด์พร้อม clone หัว–ท้ายสำหรับ infinite horizontal scroll
  */
 export function buildLoopedTrack<T extends { id: string }>(
-  items: T[],
+  items: readonly T[],
 ): Array<{ item: T; key: string; isClone: boolean }> {
   if (items.length <= 1) {
     return items.map((item) => ({ item, key: item.id, isClone: false }));
@@ -22,18 +22,19 @@ export function buildLoopedTrack<T extends { id: string }>(
 }
 
 /**
- * carousel แนวนอน infinite + autoplay — WelcomeBanner · PromoCarousel (มือถือ)
+ * carousel แนวนอน infinite + autoplay — HeroSection
  */
 export function useInfiniteSnapCarousel(slideCount: number) {
   const loopEnabled = slideCount > 1;
   const trackLength = loopEnabled ? slideCount + 2 : slideCount;
 
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLElement>(null);
+  const scrollContainerRef = useRef<HTMLSpanElement>(null);
   const scrollJumpLockRef = useRef(false);
   const snapRestoreTimerRef = useRef<number | null>(null);
   const scrollAnimRef = useRef<number | null>(null);
 
-  const [trackIndex, setTrackIndex] = useState(0);
+  const [trackIndex, setTrackIndex] = useState(loopEnabled ? 1 : 0);
 
   const logicalIndex = loopEnabled
     ? trackIndex <= 0
@@ -76,6 +77,7 @@ export function useInfiniteSnapCarousel(slideCount: number) {
       container.scrollLeft = jumpTo * stride;
       setTrackIndex(jumpTo);
       window.requestAnimationFrame(() => {
+        container.style.scrollSnapType = "";
         scrollJumpLockRef.current = false;
       });
       return;
@@ -87,6 +89,7 @@ export function useInfiniteSnapCarousel(slideCount: number) {
       container.scrollLeft = stride;
       setTrackIndex(1);
       window.requestAnimationFrame(() => {
+        container.style.scrollSnapType = "";
         scrollJumpLockRef.current = false;
       });
       return;
@@ -94,9 +97,6 @@ export function useInfiniteSnapCarousel(slideCount: number) {
 
     setTrackIndex(index);
   }, [getSlideStride, getTrackIndexFromScroll, loopEnabled, slideCount, trackLength]);
-
-  const reconcileRef = useRef(reconcileLoopScroll);
-  reconcileRef.current = reconcileLoopScroll;
 
   const scrollToTrackIndex = useCallback(
     (index: number, behavior: ScrollBehavior = "smooth") => {
@@ -118,7 +118,7 @@ export function useInfiniteSnapCarousel(slideCount: number) {
       container.style.scrollBehavior = "auto";
 
       const finish = () => {
-        reconcileRef.current();
+        reconcileLoopScroll();
         snapRestoreTimerRef.current = window.setTimeout(() => {
           container.style.scrollSnapType = "";
           container.style.scrollBehavior = "";
@@ -126,7 +126,7 @@ export function useInfiniteSnapCarousel(slideCount: number) {
         }, 40);
       };
 
-      if (behavior === "auto" || Math.abs(container.scrollLeft - left) < 1) {
+      if (behavior === "auto" || window.matchMedia("(prefers-reduced-motion: reduce)").matches || Math.abs(container.scrollLeft - left) < 1) {
         container.scrollLeft = left;
         setTrackIndex(clamped);
         finish();
@@ -139,7 +139,7 @@ export function useInfiniteSnapCarousel(slideCount: number) {
       const t0 = performance.now();
       const step = (now: number) => {
         const t = Math.min(1, (now - t0) / duration);
-        const eased = 1 - (1 - t) * (1 - t);
+        const eased = t * t * (3 - 2 * t);
         container.scrollLeft = start + delta * eased;
         if (t < 1) {
           scrollAnimRef.current = window.requestAnimationFrame(step);
@@ -149,10 +149,9 @@ export function useInfiniteSnapCarousel(slideCount: number) {
         container.scrollLeft = left;
         finish();
       };
-      setTrackIndex(clamped);
       scrollAnimRef.current = window.requestAnimationFrame(step);
     },
-    [getSlideStride, trackLength],
+    [getSlideStride, reconcileLoopScroll, trackLength],
   );
 
   const scrollToLogicalIndex = useCallback(
@@ -163,21 +162,28 @@ export function useInfiniteSnapCarousel(slideCount: number) {
     [loopEnabled, scrollToTrackIndex],
   );
 
-  const trackIndexRef = useRef(0);
-  trackIndexRef.current = trackIndex;
+  const trackIndexRef = useRef(trackIndex);
+  useLayoutEffect(() => {
+    trackIndexRef.current = trackIndex;
+  }, [trackIndex]);
+
+  function step(direction: -1 | 1) {
+    scrollToTrackIndex((loopEnabled ? logicalIndex + 1 : logicalIndex) + direction);
+  }
 
   const { pauseFor } = useCarouselAutoplay(
     loopEnabled,
     () => {
-      scrollToTrackIndex(trackIndexRef.current + 1);
+      if (!rootRef.current?.contains(document.activeElement)) step(1);
     },
-    { intervalMs: HERO_CAROUSEL_AUTOPLAY_MS },
+    { rootRef, intervalMs: HERO_CAROUSEL_AUTOPLAY_MS },
   );
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const container = scrollContainerRef.current;
     if (!container || trackLength === 0) return;
 
+    container.dataset.ready = "true";
     const initialIndex = loopEnabled ? 1 : 0;
     scrollToTrackIndex(initialIndex, "auto");
 
@@ -195,13 +201,20 @@ export function useInfiniteSnapCarousel(slideCount: number) {
       }, 140);
     };
 
-    const pauseFromUser = () => pauseFor(12_000);
+    const pauseFromUser = () => {
+      pauseFor(12_000);
+      if (scrollAnimRef.current !== null) {
+        window.cancelAnimationFrame(scrollAnimRef.current);
+        scrollAnimRef.current = null;
+        container.style.scrollSnapType = "";
+      }
+    };
     container.addEventListener("scroll", onScroll, { passive: true });
     container.addEventListener("pointerdown", pauseFromUser);
 
     const observer = new ResizeObserver(() => {
       const index = loopEnabled
-        ? Math.min(Math.max(getTrackIndexFromScroll(), 1), slideCount)
+        ? Math.min(Math.max(trackIndexRef.current, 1), slideCount)
         : getTrackIndexFromScroll();
       scrollToTrackIndex(index, "auto");
     });
@@ -212,6 +225,8 @@ export function useInfiniteSnapCarousel(slideCount: number) {
       container.removeEventListener("scroll", onScroll);
       container.removeEventListener("pointerdown", pauseFromUser);
       observer.disconnect();
+      if (scrollAnimRef.current !== null) window.cancelAnimationFrame(scrollAnimRef.current);
+      if (snapRestoreTimerRef.current !== null) window.clearTimeout(snapRestoreTimerRef.current);
     };
   }, [
     getSlideStride,
@@ -225,7 +240,9 @@ export function useInfiniteSnapCarousel(slideCount: number) {
   ]);
 
   return {
-    scrollContainerRef: scrollContainerRef as RefObject<HTMLDivElement | null>,
+    rootRef,
+    scrollContainerRef,
+    step,
     logicalIndex,
     loopEnabled,
     pauseFor,

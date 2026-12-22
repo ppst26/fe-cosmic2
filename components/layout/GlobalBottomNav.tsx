@@ -1,8 +1,11 @@
 "use client";
 
 import React, { useEffect } from "react";
+import { usePathname } from "@/lib/i18n/navigation";
+import { FeatureNavigation } from "./FeatureNavigation";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { useBottomNavUI } from "@/context/BottomNavUIContext";
+import { lobbyCategoryForPath } from "@/lib/gamingCategories";
 import { useMenuUI } from "@/context/MenuUIContext";
 
 /**
@@ -10,6 +13,7 @@ import { useMenuUI } from "@/context/MenuUIContext";
  */
 export function GlobalBottomNav() {
   const { isMobileMenuOpen, toggleMobileMenu } = useMenuUI();
+  const pathname = usePathname();
   const { suppressed } = useBottomNavUI();
 
   useEffect(() => {
@@ -22,6 +26,8 @@ export function GlobalBottomNav() {
   if (suppressed) {
     return null;
   }
+
+  if (pathname !== "/" && !lobbyCategoryForPath(pathname)) return <FeatureNavigation />;
 
   return (
     <BottomNav

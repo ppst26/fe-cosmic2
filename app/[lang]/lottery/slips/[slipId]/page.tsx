@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import { LobbyDesktopPageShell } from "@/app/components/layout/LobbyDesktopPageShell";
 import { LotterySlipSummary } from "@/app/components/lottery/LotterySlipSummary";
-import { fetchLotterySlip } from "@/lib/lottery/fetchLotterySlip";
+import { fetchMemberSlip } from "@/app/hooks/api/pendingSlipRange";
 import type { LotterySubmittedSlip } from "@/app/types/lotterySlip";
 import { EmptyState, LoadingState } from "@/app/components/ui/StatusState";
 import { useT } from "@/lib/i18n/I18nProvider";
@@ -35,7 +35,7 @@ export default function LotterySlipSummaryPage() {
 
   useEffect(() => {
     let cancelled = false;
-    void fetchLotterySlip(slipId)
+    void fetchMemberSlip(slipId)
       .catch(() => null)
       .then((data) => {
         if (!cancelled) setFetched({ id: slipId, slip: data });
@@ -52,7 +52,7 @@ export default function LotterySlipSummaryPage() {
     <LobbyDesktopPageShell
       activeCategoryId="lottery"
       subHeader={{ title: t("slips.summaryTitle"), backHref: "/lottery/slips" }}
-      mainClassName="lottery-slips-page mx-auto max-w-[var(--content-max)] pb-8 lg:mx-0 lg:max-w-none"
+      mainClassName="classic-detail lottery-slips-page mx-auto max-w-[var(--content-max)] pb-8 lg:mx-0 lg:max-w-none"
     >
       {loading ? (
         <LoadingState label={t("slips.loading")} />

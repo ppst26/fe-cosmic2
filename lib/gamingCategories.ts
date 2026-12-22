@@ -26,3 +26,9 @@ export function getGamingCategory(id: string): GamingCategoryMeta | null {
   }
   return null;
 }
+
+export function lobbyCategoryForPath(pathname: string) {
+  return Object.values(GAMING_CATEGORIES).find(
+    ({ basePath }) => pathname === basePath || pathname.startsWith(basePath + "/")
+  );
+}

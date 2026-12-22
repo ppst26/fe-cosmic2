@@ -1,14 +1,24 @@
 "use client";
 
+import { useVipPlayer } from "@/app/hooks/api/member";
+import { vipProgress } from "@/lib/domain/vipProgress";
+import { lobbyCategoryForPath } from "@/lib/gamingCategories";
+import { useCosmicDesign } from "@/lib/theme";
+import { LayoutGrid as GridIcon } from "lucide-react";
+import { useMemberWallet } from "@/app/hooks/api/memberWallet";
+
+
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { CosmicLogoLink } from "@/components/brand/CosmicLogo";
+import { HubNavLink } from "@/app/components/hub/HubNavLink";
 import Link from "@/lib/i18n/navigation";
 import { usePathname } from "@/lib/i18n/navigation";
 import {
   User,
   Menu,
   PlusCircle,
+  ArrowLeft,
   ArrowUpRight,
   Crown,
   Gift,
@@ -16,7 +26,7 @@ import {
   Gem,
 } from "lucide-react";
 import { useAuth } from "@/app/components/auth/AuthProvider";
-import { useNotificationFeed, useWallet } from "@/app/hooks/api/account";
+import { useNotificationFeed } from "@/app/hooks/api/account";
 import { useMenuUIOptional } from "@/context/MenuUIContext";
 import { MobileMenuDialog } from "@/components/MobileMenuDialog";
 import { useCouponUI } from "@/context/CouponUIContext";
@@ -26,6 +36,9 @@ import { useNotifications } from "@/app/components/notifications/NotificationPro
 import { NotificationBellButton } from "@/app/components/notifications/NotificationBellButton";
 import { DesktopMenuDrawer } from "@/components/layout/DesktopMenuDrawer";
 import { AnimatedMenuIcon } from "@/components/layout/AnimatedMenuIcon";
+import { useDesktopHubModal } from "@/app/components/hub/DesktopHubModalProvider";
+import { FeatureSearch } from "@/components/search/FeatureSearch";
+import { History, UserRound } from "lucide-react";
 import { NotificationDesktopPopover } from "@/app/components/notifications/NotificationDesktopPopover";
 import { useLanguagePicker } from "@/app/components/i18n/LanguagePickerProvider";
 import { LocaleFlag } from "@/app/components/i18n/LocaleFlag";
@@ -126,7 +139,7 @@ export function HeaderQuickNav({ className = "" }: { className?: string }) {
       className={`theme-brand-surface mobile-chrome-surface mobile-chrome-surface--quick flex w-full items-center gap-1 sm:gap-1.5 rounded-xl border border-white/[0.06] p-1.5 shadow-[var(--shadow-card)] select-none ${className}`}
     >
       {/* 1. โปรไฟล์ */}
-      <Link
+      <HubNavLink
         href="/profile/account"
         className={`group flex-1 min-w-0 flex flex-col items-center justify-center h-[58px] sm:h-[58px] px-0.5 sm:px-2 rounded-xl transition-all cursor-pointer border-0 no-underline ${
           activeTab === "profile"
@@ -138,14 +151,14 @@ export function HeaderQuickNav({ className = "" }: { className?: string }) {
         <span className="mt-1 text-[clamp(10px,2.9vw,11.5px)] sm:text-[12px] font-bold text-white group-hover:text-[var(--text-gold)] whitespace-nowrap text-center leading-tight">
           โปรไฟล์
         </span>
-      </Link>
+      </HubNavLink>
 
       {/* เส้นแบ่งสีม่วงแนวตั้ง */}
       <div className="h-7 sm:h-9 w-px bg-[var(--border-gold-soft)] mx-0.5 rounded-full shrink-0" />
 
       {/* 4 เมนูหลัก */}
       {/* 2. ระดับ (VIP) */}
-      <Link
+      <HubNavLink
         href="/vip"
         className={`group flex-1 min-w-0 flex flex-col items-center justify-center h-[58px] sm:h-[58px] px-0.5 sm:px-2 rounded-xl transition-all cursor-pointer border-0 no-underline ${
           activeTab === "rank"
@@ -157,10 +170,10 @@ export function HeaderQuickNav({ className = "" }: { className?: string }) {
         <span className="mt-1 text-[clamp(10px,2.9vw,11.5px)] sm:text-[12px] font-bold text-white group-hover:text-[var(--text-gold)] whitespace-nowrap text-center leading-tight">
           ระดับ
         </span>
-      </Link>
+      </HubNavLink>
 
       {/* 3. โปรโมชั่น */}
-      <Link
+      <HubNavLink
         href="/promotions"
         className={`group flex-1 min-w-0 flex flex-col items-center justify-center h-[58px] sm:h-[58px] px-0.5 sm:px-2 rounded-xl transition-all cursor-pointer border-0 no-underline ${
           activeTab === "promo"
@@ -172,10 +185,10 @@ export function HeaderQuickNav({ className = "" }: { className?: string }) {
         <span className="mt-1 text-[clamp(10px,2.9vw,11.5px)] sm:text-[12px] font-bold text-white group-hover:text-[var(--text-gold)] whitespace-nowrap text-center leading-tight">
           โปรโมชั่น
         </span>
-      </Link>
+      </HubNavLink>
 
       {/* 4. คอมมิชชั่น */}
-      <Link
+      <HubNavLink
         href="/cashback"
         className={`group flex-1 min-w-0 flex flex-col items-center justify-center h-[58px] sm:h-[58px] px-0.5 sm:px-2 rounded-xl transition-all cursor-pointer border-0 no-underline ${
           activeTab === "commission"
@@ -187,10 +200,10 @@ export function HeaderQuickNav({ className = "" }: { className?: string }) {
         <span className="mt-1 text-[clamp(10px,2.9vw,11.5px)] sm:text-[12px] font-bold text-white group-hover:text-[var(--text-gold)] whitespace-nowrap text-center leading-tight">
           คอมมิชชั่น
         </span>
-      </Link>
+      </HubNavLink>
 
       {/* 5. ร้านค้าเพชร */}
-      <Link
+      <HubNavLink
         href="/gems-store"
         className={`group flex-1 min-w-0 flex flex-col items-center justify-center h-[58px] sm:h-[58px] px-0.5 sm:px-2 rounded-xl transition-all cursor-pointer border-0 no-underline ${
           activeTab === "shop"
@@ -202,7 +215,7 @@ export function HeaderQuickNav({ className = "" }: { className?: string }) {
         <span className="mt-1 text-[clamp(10px,2.9vw,11.5px)] sm:text-[12px] font-bold text-white group-hover:text-[var(--text-gold)] whitespace-nowrap text-center leading-tight">
           ร้านค้าเพชร
         </span>
-      </Link>
+      </HubNavLink>
     </div>
   );
 }
@@ -233,7 +246,6 @@ export function ThaiFlag() {
 export interface HeaderProps {
   onOpenLogin?: () => void;
   onOpenRegister?: () => void;
-  onOpenTheme?: () => void;
   onOpenDeposit?: () => void;
   onOpenWithdraw?: () => void;
   activeCat?: string;
@@ -253,11 +265,15 @@ export function Header({
   const { openNotifications } = useNotifications();
   const { openLanguagePicker } = useLanguagePicker();
   const locale = useLocale();
-  const wallet = useWallet();
-  const balanceAmount = wallet.data?.amount ?? 0;
+  const wallet = useMemberWallet();
+  const { data: vipPlayer } = useVipPlayer();
+  const balanceAmount = (wallet.data?.amount ?? 0);
   /** glass ไม่มี source จำนวนแจ้งเตือนที่ยังไม่อ่าน — 0 = ซ่อน badge */
   const unreadNotiCount = useNotificationFeed().data?.unreadCount ?? 0;
 
+  const pathname = usePathname();
+  const isHomeRoute = pathname === "/";
+  const { openHub } = useDesktopHubModal();
   const menuUI = useMenuUIOptional();
   const [isMobileMenuOpenLocal, setIsMobileMenuOpenLocal] = useState(false);
   const isMobileMenuOpen = menuUI?.isMobileMenuOpen ?? isMobileMenuOpenLocal;
@@ -320,6 +336,44 @@ export function Header({
     }
   };
 
+  const cosmicDesign = useCosmicDesign();
+  const en = locale === "en";
+  const lobby = isHomeRoute || !!lobbyCategoryForPath(pathname);
+  const parent = pathname.startsWith("/promotions/") ? "/promotions" : pathname.startsWith("/reward/") ? "/reward" : "/";
+  if (cosmicDesign) return <>
+    <div className="cm2 cm2-top">
+      <header><div className="wrap flex items-center gap-3">
+        {!lobby && <Link href={parent} aria-label={en ? "Back" : "ย้อนกลับ"} className="cm2-back md:hidden"><ArrowLeft size={18}/></Link>}
+        <div className="cm2-brand-row flex shrink-0 items-center">
+        <Link href="/" className="brand">cosmic<b>bet</b><sup>✦</sup></Link>
+        <button className="round hidden lg:block" aria-label={en ? "Menu" : "เมนู"} onClick={() => setIsDesktopUserMenuOpen(true)}><GridIcon/></button>
+        </div>
+        <div className="cm2-header-actions ml-auto flex min-w-0 items-center gap-2">
+          <button className="round hidden md:block" onClick={openLanguagePicker}>{locale.toUpperCase()}</button>
+          {isLoggedIn ? <>
+            <button className="round hidden md:block" onClick={() => openHub("account")} aria-label="Profile"><UserRound/></button>
+            <div className="md:hidden"><NotificationBellButton size="sm" unreadCount={unreadNotiCount} onClick={openNotifications}/></div>
+            <div className="hidden md:block"><NotificationDesktopPopover unreadCount={unreadNotiCount}/></div>
+            <button type="button" className="cm2-rank" onClick={() => openHub("vip")}>
+              {vipPlayer ? "VIP " + vipProgress(vipPlayer).level : "VIP"}
+            </button>
+            <button type="button" className="cm2-credit" onClick={() => wallet.refresh()}
+              aria-label={(en ? "Refresh balance " : "รีเฟรชยอดเครดิต ") + balanceAmount.toFixed(2)}>
+              {balanceAmount.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
+            </button>
+          </> : <>
+            <button className="tile action" onClick={openLoginFn}>{en ? "Login" : "เข้าสู่ระบบ"}</button>
+            <button className="lime action" onClick={openRegisterFn}>{en ? "Register" : "สมัคร"}</button>
+          </>}
+        </div>
+      </div></header>
+    </div>
+    <MobileMenuDialog isOpen={lobby && isMobileMenuOpen} onClose={closeMobileMenu} onOpenLogin={openLoginFn}
+      onOpenRegister={openRegisterFn} onOpenDeposit={handleDeposit} onOpenWithdraw={handleWithdraw} onOpenCoupon={openCoupon}/>
+    <DesktopMenuDrawer isOpen={isDesktopUserMenuOpen} onClose={() => setIsDesktopUserMenuOpen(false)}
+      onDeposit={handleDeposit} onWithdraw={handleWithdraw} onOpenCoupon={openCoupon}/>
+    <LogoutConfirmDialog/>
+  </>;
   return (
     <header className="relative z-40 w-full shrink-0 select-none md:sticky md:top-0">
       {/* ========================================================= */}
@@ -381,14 +435,14 @@ export function Header({
                 onClick={openLoginFn}
                 className="header-auth-btn button-dark-purple cursor-pointer"
               >
-                เข้าสู่ระบบ
+                {!isHomeRoute && locale === "en" ? "Log in" : "เข้าสู่ระบบ"}
               </button>
               <button
                 type="button"
                 onClick={openRegisterFn}
                 className="header-auth-btn btn-gold-outline cursor-pointer transition-all active:scale-95"
               >
-                สมัครสมาชิก
+                {!isHomeRoute && locale === "en" ? "Register" : "สมัครสมาชิก"}
               </button>
               <button
                 type="button"
@@ -417,7 +471,7 @@ export function Header({
 
         {/* Slideover Mobile Menu Dialog (ตรงตามรูปภาพต้นแบบ) */}
         <MobileMenuDialog
-          isOpen={isMobileMenuOpen}
+          isOpen={isHomeRoute && isMobileMenuOpen}
           onClose={closeMobileMenu}
           onOpenLogin={openLoginFn}
           onOpenRegister={openRegisterFn}
@@ -433,7 +487,7 @@ export function Header({
       <div className="theme-brand-surface hidden md:block mobile-chrome-surface mobile-chrome-surface--top">
         {/* Top row */}
         <div className="relative h-[82px] border-0 bg-transparent">
-          <div className="mx-auto flex h-full max-w-[1980px] items-center px-10">
+          <div className="mx-auto flex h-full max-w-[var(--lobby-content-max)] items-center px-6">
             {/* โลโก้ชิดซ้าย (แทนที่ช่องค้นหาเดิม) */}
             <CosmicLogoLink
               size="hero"
@@ -444,7 +498,7 @@ export function Header({
 
             {/* กระดิ่งแจ้งเตือน + ปุ่มเปลี่ยนภาษา — ชิดขวาของโลโก้ */}
             <div className="ml-4 flex items-center gap-2.5">
-              {isLoggedIn && <NotificationDesktopPopover unreadCount={unreadNotiCount} />}
+              {isLoggedIn && isHomeRoute && <NotificationDesktopPopover unreadCount={unreadNotiCount} />}
               <button
                 type="button"
                 onClick={openLanguagePicker}
@@ -456,6 +510,7 @@ export function Header({
               </button>
             </div>
 
+            {!isHomeRoute && <FeatureSearch />}
             {/* Account controls */}
             <div className="ml-auto flex items-center gap-2.5">
               {!isLoggedIn ? (
@@ -466,14 +521,14 @@ export function Header({
                     onClick={openLoginFn}
                     className="header-auth-btn button-dark-purple cursor-pointer"
                   >
-                    เข้าสู่ระบบ
+                    {!isHomeRoute && locale === "en" ? "Log in" : "เข้าสู่ระบบ"}
                   </button>
                   <button
                     type="button"
                     onClick={openRegisterFn}
                     className="header-auth-btn btn-gold-outline cursor-pointer transition-all active:scale-95"
                   >
-                    สมัครสมาชิก
+                    {!isHomeRoute && locale === "en" ? "Register" : "สมัครสมาชิก"}
                   </button>
                 </>
               ) : (
@@ -499,7 +554,7 @@ export function Header({
                     className="button-dark-purple px-4 text-[16px] cursor-pointer flex items-center justify-center gap-1.5"
                   >
                     <PlusCircle className="w-5 h-5 text-white" />
-                    <span>เติมเงิน</span>
+                    <span>{locale === "en" ? "Deposit" : "ฝากเงิน"}</span>
                   </button>
 
                   {/* ถอน / Withdraw */}
@@ -509,8 +564,14 @@ export function Header({
                     className="btn-gold-outline header-withdraw-btn px-4 text-[16px] cursor-pointer active:scale-95 transition-all flex items-center justify-center gap-1.5"
                   >
                     <ArrowUpRight className="w-5 h-5 text-[var(--text-gold)] header-withdraw-btn__icon" />
-                    <span>ถอน</span>
+                    <span>{!isHomeRoute && locale === "en" ? "Withdraw" : "ถอน"}</span>
                   </button>
+              {!isHomeRoute && <NotificationDesktopPopover unreadCount={unreadNotiCount} />}
+              {isLoggedIn && !isHomeRoute && <>
+                <button aria-label={locale === "en" ? "Transaction history" : "ประวัติธุรกรรม"} className="p-2" onClick={() => openHub("transactions")}><History size={22}/></button>
+                <button aria-label={locale === "en" ? "Profile" : "โปรไฟล์"} className="p-2" onClick={() => openHub("account")}><UserRound size={22}/></button>
+              </>}
+
 
                   {/* User Profile Avatar Dropdown */}
                   <div className="relative">

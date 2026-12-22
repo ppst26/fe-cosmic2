@@ -5,6 +5,8 @@ import Image from "next/image";
 import Link from "@/lib/i18n/navigation";
 import { Heart, Flame } from "lucide-react";
 import { useT } from "@/lib/i18n/I18nProvider";
+import { CosmicHome, LotterySidebar } from "./CosmicHome";
+import { useCosmicDesign } from "@/lib/theme";
 import { CATEGORIES_DATA } from "@/app/data/lobbyMockData";
 import type { CategoryId, CoverTone, GameItem } from "@/app/types/lobby";
 import type { LobbyContent } from "@/lib/api/lobby";
@@ -102,10 +104,16 @@ interface GameLobbySectionProps {
   content: LobbyContent;
 }
 
-export function GameLobbySection({ content }: GameLobbySectionProps) {
+export function LotteryLobbySidebar() {
+  return <LotterySidebar items={CATEGORIES_DATA}/>;
+}
+
+export function GameLobbySection({ content, children }: React.PropsWithChildren<GameLobbySectionProps>) {
   const t = useT("home");
   const [activeCategory, setActiveCategory] = useState<CategoryId>("home");
   const [providerKey, setProviderKey] = useState<string | null>(null);
+  const cosmic = useCosmicDesign();
+  if (cosmic) return <CosmicHome content={content} items={CATEGORIES_DATA}>{children}</CosmicHome>;
   const drilldownCategory = DRILLDOWN_CATEGORY[activeCategory];
 
   const selectCategory = (id: CategoryId) => {

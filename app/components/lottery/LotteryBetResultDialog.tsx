@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useState } from "react";
+import { useLotteryDialog } from "./useLotteryDialog";
 import { usePresence } from "@/lib/usePresence";
 import { X } from "lucide-react";
 import type { LotteryBetDialogState } from "@/app/hooks/useLotteryBetSubmit";
@@ -18,21 +19,12 @@ interface LotteryBetResultDialogProps {
  */
 export function LotteryBetResultDialog({ state: stateProp, onClose }: LotteryBetResultDialogProps) {
   const t = useT("lottery");
-  const lastState = useRef(stateProp);
-  if (stateProp) lastState.current = stateProp;
-  const state = stateProp ?? lastState.current;
+  const [lastMessage, setLastMessage] = useState(stateProp?.message);
+  if (stateProp && lastMessage !== stateProp.message) setLastMessage(stateProp.message);
   const presence = usePresence(Boolean(stateProp));
+  const panel = useLotteryDialog(Boolean(stateProp), onClose);
 
-  useEffect(() => {
-    if (!stateProp) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [stateProp, onClose]);
-
-  if (!presence.render || !state) {
+  if (!presence.render || lastMessage === undefined) {
     return null;
   }
 
@@ -45,6 +37,8 @@ export function LotteryBetResultDialog({ state: stateProp, onClose }: LotteryBet
     >
       <div
         role="dialog"
+        ref={panel}
+        inert={!stateProp}
         aria-modal="true"
         aria-labelledby="lottery-bet-result-title"
         aria-describedby="lottery-bet-result-desc"
@@ -71,7 +65,7 @@ export function LotteryBetResultDialog({ state: stateProp, onClose }: LotteryBet
             {t("submit.failedTitle")}
           </h2>
           <p id="lottery-bet-result-desc" className="mt-1 text-sm text-[var(--text-secondary)]">
-            {state.message}
+            {lastMessage}
           </p>
         </div>
 

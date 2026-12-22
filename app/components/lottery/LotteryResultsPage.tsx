@@ -1,17 +1,19 @@
 "use client";
 
+import { LotteryToolbar } from "./LotteryToolbar";
+import Link from "@/lib/i18n/navigation";
+import { useUrlSearchParams } from "@/app/hooks/useUrlSearchParams";
+import { memberMarkets, memberRounds } from "@/lib/lottery/memberMarkets";
+import { isMockMode } from "@/lib/api/mock";
 import React, { useMemo, useState } from "react";
-import { CalendarCheck, CheckCircle2, ChevronLeft, ChevronRight, Clock } from "lucide-react";
-import { enUS, th } from "react-day-picker/locale";
-import { Calendar } from "@/components/ui/calendar";
-import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Clock } from "lucide-react";
+import { LotteryDatePicker } from "./LotteryDatePicker";
 import { lotteryResultsDateBounds } from "@/app/data/lotteryResultsMockData";
 import { useLotteryResults } from "@/app/hooks/api/lottery";
 import { EmptyState, LoadingState } from "@/app/components/ui/StatusState";
 import type {
   LotteryDrawResult,
   LotteryMessageKey,
-  LotteryResultCategory,
   LotteryResultFigureId,
   LotteryYikiResults,
 } from "@/app/types/lottery";
@@ -19,17 +21,6 @@ import { bangkokToday, isIsoDate, shiftIsoDate } from "@/lib/lottery/resultDates
 import { cn } from "@/lib/utils";
 import { LotteryMarketIcon } from "./LotteryMarketIcon";
 import { useLotteryI18n } from "./useLotteryI18n";
-
-type CategoryFilter = "all" | "yiki" | LotteryResultCategory;
-
-/** ลำดับหมวดบนหน้า + key ชื่อหมวด (resultsPage.categories.*) */
-const CATEGORIES: readonly { id: LotteryResultCategory; labelKey: LotteryMessageKey }[] = [
-  { id: "government", labelKey: "resultsPage.categories.government" },
-  { id: "thai-stock", labelKey: "resultsPage.categories.thaiStock" },
-  { id: "foreign-stock", labelKey: "resultsPage.categories.foreignStock" },
-  { id: "laos", labelKey: "resultsPage.categories.laos" },
-  { id: "hanoi", labelKey: "resultsPage.categories.hanoi" },
-];
 
 const FIGURE_LABEL: Record<LotteryResultFigureId, LotteryMessageKey> = {
   first: "resultsPage.fig.first",
@@ -40,9 +31,6 @@ const FIGURE_LABEL: Record<LotteryResultFigureId, LotteryMessageKey> = {
   front3: "resultsPage.fig.front3",
   back3: "resultsPage.fig.back3",
 };
-
-/** จำนวนรอบยี่กีที่แสดงก่อนกด「ดูรอบที่เหลือ」 */
-const YIKI_PREVIEW_ROUNDS = 12;
 
 function StatusChip({ done, time }: { done: boolean; time: string }) {
   const { t } = useLotteryI18n();
@@ -68,7 +56,7 @@ function Figure({ labelKey, value, digits, wide }: { labelKey: LotteryMessageKey
   );
 }
 
-function DrawCard({ draw, dateLabel }: { draw: LotteryDrawResult; dateLabel: string }) {
+function DrawCard({ draw }: { draw: LotteryDrawResult }) {
   const { t } = useLotteryI18n();
   return (
     <article className="lottery-result-card">
@@ -76,10 +64,9 @@ function DrawCard({ draw, dateLabel }: { draw: LotteryDrawResult; dateLabel: str
         <LotteryMarketIcon marketSlug={draw.marketSlug} size="sm" fallbackLabel={draw.flagLabel} fallbackTone={draw.flagTone} />
         <div className="min-w-0 flex-1">
           <h3 className="lottery-result-card__name">{t(draw.titleKey)}</h3>
-          <span className="lottery-result-card__date">{dateLabel}</span>
         </div>
-        <StatusChip done={draw.status === "done"} time={draw.drawTime} />
       </header>
+      <StatusChip done={draw.status === "done"} time={draw.drawTime} />
       <div className="lottery-result-card__grid">
         {draw.figures.map((figure) => (
           <Figure key={figure.id} labelKey={FIGURE_LABEL[figure.id]} value={figure.value} digits={figure.digits} wide={figure.wide} />
@@ -89,86 +76,48 @@ function DrawCard({ draw, dateLabel }: { draw: LotteryDrawResult; dateLabel: str
   );
 }
 
-function YikiSection({ yiki }: { yiki: LotteryYikiResults[] }) {
-  const { t } = useLotteryI18n();
-  const [slug, setSlug] = useState(yiki[0]?.slug ?? "");
+const YIKI_PREVIEW_ROUNDS = 10;
+
+function YikiTable({item}:{item:LotteryYikiResults}) {
+  const {t,locale} = useLotteryI18n();
+  const en = locale === "en";
   const [expanded, setExpanded] = useState(false);
-  const current = yiki.find((item) => item.slug === slug) ?? yiki[0];
-
-  /** รอบที่ออกแล้ว เรียงใหม่สุดก่อน */
-  const doneRounds = useMemo(() => (current ? current.rounds.filter((r) => r.status === "done").reverse() : []), [current]);
-  if (!current) return null;
-  const visible = expanded ? doneRounds : doneRounds.slice(0, YIKI_PREVIEW_ROUNDS);
-  const hidden = doneRounds.length - visible.length;
-
-  return (
-    <section className="lottery-results-section" aria-label={t("resultsPage.categories.yiki")}>
-      <div className="lottery-results-section__head">
-        <h2>{t("resultsPage.categories.yiki")}</h2>
-        <span className="tabular-nums">{t("resultsPage.yikiSummary", { done: doneRounds.length, total: current.total })}</span>
-      </div>
-
-      <div className="lottery-result-chips" role="tablist" aria-label={t("resultsPage.categories.yiki")}>
-        {yiki.map((item) => (
-          <button
-            key={item.slug}
-            type="button"
-            role="tab"
-            aria-selected={item.slug === current.slug}
-            className="lottery-result-chip"
-            onClick={() => {
-              setSlug(item.slug);
-              setExpanded(false);
-            }}
-          >
-            {t("resultsPage.yikiInterval", { minutes: item.intervalMinutes })}
-          </button>
-        ))}
-      </div>
-
-      {doneRounds.length === 0 ? (
-        <p className="lottery-results-empty">{t("resultsPage.yikiEmpty")}</p>
-      ) : (
-        <ul className="lottery-yiki-list">
-          {visible.map((round) => (
-            <li key={round.round} className="lottery-yiki-row">
-              <div className="lottery-yiki-row__round">
-                <b>{t("resultsPage.round", { n: round.round })}</b>
-                <span className="tabular-nums">{t("resultsPage.doneAt", { time: round.time })}</span>
-              </div>
-              <Figure labelKey="resultsPage.fig.top3" value={round.top3} digits={3} />
-              <Figure labelKey="resultsPage.fig.bottom2" value={round.bottom2} digits={2} />
-            </li>
-          ))}
-        </ul>
-      )}
-
-      {hidden > 0 || expanded ? (
-        <button type="button" className="lottery-results-more" onClick={() => setExpanded((open) => !open)}>
-          {expanded ? t("resultsPage.showLess") : t("resultsPage.showMore", { count: hidden })}
-        </button>
-      ) : null}
-    </section>
-  );
+  const tableId = React.useId();
+  const done = item.rounds.filter(r=>r.status==="done").sort((a,b)=>b.round-a.round);
+  const visible = expanded ? done : done.slice(0, YIKI_PREVIEW_ROUNDS);
+  return <article className="lotto-box">
+    <div className="mb-3 flex items-center gap-2">
+      <LotteryMarketIcon marketSlug={item.slug} size="sm"/>
+      <strong>{t(item.titleKey)}</strong>
+      <span className="ml-auto text-xs">{en ? "Drawn" : "ออกแล้ว"} {done.length} / {item.total} {en ? "rounds" : "รอบ"}</span>
+    </div>
+    <table id={tableId} className="lotto-rounds" aria-label={t(item.titleKey)}>
+      <thead><tr>{(en ? ["Round","Time","Top 3","Bottom 2"] : ["รอบที่","เวลาออกผล","3 ตัวบน","2 ตัวล่าง"]).map(label=><th key={label}>{label}</th>)}</tr></thead>
+      <tbody>{visible.map(r=><tr key={r.round}><th>{r.round}</th><td>{r.time}{!en && " น."}</td><td>{r.top3}</td><td>{r.bottom2}</td></tr>)}</tbody>
+    </table>
+    {done.length > YIKI_PREVIEW_ROUNDS && (
+      <button type="button" className="lotto-round-toggle" aria-expanded={expanded} aria-controls={tableId}
+        onClick={() => setExpanded(!expanded)}>
+        {expanded ? t("resultsPage.showLess") : t("resultsPage.showAll", { count: done.length })}
+        <ChevronDown size={16} aria-hidden="true" />
+      </button>
+    )}
+    {!done.length && <p>{t("resultsPage.yikiEmpty")}</p>}
+  </article>;
 }
 
-/**
- * หน้าผลรางวัล — ผลหวยทุกตลาดของแต่ละวัน แยกหมวด · เลือกวันที่ · ยี่กีรายรอบ
- * ข้อมูลจาก useLotteryResults(date) (GET /api/lottery/results) — ไม่มีผล/เวลาฝังในคอมโพเนนต์
- */
 export function LotteryResultsPage() {
   const { t, locale } = useLotteryI18n();
   const bounds = useMemo(() => lotteryResultsDateBounds(), []);
   const [date, setDate] = useState(bounds.max);
-  const [category, setCategory] = useState<CategoryFilter>("all");
-  const [pickerOpen, setPickerOpen] = useState(false);
+  const [category, setCategory] = useState("all");
   const results = useLotteryResults(date);
 
   const isToday = date === bangkokToday();
   const dateLabel = useMemo(() => {
     const [y, m, d] = date.split("-").map(Number);
     const base = locale === "th" ? "th-TH-u-ca-buddhist" : `${locale}-u-ca-gregory`;
-    return new Intl.DateTimeFormat(base, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(
+    return new Intl.DateTimeFormat(base, { weekday: "long", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(
       new Date(Date.UTC(y, m - 1, d, 12)),
     );
   }, [date, locale]);
@@ -180,134 +129,73 @@ export function LotteryResultsPage() {
     );
   }, [date, locale]);
 
-  const draws = useMemo(() => results.data?.draws ?? [], [results.data]);
-  const counts = useMemo(() => {
-    const map = new Map<LotteryResultCategory, number>();
-    for (const draw of draws) map.set(draw.category, (map.get(draw.category) ?? 0) + 1);
-    return map;
-  }, [draws]);
-  const yikiCount = results.data?.yiki.length ?? 0;
-  const doneDraws = draws.filter((draw) => draw.status === "done").length;
-
-  /** แปลง ISO (YYYY-MM-DD) <-> Date ในเวลาท้องถิ่น สำหรับ Calendar */
-  const toDate = (iso: string) => {
-    const [y, m, d] = iso.split("-").map(Number);
-    return new Date(y, m - 1, d);
-  };
-  const fromDate = (value: Date) =>
-    `${value.getFullYear()}-${String(value.getMonth() + 1).padStart(2, "0")}-${String(value.getDate()).padStart(2, "0")}`;
+  const requested = useUrlSearchParams().get("productId");
+  const product = requested && Object.hasOwn(memberMarkets, requested) ? requested : null;
+  const en = locale === "en";
+  const mock = isMockMode();
+  const draws = (results.data?.draws ?? []).filter(draw =>
+    (!mock || (Object.hasOwn(memberMarkets,draw.marketSlug) && (!isToday || !["baac","thai-government","malaysia","russia"].includes(draw.marketSlug)))) &&
+    (!product || draw.marketSlug.replace(/-pm$/, "") === product)).map(draw => {
+      if (!mock) return draw;
+      const [,top,bottom] = memberMarkets[draw.marketSlug];
+      const pending = isToday && ["germany","uk","dow-jones","egypt"].includes(draw.marketSlug);
+      const times:Record<string,string> = { laos:"20:30", hanoi:"18:30" };
+      return {...draw, drawTime:times[draw.marketSlug] ?? draw.drawTime, status:pending ? "pending" as const : "done" as const,
+        figures:draw.figures.filter(f=>f.id!=="top2").map(f=>({...f,value:pending ? null : isToday && top ? (f.id==="top3" ? top : bottom ?? null) : f.value}))};
+    });
+  const rounds = results.data?.yiki ?? [];
+  const yiki = (mock ? memberRounds(rounds,date,new Date(bangkokToday()+"T21:45:00+07:00")) : rounds)
+    .filter(row=>!product || row.slug===product);
+  const doneDraws = draws.filter(draw => draw.status === "done").length +
+    yiki.reduce((sum, row) => sum + row.rounds.filter(round => round.status === "done").length, 0);
+  const allDraws = draws.length + yiki.reduce((sum, row) => sum + row.total, 0);
 
   const goTo = (next: string) => {
-    if (isIsoDate(next) && next >= bounds.min && next <= bounds.max) setDate(next);
+    if (isIsoDate(next) && next >= bounds.min && next <= bounds.max) { setCategory("all"); setDate(next); }
   };
 
-  const showYiki = category === "all" || category === "yiki";
-  const visibleCategories = CATEGORIES.filter((c) => (category === "all" || category === c.id) && (counts.get(c.id) ?? 0) > 0);
-
+  const groups = [
+    {id:"government",label:en?"Thai lottery":"หวยไทย"},
+    {id:"foreign",label:en?"Foreign lottery":"หวยต่างประเทศ"},
+    {id:"yiki",label:en?"Online lottery":"หวยออนไลน์"},
+    {id:"foreign-stock",label:en?"Foreign stocks":"หวยหุ้นต่างประเทศ"},
+    {id:"thai-stock",label:t("resultsPage.categories.thaiStock")},
+  ].map(group=>{
+    const list = draws.filter(d=>(["laos","hanoi"].includes(d.category) || d.marketSlug==="malaysia" ? "foreign" : d.category)===group.id);
+    const online = group.id==="yiki";
+    const count = online ? yiki.reduce((n,y)=>n+y.total,0) : list.length;
+    const done = online ? doneDraws-draws.filter(d=>d.status==="done").length : list.filter(d=>d.status==="done").length;
+    return {...group,list,count,done,online};
+  }).filter(g=>g.count);
+  const visible = groups.filter(g=>product || category==="all" || g.id===category);
   return (
     <div className="lottery-results flex min-w-0 flex-col gap-4 px-3 pt-3 lg:px-0 lg:pt-0">
-      {/* มือถือ: ชื่อหน้า (h1) อยู่ที่แถบย่อยด้านบนแล้ว — ที่นี่แสดงเฉพาะคำอธิบาย · เดสก์ท็อปไม่มีแถบย่อยจึงแสดง h1 */}
-      <header className="flex flex-col gap-1">
-        <h1 className="m-0 text-xl font-bold text-[var(--text-primary)] max-lg:sr-only">{t("resultsPage.title")}</h1>
-        <p className="m-0 text-sm text-[var(--text-secondary)]">{t("resultsPage.subtitle")}</p>
+      <LotteryToolbar active="results"/>
+      <div className="lotto-box">
+      <header className="mb-3 flex flex-col gap-1">
+        {isToday && <span className="self-end rounded-full bg-[var(--surface-4)] px-3 -mb-6 text-[var(--t-active)]">{t("resultsPage.today")}</span>}
+        <span className="text-sm text-[var(--text-secondary)]">{t("resultsPage.dateLabel")}</span>
+        <h1 className="m-0 text-xl md:text-3xl font-bold text-[var(--text-primary)]">{dateLabel}</h1>
+        {results.data && <p className="text-sm text-[var(--text-secondary)] tabular-nums">
+          <b className="text-[var(--success)]">{en ? "Drawn "+doneDraws+" of "+allDraws : "ออกผลแล้ว "+doneDraws+" จาก "+allDraws+" งวด"}</b> · {locale === "en" ? "Pending" : "รอผล"} {allDraws-doneDraws}
+        </p>}
       </header>
+      <section className="flex items-center gap-2" aria-label={t("resultsPage.pickDate")}>
+        <button type="button" aria-label={t("resultsPage.prevDay")} disabled={date<=bounds.min}
+          className="flex h-11 items-center gap-1 rounded-[var(--radius-control)] bg-[var(--bg-surface-2)] px-2 text-xs disabled:opacity-40"
+          onClick={()=>goTo(shiftIsoDate(date,-1))}><ChevronLeft size={16}/>{t("resultsPage.prevDay")}</button>
+        <LotteryDatePicker bounds={bounds} value={date} label={isToday ? t("resultsPage.today")+" · "+shortDateLabel : shortDateLabel} onSelect={goTo}/>
+        <button type="button" aria-label={t("resultsPage.nextDay")} disabled={date>=bounds.max}
+          className="flex h-11 items-center gap-1 rounded-[var(--radius-control)] bg-[var(--bg-surface-2)] px-2 text-xs disabled:opacity-40"
+          onClick={()=>goTo(shiftIsoDate(date,1))}>{t("resultsPage.nextDay")}<ChevronRight size={16}/></button>
+      </section>
 
-      {/* เลือกวันที่ — shadcn Popover + Calendar แสดงใต้แถบนี้ ภายในหน้า */}
-      <Popover open={pickerOpen} onOpenChange={setPickerOpen}>
-        <PopoverAnchor asChild>
-          <section className="lottery-results-date" aria-label={t("resultsPage.pickDate")}>
-            <button
-              type="button"
-              className="lottery-results-date__nav"
-              aria-label={t("resultsPage.prevDay")}
-              disabled={date <= bounds.min}
-              onClick={() => goTo(shiftIsoDate(date, -1))}
-            >
-              <ChevronLeft size={18} aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              className="lottery-results-date__value"
-              aria-haspopup="dialog"
-              aria-expanded={pickerOpen}
-              onClick={() => setPickerOpen((open) => !open)}
-            >
-              <span className="lottery-results-date__label">
-                {t("resultsPage.dateLabel")}
-                {isToday ? <em>{t("resultsPage.today")}</em> : null}
-              </span>
-              <b className="tabular-nums">{dateLabel}</b>
-            </button>
-            <button
-              type="button"
-              className="lottery-results-date__nav"
-              aria-label={t("resultsPage.nextDay")}
-              disabled={date >= bounds.max}
-              onClick={() => goTo(shiftIsoDate(date, 1))}
-            >
-              <ChevronRight size={18} aria-hidden="true" />
-            </button>
-            <PopoverTrigger asChild>
-              <button type="button" className="lottery-results-date__pick" aria-label={t("resultsPage.pickDate")}>
-                <CalendarCheck size={16} aria-hidden="true" />
-              </button>
-            </PopoverTrigger>
-          </section>
-        </PopoverAnchor>
-        <PopoverContent align="center" className="w-fit max-w-[calc(100vw-1.5rem)]">
-          <Calendar
-            mode="single"
-            locale={locale === "th" ? th : enUS}
-            formatters={{
-              formatCaption: (month) =>
-                new Intl.DateTimeFormat(locale === "th" ? "th-TH-u-ca-buddhist" : `${locale}-u-ca-gregory`, {
-                  month: "long",
-                  year: "numeric",
-                }).format(month),
-            }}
-            selected={toDate(date)}
-            defaultMonth={toDate(date)}
-            onSelect={(picked) => {
-              if (!picked) return;
-              goTo(fromDate(picked));
-              setPickerOpen(false);
-            }}
-            disabled={[{ before: toDate(bounds.min) }, { after: toDate(bounds.max) }]}
-          />
-        </PopoverContent>
-      </Popover>
-
-      {/* ตัวกรองหมวด */}
-      <div className="lottery-result-chips" role="tablist" aria-label={t("resultsPage.filterAria")}>
-        <button type="button" role="tab" aria-selected={category === "all"} className="lottery-result-chip" onClick={() => setCategory("all")}>
-          {t("resultsPage.categories.all")}
-          <span className="lottery-result-chip__n tabular-nums">{draws.length + yikiCount}</span>
-        </button>
-        {CATEGORIES.map((c) => (
-          <button
-            key={c.id}
-            type="button"
-            role="tab"
-            aria-selected={category === c.id}
-            className="lottery-result-chip"
-            onClick={() => setCategory(c.id)}
-          >
-            {t(c.labelKey)}
-            <span className="lottery-result-chip__n tabular-nums">{counts.get(c.id) ?? 0}</span>
-          </button>
-        ))}
-        <button type="button" role="tab" aria-selected={category === "yiki"} className="lottery-result-chip" onClick={() => setCategory("yiki")}>
-          {t("resultsPage.categories.yiki")}
-          <span className="lottery-result-chip__n tabular-nums">{yikiCount}</span>
-        </button>
       </div>
-
-      {results.data ? (
-        <p className="m-0 text-sm text-[var(--text-secondary)] tabular-nums">
-          {t("resultsPage.summary", { done: doneDraws, total: draws.length })}
-        </p>
-      ) : null}
-
+      {product ? <Link className="lottery-result-chip" href="/lottery/results">{en ? "View all markets" : "ดูทุกหวย"}</Link> :
+        <div className="lotto-pills" role="group" aria-label={t("resultsPage.filterAria")}>
+          {[{id:"all",label:en?"All":"ทั้งหมด",count:allDraws},...groups].map(g=>
+            <button key={g.id} aria-pressed={category===g.id} onClick={()=>setCategory(g.id)}>{g.label} {g.count}</button>)}
+        </div>}
       {!results.data ? (
         results.error ? (
           <EmptyState variant="card" title={t("resultsPage.loadError")} description="" />
@@ -316,26 +204,14 @@ export function LotteryResultsPage() {
         )
       ) : (
         <>
-          {visibleCategories.length === 0 && !showYiki ? <p className="lottery-results-empty">{t("resultsPage.empty")}</p> : null}
-
-          {visibleCategories.map((c) => {
-            const list = draws.filter((draw) => draw.category === c.id);
-            return (
-              <section key={c.id} className="lottery-results-section" aria-label={t(c.labelKey)}>
-                <div className="lottery-results-section__head">
-                  <h2>{t(c.labelKey)}</h2>
-                  <span className="tabular-nums">{list.length}</span>
-                </div>
-                <div className="lottery-results-grid">
-                  {list.map((draw) => (
-                    <DrawCard key={draw.id} draw={draw} dateLabel={shortDateLabel} />
-                  ))}
-                </div>
-              </section>
-            );
-          })}
-
-          {showYiki && results.data.yiki.length > 0 ? <YikiSection key={date} yiki={results.data.yiki} /> : null}
+          {!visible.length && <p className="lottery-results-empty">{t("resultsPage.empty")}</p>}
+          {visible.map(g=><section className="space-y-3" key={g.id}>
+            <div className="lotto-group"><h2>{g.label}</h2>
+              <span>{en ? "Drawn " : "ออกแล้ว "}<b>{g.done}</b>{en ? " of " : " จาก "}{g.count}</span>
+            </div>
+            {g.online ? yiki.map(item=><YikiTable key={`${date}-${item.slug}`} item={item}/>) :
+              <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">{g.list.map(draw=><DrawCard key={draw.id} draw={draw}/>)}</div>}
+          </section>)}
         </>
       )}
     </div>

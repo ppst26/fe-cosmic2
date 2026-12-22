@@ -1,24 +1,38 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Crown, Zap, Palette, MessageCircle } from "lucide-react";
+import { useLocale, usePathname } from "@/lib/i18n/navigation";
+import dynamic from "next/dynamic";
+import { Crown, Zap, MessageCircle } from "lucide-react";
+import { useCosmicDesign } from "@/lib/theme";
 import { useAuth } from "@/app/components/auth/AuthProvider";
 import { useLogoutConfirm } from "@/app/hooks/useLogoutConfirm";
 import { useAuthUI } from "@/context/AuthUIContext";
 import { useInFeatureChrome } from "./FeatureChromeContext";
 
+const SupportChat = dynamic(() => import("../SupportChat").then(m => m.SupportChat));
+
 interface FloatingControlsProps {
-  onOpenTheme: () => void;
-  onOpenChat: () => void;
+  onOpenChat?: () => void;
 }
 
 const FloatingControlsImpl: React.FC<FloatingControlsProps> = ({
-  onOpenTheme,
   onOpenChat,
 }) => {
   const { isAuthenticated: isLoggedIn } = useAuth();
   const { openLogoutConfirm, LogoutConfirmDialog } = useLogoutConfirm();
   const { openLogin } = useAuthUI();
+  const home = usePathname() === "/";
+  const cosmic = useCosmicDesign();
+  const legacyHome = home && !cosmic;
+  const en = useLocale() === "en";
+  const [chatOpen, setChatOpen] = useState(false);
+  useEffect(() => {
+    if (legacyHome) return;
+    const open = () => setChatOpen(true);
+    window.addEventListener("member-support", open);
+    return () => window.removeEventListener("member-support", open);
+  }, [legacyHome]);
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   useEffect(() => {
@@ -34,9 +48,9 @@ const FloatingControlsImpl: React.FC<FloatingControlsProps> = ({
   };
 
   return (
-    <div className="fixed bottom-[calc(80px+env(safe-area-inset-bottom,0px))] right-3 z-40 flex flex-col items-center gap-3 md:bottom-6 md:right-5">
+    <div className="cm2-controls fixed bottom-[calc(80px+env(safe-area-inset-bottom,0px))] right-3 z-40 flex flex-col items-center gap-3 md:bottom-6 md:right-5">
       {/* Scroll to Top */}
-      {showScrollTop && (
+      {home && showScrollTop && (
         <button
           onClick={scrollToTop}
           title="เลื่อนขึ้นด้านบน"
@@ -49,7 +63,7 @@ const FloatingControlsImpl: React.FC<FloatingControlsProps> = ({
       )}
 
       {/* Quick Demo State Switcher (สลับดู UI ก่อน/หลังล็อกอิน) */}
-      <button
+      {legacyHome && <button
         onClick={() => {
           if (isLoggedIn) {
             openLogoutConfirm();
@@ -68,20 +82,12 @@ const FloatingControlsImpl: React.FC<FloatingControlsProps> = ({
         <span className="text-[11px] whitespace-nowrap">
           {isLoggedIn ? "สลับเป็น Guest" : "สลับเป็น Member"}
         </span>
-      </button>
-
-      {/* Theme Palette Switcher Button */}
-      <button
-        onClick={onOpenTheme}
-        title="เลือกธีม Legend Pro"
-        className="w-12 h-12 rounded-full bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-2)] text-white flex items-center justify-center hover:scale-110 active:scale-95 transition-all cursor-pointer border-0"
-      >
-        <Palette className="h-5 w-5" aria-hidden="true" />
-      </button>
+      </button>}
 
       {/* Live Chat Support FAB (Solid Color, No Drop Shadow) */}
       <button
-        onClick={onOpenChat}
+        onClick={legacyHome ? onOpenChat : () => setChatOpen(true)}
+        aria-label={legacyHome ? undefined : en ? "Open chat" : "เปิดแชท"}
         title="ติดต่อฝ่ายบริการลูกค้า 24 ชม."
         className="relative w-12 h-12 rounded-full bg-[var(--bg-surface-2)] hover:bg-[var(--surface-4)] text-zinc-300 flex items-center justify-center hover:scale-110 active:scale-95 transition-all cursor-pointer border-0"
       >
@@ -89,6 +95,7 @@ const FloatingControlsImpl: React.FC<FloatingControlsProps> = ({
         <span className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-[#070c13] animate-ping" />
         <span className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-[#070c13]" />
       </button>
+      {!legacyHome && chatOpen && <SupportChat close={() => setChatOpen(false)} />}
       <LogoutConfirmDialog />
     </div>
   );

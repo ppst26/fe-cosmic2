@@ -41,7 +41,7 @@ export function LotteryPlayPageShell({
       activeCategoryId="lottery"
       subHeader={{ title, backHref }}
       hideBottomNav={hideBottomNav}
-      mainClassName={mainClassName}
+      mainClassName={"classic-play " + (mainClassName ?? "")}
     >
       {children({ onStepChange })}
     </LobbyDesktopPageShell>

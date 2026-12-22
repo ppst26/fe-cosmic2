@@ -52,7 +52,7 @@ export function StatusState({
   return (
     <section
       role="status"
-      className={`flex w-full max-w-sm flex-col items-center gap-3 rounded-[var(--radius-panel)] border border-[var(--border-default)] bg-[var(--surface-1)] px-6 py-8 text-center ${className ?? ""}`}
+      className={`member-status flex w-full max-w-sm flex-col items-center gap-3 rounded-[var(--radius-panel)] border border-[var(--border-default)] bg-[var(--surface-1)] px-6 py-8 text-center ${className ?? ""}`}
     >
       {icon ? (
         <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[var(--border-gold-soft)] bg-[var(--surface-2)] text-zinc-300">

@@ -1,7 +1,8 @@
 "use client";
 
+import { useMemberDialog } from "@/app/hooks/useMemberDialog";
 import { usePresence } from "@/lib/usePresence";
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import {
   getMonthOptionLabels,
   getWeekdayShortLabels,
@@ -24,6 +25,7 @@ interface TransactionDateRangeDialogProps {
   /** inline = ฝังใน Wallet modal ให้ panel ขยายตาม (ไม่ fixed overlay) */
   presentation?: "dialog" | "inline";
   /** จำกัดวันที่เลือกได้ — วันนอกช่วงกดไม่ได้ (เช่น ประวัติโพยย้อนหลังไม่เกิน 30 วัน) */
+  onClearSingleDate?: () => void;
   minDate?: Date;
   maxDate?: Date;
 }
@@ -34,6 +36,7 @@ export function TransactionDateRangeDialog({
   to,
   onOpenChange,
   onConfirm,
+  onClearSingleDate,
   presentation = "dialog",
   minDate,
   maxDate,
@@ -46,12 +49,16 @@ export function TransactionDateRangeDialog({
   const monthLabels = useMemo(() => getMonthOptionLabels(locale), [locale]);
   const weekdayLabels = useMemo(() => getWeekdayShortLabels(locale), [locale]);
 
-  useEffect(() => {
-    if (!open) return;
-    setViewMonth(startOfDay(from));
-    setRangeStart(from);
-    setRangeEnd(to);
-  }, [open, from, to]);
+  const selection = open ? from.getTime() + ":" + to.getTime() : "";
+  const [previous, setPrevious] = useState(selection);
+  if (previous !== selection) {
+    setPrevious(selection);
+    if (open) {
+      setViewMonth(startOfDay(from));
+      setRangeStart(from);
+      setRangeEnd(to);
+    }
+  }
 
   const cells = useMemo(() => getCalendarMonthCells(viewMonth), [viewMonth]);
 
@@ -62,6 +69,11 @@ export function TransactionDateRangeDialog({
   const handleDayClick = (date: Date) => {
     const day = startOfDay(date);
     if (isOutOfBounds(day)) return;
+    if (onClearSingleDate) {
+      onConfirm(day, day);
+      onOpenChange(false);
+      return;
+    }
     if (!rangeStart || (rangeStart && rangeEnd)) {
       setRangeStart(day);
       setRangeEnd(null);
@@ -92,6 +104,7 @@ export function TransactionDateRangeDialog({
     return Array.from({ length: 8 }, (_, i) => current - 3 + i);
   }, [minDate, maxDate]);
 
+  const dialogRef = useMemberDialog(open && presentation === "dialog", () => onOpenChange(false));
   const presence = usePresence(open);
   if (!presence.render) return null;
 
@@ -101,6 +114,8 @@ export function TransactionDateRangeDialog({
           "tx-calendar-dialog m-dialog-panel relative p-4",
           presentation === "inline" ? "mt-3 w-full" : "z-[81] w-[min(92vw,360px)]",
         )}
+        ref={dialogRef}
+        aria-label={t("calendar.title")}
         role="dialog"
         aria-modal={presentation === "dialog"}
       >
@@ -182,6 +197,7 @@ export function TransactionDateRangeDialog({
               <button
                 key={day.toISOString()}
                 type="button"
+                aria-label={onClearSingleDate ? day.toLocaleDateString(locale, { dateStyle: "medium" }) : undefined}
                 onClick={() => handleDayClick(day)}
                 disabled={isOutOfBounds(day)}
                 className={cn(
@@ -197,7 +213,12 @@ export function TransactionDateRangeDialog({
           })}
         </div>
 
-        <div className="mt-4 grid grid-cols-2 gap-2">
+        {onClearSingleDate ? (
+          <button type="button" className="tx-calendar-cancel mt-4 !min-h-11 w-full text-sm"
+            onClick={() => { onClearSingleDate(); onOpenChange(false); }}>
+            {locale === "en" ? "Clear search" : "ล้างการค้นหา"}
+          </button>
+        ) : <div className="mt-4 grid grid-cols-2 gap-2">
           <button
             type="button"
             onClick={() => onOpenChange(false)}
@@ -213,7 +234,7 @@ export function TransactionDateRangeDialog({
           >
             {t("calendar.confirm")}
           </button>
-        </div>
+        </div>}
       </div>
   );
 

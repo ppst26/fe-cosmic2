@@ -1,46 +1,82 @@
 "use client";
 
-import { HomeDesktopPeekCarousel } from "@/app/components/home/HomeDesktopPeekCarousel";
-import { WelcomeBanner } from "@/app/components/home/WelcomeBanner";
-import type { PromoItem, WelcomeBannerSlide } from "@/app/types/lobby";
+import Image from "next/image";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import welcomeBonus from "@/public/cm2/welcome-bonus.webp";
+import gemsRewards from "@/public/cm2/gems-rewards.webp";
+import { useDesktopHubModal } from "@/app/components/hub/DesktopHubModalProvider";
+import { buildLoopedTrack, useInfiniteSnapCarousel } from "@/app/hooks/useInfiniteSnapCarousel";
 
-interface HeroSectionProps {
-  /** แบนเนอร์จาก lobby API (HomeBannersData.peek / promoCarousel) — desktop (peek carousel) */
-  items: PromoItem[];
-  /** สไลด์มือถือ (HomeBannersData.welcomeSlides) — ไม่ส่ง = ใช้รูปมือถือจาก items */
-  welcomeItems?: WelcomeBannerSlide[];
-}
+const slides = [
+  { src: welcomeBonus, alt: "โบนัสสมาชิกใหม่ รับเพิ่ม 150%", id: "promotions" },
+  { src: gemsRewards, alt: "ร้านค้าเพชร ใช้เพชรแลกรางวัล", id: "gems-store" },
+] as const;
+const track = buildLoopedTrack(slides);
 
-/**
- * Hero แบนเนอร์หน้าแรก — แสดงผลเหมือน glass:
- * มือถือ/แท็บเล็ต (< lg) = WelcomeBanner · desktop (lg+) = HomeDesktopPeekCarousel (กลาง + peek ข้าง · ลูกศร · dots)
- */
-export function HeroSection({ items, welcomeItems }: HeroSectionProps) {
-  const mobileSlides: WelcomeBannerSlide[] =
-    welcomeItems && welcomeItems.length > 0
-      ? welcomeItems
-      : items
-          .filter((item) => item.bannerSrcMobile || item.bannerSrc)
-          .map((item) => ({
-            id: item.id,
-            title: item.title,
-            subtitle: item.subtitle ?? "",
-            bannerSrc: item.bannerSrcMobile ?? item.bannerSrc!,
-          }));
+export function HeroSection() {
+  const { openHub } = useDesktopHubModal();
+  const { rootRef, scrollContainerRef, logicalIndex, step, scrollToLogicalIndex, pauseFor } =
+    useInfiniteSnapCarousel(slides.length);
+  const current = slides[logicalIndex];
 
-  if (mobileSlides.length === 0 && items.length === 0) return null;
+  function move(direction: -1 | 1) {
+    pauseFor(12_000);
+    step(direction);
+  }
 
   return (
-    <section className="w-full bg-[var(--bg-app)]">
-      <div className="px-2 pb-1 lg:hidden">
-        <WelcomeBanner items={mobileSlides} />
+    <section
+      ref={rootRef}
+      aria-label="แบนเนอร์แนะนำ"
+      className="relative w-full min-w-0"
+      onKeyDown={event => {
+        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+        event.preventDefault();
+        move(event.key === "ArrowRight" ? 1 : -1);
+      }}
+    >
+      <button
+        type="button"
+        className="banner-link block w-full overflow-hidden rounded-[var(--radius-panel)]"
+        aria-label={current.alt}
+        onClick={() => openHub(current.id)}
+      >
+        <span ref={scrollContainerRef} className="banner-track no-scrollbar" aria-hidden="true">
+          {track.map(({ item, key, isClone }) => (
+            <Image
+              key={key}
+              src={item.src}
+              alt=""
+              draggable={false}
+              fetchPriority={!isClone && item === slides[0] ? "high" : "auto"}
+              loading="eager"
+              unoptimized
+            />
+          ))}
+        </span>
+      </button>
+      <div className="absolute bottom-1.5 right-1.5 flex gap-1 sm:bottom-3 sm:right-3 sm:gap-2">
+        <button type="button" className="banner-arrow" aria-label="ภาพก่อนหน้า" onClick={() => move(-1)}>
+          <ChevronLeft aria-hidden="true" />
+        </button>
+        <button type="button" className="banner-arrow" aria-label="ภาพถัดไป" onClick={() => move(1)}>
+          <ChevronRight aria-hidden="true" />
+        </button>
       </div>
-      <div className="hidden w-full shrink-0 lg:mb-2 lg:block">
-        <HomeDesktopPeekCarousel items={items} placement="shellBand" />
+      <div className="banner-dots">
+        {slides.map((slide, i) => (
+          <button
+            key={slide.id}
+            type="button"
+            aria-label={`แสดงภาพที่ ${i + 1}`}
+            aria-pressed={i === logicalIndex}
+            onClick={() => {
+              pauseFor(12_000);
+              scrollToLogicalIndex(i);
+            }}
+          />
+        ))}
       </div>
     </section>
   );
 }
-
-// Export HeroBanner alias for backwards compatibility
-export const HeroBanner = HeroSection;

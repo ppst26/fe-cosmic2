@@ -85,7 +85,7 @@ export function PwaInstallBanner() {
   return (
     <section
       ref={rootRef}
-      className="sticky top-0 z-[60] w-full bg-gradient-to-b from-[#303034] to-[#1b1b1e] pt-[env(safe-area-inset-top,0px)] text-white md:hidden"
+      className="cm2-install sticky top-0 z-[60] w-full bg-gradient-to-b from-[#303034] to-[#1b1b1e] pt-[env(safe-area-inset-top,0px)] text-white md:hidden"
       aria-label={t("a2hs.cardTitle")}
     >
       <div className="flex items-center gap-3 px-3 py-2.5">
@@ -100,6 +100,7 @@ export function PwaInstallBanner() {
 
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
+            <span className="cm2-wordmark">cosmic<b>bet</b><sup>✦</sup></span>
             <Image src="/cosmic-dark.png" alt="cosmicbet" width={600} height={116} className="h-6 w-auto" priority />
             {/* ลิงก์ดูวิธีโหลด — ต่อท้ายโลโก้ ตัวอักษรสีม่วงเด่น เปิดหน้า /download */}
             <Link
