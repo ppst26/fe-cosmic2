@@ -51,6 +51,7 @@ export const ENDPOINTS = {
   fetchLobbyAnnouncements: { method: "GET", path: "/api/lobby/announcements", auth: false, client: "fetchLobbyAnnouncements" },
   fetchHallOfFame: { method: "GET", path: "/api/lobby/hall-of-fame", auth: false, client: "fetchHallOfFame" },
   fetchDesktopPlayerPanel: { method: "GET", path: "/api/lobby/desktop-player", auth: true, client: "fetchDesktopPlayerPanel" },
+  fetchLotteryRules: { method: "GET", path: "/api/lottery/markets/:slug/rules", auth: false, client: "fetchLotteryRules" },
   fetchLotteryCatalog: { method: "GET", path: "/api/lottery/catalog", auth: false, client: "fetchLotteryCatalog" },
   fetchLotteryHub: { method: "GET", path: "/api/lottery/hub", auth: false, client: "fetchLotteryHub" },
   fetchLotteryMarkets: { method: "GET", path: "/api/lottery/markets", auth: false, client: "fetchLotteryMarkets" },

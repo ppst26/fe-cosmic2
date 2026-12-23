@@ -2,7 +2,8 @@
 
 import NextLink from "next/link";
 import { useParams, usePathname as useNextPathname, useRouter as useNextRouter } from "next/navigation";
-import { useCallback, useMemo, type ComponentProps } from "react";
+import { useCallback, useMemo, useRef, type ComponentProps } from "react";
+import { isProtectedPath } from "@/lib/auth/protectedPaths";
 import { DEFAULT_LOCALE, LOCALE_COOKIE, LOCALE_COOKIE_MAX_AGE_SEC, hasLocale, type Locale } from "./config";
 import { splitLocale, withLocale } from "./routing";
 import { useNavigationGuard } from "@/lib/auth/navGuard";
@@ -55,9 +56,11 @@ export function useRouter() {
 type LinkProps = ComponentProps<typeof NextLink>;
 
 /** next/link ที่เติม prefix ภาษา — ใช้แทนแบบ drop-in (default export เหมือน next/link) */
-export default function Link({ href, onClick, ...props }: LinkProps) {
+export default function Link({ href, onClick, prefetch, onMouseEnter, onFocus, ...props }: LinkProps) {
   const locale = useLocale();
   const canNavigate = useNavigationGuard();
+  const router = useNextRouter();
+  const warmedHref = useRef<string | null>(null);
   const handleClick: LinkProps["onClick"] = (event) => {
     onClick?.(event);
     if (event.defaultPrevented) return;
@@ -72,7 +75,20 @@ export default function Link({ href, onClick, ...props }: LinkProps) {
       : href.pathname
         ? { ...href, pathname: withLocale(href.pathname, locale) }
         : href;
-  return <NextLink href={localized} onClick={handleClick} {...props} />;
+  const warmOnIntent = () => {
+    // Long grids must not prefetch dozens of routes just because they enter the viewport.
+    // Explicit prefetch props retain Next's semantics; guarded pages wait for navigation.
+    if (prefetch !== undefined || typeof localized !== "string") return;
+    const path = internalPath(localized);
+    if (!path || isProtectedPath(path) || warmedHref.current === localized) return;
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    if (connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType ?? "")) return;
+    warmedHref.current = localized;
+    router.prefetch(localized);
+  };
+  return <NextLink href={localized} onClick={handleClick} prefetch={prefetch === undefined ? false : prefetch}
+    onMouseEnter={event => { onMouseEnter?.(event); if (!event.defaultPrevented) warmOnIntent(); }}
+    onFocus={event => { onFocus?.(event); if (!event.defaultPrevented) warmOnIntent(); }} {...props} />;
 }
 
 /**

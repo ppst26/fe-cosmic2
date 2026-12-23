@@ -127,7 +127,7 @@ export function ClassicPicker({ types, rows, change, disabled }: Props) {
         const lines = rows.filter(r => r.typeKey === t.id);
         return lines.length > 0 && <section key={t.id}>
           <h3 className="mt-2 text-xs font-bold">{t.label}</h3>
-          {lines.map(row => <div key={row.number} className="flex items-center justify-between pl-2">
+          {lines.map(row => <div key={row.number} className="cb-slip-row flex items-center justify-between">
             <b>{row.number}</b><RemoveRow row={row} disabled={disabled} remove={() => change(rows.filter(r => r !== row))}/>
           </div>)}
         </section>;

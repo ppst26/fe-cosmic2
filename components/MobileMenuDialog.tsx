@@ -166,7 +166,7 @@ export function MobileMenuDialog({
     {
       id: "commission",
       title: "รายได้คอมมิชชั่น",
-      icon: "/menu-icon/casino.webp",
+      icon: "/menu-icon/cashback.webp",
       Icon: Coins,
       href: "/cashback",
       action: () => {
@@ -237,7 +237,7 @@ export function MobileMenuDialog({
     {
       id: "history",
       label: "ประวัติ",
-      icon: "/menu-icon/card.webp",
+      icon: "/menu-icon/history.webp",
       Icon: ClipboardList,
       href: "/transactions",
       action: () => {
@@ -270,7 +270,7 @@ export function MobileMenuDialog({
       id: "guide",
       label: "แนะนำการใช้งาน",
       Icon: FileText,
-      icon: "/assets/3d/menuicon/doc.avif",
+      icon: "/menu-icon/history.webp",
       action: () => alert("เปิดคู่มือการใช้งานและคำถามที่พบบ่อย (FAQ)"),
     },
     {

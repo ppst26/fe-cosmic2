@@ -145,5 +145,55 @@
     "lib/api/games.ts",
     "lib/api/gamingProviders.ts",
     "app/hooks/api/games.ts"
-  ]
+  ],
+  "projectOverrides": {
+    "lib/api/lotteryContent.ts": {
+      "sha256": "0c74ea02fb351e1897228a044415a6dfcc437a7b48e32e65f2997c72039cb0f2",
+      "reason": "Black-Purple lottery HTTP mock contract and backend switch; owned here per AGENTS.md. See docs/api/lottery-mock.md."
+    },
+    "lib/api/endpoints.ts": {
+      "sha256": "2c3076b1b5adb2db42a5ec510a5d53154abef56abd595e5c992204466cfd9c3f",
+      "reason": "Black-Purple lottery HTTP mock contract and backend switch; owned here per AGENTS.md. See docs/api/lottery-mock.md."
+    },
+    "app/hooks/api/lottery.ts": {
+      "sha256": "79e91d9456c092f9913b0a8951b62ddc7c7a1cfaf4429c20d49baac6c6d86a57",
+      "reason": "Black-Purple lottery HTTP mock contract and backend switch; owned here per AGENTS.md. See docs/api/lottery-mock.md."
+    },
+    "lib/api/backendLayer.test.ts": {
+      "sha256": "12bfb0cf4800753fbbd092fbcf6ce4e3e9fc688b0f67838ee5d15fa8bdd962fe",
+      "reason": "Black-Purple lottery HTTP mock contract and backend switch; owned here per AGENTS.md. See docs/api/lottery-mock.md."
+    },
+    "lib/lottery/mockContent.ts": {
+      "sha256": "59fd42ca1cf18704757c83e1a4f95be7e5ea163d1dd2bca1698259ebfcb24c13",
+      "reason": "Black-Purple lottery HTTP mock contract and backend switch; owned here per AGENTS.md. See docs/api/lottery-mock.md."
+    },
+    "lib/lottery/mockContent.test.ts": {
+      "sha256": "0ab98d2320ea0f06e8e373849e1a9fe729e646a0e94c2e778e7ae83558b8ce02",
+      "reason": "Black-Purple lottery HTTP mock contract and backend switch; owned here per AGENTS.md. See docs/api/lottery-mock.md."
+    },
+    "lib/api/lotteryTransport.test.ts": {
+      "sha256": "534038b4e02451f213c2a297f6005f8ffe3750ae4302e8a6ac0129bb7e3aeeb8",
+      "reason": "Black-Purple lottery HTTP mock contract and backend switch; owned here per AGENTS.md. See docs/api/lottery-mock.md."
+    },
+    "app/api/lottery/[...path]/route.ts": {
+      "sha256": "95e768d511932871d789c39ff83f880a01a16c2d9ea2e67b2c37825be60409de",
+      "reason": "Black-Purple lottery HTTP mock contract and backend switch; owned here per AGENTS.md. See docs/api/lottery-mock.md."
+    },
+    "app/hooks/useApi.ts": {
+      "sha256": "2ae506bac1d2c4705485d33a7b916612fe63463d48826f1aa05d7bea89c14697",
+      "reason": "Limit speculative API prefetch concurrency and preserve foreground cache ownership; see docs/performance.md."
+    },
+    "lib/network/prefetchQueue.ts": {
+      "sha256": "55fabd94712bc50395d82a0994c9ebdd3eba18013266ee57e22a3bb547ee63a9",
+      "reason": "Limit speculative API prefetch concurrency and preserve foreground cache ownership; see docs/performance.md."
+    },
+    "lib/network/prefetchQueue.test.ts": {
+      "sha256": "670a113f723c89cdca9d886fb86a1e876e402d51aa189c6394e4ac899a9a33ae",
+      "reason": "Limit speculative API prefetch concurrency and preserve foreground cache ownership; see docs/performance.md."
+    },
+    "lib/i18n/navigation.tsx": {
+      "sha256": "718abd5cb6a19ed5a52c4edc6a8007d0a1456065f023846c9767d19f05c4c0a7",
+      "reason": "Prefetch public links on focus/hover rather than every visible grid item; preserve explicit prefetch options, auth guards and locale routing. See docs/performance.md."
+    }
+  }
 }

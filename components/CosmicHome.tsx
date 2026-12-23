@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import { ChevronRight, Heart, LayoutGrid, ArrowDownToLine, ArrowUpFromLine } from "lucide-react";
 import { GAMING_CATEGORIES, lobbyCategoryForPath } from "@/lib/gamingCategories";
 import Link, { useLocale, usePathname, useRouter } from "@/lib/i18n/navigation";
 import { useT } from "@/lib/i18n/I18nProvider";
 import { art } from "@/app/data/cm2Art";
+import { getCategoryMenuIconSrc, MENU_ICON_SRC } from "@/app/data/menuIconAssets";
 import type { CategoryItem } from "@/app/types/lobby";
 import { useAuth } from "@/app/components/auth/AuthProvider";
 import { useDesktopHubModal } from "@/app/components/hub/DesktopHubModalProvider";
@@ -70,7 +72,8 @@ function Covers({section,kind}:{section:GameSectionData;kind:keyof typeof rows |
       {cards.map(card => <div className="relative min-w-0" key={card.key}>
         <Link className="cover" href={card.href} prefetch={false} title={card.title}
           onClick={e => { if(card.href.startsWith("/play/") && !requireAuth()) e.preventDefault(); }}>
-          {card.coverSrc && <img loading="lazy" src={card.coverSrc} alt={card.title}/>}
+          {card.coverSrc && <Image src={card.coverSrc} alt={card.title} width={460} height={500}
+            sizes="(max-width: 767px) 29vw, (max-width: 1279px) 15vw, 12vw"/>}
           {(!row || !card.coverSrc) && <small>{card.title}</small>}
         </Link>
         {row && <button className="fav" aria-label={(en?"Favorite ":"รายการโปรด ")+card.title}
@@ -103,30 +106,30 @@ function useLobbyNavigation(items:CategoryItem[], active:string) {
   const {openCoupon} = useCouponUI();
   const router = useRouter();
   const actions = [
-    [7,"แนะนำเพื่อน","Referrals",()=>openHub("referral")],
-    [8,"เช็คอิน","Check-in",()=>openHub("check-in")],
-    [9,"วงล้อ","Wheel",()=>router.push("/wheel")],
-    [10,"ร้านค้าเพชร","Gems store",()=>openHub("gems-store")],
-    [11,"คูปอง","Coupons",()=>{ if (requireAuth()) openCoupon(); }],
-    [12,"ระดับ VIP","VIP",()=>openHub("vip")],
-    [88,"โปรโมชั่น","Promos",()=>openHub("promotions")],
-    [91,"คืนยอด","Cashback",()=>openHub("cashback")],
-    [93,"กิจกรรม","Activities",()=>openHub("activities")],
+    ["referral","แนะนำเพื่อน","Referrals",()=>openHub("referral")],
+    ["check-in","เช็คอิน","Check-in",()=>openHub("check-in")],
+    ["wheel","วงล้อ","Wheel",()=>router.push("/wheel")],
+    ["gems","ร้านค้าเพชร","Gems store",()=>openHub("gems-store")],
+    ["coupon","คูปอง","Coupons",()=>{ if (requireAuth()) openCoupon(); }],
+    ["rank","ระดับ VIP","VIP",()=>openHub("vip")],
+    ["promotions","โปรโมชั่น","Promos",()=>openHub("promotions")],
+    ["cashback","คืนยอด","Cashback",()=>openHub("cashback")],
+    ["activities","กิจกรรม","Activities",()=>openHub("activities")],
   ] as const;
-  function shortcut(index:number, image?:number) {
+  function shortcut(index:number, quick = false) {
     const [icon,th,label,click] = actions[index];
-    return <button key={icon} className={icon === 9 && wheel ? "tile current" : "tile"} aria-current={icon === 9 && wheel ? "page" : undefined} onClick={() => click()}><img alt="" className={image?"":"symbol"} src={art[image ?? icon]}/>{en?label:th}</button>;
+    return <button key={icon} className={icon === "wheel" && wheel ? "tile current" : "tile"} aria-current={icon === "wheel" && wheel ? "page" : undefined} onClick={() => click()}><Image alt="" className={quick?"":"symbol"} src={MENU_ICON_SRC[icon]} width={48} height={48} sizes={quick ? "48px" : "32px"}/>{en?label:th}</button>;
   }
-  const quickActions = [7,0,3,1].map(index => shortcut(index, actions[index][0]));
-  const categories = items.map((cat,i) => <button key={cat.id}
+  const quickActions = [7,0,3,1].map(index => shortcut(index, true));
+  const categories = items.map(cat => <button key={cat.id}
     aria-current={cat.id === active ? "page" : undefined}
     className={"tile cat"+(cat.id === active?" current":"")}
     onClick={() => cat.id === "home" && home ? window.scrollTo({top:0,behavior:"smooth"}) : router.push(cat.href, {scroll:cat.id === "home" || cat.id === "lottery"})}>
-    <img alt="" className="symbol" src={art[i]}/>{t(cat.labelKey)}
+    <Image alt="" className="symbol" src={getCategoryMenuIconSrc(cat.id)} width={32} height={32} sizes="32px"/>{t(cat.labelKey)}
   </button>);
   const sidebar = <aside className="side hidden lg:block" aria-label={en ? "Main navigation" : "เมนูหลัก"}>
         {categories}<hr/>{[0,1,2,3,4,5].map(i=>shortcut(i))}
-        <button className="tile offer mt-4" onClick={()=>openHub("vip")}><img alt="" className="symbol" src={art[13]}/><b>{en?"Upgrade VIP":"อัปเกรด VIP"}</b><small>{en?"View privileges":"ดูสิทธิพิเศษ"}</small></button>
+        <button className="tile offer mt-4" onClick={()=>openHub("vip")}><Image alt="" className="symbol" src={MENU_ICON_SRC.rank} width={64} height={64} sizes="64px"/><b>{en?"Upgrade VIP":"อัปเกรด VIP"}</b><small>{en?"View privileges":"ดูสิทธิพิเศษ"}</small></button>
       </aside>;
   return { sidebar, categories, quickActions, en };
 }

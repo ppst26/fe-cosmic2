@@ -66,4 +66,13 @@
 4. ตรวจจากปุ่มจริงทั้งก่อนและหลังเข้าสู่ระบบ รวมถึงสถานะกำลังโหลด ไม่มีข้อมูล ผิดพลาด และสำเร็จ ลองสลับธีมระหว่างใช้งาน ตรวจการจำค่าและสีจริงจาก computed styles
 5. รัน `npm test` และตรวจ TypeScript เก็บการเปลี่ยนแปลงไว้ในขอบเขต UI ของ black-purple ตาม [AGENTS.md](AGENTS.md)
 
+## 5. Performance เป็นส่วนหนึ่งของ UX
+
+- รูปต้องมีขนาดพื้นที่แน่นอนและ `sizes` ตรง breakpoint ใช้ image pipeline กลาง เลือก eager/high priority เฉพาะภาพสำคัญเหนือ fold; รูปที่เหลือ lazy load โดยคงดีไซน์และเนื้อหา
+- Loading state ต้องจองพื้นที่ใกล้เคียงข้อมูลจริง โดยเฉพาะ grid ค่ายเกมและรายการยาว ห้ามทำให้ footer หรือปุ่มที่กำลังกดย้ายเมื่อข้อมูลมา
+- เมนูและ modal โหลดเมื่อจำเป็น เก็บสถานะ/exit animation หลังเปิดครั้งแรก ทดสอบ deep link, back, close, reopen และธีมหลังแยก chunk
+- ไม่ prefetch ทุกลิงก์ใน grid; ใช้ intent และคิว API กลาง เคารพ Save-Data และให้ request ที่ผู้ใช้ต้องการมาก่อนงาน speculative
+- หยุด animation นอกจอ/แท็บซ่อน เคารพ reduced motion; ไม่ปิด zoom หรือซ่อนเนื้อหาเพื่อเพิ่ม Lighthouse
+- วัด production build เท่านั้น เปรียบเทียบ URL/profile/version เดิมหลายครั้ง เก็บ LCP/CLS/TBT และ waterfall พร้อมคะแนน รวมถึงตรวจ UX จริงทั้งมือถือและเดสก์ท็อป ดูคำสั่งและข้อจำกัดใน [performance.md](docs/performance.md)
+
 [เอกสารวิเคราะห์ Legend Pro เดิม](docs/design-legend-pro-reference.md) เก็บไว้สำหรับดูประวัติ ให้ยึดกฎฉบับนี้เมื่อทำงานกับ UI ปัจจุบัน

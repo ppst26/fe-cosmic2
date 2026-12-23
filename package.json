@@ -8,6 +8,10 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
+    "perf:build": "node scripts/performance.mjs build",
+    "perf:start": "node scripts/performance.mjs start",
+    "perf:audit": "node scripts/performance.mjs audit",
+    "perf:report": "node scripts/performance.mjs report",
     "test": "tsx --test \"lib/**/*.test.ts\" \"app/**/*.test.ts\" \"scripts/**/*.test.ts\""
   },
   "dependencies": {

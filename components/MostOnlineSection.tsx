@@ -76,21 +76,20 @@ export function MostOnlineSection({ items, className = "" }: MostOnlineSectionPr
           <Link
             key={item.id}
             href={item.href}
-            aria-label={`${item.brandName} — ${item.tagline}`}
             className="most-online-card depth-card game-media-thumb group relative flex w-full min-w-0 flex-col overflow-hidden border-0 bg-[var(--bg-surface)] cursor-pointer transition-all duration-300 transform hover:-translate-y-1 hover:bg-[var(--bg-surface-2)] shadow-[0_4px_20px_-2px_rgba(0,0,0,0.45)] hover:shadow-[0_14px_30px_-4px_rgba(0,0,0,0.65)] select-none no-underline"
           >
             {/* Thumbnail — clip ในกรอบนี้เท่านั้น ไม่ล้ำลงแถบออนไลน์ */}
             <div className="most-online-card__media relative aspect-[3/4] w-full shrink-0 bg-[var(--bg-nav)]">
               <Image
                 src={item.coverSrc}
-                alt=""
+                alt={`${item.brandName} — ${item.tagline}`}
                 fill
                 sizes="(max-width: 639px) 44vw, (max-width: 1023px) 30vw, 12vw"
                 className="object-cover object-center"
               />
               {item.showHot ? (
                 <div
-                  className="absolute top-1.5 right-1.5 z-10 flex shrink-0 items-center gap-0.5 rounded-full bg-[#ef4444] px-1.5 py-0.5 text-[9px] font-black tracking-wider text-[#ffffff] sm:top-2 sm:right-2 sm:gap-1 sm:px-2.5 sm:py-1 sm:text-[11px]"
+                  className="absolute top-1.5 right-1.5 z-10 flex shrink-0 items-center gap-0.5 rounded-full bg-[#b91c1c] px-1.5 py-0.5 text-[9px] font-black tracking-wider text-[#ffffff] sm:top-2 sm:right-2 sm:gap-1 sm:px-2.5 sm:py-1 sm:text-[11px]"
                 >
                   <Flame className="h-2.5 w-2.5 sm:h-3 sm:w-3" aria-hidden="true" />
                   <span>HOT</span>

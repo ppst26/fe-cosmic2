@@ -101,7 +101,7 @@ export function PwaInstallBanner() {
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
             <span className="cm2-wordmark">cosmic<b>bet</b><sup>✦</sup></span>
-            <Image src="/cosmic-dark.png" alt="cosmicbet" width={600} height={116} className="h-6 w-auto" priority />
+            <Image src="/cosmic-dark.png" alt="cosmicbet" width={600} height={116} sizes="125px" className="h-6 w-auto" />
             {/* ลิงก์ดูวิธีโหลด — ต่อท้ายโลโก้ ตัวอักษรสีม่วงเด่น เปิดหน้า /download */}
             <Link
               href="/download"

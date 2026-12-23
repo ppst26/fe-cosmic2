@@ -34,6 +34,7 @@ export function LobbyCategorySidebar({ className = "" }: { className?: string })
                   src={LOBBY_CATEGORY_ICON[cat.id]}
                   alt=""
                   fill
+                  sizes="32px"
                   className={["object-contain transition-all", active ? "" : "opacity-85"].join(" ")}
                 />
               </div>

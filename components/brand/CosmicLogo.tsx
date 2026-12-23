@@ -28,7 +28,7 @@ export function CosmicLogo({ size = "md", priority = false, className }: CosmicL
   const cls = cn("max-w-[9.5rem] object-contain object-left", SIZE_CLASS[size], className);
   return (
     <>
-      <span className={cn("cm2-wordmark", "cm2-wordmark-"+size, className)}>cosmic<b>bet</b><sup>✦</sup></span>
+      <span className={cn("cm2-wordmark", "cm2-wordmark-"+size, className)}>cosmic<b>bet</b><sup aria-hidden="true">✦</sup></span>
       <Image
         src={COSMIC_LOGO_SRC}
         alt="cosmic"
@@ -66,7 +66,7 @@ export function CosmicLogoLink({
       href={href}
       onClick={onClick}
       className={cn("inline-flex shrink-0 cursor-pointer", className)}
-      aria-label="cosmic — หน้าแรก"
+      aria-label="cosmicbet — หน้าแรก"
     >
       <CosmicLogo size={size} priority={priority} />
     </Link>

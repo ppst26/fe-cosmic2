@@ -12,7 +12,8 @@ import { featureHref } from "@/lib/featureOverlay";
 import { usePathname, useRouter } from "@/lib/i18n/navigation";
 import { useUrlSearchParams } from "@/app/hooks/useUrlSearchParams";
 import { useAuth } from "@/app/components/auth/AuthProvider";
-import { DesktopHubModal } from "./DesktopHubModal";
+import dynamic from "next/dynamic";
+import { useEverOpen } from "@/lib/useEverOpen";
 import type { DesktopHubId, OpenHubOptions } from "./hubModalRegistry";
 import { HUB_REQUIRES_AUTH, isDesktopHubId } from "./hubModalRegistry";
 import { vipPageHref } from "@/lib/vipRoutes";
@@ -32,6 +33,8 @@ interface HubModalState {
   options?: OpenHubOptions;
 }
 
+const DesktopHubModal = dynamic(() => import("./DesktopHubModal").then(m => m.DesktopHubModal));
+
 interface DesktopHubModalContextValue {
   openHub: (id: DesktopHubId, options?: OpenHubOptions) => void;
   closeHub: () => void;
@@ -49,6 +52,7 @@ export function DesktopHubModalProvider({ children }: { children: React.ReactNod
   const pathname = usePathname();
   const searchParams = useUrlSearchParams();
   const [state, setState] = useState<HubModalState | null>(null);
+  const mounted = useEverOpen(state !== null);
   const { open: openLogin } = useOverlayLayer("login");
 
   /*
@@ -153,11 +157,11 @@ export function DesktopHubModalProvider({ children }: { children: React.ReactNod
   return (
     <DesktopHubModalContext.Provider value={value}>
       {children}
-      <DesktopHubModal
+      {mounted && <DesktopHubModal
         hubId={state?.id ?? null}
         options={state?.options}
         onClose={closeHub}
-      />
+      />}
     </DesktopHubModalContext.Provider>
   );
 }

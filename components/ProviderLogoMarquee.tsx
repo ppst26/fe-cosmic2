@@ -23,6 +23,7 @@ export function ProviderLogoMarquee({ items }: ProviderLogoMarqueeProps) {
         <Link
           key={`${groupKey}-${item.id}`}
           href={item.href}
+          prefetch={false}
           className="provider-logo-marquee__link flex h-14 w-[clamp(6.5rem,13vw,9.5rem)] shrink-0 items-center justify-center px-4 py-2.5"
           aria-label={t("providers.logoAriaLabel", { name: item.name })}
           tabIndex={ariaHidden ? -1 : undefined}
@@ -33,7 +34,7 @@ export function ProviderLogoMarquee({ items }: ProviderLogoMarqueeProps) {
             width={152}
             height={40}
             className="provider-logo-marquee__img h-full w-auto max-w-full object-contain"
-            sizes="152px"
+            sizes="(max-width: 800px) 72px, (max-width: 1170px) calc(13vw - 32px), 120px"
           />
         </Link>
       ))}

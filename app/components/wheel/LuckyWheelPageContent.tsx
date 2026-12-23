@@ -139,7 +139,7 @@ function LuckyWheelPlay({ wheel: source, embedded }: { wheel: WheelData; embedde
           <div className="wheel-balance-row">
             <Link href="/gems-store" className="wheel-balance wheel-balance--link" aria-label={t("wheel.gemsBalanceAria")}>
               <span className="wheel-balance__icon wheel-balance__icon--gems" aria-hidden="true">
-                <Image src="/assets/gems/diamond.avif" alt="" width={800} height={800} className="wheel-balance__img" />
+                <Image src="/assets/gems/diamond.avif" alt="" width={800} height={800} sizes="64px" className="wheel-balance__img" />
               </span>
               <span className="wheel-balance__label">{t("wheel.gemsLabel")}</span>
               <span className="wheel-balance__value">{formatGemsBalance(gemsBalance)}</span>

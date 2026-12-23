@@ -1,4 +1,10 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
+/* Scan shipped application code, not exported kits, audit reports or design mockups. */
+@source "./";
+@source "../components";
+@source "../context";
+@source "../lib";
+@source "../data";
 @import "./styles/globals-lottery.css";
 @import "./styles/lucky-wheel.css";
 @import "./styles/page-sub-header.css";

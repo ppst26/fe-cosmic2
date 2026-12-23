@@ -5,13 +5,9 @@ import { join } from "node:path";
 import test from "node:test";
 
 /**
- * ชั้นเชื่อม back-end ต้องตรงกับต้นแบบ glass ทุกไฟล์ — เพื่อให้ทุกโปรเจคต่อ backend พร้อมกันด้วยโค้ดชุดเดียว
- *
- * backend-layer.manifest.json (ที่ root ของโปรเจค) สร้างโดย glass/scripts/backend-layer/sync.mjs --apply
- * เก็บ sha256 ของทุกไฟล์ในชั้นนี้ · เทสต์ล้ม = มีคนแก้ไฟล์ในชั้นนี้ที่โปรเจคปลายทางโดยตรง
- * วิธีแก้: ย้ายการแก้ไปทำที่ glass → commit → `pnpm backend:sync` ใน glass (ดู docs/api/shared-backend-layer.md §5)
- *
- * glass เป็นต้นแบบเอง (ไม่มี manifest) — ตรวจปลายทางด้วย `pnpm backend:check` แทน
+ * Keep the historical imported baseline intact. Per AGENTS.md, Black-Purple now owns
+ * its API standard: reviewed changes have a reason and checksum in projectOverrides.
+ * Both unchanged baseline files and overridden/new files remain checked for drift.
  */
 const ROOT = process.cwd();
 const MANIFEST = join(ROOT, "backend-layer.manifest.json");
@@ -22,17 +18,25 @@ interface BackendLayerManifest {
   commit: string;
   files: Record<string, string>;
   extensions: string[];
+  /** Reviewed Black-Purple changes supersede the historical glass snapshot. */
+  projectOverrides?: Record<string, { sha256: string; reason: string }>;
 }
 
 const sha256 = (path: string) =>
   createHash("sha256").update(readFileSync(path, "utf8").replace(/\r\n/g, "\n")).digest("hex");
 
-test("backend layer matches the glass manifest", { skip: IS_SOURCE && "glass คือต้นแบบ" }, () => {
+test("backend layer matches the baseline and documented project overrides", { skip: IS_SOURCE && "glass คือต้นแบบ" }, () => {
   assert.ok(existsSync(MANIFEST), "ไม่พบ backend-layer.manifest.json — รัน `pnpm backend:sync` ใน glass");
   const manifest = JSON.parse(readFileSync(MANIFEST, "utf8")) as BackendLayerManifest;
   const missing: string[] = [];
   const changed: string[] = [];
-  for (const [file, hash] of Object.entries(manifest.files)) {
+  const expected = { ...manifest.files };
+  for (const [file, override] of Object.entries(manifest.projectOverrides ?? {})) {
+    assert.ok(override.reason.trim(), `Missing reason for project override: ${file}`);
+    assert.match(override.sha256, /^[a-f0-9]{64}$/);
+    expected[file] = override.sha256;
+  }
+  for (const [file, hash] of Object.entries(expected)) {
     const path = join(ROOT, file);
     if (!existsSync(path)) missing.push(file);
     else if (sha256(path) !== hash) changed.push(file);
@@ -41,6 +45,6 @@ test("backend layer matches the glass manifest", { skip: IS_SOURCE && "glass ค
   assert.deepEqual(
     changed,
     [],
-    `ไฟล์ต่างจากต้นแบบ glass ${manifest.commit} — แก้ที่ glass แล้วซิงก์ (docs/api/shared-backend-layer.md §5):\n${changed.join("\n")}`,
+    `ไฟล์ต่างจาก baseline/Black-Purple override — ตรวจการเปลี่ยนแปลงและปรับ projectOverrides ตาม AGENTS.md:\n${changed.join("\n")}`,
   );
 });

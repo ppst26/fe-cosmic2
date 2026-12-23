@@ -49,8 +49,8 @@ export function HeroSection() {
               alt=""
               draggable={false}
               fetchPriority={!isClone && item === slides[0] ? "high" : "auto"}
-              loading="eager"
-              unoptimized
+              loading={!isClone && item === slides[0] ? "eager" : "lazy"}
+              sizes="(min-width: 1280px) calc(100vw - 660px), (min-width: 1024px) calc(100vw - 350px), calc(100vw - 24px)"
             />
           ))}
         </span>

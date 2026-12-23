@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React from "react";
 import { EmptyState } from "@/app/components/ui/StatusState";
-import { getLotteryRules } from "@/lib/lottery/rules";
-import { getLotteryRuleDoc } from "@/lib/lottery/rulesContent";
+import { useLotteryRules } from "@/app/hooks/api/lottery";
+import { ResourceGate } from "../ui/ResourceGate";
 import { valueClass } from "@/lib/semanticValue";
 import { formatBaht } from "./lotteryUtils";
 import { useLotteryI18n } from "./useLotteryI18n";
@@ -24,8 +24,9 @@ function BulletList({ items }: { items: string[] }) {
  */
 export function LotteryRulesContent({ marketSlug }: { marketSlug: string }) {
   const { t } = useLotteryI18n();
-  const rules = useMemo(() => getLotteryRules(marketSlug), [marketSlug]);
-  const doc = getLotteryRuleDoc(marketSlug);
+  const resource = useLotteryRules(marketSlug);
+  if (!resource.data) return <ResourceGate resource={resource}>{() => null}</ResourceGate>;
+  const { rules, doc } = resource.data;
 
   if (!rules) {
     return (
@@ -75,7 +76,7 @@ export function LotteryRulesContent({ marketSlug }: { marketSlug: string }) {
           {rules.rows.map((row) => (
             <li
               key={row.id}
-              className="flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] py-2 last:border-b-0"
+              className="flex items-center justify-between gap-3 rounded-lg bg-[var(--member-row)] px-3 py-2 even:bg-[var(--member-row-alt)]"
             >
               <span className="min-w-0 text-sm text-[var(--text-primary)]">{t(row.labelKey)}</span>
               <span className={`${valueClass("reward")} shrink-0`}>{t("board.payout", { rate: row.payoutRate })}</span>

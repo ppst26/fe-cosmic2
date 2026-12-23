@@ -61,9 +61,12 @@ export function GamingProvidersView({ categoryId }: GamingProvidersViewProps) {
         />
 
         {providerApi.error ? <button onClick={providerApi.refresh}>{en ? "Retry" : "ลองอีกครั้ง"}</button>
-          : !providerApi.data ? <p role="status">{en ? "Loading…" : "กำลังโหลด…"}</p>
+          : !providerApi.data ? <p role="status" className="sr-only">{en ? "Loading…" : "กำลังโหลด…"}</p>
           : !visibleProviders.length && <p role="status">{en ? "No providers found" : "ไม่พบค่ายเกม"}</p>}
         <div className="m-stagger grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8 xl:gap-2.5">
+          {!providerApi.data && !providerApi.error && Array.from({ length: 16 }, (_, index) => (
+            <div key={`loading-${index}`} aria-hidden="true" className="game-media-thumb aspect-square w-full bg-[var(--bg-surface)]" />
+          ))}
           {visibleProviders.map((entry) => (
             <div key={entry.key} className="relative min-w-0">
             <Link prefetch={entry.href.startsWith("/play/") ? false : undefined} href={entry.href} onClick={e => { if (entry.href.startsWith("/play/") && !requireAuth()) e.preventDefault(); }} className="group block min-w-0 no-underline">

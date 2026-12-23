@@ -40,8 +40,8 @@ export function ClassicPrice({ types, rows, change, back, submit, busy, closed, 
           </div>
           <div className="cb-prices text-xs"><span/><span>{en ? "Stake" : "ราคา"}</span>
             <span>{en ? "Rate" : "บาทละ"}</span><span>{en ? "To win" : "เรตชนะ"}</span></div>
-          {lines.map(row => <div key={row.number} className="cb-prices mt-1.5">
-            <b className="rounded-lg bg-[var(--surface-4)] py-2">{row.number}</b>
+          {lines.map(row => <div key={row.number} className="cb-prices cb-price-row mt-1.5">
+            <b className="rounded-lg bg-[var(--member-control)] py-2">{row.number}</b>
             <input type="number" inputMode="numeric" min={min} max={limit(t)} placeholder="0" disabled={busy}
               aria-label={(en ? "Stake " : "ราคา ") + row.number} aria-invalid={!!row.amount && invalid(row,t)}
               value={row.amount || ""} onChange={e => change(rows.map(r => r === row ? {...r, amount: Number(e.target.value)} : r))}/>

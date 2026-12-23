@@ -1,12 +1,11 @@
 import type { CategoryId } from "@/app/types/lobby";
 
-const MENU_ICON_BASE = "/assets/3d/menuicon";
-/** ชุดไอคอนใหม่ — public/menu-icon/*.webp (ใช้แทนชุดเดิมในรายการที่มีครบ) */
+/** ไอคอนเมนูจาก public/menu-icon/*.webp */
 const NEW_ICON_BASE = "/menu-icon";
 
 /**
  * ไอคอน 3D เมนู — แหล่งเดียวสำหรับ CategoryNav · MenuDrawer · sidebar desktop
- * ไฟล์อยู่ที่ public/menu-icon/ (ชุดใหม่) · รายการที่ยังไม่มีในชุดใหม่ใช้ public/assets/3d/menuicon/
+ * รายการที่ไม่มีไฟล์ชื่อตรงใช้รูปที่ใกล้เคียงในชุดเดียวกัน
  */
 export const MENU_ICON_SRC: Record<string, string> = {
   home: `${NEW_ICON_BASE}/home.webp`,
@@ -15,7 +14,7 @@ export const MENU_ICON_SRC: Record<string, string> = {
   fishing: `${NEW_ICON_BASE}/fish.webp`,
   sports: `${NEW_ICON_BASE}/sport.webp`,
   lottery: `${NEW_ICON_BASE}/lotto.webp`,
-  games: `${MENU_ICON_BASE}/games.avif`,
+  games: `${NEW_ICON_BASE}/card.webp`,
   cards: `${NEW_ICON_BASE}/card.webp`,
   profile: `${NEW_ICON_BASE}/profile.webp`,
   transactions: `${NEW_ICON_BASE}/history.webp`,
@@ -28,11 +27,11 @@ export const MENU_ICON_SRC: Record<string, string> = {
   gems: `${NEW_ICON_BASE}/diamond.webp`,
   referral: `${NEW_ICON_BASE}/refferal.webp`,
   coupon: `${NEW_ICON_BASE}/coupon.webp`,
-  ticket: `${MENU_ICON_BASE}/ticket.avif`,
+  ticket: `${NEW_ICON_BASE}/coupon.webp`,
   "reward-hub": `${NEW_ICON_BASE}/event.webp`,
-  "lucky-box": "/assets/3d/card-1-mobile.avif",
+  "lucky-box": `${NEW_ICON_BASE}/event.webp`,
   "random-card": `${NEW_ICON_BASE}/card.webp`,
-  "exchange-money": "/assets/check-in/diamon3.avif",
+  "exchange-money": `${NEW_ICON_BASE}/diamond.webp`,
   freespins: `${NEW_ICON_BASE}/slot.webp`,
 };
 

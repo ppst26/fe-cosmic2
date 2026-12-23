@@ -5,6 +5,9 @@ import useSWR, { unstable_serialize, useSWRConfig, type SWRConfiguration } from 
 import type { ApiError, ApiResult } from "@/lib/api/http";
 import { useAuth } from "@/app/components/auth/AuthProvider";
 import { resolveApiStatus, type ResourceStatus } from "./apiStatus";
+import { createPrefetchQueue } from "@/lib/network/prefetchQueue";
+
+const prefetchQueues = new WeakMap<object, ReturnType<typeof createPrefetchQueue>>();
 
 export type { ResourceStatus };
 
@@ -101,16 +104,31 @@ export function usePrefetchApi(targets: readonly PrefetchTarget[], enabled = tru
 
   useEffect(() => {
     if (!enabled || authLoading) return;
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    if (connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType ?? "")) return;
+    let cancelled = false;
+    let queue = prefetchQueues.get(cache);
+    if (!queue) {
+      queue = createPrefetchQueue(2);
+      prefetchQueues.set(cache, queue);
+    }
 
     const run = () => {
       for (const target of targets) {
         const scope = target.auth ? userId : "public";
         if (!scope) continue;
         const swrKey = [...target.key, scope];
-        if (cache.get(unstable_serialize(swrKey))?.data !== undefined) continue;
-        /** เขียนลง cache ตรง ๆ (ไม่ใช่ SWR preload) — preload เก็บแค่ promise ทำให้ตอน mount ยังขึ้นสถานะโหลด 1 จังหวะ */
-        unwrap(target.load)
-          .then((data) => mutate(swrKey, data, { revalidate: false }))
+        const serialized = unstable_serialize(swrKey);
+        if (cache.get(serialized)?.data !== undefined) continue;
+        queue!(serialized, async () => {
+          const current = cache.get(serialized);
+          if (cancelled || current?.data !== undefined || current?.isValidating) return;
+          const data = await unwrap(target.load);
+          // A foreground request or mutation may have completed while this warmed.
+          if (!cancelled && cache.get(serialized)?.data === undefined && !cache.get(serialized)?.isValidating) {
+            await mutate(swrKey, data, { revalidate: false });
+          }
+        })
           .catch(() => {
             /* พลาดตอนอุ่น — ตอนเปิดแท็บ useApi จะโหลดและแสดง error เอง */
           });
@@ -119,9 +137,9 @@ export function usePrefetchApi(targets: readonly PrefetchTarget[], enabled = tru
 
     if (typeof window.requestIdleCallback === "function") {
       const id = window.requestIdleCallback(run, { timeout: 1500 });
-      return () => window.cancelIdleCallback(id);
+      return () => { cancelled = true; window.cancelIdleCallback(id); };
     }
     const id = window.setTimeout(run, 300);
-    return () => window.clearTimeout(id);
+    return () => { cancelled = true; window.clearTimeout(id); };
   }, [targets, enabled, authLoading, userId, cache, mutate]);
 }

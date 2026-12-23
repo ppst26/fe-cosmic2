@@ -2,6 +2,7 @@
 
 import {
   fetchLotteryCatalog,
+  fetchLotteryRules,
   fetchLotteryHub,
   fetchLotteryPlayRounds,
   fetchLotteryResults,
@@ -13,6 +14,7 @@ import { useApi, usePrefetchApi, type PrefetchTarget } from "@/app/hooks/useApi"
 
 /** เนื้อหาหวย (สาธารณะ) — แคตตาล็อก · hub · รอบเปิดรับ · กระดานแทง */
 export const useLotteryCatalog = () => useApi(["lottery-catalog"], fetchLotteryCatalog);
+export const useLotteryRules = (slug: string) => useApi(["lottery-rules", slug], () => fetchLotteryRules(slug));
 export const useLotteryHub = () => useApi(["lottery-hub"], fetchLotteryHub);
 /** รอบของตลาด — อิงเวลาปัจจุบัน ดึงฝั่ง client เท่านั้น (ไม่มี SSR snapshot คนละเวลา) */
 export const useLotteryPlayRounds = (slug: string) =>

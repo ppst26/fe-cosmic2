@@ -67,15 +67,22 @@ export function PwaInstallProvider({ children }: { children: React.ReactNode }) 
         unregisterSerwistWorkers();
         return;
       }
-      void navigator.serviceWorker.register("/serwist/sw.js", { scope: "/", type: "module" });
+      // Installation must not compete with the first page's images and scripts.
+      // Prompt listeners are already attached; registration follows the load event.
+      if (document.readyState !== "complete") return;
+      void navigator.serviceWorker.register("/serwist/sw.js", { scope: "/", type: "module" }).catch(() => {
+        /* Offline/blocked registration: normal browsing remains available. */
+      });
     };
 
     syncWorker();
+    window.addEventListener("load", syncWorker, { once: true });
     media.addEventListener("change", syncWorker);
 
     return () => {
       window.removeEventListener("beforeinstallprompt", onPrompt);
       window.removeEventListener("appinstalled", onInstalled);
+      window.removeEventListener("load", syncWorker);
       media.removeEventListener("change", syncWorker);
     };
   }, []);

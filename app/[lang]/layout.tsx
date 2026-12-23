@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Noto_Sans_Thai, Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { lang } from "next/root-params";
 import { notFound } from "next/navigation";
 import "@/app/globals.css";
@@ -39,6 +40,16 @@ const notoSansThai = Noto_Sans_Thai({
   subsets: ["thai", "latin"],
   weight: "variable",
   variable: "--font-noto-sans-thai",
+  display: "swap",
+  preload: false,
+});
+
+// The active design uses this local Thai font. Preload its hashed asset instead
+// of discovering /cm2/thai.woff2 only after the global stylesheet has loaded.
+const cosmicThai = localFont({
+  src: "../../public/cm2/thai.woff2",
+  variable: "--font-cosmic-thai",
+  weight: "100 900",
   display: "swap",
 });
 
@@ -81,8 +92,6 @@ export const viewport: Viewport = {
   themeColor: "#060809",
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
 };
 
 /**
@@ -101,7 +110,7 @@ export default async function RootLayout({
     <html
       lang={locale}
       suppressHydrationWarning
-      className={`${notoSansThai.variable} ${geistSans.variable} ${geistMono.variable} ${localeFontClass(locale)} h-full antialiased`}
+      className={`${cosmicThai.variable} ${notoSansThai.variable} ${geistSans.variable} ${geistMono.variable} ${localeFontClass(locale)} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />

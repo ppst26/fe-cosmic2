@@ -3,7 +3,6 @@
 import React from "react";
 import dynamic from "next/dynamic";
 import { useIsDesktop } from "@/app/components/hub/useIsDesktop";
-import { DesktopHubModal } from "@/app/components/hub/DesktopHubModal";
 import { hrefToHubId } from "@/app/components/hub/hubModalRegistry";
 import { usePathname, useRouter } from "@/lib/i18n/navigation";
 import { useAuthUI } from "@/context/AuthUIContext";
@@ -14,6 +13,7 @@ import { FloatingControls } from "./FloatingControls";
 import { FeatureChromeProvider } from "./FeatureChromeContext";
 
 const FeatureDialogBackdrop = dynamic(() => import("./FeatureDialogBackdrop"), { ssr: false });
+const DesktopHubModal = dynamic(() => import("@/app/components/hub/DesktopHubModal").then(m => m.DesktopHubModal));
 
 /** หน้าฟีเจอร์แบบ standalone ที่ใช้ header + footer ชุดเดียวกัน (ไม่รวม lobby / lottery / play ซึ่งมี shell ของตัวเอง) */
 const FEATURE_PREFIXES = [

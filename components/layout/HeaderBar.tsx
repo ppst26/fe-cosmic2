@@ -28,13 +28,12 @@ import {
 import { useAuth } from "@/app/components/auth/AuthProvider";
 import { useNotificationFeed } from "@/app/hooks/api/account";
 import { useMenuUIOptional } from "@/context/MenuUIContext";
-import { MobileMenuDialog } from "@/components/MobileMenuDialog";
+import { MobileMenuDialog, DesktopMenuDrawer } from "./LazyMenus";
 import { useCouponUI } from "@/context/CouponUIContext";
 import { useAuthUI } from "@/context/AuthUIContext";
 import { useDeposit } from "@/context/DepositContext";
 import { useNotifications } from "@/app/components/notifications/NotificationProvider";
 import { NotificationBellButton } from "@/app/components/notifications/NotificationBellButton";
-import { DesktopMenuDrawer } from "@/components/layout/DesktopMenuDrawer";
 import { AnimatedMenuIcon } from "@/components/layout/AnimatedMenuIcon";
 import { useDesktopHubModal } from "@/app/components/hub/DesktopHubModalProvider";
 import { FeatureSearch } from "@/components/search/FeatureSearch";

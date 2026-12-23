@@ -161,7 +161,7 @@ export function HallOfFame({ datasets, className = "" }: HallOfFameProps) {
     <div className={`w-full space-y-3 select-none ${className}`}>
       <div className="flex items-center gap-2 px-1">
         <Crown className="h-5 w-5 text-zinc-400" aria-hidden="true" />
-        <h4 className="text-base sm:text-lg font-black text-white tracking-wide">Top Performance</h4>
+        <h2 className="text-base sm:text-lg font-black text-white tracking-wide">Top Performance</h2>
       </div>
 
       <div role="tablist" aria-label="Top Performance" className="inline-grid max-w-full grid-cols-2 gap-1 rounded-[var(--radius-control)] bg-[var(--bg-surface-2)] p-1">

@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowDownToLine, ArrowUpFromLine, Gem, LayoutGrid, Users } from "lucide-react";
-import { MobileMenuDialog } from "@/components/MobileMenuDialog";
+import { MobileMenuDialog } from "./LazyMenus";
 import Link, { useLocale } from "@/lib/i18n/navigation";
 import { useAuth } from "@/app/components/auth/AuthProvider";
 import { useOverlayLayer } from "@/app/hooks/useOverlayLayer";

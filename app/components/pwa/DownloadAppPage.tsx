@@ -106,7 +106,7 @@ export function DownloadAppPage() {
 
         {/* หัวหน้า: โลโก้ (ไฟล์) อยู่บนกลุ่มข้อความ จัดกึ่งกลาง */}
         <header className="flex flex-col items-center gap-1 text-center">
-          <Image src="/cosmic-dark.png" alt="cosmicbet" width={600} height={116} priority className="h-7 w-auto sm:h-9" />
+          <Image src="/cosmic-dark.png" alt="cosmicbet" width={600} height={116} sizes="(min-width:640px) 187px, 145px" className="h-7 w-auto sm:h-9" />
           <h1 className="m-0 text-lg font-bold leading-tight sm:text-2xl">{t("a2hs.page.title")}</h1>
           <p className="m-0 text-xs text-white/80 sm:text-sm">{t("a2hs.page.subtitle")}</p>
         </header>

@@ -107,7 +107,7 @@ export function LobbyPromotionsWidget({ className = "" }: { className?: string }
               className="object-cover transition-transform duration-300 group-hover:scale-[1.04]"
             />
           ) : null}
-          <span className="absolute left-2 top-2 z-10 rounded-md bg-[#ef1519] px-2 py-0.5 text-[10px] font-black tracking-wider text-white shadow">
+          <span className="absolute left-2 top-2 z-10 rounded-md bg-[#b91c1c] px-2 py-0.5 text-[10px] font-black tracking-wider text-white">
             {t("sidePanel.hot")}
           </span>
           <div className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-2 bg-gradient-to-t from-black/85 via-black/55 to-transparent px-3 pb-2.5 pt-8">

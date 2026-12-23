@@ -76,7 +76,7 @@ export function DesktopMenuDrawer({
 
   const rows: { id: string; label: string; icon: string; onClick: () => void }[] = [
     { id: "vip", label: "ระดับสมาชิก VIP", icon: "/menu-icon/vip.webp", onClick: () => go("/vip") },
-    { id: "commission", label: "รายได้คอมมิชชั่น", icon: "/menu-icon/casino.webp", onClick: () => go("/cashback") },
+    { id: "commission", label: "รายได้คอมมิชชั่น", icon: "/menu-icon/cashback.webp", onClick: () => go("/cashback") },
     { id: "referral", label: "แนะนำเพื่อน", icon: "/menu-icon/refferal.webp", onClick: () => go("/referral") },
     {
       id: "coupon",
@@ -93,9 +93,9 @@ export function DesktopMenuDrawer({
   const grid: { id: string; label: string; icon?: string; onClick: () => void }[] = [
     { id: "promo", label: "โปรโมชั่น", icon: "/menu-icon/promotion.webp", onClick: () => go("/promotions") },
     { id: "event", label: "กิจกรรม", icon: "/menu-icon/event.webp", onClick: () => go("/event") },
-    { id: "history", label: "ประวัติ", icon: "/menu-icon/card.webp", onClick: () => go("/transactions") },
-    { id: "profile", label: "โปรไฟล์", icon: "/menu-icon/vip.webp", onClick: () => go("/profile/account") },
-    { id: "cashback", label: "คืนยอด", icon: "/menu-icon/casino.webp", onClick: () => go("/cashback") },
+    { id: "history", label: "ประวัติ", icon: "/menu-icon/history.webp", onClick: () => go("/transactions") },
+    { id: "profile", label: "โปรไฟล์", icon: "/menu-icon/profile.webp", onClick: () => go("/profile/account") },
+    { id: "cashback", label: "คืนยอด", icon: "/menu-icon/cashback.webp", onClick: () => go("/cashback") },
     { id: "checkin", label: "เช็คอิน", icon: "/menu-icon/checkin.webp", onClick: () => go("/missions/check-in") },
     { id: "gems", label: "ร้านค้า Gems", icon: "/menu-icon/diamond.webp", onClick: () => go("/gems-store") },
     { id: "wheel", label: "วงล้อ", icon: "/menu-icon/wheel.webp", onClick: () => go("/wheel") },

@@ -42,6 +42,12 @@ export function useCarouselAutoplay(
     if (reducedMq.matches) return;
 
     const root = rootRef?.current ?? null;
+    let inViewport = !root;
+    const observer = root && typeof IntersectionObserver !== "undefined"
+      ? new IntersectionObserver(([entry]) => { inViewport = entry.isIntersecting; })
+      : null;
+    if (root && observer) observer.observe(root);
+    else inViewport = true;
     const hoverPause =
       window.matchMedia("(hover: hover) and (pointer: fine)").matches && root;
 
@@ -66,6 +72,7 @@ export function useCarouselAutoplay(
 
     const id = window.setInterval(() => {
       if (document.visibilityState === "hidden") return;
+      if (!inViewport) return;
       if (hoverPausedRef.current) return;
       if (Date.now() < pausedUntilRef.current) return;
       if (reducedMq.matches) return;
@@ -74,6 +81,7 @@ export function useCarouselAutoplay(
 
     return () => {
       window.clearInterval(id);
+      observer?.disconnect();
       if (hoverPause) {
         root.removeEventListener("pointerenter", pauseHover);
         root.removeEventListener("pointerleave", resumeHover);

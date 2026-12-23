@@ -67,6 +67,8 @@ const STATIC_IMAGE_SOURCES = [
 ] as const;
 
 const nextConfig: NextConfig = {
+  // Isolate production performance audits from the developer's running server.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   poweredByHeader: false,
   experimental: {
     /** root layout อยู่ใต้ app/[lang] — URL ที่ไม่ตรง route ใช้ app/global-not-found.tsx */
@@ -74,13 +76,12 @@ const nextConfig: NextConfig = {
   },
   images: {
     remotePatterns: imageRemotePatterns(),
-    /**
-     * ข้าม /_next/image — รูป public/ เป็น avif/webp อยู่แล้ว
-     * optimizer encode ใหม่ทุกใบตอน first hit (โดยเฉพาะ AVIF ไอคอนเมนู) ทำให้ทั้งหน้าช้า
-     */
-    unoptimized: true,
+    // Resize to the displayed size instead of sending desktop artwork to every phone.
+    // WebP avoids expensive AVIF encoding on cold requests; Next caches the variants.
+    formats: ["image/webp"],
+    minimumCacheTTL: 2592000,
     deviceSizes: [360, 640, 828, 1080, 1920],
-    imageSizes: [48, 96, 160, 256],
+    imageSizes: [32, 48, 64, 96, 160, 256],
   },
   async headers() {
     return [

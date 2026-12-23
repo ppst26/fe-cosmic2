@@ -1,7 +1,7 @@
 "use client";
 
 import { useIsDesktop } from "@/app/components/hub/useIsDesktop";
-import { LotteryHubContent } from "@/app/components/lottery/LotteryHubContent";
+import dynamic from "next/dynamic";
 import { useCosmicDesign } from "@/lib/theme";
 import React from "react";
 import { HeaderBar, Footer, CategoryNav, FloatingControls } from "@/components/layout";
@@ -12,6 +12,8 @@ import { useAuthUI } from "@/context/AuthUIContext";
 import { useDeposit } from "@/context/DepositContext";
 import { lobbyCategoryForPath } from "@/lib/gamingCategories";
 import type { LobbyContent } from "@/lib/api/lobby";
+
+const LotteryHubContent = dynamic(() => import("@/app/components/lottery/LotteryHubContent").then(m => m.LotteryHubContent));
 
 
 /**
