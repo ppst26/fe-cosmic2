@@ -275,16 +275,12 @@
   color: var(--tx-cal-fg);
 }
 
-.tx-calendar-dialog .tx-calendar-grid > span {
-  color: var(--tx-cal-muted);
-}
-
-[data-mode="dark"] .tx-calendar-dialog .tx-calendar-day:not(.is-outside):not(.is-in-range):not(.is-range-start) {
+[data-mode="dark"] .tx-calendar-dialog td:not(.is-outside):not(.is-selected) .tx-calendar-day {
   background: var(--tx-cal-day-bg);
   color: var(--tx-cal-fg);
 }
 
-[data-mode="dark"] .tx-calendar-dialog .tx-calendar-day.is-outside {
+[data-mode="dark"] .tx-calendar-dialog .is-outside .tx-calendar-day {
   background: color-mix(in srgb, #fff 5%, var(--tx-cal-day-bg));
   color: var(--tx-cal-day-outside-fg);
   opacity: 1;
@@ -303,15 +299,9 @@
   background: color-mix(in srgb, var(--tx-cal-fg) 6%, transparent);
 }
 
-.tx-calendar-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 0.25rem;
-}
-
 .tx-calendar-day {
   display: grid;
-  aspect-ratio: 1;
+  height: 2.25rem;
   place-items: center;
   border: 0;
   border-radius: 999px;
@@ -321,18 +311,17 @@
   cursor: pointer;
 }
 
-.tx-calendar-day.is-outside {
+.is-outside .tx-calendar-day {
   color: var(--text-muted);
   opacity: 0.55;
 }
 
-.tx-calendar-dialog .tx-calendar-day.is-in-range {
+.tx-calendar-dialog td.is-in-range .tx-calendar-day {
   background: var(--tx-cal-range-fill);
   color: var(--tx-cal-range-fg);
 }
 
-.tx-calendar-dialog .tx-calendar-day.is-range-start,
-.tx-calendar-dialog .tx-calendar-day.is-range-end {
+.tx-calendar-dialog .is-selected:not(.is-in-range) .tx-calendar-day {
   background: var(--tx-cal-endpoint-fill);
   color: var(--tx-cal-endpoint-fg);
 }

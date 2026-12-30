@@ -3,11 +3,10 @@
 import { useMemberDialog } from "@/app/hooks/useMemberDialog";
 import { usePresence } from "@/lib/usePresence";
 import React, { useMemo, useState } from "react";
+import { Calendar } from "@/components/ui/calendar";
 import {
   getMonthOptionLabels,
   getWeekdayShortLabels,
-  getCalendarMonthCells,
-  isSameDay,
   startOfDay,
 } from "@/app/lib/transactionDateUtils";
 import { CloseIcon } from "../ui/Icons";
@@ -46,6 +45,9 @@ export function TransactionDateRangeDialog({
   const [rangeEnd, setRangeEnd] = useState<Date | null>(to);
   const t = useT("transactions");
   const locale = useLocale();
+  const yearFormat = new Intl.DateTimeFormat(locale, { year: "numeric" });
+  const yearLabel = (year: number) =>
+    yearFormat.formatToParts(new Date(year, 0)).find(part => part.type === "year")?.value ?? String(year);
   const monthLabels = useMemo(() => getMonthOptionLabels(locale), [locale]);
   const weekdayLabels = useMemo(() => getWeekdayShortLabels(locale), [locale]);
 
@@ -59,8 +61,6 @@ export function TransactionDateRangeDialog({
       setRangeEnd(to);
     }
   }
-
-  const cells = useMemo(() => getCalendarMonthCells(viewMonth), [viewMonth]);
 
   const isOutOfBounds = (day: Date) =>
     (minDate !== undefined && day.getTime() < startOfDay(minDate).getTime()) ||
@@ -140,10 +140,10 @@ export function TransactionDateRangeDialog({
                 setViewMonth(new Date(viewMonth.getFullYear(), month, 1));
               }}
             >
-              <SelectTrigger aria-label={t("calendar.title")}>
+              <SelectTrigger aria-label={locale === "th" ? "เดือน" : "Month"}>
                 <SelectValue>{monthLabels[viewMonth.getMonth()]}</SelectValue>
               </SelectTrigger>
-              <SelectContent className="cosmic-select-content--calendar z-[130]">
+              <SelectContent className="cosmic-select-content--calendar">
                 {monthLabels.map((label, index) => (
                   <SelectItem key={label} value={String(index)}>
                     {label}
@@ -160,13 +160,13 @@ export function TransactionDateRangeDialog({
                 setViewMonth(new Date(year, viewMonth.getMonth(), 1));
               }}
             >
-              <SelectTrigger aria-label={t("calendar.title")}>
-                <SelectValue>{viewMonth.getFullYear()}</SelectValue>
+              <SelectTrigger aria-label={locale === "th" ? "ปี" : "Year"}>
+                <SelectValue>{yearLabel(viewMonth.getFullYear())}</SelectValue>
               </SelectTrigger>
-              <SelectContent className="cosmic-select-content--calendar z-[130]">
+              <SelectContent className="cosmic-select-content--calendar">
                 {years.map((year) => (
                   <SelectItem key={year} value={String(year)}>
-                    {year}
+                    {yearLabel(year)}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -174,44 +174,33 @@ export function TransactionDateRangeDialog({
           </div>
         </div>
 
-        <div className="tx-calendar-grid mb-1">
-          {weekdayLabels.map((day) => (
-            <span key={day} className="py-1 text-center text-xs font-medium">
-              {day}
-            </span>
-          ))}
-        </div>
-
-        <div className="tx-calendar-grid">
-          {cells.map(({ date, inMonth }) => {
-            const day = startOfDay(date);
-            const isStart = rangeStart && isSameDay(day, rangeStart);
-            const isEnd = rangeEnd && isSameDay(day, rangeEnd);
-            const inRange =
-              rangeStart &&
-              rangeEnd &&
-              day.getTime() >= rangeStart.getTime() &&
-              day.getTime() <= rangeEnd.getTime();
-
-            return (
-              <button
-                key={day.toISOString()}
-                type="button"
-                aria-label={onClearSingleDate ? day.toLocaleDateString(locale, { dateStyle: "medium" }) : undefined}
-                onClick={() => handleDayClick(day)}
-                disabled={isOutOfBounds(day)}
-                className={cn(
-                  "tx-calendar-day disabled:cursor-not-allowed disabled:opacity-30",
-                  !inMonth && "is-outside",
-                  inRange && !isStart && !isEnd && "is-in-range",
-                  (isStart || isEnd) && "is-range-start",
-                )}
-              >
-                {day.getDate()}
-              </button>
-            );
-          })}
-        </div>
+        <Calendar
+          mode="range"
+          month={viewMonth}
+          onMonthChange={setViewMonth}
+          hideNavigation
+          fixedWeeks
+          startMonth={minDate ?? new Date(years[0], 0)}
+          endMonth={maxDate ?? new Date(years[years.length - 1], 11)}
+          selected={{ from: rangeStart ?? undefined, to: rangeEnd ?? undefined }}
+          onSelect={(_, day) => handleDayClick(day)}
+          disabled={isOutOfBounds}
+          formatters={{ formatWeekdayName: day => weekdayLabels[day.getDay()] }}
+          labels={{
+            labelDayButton: day => day.toLocaleDateString(locale, { dateStyle: "medium" }),
+            labelGrid: day => day.toLocaleDateString(locale, { month: "long", year: "numeric" }),
+          }}
+          classNames={{
+            month_caption: "sr-only",
+            weekday: "flex-1 py-1 text-xs font-medium text-[var(--tx-cal-muted)]",
+            week: "mt-1 flex gap-1",
+            day: "min-w-0 flex-1 p-0",
+            day_button: "tx-calendar-day w-full disabled:cursor-not-allowed disabled:opacity-30",
+            outside: "is-outside",
+            selected: "is-selected",
+            range_middle: "is-in-range",
+          }}
+        />
 
         {onClearSingleDate ? (
           <button type="button" className="tx-calendar-cancel mt-4 !min-h-11 w-full text-sm"

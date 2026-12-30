@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { ChevronRight, Heart, LayoutGrid, ArrowDownToLine, ArrowUpFromLine } from "lucide-react";
+import { ChevronRight, Heart, LayoutGrid, ArrowDownToLine, ArrowUpFromLine, House, Zap, Flame, Fish, Trophy, Ticket, Spade } from "lucide-react";
 import { GAMING_CATEGORIES, lobbyCategoryForPath } from "@/lib/gamingCategories";
 import Link, { useLocale, usePathname, useRouter } from "@/lib/i18n/navigation";
 import { useT } from "@/lib/i18n/I18nProvider";
@@ -26,6 +26,8 @@ import { LobbyActivitiesWidget, LobbyPromotionsWidget } from "./JackpotSidebar";
 import { HotJackpotRecommend } from "./HotJackpotRecommend";
 import { MostOnlineSection } from "./MostOnlineSection";
 import { HomeScreenShortcutPromo } from "@/app/components/home/HomeScreenShortcutPromo";
+
+const categoryIcons = { home: House, casino: Zap, slots: Flame, fishing: Fish, sports: Trophy, lottery: Ticket, cards: Spade };
 
 const rows = {
   slots: { category:"slot", start:26, keys:["pgsoft","live22","royal","joker","ambgaming","fachai","afb1188_slot","jili","cq9","habanero","pragmatic_slot","ygr"] },
@@ -112,7 +114,7 @@ function useLobbyNavigation(items:CategoryItem[], active:string) {
     ["gems","ร้านค้าเพชร","Gems store",()=>openHub("gems-store")],
     ["coupon","คูปอง","Coupons",()=>{ if (requireAuth()) openCoupon(); }],
     ["rank","ระดับ VIP","VIP",()=>openHub("vip")],
-    ["promotions","โปรโมชั่น","Promos",()=>openHub("promotions")],
+    ["promotions","โปรโมชั่น","Promos",()=>router.push("/promotions")],
     ["cashback","คืนยอด","Cashback",()=>openHub("cashback")],
     ["activities","กิจกรรม","Activities",()=>openHub("activities")],
   ] as const;
@@ -121,12 +123,16 @@ function useLobbyNavigation(items:CategoryItem[], active:string) {
     return <button key={icon} className={icon === "wheel" && wheel ? "tile current" : "tile"} aria-current={icon === "wheel" && wheel ? "page" : undefined} onClick={() => click()}><Image alt="" className={quick?"":"symbol"} src={MENU_ICON_SRC[icon]} width={48} height={48} sizes={quick ? "48px" : "32px"}/>{en?label:th}</button>;
   }
   const quickActions = [7,0,3,1].map(index => shortcut(index, true));
-  const categories = items.map(cat => <button key={cat.id}
-    aria-current={cat.id === active ? "page" : undefined}
-    className={"tile cat"+(cat.id === active?" current":"")}
-    onClick={() => cat.id === "home" && home ? window.scrollTo({top:0,behavior:"smooth"}) : router.push(cat.href, {scroll:cat.id === "home" || cat.id === "lottery"})}>
-    <Image alt="" className="symbol" src={getCategoryMenuIconSrc(cat.id)} width={32} height={32} sizes="32px"/>{t(cat.labelKey)}
-  </button>);
+  const categories = items.map(cat => {
+    const Icon = categoryIcons[cat.id];
+    return <button key={cat.id}
+      aria-current={cat.id === active ? "page" : undefined}
+      className={"tile cat"+(cat.id === active?" current":"")}
+      onClick={() => cat.id === "home" && home ? window.scrollTo({top:0,behavior:"smooth"}) : router.push(cat.href, {scroll:cat.id === "home" || cat.id === "lottery"})}>
+      <Image alt="" className="symbol" src={getCategoryMenuIconSrc(cat.id)} width={32} height={32} sizes="32px"/>
+      <Icon className="category-line-icon" size={20} aria-hidden />{t(cat.labelKey)}
+    </button>;
+  });
   const sidebar = <aside className="side hidden lg:block" aria-label={en ? "Main navigation" : "เมนูหลัก"}>
         {categories}<hr/>{[0,1,2,3,4,5].map(i=>shortcut(i))}
         <button className="tile offer mt-4" onClick={()=>openHub("vip")}><Image alt="" className="symbol" src={MENU_ICON_SRC.rank} width={64} height={64} sizes="64px"/><b>{en?"Upgrade VIP":"อัปเกรด VIP"}</b><small>{en?"View privileges":"ดูสิทธิพิเศษ"}</small></button>

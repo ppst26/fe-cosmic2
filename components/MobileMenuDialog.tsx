@@ -6,6 +6,7 @@ import React from "react";
 import { useMemberDialog } from "@/app/hooks/useMemberDialog";
 import Image from "next/image";
 import { useDesktopHubModal } from "@/app/components/hub/DesktopHubModalProvider";
+import { HubNavLink } from "@/app/components/hub/HubNavLink";
 import Link from "@/lib/i18n/navigation";
 import { useRouter } from "@/lib/i18n/navigation";
 import {
@@ -221,7 +222,7 @@ export function MobileMenuDialog({
       Icon: Gift,
       action: () => {
         onClose();
-        openHub("promotions");
+        router.push("/promotions");
       },
     },
     {
@@ -401,7 +402,7 @@ export function MobileMenuDialog({
         {/* Member Status Pill if Logged In */}
         {isLoggedIn && (
           <div className="menu-account flex items-center justify-between gap-2 rounded-[var(--radius-panel)] p-3">
-            <Link href="/profile/account" onClick={onClose}
+            <HubNavLink href="/profile/account" onClick={onClose}
               className="flex min-w-0 cursor-pointer items-center gap-2.5 transition-opacity hover:opacity-85"
             >
               <div className="relative h-6 w-6 shrink-0">
@@ -421,7 +422,7 @@ export function MobileMenuDialog({
                   ฿{(wallet.data?.amount ?? 0).toFixed(2)}
                 </span>
               </div>
-            </Link>
+            </HubNavLink>
             <button
               type="button"
               onClick={openLogoutConfirm}

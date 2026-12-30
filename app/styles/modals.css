@@ -128,7 +128,7 @@
   font-size: 0.875rem;
   font-weight: 600;
   border: none;
-  border-radius: 0.75rem;
+  border-radius: var(--radius-pill);
 }
 
 .modal-action-row > .button-dark-purple:hover,

@@ -98,7 +98,7 @@ function PromotionDetailBody({ content }: { content: PromotionDetailContent }) {
 
   return (
     <>
-      <article className="m-dialog-panel mx-auto w-full max-w-[560px] overflow-hidden rounded-[26px] border-0 lg:grid lg:max-w-none lg:grid-cols-2 lg:items-start lg:rounded-md">
+      <article className="promotion-detail-card member-content bg-[var(--member-shell)] mx-auto w-full max-w-[560px] overflow-hidden rounded-[26px] border-0 lg:grid lg:max-w-none lg:grid-cols-2 lg:items-start lg:rounded-md">
         {content.bannerSrc ? (
           <Image
             src={content.bannerSrc}
@@ -113,13 +113,13 @@ function PromotionDetailBody({ content }: { content: PromotionDetailContent }) {
 
         <div className="space-y-4 p-5 lg:flex lg:flex-col lg:p-8">
           <div className="space-y-1.5">
-            <span className="badge-pill-accent inline-flex items-center gap-1.5 px-3 py-1 text-xs font-black">
+            <span className="primary-badge rounded-full inline-flex items-center gap-1.5 px-3 py-1 text-xs font-black">
               <Sparkles className="w-3.5 h-3.5" />
               {t("detail.heading")}
             </span>
-            <h2 className="text-lg font-black text-white sm:text-xl">{title}</h2>
+            <h2 className="text-lg font-black text-[var(--text-primary)] sm:text-xl">{title}</h2>
             {content.bannerSubtitle ? (
-              <p className="text-xs leading-relaxed text-zinc-300 sm:text-sm">
+              <p className="text-xs leading-relaxed text-[var(--member-secondary)] sm:text-sm">
                 {withoutEmoji(content.bannerSubtitle)}
               </p>
             ) : null}
@@ -130,17 +130,17 @@ function PromotionDetailBody({ content }: { content: PromotionDetailContent }) {
             return (
               <div
                 key={`${block.title}-${index}`}
-                className="space-y-2 rounded-2xl border border-white/[0.04] p-3.5 surface"
+                className="space-y-2 rounded-2xl p-3.5 surface"
               >
-                <span className="flex items-center gap-1.5 text-xs font-extrabold text-white">
-                  <ShieldCheck className="h-4 w-4 shrink-0 text-zinc-400" />
+                <span className="flex items-center gap-1.5 text-xs font-extrabold text-[var(--text-primary)]">
+                  <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--member-secondary)]" />
                   {withoutEmoji(block.title)}
                 </span>
                 {block.description ? (
-                  <p className="text-xs leading-relaxed text-zinc-400">{withoutEmoji(block.description)}</p>
+                  <p className="text-xs leading-relaxed text-[var(--member-secondary)]">{withoutEmoji(block.description)}</p>
                 ) : null}
                 {bullets && bullets.length > 0 ? (
-                  <ul className="list-inside list-disc space-y-1.5 text-xs text-zinc-400">
+                  <ul className="list-inside list-disc space-y-1.5 text-xs text-[var(--member-secondary)]">
                     {bullets.map((line) => (
                       <li key={line} className="leading-relaxed">
                         {line}
@@ -152,7 +152,7 @@ function PromotionDetailBody({ content }: { content: PromotionDetailContent }) {
             );
           })}
 
-          <p className="text-[11px] leading-relaxed text-zinc-500">{withoutEmoji(content.footerNote)}</p>
+          <p className="text-[11px] leading-relaxed text-[var(--member-secondary)]">{withoutEmoji(content.footerNote)}</p>
 
           <div className="flex justify-center pt-1 lg:mt-auto lg:justify-end lg:pt-3">
             <button

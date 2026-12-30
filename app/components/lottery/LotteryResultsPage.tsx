@@ -170,7 +170,6 @@ export function LotteryResultsPage() {
   const visible = groups.filter(g=>product || category==="all" || g.id===category);
   return (
     <div className="lottery-results flex min-w-0 flex-col gap-4 px-3 pt-3 lg:px-0 lg:pt-0">
-      <LotteryToolbar active="results"/>
       <div className="lotto-box">
       <header className="mb-3 flex flex-col gap-1">
         {isToday && <span className="self-end rounded-full bg-[var(--surface-4)] px-3 -mb-6 text-[var(--t-active)]">{t("resultsPage.today")}</span>}
@@ -184,18 +183,23 @@ export function LotteryResultsPage() {
         <button type="button" aria-label={t("resultsPage.prevDay")} disabled={date<=bounds.min}
           className="flex h-11 items-center gap-1 rounded-[var(--radius-control)] bg-[var(--bg-surface-2)] px-2 text-xs disabled:opacity-40"
           onClick={()=>goTo(shiftIsoDate(date,-1))}><ChevronLeft size={16}/>{t("resultsPage.prevDay")}</button>
-        <LotteryDatePicker bounds={bounds} value={date} label={isToday ? t("resultsPage.today")+" · "+shortDateLabel : shortDateLabel} onSelect={goTo}/>
+        <span className="min-w-0 flex-1 truncate text-center text-sm font-semibold">{shortDateLabel}</span>
         <button type="button" aria-label={t("resultsPage.nextDay")} disabled={date>=bounds.max}
           className="flex h-11 items-center gap-1 rounded-[var(--radius-control)] bg-[var(--bg-surface-2)] px-2 text-xs disabled:opacity-40"
           onClick={()=>goTo(shiftIsoDate(date,1))}>{t("resultsPage.nextDay")}<ChevronRight size={16}/></button>
       </section>
 
       </div>
-      {product ? <Link className="lottery-result-chip" href="/lottery/results">{en ? "View all markets" : "ดูทุกหวย"}</Link> :
-        <div className="lotto-pills" role="group" aria-label={t("resultsPage.filterAria")}>
-          {[{id:"all",label:en?"All":"ทั้งหมด",count:allDraws},...groups].map(g=>
-            <button key={g.id} aria-pressed={category===g.id} onClick={()=>setCategory(g.id)}>{g.label} {g.count}</button>)}
-        </div>}
+      <div className="lottery-filter-row">
+        {product ? <Link className="lottery-result-chip" href="/lottery/results">{en ? "View all markets" : "ดูทุกหวย"}</Link> :
+          <div className="lotto-pills" role="group" aria-label={t("resultsPage.filterAria")}>
+            {[{id:"all",label:en?"All":"ทั้งหมด",count:allDraws},...groups].map(g=>
+              <button key={g.id} aria-pressed={category===g.id} onClick={()=>setCategory(g.id)}>{g.label} {g.count}</button>)}
+          </div>}
+        <LotteryToolbar active="results">
+          <LotteryDatePicker iconOnly bounds={bounds} value={date} label={t("resultsPage.pickDate")} onSelect={goTo} />
+        </LotteryToolbar>
+      </div>
       {!results.data ? (
         results.error ? (
           <EmptyState variant="card" title={t("resultsPage.loadError")} description="" />

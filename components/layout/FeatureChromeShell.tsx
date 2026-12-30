@@ -19,7 +19,6 @@ const DesktopHubModal = dynamic(() => import("@/app/components/hub/DesktopHubMod
 const FEATURE_PREFIXES = [
   "/cashback",
   "/event",
-  "/promotions",
   "/search",
   "/transactions",
   "/vip",

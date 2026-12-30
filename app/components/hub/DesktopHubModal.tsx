@@ -13,9 +13,6 @@ import { useT } from "@/lib/i18n/I18nProvider";
 const ActivitiesHubPageContent = dynamic(() =>
   import("@/app/components/activities/ActivitiesHubPageContent").then((m) => m.ActivitiesHubPageContent),
 );
-const PromotionsHubPageContent = dynamic(() =>
-  import("@/app/components/promotions/PromotionsHubPageContent").then((m) => m.PromotionsHubPageContent),
-);
 const CashbackPageContent = dynamic(() =>
   import("@/app/components/cashback/CashbackPageContent").then((m) => m.CashbackPageContent),
 );
@@ -58,7 +55,6 @@ function HubModalBody({
 }) {
   return (
     <>
-      {hubId === "promotions" ? <PromotionsHubPageContent /> : null}
       {hubId === "activities" ? <ActivitiesHubPageContent /> : null}
       {hubId === "cashback" ? (
         <CashbackPageContent
@@ -123,7 +119,7 @@ export function DesktopHubModal({ hubId, options, onClose, children }: DesktopHu
 
   const size = hubId ? getHubSheetSize(hubId) : "compact";
   const panelClassName =
-    hubId === "account" ? "md:max-w-[min(92vw,480px)] md:h-[min(90dvh,680px)]"
+    hubId === "account" ? "self-center max-w-[min(92vw,480px)] rounded-[24px] md:max-w-[min(92vw,480px)] md:h-[min(90dvh,680px)]"
       : hubId === "transactions" || hubId === "vip" ? "md:max-w-[min(94vw,1040px)] md:h-[min(92dvh,752px)]"
       : size === "wide"
       ? "md:max-w-[min(94vw,1040px)] md:min-h-[min(70dvh,560px)]"

@@ -45,7 +45,7 @@ export function ClassicPrice({ types, rows, change, back, submit, busy, closed, 
             <input type="number" inputMode="numeric" min={min} max={limit(t)} placeholder="0" disabled={busy}
               aria-label={(en ? "Stake " : "ราคา ") + row.number} aria-invalid={!!row.amount && invalid(row,t)}
               value={row.amount || ""} onChange={e => change(rows.map(r => r === row ? {...r, amount: Number(e.target.value)} : r))}/>
-            <span>x {t.rate}</span><b className="break-all text-[var(--success)]">{money(row.amount * t.rate)}</b>
+            <span>x {t.rate}</span><b className="wrap-anywhere text-[var(--member-success)]">{money(row.amount * t.rate)}</b>
             <RemoveRow row={row} disabled={busy} remove={() => rows.length === 1 ? (change([]), back()) : change(rows.filter(r => r !== row))}/>
           </div>)}
         </section>;

@@ -17,7 +17,7 @@ import {
 
 const labelClass = "block text-xs font-semibold text-zinc-300 mb-1.5";
 const fieldClass =
-  "flex items-center min-h-12 px-3.5 bg-[var(--bg-app)] border-0 rounded-2xl focus-within:ring-2 focus-within:ring-purple-500/50 transition-all w-full";
+  "flex items-center min-h-12 px-3.5 auth-field rounded-2xl transition-colors w-full";
 const inputClass =
   "w-full bg-transparent text-sm text-white placeholder-zinc-500 outline-none";
 

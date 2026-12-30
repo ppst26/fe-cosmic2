@@ -204,3 +204,11 @@
 .category-bg-page[data-category="sport"] { --category-hero-bg: url("/bg/sport.webp"); }
 .category-bg-page[data-category="card"] { --category-hero-bg: url("/bg/card.webp"); }
 .category-bg-page[data-category="lottery"] { --category-hero-bg: url("/bg/lotto.webp"); }
+
+html[data-theme][data-mode="light"] {
+  .gaming-list-bar, .gaming-filter-sidebar {background:var(--member-shell);border-color:transparent}
+  .gaming-list-bar :is(form,a), .gaming-filter-sidebar :is(.gaming-filter-bar,.card-head,.gaming-filter-result) {
+    background:var(--member-control);color:var(--text-primary)
+  }
+  .gaming-list-bar h2 + span {color:var(--member-secondary);font-weight:600}
+}

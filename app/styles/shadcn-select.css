@@ -56,13 +56,14 @@
   --cosmic-select-highlight: #ececf0;
   --cosmic-select-checked-bg: #5a5a62;
   --cosmic-select-checked-fg: #f7f7f8;
-  z-index: 95;
+  z-index: 400;
+  max-width: calc(100vw - 1rem);
   overflow: hidden;
   border-radius: var(--radius-panel);
   border: 1px solid var(--border-default);
   background: var(--card-solid);
   color: var(--text-primary);
-  box-shadow: 0 12px 40px rgb(0 0 0 / 0.22);
+  box-shadow: none;
 }
 
 .cosmic-select-content--popper {

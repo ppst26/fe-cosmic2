@@ -22,6 +22,7 @@ function toSafeInternalHref(href: string | null): string | null {
  */
 export default function LotterySlipSummaryPage() {
   const t = useT("lottery");
+  const common = useT("common");
   const urlParams = useParams();
   const searchParams = useSearchParams();
   const slipId = (urlParams?.slipId as string) || "";
@@ -35,15 +36,23 @@ export default function LotterySlipSummaryPage() {
 
   useEffect(() => {
     let cancelled = false;
-    void fetchMemberSlip(slipId)
-      .catch(() => null)
-      .then((data) => {
-        if (!cancelled) setFetched({ id: slipId, slip: data });
-      });
+    let timer: number | undefined;
+    // A newly accepted slip can take a moment to be readable. Retry only the GET.
+    async function load(attempt: number) {
+      const data = await fetchMemberSlip(slipId).catch(() => null);
+      if (cancelled) return;
+      if (!data && continuePlayHref && attempt < 2) {
+        timer = window.setTimeout(() => void load(attempt + 1), 400 * (attempt + 1));
+        return;
+      }
+      setFetched({ id: slipId, slip: data });
+    }
+    void load(0);
     return () => {
       cancelled = true;
+      window.clearTimeout(timer);
     };
-  }, [slipId]);
+  }, [slipId, continuePlayHref]);
 
   const loading = fetched?.id !== slipId;
   const slip = loading ? null : fetched.slip;
@@ -62,8 +71,9 @@ export default function LotterySlipSummaryPage() {
         <EmptyState
           className="mt-4"
           variant="card"
-          title={t("slips.notFoundTitle")}
-          description={t("slips.notFoundDescription")}
+          title={t(continuePlayHref ? "slips.loadError" : "slips.notFoundTitle")}
+          description={continuePlayHref ? t("summary.slipId", { id: slipId.slice(0, 8) }) : t("slips.notFoundDescription")}
+          secondaryAction={{ label: common("retry"), onClick: () => window.location.reload() }}
           primaryAction={{ label: t("slips.viewAll"), href: "/lottery/slips" }}
         />
       )}

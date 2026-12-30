@@ -5,7 +5,6 @@ import type { MessageKey } from "@/lib/i18n/messages";
 
 /** หมวด hub ที่เปิดเป็น modal บน desktop (lg+) */
 export type DesktopHubId =
-  | "promotions"
   | "activities"
   | "cashback"
   | "gems-store"
@@ -24,7 +23,6 @@ export interface OpenHubOptions {
 
 /** หัวข้อ hub modal — key ใน dictionary nav (render ด้วย useT("nav")) */
 export const HUB_MODAL_TITLE_KEYS: Record<DesktopHubId, MessageKey<"nav">> = {
-  promotions: "hub.promotions",
   activities: "hub.activities",
   cashback: "hub.cashback",
   "gems-store": "hub.gemsStore",
@@ -38,7 +36,6 @@ export const HUB_MODAL_TITLE_KEYS: Record<DesktopHubId, MessageKey<"nav">> = {
 
 /** ไอคอน 3D นำหน้าหัวข้อ hub modal บน desktop — อ้าง menuIconAssets */
 export const HUB_MODAL_ICON_IDS: Record<DesktopHubId, string> = {
-  promotions: "promotions",
   activities: "activities",
   cashback: "cashback",
   "gems-store": "gems",
@@ -51,7 +48,6 @@ export const HUB_MODAL_ICON_IDS: Record<DesktopHubId, string> = {
 };
 
 const PATH_TO_HUB: Record<string, DesktopHubId> = {
-  "/promotions": "promotions",
   "/event": "activities",
   "/cashback": "cashback",
   "/gems-store": "gems-store",
@@ -137,7 +133,6 @@ export function hubRequiresAuth(id: DesktopHubId): boolean {
 
 /** Hub ที่ใช้ responsive sheet แบบคูปอง/ฝาก-ถอน (ไม่ใช่ modal hub กลางจอแบบเดิม) */
 export const RESPONSIVE_SHEET_HUB_IDS: ReadonlySet<DesktopHubId> = new Set([
-  "promotions",
   "activities",
   "cashback",
   "gems-store",
@@ -165,7 +160,6 @@ export function getHubSheetSize(
   }
   if (
     id === "referral" ||
-    id === "promotions" ||
     id === "activities" ||
     id === "transactions" ||
     id === "vip"

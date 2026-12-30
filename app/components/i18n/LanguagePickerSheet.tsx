@@ -50,24 +50,24 @@ export function LanguagePickerSheet({ isOpen, onClose }: LanguagePickerSheetProp
         {LOCALES.map((code) => {
           const selected = code === current;
           return (
-            <li key={code}>
+            <li key={code} className="min-w-0">
               <button
                 type="button"
                 lang={code}
                 aria-pressed={selected}
                 onClick={() => select(code)}
                 className={cn(
-                  "flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-2xl border-2 border-transparent bg-[var(--bg-surface)] px-3.5 py-2.5 text-left outline-none transition-colors hover:bg-[var(--bg-surface-2)] focus-visible:border-[var(--brand-violet-500)]",
-                  feature && "min-h-0 h-[52px] py-1.5",
-                  selected && "border-[var(--brand-violet-500)] bg-[var(--bg-surface-2)]",
+                  "language-option flex h-full min-h-14 w-full cursor-pointer items-center gap-2 rounded-2xl border-0 px-3 py-2.5 text-left transition-colors",
+                  feature && "min-h-[52px] py-1.5",
+                  selected ? "primary-badge" : "text-[var(--text-primary)]",
                 )}
               >
                 <LocaleFlag locale={code} className="h-8 w-8" />
-                <span className="min-w-0 flex-1 truncate text-base font-medium text-white">
+                <span className="min-w-0 flex-1 text-sm font-semibold leading-snug [overflow-wrap:anywhere]">
                   {LOCALE_LABELS[code].native}
                 </span>
                 {selected ? (
-                  <Check className="h-5 w-5 shrink-0 text-zinc-400" aria-hidden />
+                  <Check className="h-5 w-5 shrink-0" aria-hidden />
                 ) : null}
               </button>
             </li>

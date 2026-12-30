@@ -1,7 +1,14 @@
-import { localizedRedirect } from "@/lib/i18n/server";
-import { OVERLAY_HUB_KEY, OVERLAY_LAYER_KEY } from "@/lib/overlayUrl";
+"use client";
 
-export default async function PromotionsPage() {
-  const query = new URLSearchParams({ [OVERLAY_LAYER_KEY]: "hub", [OVERLAY_HUB_KEY]: "promotions" });
-  return localizedRedirect(`/?${query}`);
+import { LoggedInStandaloneShell } from "@/components/layout/LoggedInStandaloneShell";
+import { PromotionsHubPageContent } from "@/app/components/promotions/PromotionsHubPageContent";
+import { useT } from "@/lib/i18n/I18nProvider";
+
+export default function PromotionsPage() {
+  const t = useT("promotions");
+  return (
+    <LoggedInStandaloneShell title={t("title")} breadcrumbLabel={t("title")} backHref="/" activeCat="home">
+      <PromotionsHubPageContent />
+    </LoggedInStandaloneShell>
+  );
 }

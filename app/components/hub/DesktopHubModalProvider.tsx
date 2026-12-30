@@ -67,13 +67,18 @@ export function DesktopHubModalProvider({ children }: { children: React.ReactNod
       return;
     }
     const hubId = searchParams.get(OVERLAY_HUB_KEY);
+    if (hubId === "promotions") {
+      setState(null);
+      router.replace(searchParams.get("tab") === "mine" ? "/promotions?tab=mine" : "/promotions");
+      return;
+    }
     if (!isDesktopHubId(hubId)) {
       setState(null);
       return;
     }
-    /** ข้อมูลบัญชี / VIP — modal เฉพาะ desktop · มือถือใช้หน้า stand-alone */
+    /** หน้าแรกเปิดโปรไฟล์ใน modal ทุกขนาดจอ */
     if (typeof window !== "undefined" && !getIsDesktopViewport()) {
-      if (hubId === "account") {
+      if (hubId === "account" && pathname !== "/") {
         setState(null);
         router.replace("/profile/account", { scroll: false });
         return;
@@ -120,7 +125,7 @@ export function DesktopHubModalProvider({ children }: { children: React.ReactNod
         return;
       }
       if (typeof window !== "undefined" && !getIsDesktopViewport()) {
-        if (id === "account") {
+        if (id === "account" && pathname !== "/") {
           router.push("/profile/account");
           return;
         }

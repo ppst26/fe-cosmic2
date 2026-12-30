@@ -160,7 +160,7 @@ export function CouponModal({ isOpen, onClose }: CouponModalProps) {
                   maxLength={COUPON_CODE_MAX_LENGTH}
                   autoComplete="off"
                   autoFocus
-                  className="w-full h-12 rounded-xl bg-[var(--bg-nav)] border-0 px-4 text-[15px] font-bold text-white placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-purple-500/50 uppercase font-mono tracking-wider transition-all"
+                  className="w-full h-12 rounded-xl bg-[var(--member-control)] border-0 px-4 text-[15px] font-bold text-[var(--text-primary)] placeholder:text-[var(--member-secondary)] focus:bg-[var(--member-heading)] uppercase font-mono tracking-wider transition-all"
                 />
                 {code && (
                   <button

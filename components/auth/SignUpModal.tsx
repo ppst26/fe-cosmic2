@@ -41,7 +41,7 @@ const EMPTY_STEP_TWO: SignUpStepTwoData = {
 
 const labelClass = "block text-xs font-semibold text-zinc-300 mb-1.5";
 const fieldClass =
-  "flex items-center h-12 px-3.5 bg-[var(--bg-app)] border-0 rounded-2xl focus-within:ring-2 focus-within:ring-purple-500/50 transition-all";
+  "flex items-center h-12 px-3.5 auth-field rounded-2xl transition-colors";
 const inputClass =
   "w-full bg-transparent text-sm text-white placeholder-zinc-500 outline-none";
 
@@ -217,7 +217,7 @@ export function SignUpModal({ isOpen, onClose, onLoginClick }: SignUpModalProps)
             resetForm();
             onClose();
           }}
-          className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer transition-colors"
+          className="member-dialog-close absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer transition-colors"
           aria-label={feature ? en ? "Close registration" : "ปิดหน้าสมัครสมาชิก" : "ปิด"}
         >
           ✕

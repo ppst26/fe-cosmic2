@@ -8,6 +8,19 @@
 .lotto-nav a,.lotto-pills button,.lotto-go,.lotto-time {
   justify-content:center;min-height:40px;padding:6px 14px;font-weight:650;line-height:1.25
 }
+.lottery-filter-row {display:flex;align-items:center;gap:12px;min-width:0}
+.lottery-filter-row .lotto-nav {margin-inline-start:auto;flex:none;padding:0;gap:8px;background:transparent}
+.lottery-filter-row .lotto-nav a {min-height:44px;white-space:nowrap;text-decoration:none}
+.lottery-date-trigger {
+  display:grid;place-items:center;width:44px;height:44px;flex:none;
+  border:0;border-radius:12px;background:var(--member-shell);color:var(--text-primary);cursor:pointer
+}
+.lottery-date-trigger:is(:hover,[data-state="open"]) {color:var(--t-active)}
+@media (max-width:767px) {
+  .lottery-filter-row {flex-direction:column;align-items:stretch;gap:8px}
+  .lottery-filter-row .lotto-nav {margin-inline-start:0}
+  .lottery-filter-row .lotto-nav a {flex:1;min-width:0}
+}
 .lotto-pills {overflow-x:auto;scrollbar-width:none;gap:6px}
 .lotto-pills button {border-radius:99px;font-size:14px;white-space:nowrap}
 .lotto-nav a[aria-current],.lotto-pills button[aria-pressed=true],.lotto-market:not([data-state=closed]) .lotto-go {
@@ -20,6 +33,22 @@
 .lotto-group h2 {font-size:18px;font-weight:700;color:var(--text-primary)}
 .lotto-group h2:before {content:"";width:4px;height:20px;border-radius:4px;background:var(--t-active)}
 .lotto-group b {color:var(--success)}
+html[data-theme][data-mode="light"] {
+  .lotto-nav {background:transparent}
+  .lottery-history button[aria-haspopup="dialog"] {background:var(--member-shell)}
+  .lottery-results .lotto-box section button, .lottery-results .lotto-box header > span.rounded-full {background:var(--member-control);color:var(--text-primary)}
+  .lottery-results .lotto-box header p b {color:var(--member-success)}
+  .lotto-nav a:not([aria-current]), .lotto-nav .cosmic-select-trigger, .lotto-search,
+  .lotto-pills button[aria-pressed=false], .lotto-tabs, .lotto-group > span {
+    background:var(--member-shell);color:var(--text-primary)
+  }
+  .lotto-group > span {padding:3px 9px;border-radius:99px;font-size:12px}
+  .lotto-group b {color:var(--member-success)}
+  .lotto-tabs button[aria-pressed=true] {background:var(--primary-gradient);color:var(--primary-text)}
+  .lotto-market[data-state=open] .lotto-badge {background:var(--member-success-bg);color:var(--member-success)}
+  .lotto-market[data-state=soon] .lotto-badge {background:var(--member-pending-bg);color:var(--member-pending)}
+  .lotto-market[data-state=closed] .lotto-badge {background:var(--member-heading);color:var(--member-secondary)}
+}
 .lottery-hub {container-type:inline-size}
 .lotto-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @container (min-width:560px){.lotto-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}

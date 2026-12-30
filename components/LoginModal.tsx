@@ -90,7 +90,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
         <button
           aria-label={feature ? (en ? "Close login" : "ปิดหน้าเข้าสู่ระบบ") : undefined}
           onClick={onClose}
-          className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer transition-colors"
+          className="member-dialog-close absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer transition-colors"
         >
           ✕
         </button>
@@ -107,7 +107,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
             <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
               {t("fields.phone")}
             </label>
-            <div className="flex items-center gap-2.5 h-12 px-3.5 bg-[var(--bg-app)] border-0 rounded-2xl focus-within:ring-2 focus-within:ring-purple-500/50 transition-all">
+            <div className="flex items-center gap-2.5 h-12 px-3.5 auth-field rounded-2xl transition-colors">
               <Smartphone className="h-5 w-5 shrink-0 text-zinc-400" aria-hidden="true" />
               <input
                 aria-label={feature ? t("fields.phone") : undefined}
@@ -129,7 +129,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
             <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
               {t("fields.password")}
             </label>
-            <div className="flex items-center gap-2.5 h-12 px-3.5 bg-[var(--bg-app)] border-0 rounded-2xl focus-within:ring-2 focus-within:ring-purple-500/50 transition-all">
+            <div className="flex items-center gap-2.5 h-12 px-3.5 auth-field rounded-2xl transition-colors">
               <Lock className="h-5 w-5 shrink-0 text-zinc-400" aria-hidden="true" />
               <input
                 type={showPassword ? "text" : "password"}

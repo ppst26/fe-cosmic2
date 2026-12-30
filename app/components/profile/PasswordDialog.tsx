@@ -42,7 +42,7 @@ export function PasswordDialog({ close }: { close: () => void }) {
     }}>
       {labels.map((label, i) => <div key={label}>
         <label className="text-sm" htmlFor={"password-" + i}>{label}</label>
-        <div className="mt-1 flex items-center rounded-[var(--radius-control)] bg-[var(--bg-input)] px-3 focus-within:ring-2 focus-within:ring-[var(--focus-ring)]">
+        <div className="mt-1 flex items-center rounded-[var(--radius-control)] auth-field px-3">
           <input id={"password-" + i} className="h-12 min-w-0 flex-1 outline-none" type={shown[i] ? "text" : "password"} name={String(i)} maxLength={72} aria-required="true"/>
           <button type="button" aria-label={shown[i] ? (en ? "Hide password" : "ซ่อนรหัสผ่าน") : (en ? "Show password" : "แสดงรหัสผ่าน")} onClick={() => setShown(values => values.map((v,j) => j === i ? !v : v))}>{shown[i] ? <EyeOff size={18}/> : <Eye size={18}/>}</button>
         </div>

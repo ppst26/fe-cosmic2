@@ -158,20 +158,93 @@ html[data-theme][data-mode] :is([role="dialog"], [role="alertdialog"], dialog,
 
 /* Shared by native tables, the referral grids, history, and the lottery board. */
 html[data-theme][data-mode] {
-  :is(thead tr, .data-heading, [role="row"]:has([role="columnheader"]), .dialog-date) {
+  :is(thead tr, .data-heading, [role="row"]:has([role="columnheader"]), .dialog-date):not(.shadcn-calendar-grid tr) {
     background: var(--member-heading) !important;
     color: var(--text-primary);
   }
-  :is(tbody tr, .data-rows > *, [role="rowgroup"] > [role="row"], .dialog-row, .hof-table__row) {
+  :is(tbody tr, .data-rows > *, [role="rowgroup"] > [role="row"], .dialog-row, .hof-table__row):not(.shadcn-calendar-grid tr) {
     background: var(--member-row) !important;
     border-block: 0;
     &:nth-child(even) { background: var(--member-row-alt) !important }
     &:hover { background: var(--member-control) !important }
   }
-  table :is(th, td) {
+  table:not(.shadcn-calendar-grid) :is(th, td) {
     background: inherit;
     border-block: 0;
   }
-  table thead th { color: var(--text-primary) }
+  table:not(.shadcn-calendar-grid) thead th { color: var(--text-primary) }
   .hof-table__row .text-emerald-400 { color: var(--member-success) }
+}
+
+/* Contrast for controls on white sheets. Cards inside the sheet have their own surface. */
+html[data-theme][data-mode="light"] :is([role="dialog"], [role="alertdialog"], dialog,
+  .m-dialog-panel, .cosmic-bottom-sheet, .cosmic-mobile-sheet, .cosmic-modal-shell,
+  .modal-surface, .notification-popover, .theme-drawer) {
+  --member-control: #cddbe9;
+  --member-heading: #c1d2e3;
+  --member-inset: var(--member-control);
+  :is(.surface, .dialog-surface, .soft-panel, .wallet-surface-card) {
+    --member-inset: var(--member-shell);
+  }
+}
+
+html[data-theme][data-mode] .language-option[aria-pressed="false"] {
+  background: var(--member-inset);
+  &:hover { background: var(--member-heading) }
+}
+html[data-theme][data-mode="light"] .cashier-panel .dialog-surface:has(> #cashier-value) {
+  background: var(--member-control);
+  &:focus-within { background: var(--member-heading) }
+}
+
+html[data-theme][data-mode] .auth-field {
+  background: var(--member-inset);
+  > input {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    min-width: 0;
+    color: var(--text-primary);
+    &::placeholder { color: var(--member-secondary); opacity: .85 }
+    &:-webkit-autofill {
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: var(--text-primary);
+    }
+  }
+  &:has(> input:focus) {
+    background: var(--member-control);
+    > :is(span, svg):first-child { color: var(--t-active) }
+  }
+}
+html[data-theme][data-mode="light"] .auth-field {
+  background: var(--member-control);
+  &:has(> input:focus) { background: var(--member-heading) }
+}
+
+/* A focused close button changes colour without drawing an extra ring. */
+html[data-theme][data-mode] body :is(
+  .member-dialog-close,
+  :is([aria-modal="true"], .m-dialog-panel, .cosmic-modal-shell) button:has(> .lucide-x:only-child)
+):focus-visible {
+  outline: none !important;
+  background: var(--member-heading);
+  color: var(--t-active);
+}
+
+/* Keep keyboard outlines on non-text controls. */
+html[data-theme][data-mode] body :is(
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"], [type="button"], [type="submit"], [type="reset"], [type="image"], [type="hidden"]),
+  textarea, select, [contenteditable]:not([contenteditable="false"])
+) {
+  &:focus {
+    outline: none !important;
+    caret-color: var(--t-active);
+  }
+
+  /* iPhone focus zoom, including landscape and portalled fields. Keep large amount fields. */
+  @media (any-pointer: coarse), (max-width: 767px) {
+    &:not(.text-2xl, .text-4xl, .text-5xl) {
+      font-size: max(16px, 1em) !important;
+    }
+  }
 }

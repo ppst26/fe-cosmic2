@@ -136,7 +136,7 @@ export function MemberCashier({active,select,historyKind,setHistory,bank,setBank
           {bank && !en && "เท่านั้น"}
         </div>}</ResourceGate>
         <div className="flex flex-wrap items-center justify-between gap-1"><label htmlFor="cashier-value" className="font-semibold">{label}</label>{bank && <span className="text-sm text-[var(--text-secondary)]">{en?"Deposit":"ฝากได้"} ฿ 100.00 – ฿ 1,000,000.00</span>}</div>
-        <div className={cn(surface,"flex shrink-0 items-center gap-3 px-4 font-semibold focus-within:ring-2 focus-within:ring-[var(--focus-ring)]",bank?"h-12":"h-14")}>
+        <div className={cn(surface,"flex shrink-0 items-center gap-3 px-4 font-semibold",bank?"h-12":"h-14")}>
           {!bank && "THB"}
           <input id="cashier-value" inputMode="numeric" placeholder="0.00" className="min-w-0 flex-1 bg-transparent text-right text-2xl tabular-nums outline-none" value={amount} onChange={e=>change(e.target.value)}/>
           {bank ? "THB" : <button className="-mr-2 rounded-full bg-[var(--cash-control)] px-3 py-2 text-sm text-[var(--accent-primary)]" onClick={all}>{en?"All":"ทั้งหมด"}</button>}

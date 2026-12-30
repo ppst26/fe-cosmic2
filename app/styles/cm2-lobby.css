@@ -335,9 +335,8 @@ html[data-theme][data-mode] {
   }
 }
 
-.cm2-top .notification-popover {left:auto;right:0;background:var(--cm-panel);color:var(--text-primary);border:1px solid var(--surface-border)}
-.cm2-top .notification-popover header {position:static;background:transparent}
-.cm2-top .notification-popover small {color:var(--text-muted)}
+.notification-popover {background:var(--member-shell);color:var(--text-primary);border:1px solid var(--member-heading)}
+.notification-popover small {color:var(--member-secondary)}
 
 .cm2 .cm2-rank {
   flex:none;
@@ -377,7 +376,7 @@ html[data-theme][data-mode] {
 .cm2 .cm2-category .gaming-games-layout {max-width:none}
 .cm2 .cm2-category .game-media-thumb {border-radius:var(--radius-card);overflow:hidden}
 .cm2 .cm2-category input[type=search] {color:var(--text-primary);background:transparent;border:0;padding:0}
-.cm2 .categories {scroll-margin-top:calc(80px + var(--pwa-banner-h,0px))}
+.cm2 .categories {scroll-margin-top:calc(80px + var(--pwa-banner-h,0px));padding-block:1px}
 .cm2 .lobby-side-panel__hero,.cm2 .lobby-side-panel__card,.cm2 .lobby-side-panel__row {border-radius:var(--radius-card)}
 .cm2 .lobby-side-panel__hero h4 {color:#fff}
 @media(max-width:380px){
@@ -662,9 +661,7 @@ html[data-theme] .lotto-search:focus-within {background:color-mix(in srgb,var(--
 html[data-theme] .cosmic-select-trigger:focus-visible {
   outline:none;background:color-mix(in srgb,var(--inner-card-gray) 82%,var(--t-active))
 }
-html[data-theme] .cosmic-select-content .cosmic-select-item:focus-visible {
-  outline:none;background:var(--cosmic-select-highlight)
-}
+html[data-theme] .cosmic-select-content .cosmic-select-item:focus-visible {outline-offset:-2px}
 .lotto-category-list {min-width:min(190px,90vw)}
 html[data-mode=light] :is(.lotto-figures,.lotto-split,.lotto-rounds,.lotto-tabs,.lotto-time,.lotto-box .lottery-slips-list__card) {
   background:var(--inner-card-gray);border-color:var(--inner-card-gray-border)
@@ -703,7 +700,7 @@ html[data-theme][data-mode=light] {
   .cm2 header .cm2-credit {box-shadow:inset 0 1px white}
   .cm2 header .cm2-rank {color:var(--t-accent)}
   .cm2 header input {background:transparent;color:inherit}
-  .cm2 :is(.lime,.categories .cat.current,.side button.current,#content .cat.current) {
+  .cm2 :is(.lime,.side button.current,#content .cat.current) {
     color:var(--primary-text);background:var(--primary-gradient);
     box-shadow:inset 0 1px #ffffff94,inset 0 -1px #0002,0 2px 4px #19344112;
   }
@@ -724,11 +721,21 @@ html[data-theme=matcha][data-mode=light] {
   .cm2 header .brand :is(b,sup) {color:#538b00}
 }
 
+.cm2-home .category-line-icon {display:none}
 html[data-theme][data-mode=light] {
-  .cm2 .bottom, .mobile-chrome-surface--bottom {
-    background:var(--primary-gradient);
-    color:var(--primary-text);
+  --light-menu-bg:var(--primary-gradient);
+  &[data-theme=gold-light] {--light-menu-bg:var(--t-active)}
+  .cm2 .bottom, .mobile-chrome-surface--bottom, .cm2-home .categories {
+    background:var(--light-menu-bg);
+    color:#fff;
   }
+  .cm2-home .categories {border-radius:12px;padding:4px 3px;gap:3px;scrollbar-width:none}
+  .cm2-home .categories .symbol {display:none}
+  .cm2-home .categories .category-line-icon {display:block;flex:none;color:inherit}
+  .cm2-home .categories .tile.cat {color:inherit;background:transparent;box-shadow:none}
+  .cm2-home .categories .tile.cat:not(.current):hover {background:rgb(0 0 0 / 12%)}
+  .cm2-home .categories .tile.cat.current {background:rgb(0 0 0 / 26%)}
+  .cm2-home .categories .tile.cat:focus-visible {outline-color:currentColor !important;outline-offset:-2px}
   .cm2 .bottom button:nth-child(3) {color:inherit;font-weight:750}
 }
 html[data-theme][data-mode] {

@@ -1,21 +1,18 @@
 "use client";
 
-import { rejectedSlip } from "@/lib/lottery/memberSlips";
-
-import React from "react";
+import { useEffect, useState } from "react";
+import { ArrowLeft, Copy } from "lucide-react";
+import Link from "@/lib/i18n/navigation";
+import { useToast } from "@/context/ToastContext";
+import { useBottomNavClearance } from "@/app/hooks/useBottomNavClearance";
+import type { LotterySlipLine, LotterySubmittedSlip } from "@/app/types/lotterySlip";
 import { lotteryPlayMarketMeta } from "@/lib/lottery/resolvePlayRound";
 import { lotteryRulesHref } from "@/lib/lottery/rules";
 import { LotteryMarketIcon } from "./LotteryMarketIcon";
-import { useToast } from "@/context/ToastContext";
-import Link from "@/lib/i18n/navigation";
-import type { LotterySlipLine, LotterySubmittedSlip } from "@/app/types/lotterySlip";
-import type { LotteryMessageKey } from "@/app/types/lottery";
 import { formatBaht, formatLotteryDigitsDisplay } from "./lotteryUtils";
 import { useLotteryI18n } from "./useLotteryI18n";
-import { CopyIcon } from "../ui/Icons";
-import { COSMIC_BTN_PRIMARY } from "../ui/cosmicButtonClasses";
-import { signedMoneyValueClass, valueClass } from "@/lib/semanticValue";
-import { formatSignedBaht, slipStatusKey } from "./LotterySlipCard";
+import { formatSignedBaht, SlipStatusBadge } from "./LotterySlipCard";
+import "./slip-receipt.css";
 
 interface LotterySlipSummaryProps {
   slip: LotterySubmittedSlip;
@@ -23,112 +20,115 @@ interface LotterySlipSummaryProps {
 }
 
 function groupSlipLines(lines: LotterySlipLine[]) {
-  const groups: { typeLabelKey: LotteryMessageKey; items: LotterySlipLine[] }[] = [];
-  const indexByLabel = new Map<LotteryMessageKey, number>();
-
+  const groups = new Map<string, LotterySlipLine[]>();
   for (const line of lines) {
-    const existing = indexByLabel.get(line.typeLabelKey);
-    if (existing === undefined) {
-      indexByLabel.set(line.typeLabelKey, groups.length);
-      groups.push({ typeLabelKey: line.typeLabelKey, items: [line] });
-    } else {
-      groups[existing].items.push(line);
-    }
+    const group = groups.get(line.typeKey);
+    if (group) group.push(line);
+    else groups.set(line.typeKey, [line]);
   }
-
-  return groups;
+  return Array.from(groups.values());
 }
 
-/**
- * สรุปโพยหลังส่งแทง — อ้างอิง UI โพยทอง (หัวงวด · รายการแยกประเภท · ยอดรวม · แทงต่อ)
- * โพยที่สรุปผลแล้ว: แสดงสถานะ · เวลาสรุปผล · ผลรายบรรทัด (เงินรางวัล) · ได้/เสียสุทธิ
- */
+function DrawCountdown({ drawAt }: { drawAt: string }) {
+  const { t, countdown, locale } = useLotteryI18n();
+  const [now, setNow] = useState(() => Date.now());
+  const end = Date.parse(drawAt);
+  useEffect(() => {
+    if (!(end > Date.now())) return;
+    const timer = window.setInterval(() => {
+      const time = Date.now();
+      setNow(time);
+      if (time >= end) window.clearInterval(timer);
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [end]);
+  const remaining = end - now;
+  const days = Math.floor(remaining / 86400000);
+  const en = locale === "en";
+  return <div>
+    <dt>{remaining > 0 ? (en ? "Draw in" : "ออกผลใน") : (en ? "Result" : "ผลรางวัล")}</dt>
+    <dd>{days > 0 ? t("hub.daysLeft", { count: days }) : remaining > 0 ? countdown(remaining) : (en ? "Pending" : "รอผล")}</dd>
+  </div>;
+}
+
 export function LotterySlipSummary({ slip, continuePlayHref }: LotterySlipSummaryProps) {
   const { showToast } = useToast();
   const { t, dateTime, locale } = useLotteryI18n();
+  const clearance = useBottomNavClearance('nav.cm2-dock, nav.fixed[aria-label="เมนูหลัก"]');
+  const en = locale === "en";
+  const meta = lotteryPlayMarketMeta(slip.market);
   const groups = groupSlipLines(slip.lines);
   const playHref = continuePlayHref ?? slip.continuePlayHref;
-  const drawSchedule = dateTime(slip.drawAt);
-  const purchasedLabel = dateTime(slip.purchasedAt);
-  const isSettled = slip.status !== "submitted";
-  const statusKey = slipStatusKey(slip, new Date());
-
+  const pending = slip.status === "submitted";
+  const shortId = slip.shortId.replace(/^#/, "");
   const handleCopyId = async () => {
     try {
-      await navigator.clipboard.writeText(slip.shortId);
+      await navigator.clipboard.writeText(shortId);
       showToast(t("summary.copied"), "success", 2500);
     } catch {
       showToast(t("summary.copyFailed"), "error");
     }
   };
 
-  const en = locale === "en";
-  const meta = lotteryPlayMarketMeta(slip.market);
-  const headings = isSettled ? en ? ["Number","Stake","Rate","Result","Draw"] : ["เลข","แทง","จ่าย","ผล","เลขออก"]
-    : en ? ["Number","Stake","Rate","To win"] : ["เลข","แทง","จ่าย","ถูกได้"];
   return (
-    <article className="mx-auto flex w-full max-w-3xl flex-col gap-3 py-3" aria-label={t("summary.aria")}>
-      <header className="rounded-[var(--radius-panel)] bg-[image:var(--page-card-gradient)] p-3">
-        <div className="flex items-center justify-between gap-2 text-sm">
-          <Link href="/lottery/slips">{en ? "Back" : "ย้อนกลับ"}</Link>
-          <Link className="underline" href={lotteryRulesHref(slip.market)}>{en ? "Rules" : "กติกา"}</Link>
-        </div>
-        <div className="my-2 flex items-center gap-2">
-          <LotteryMarketIcon marketSlug={slip.market} size="sm" fallbackLabel={meta.flagLabel} fallbackTone={meta.flagTone}/>
-          <h1 className="flex-1 text-base! font-bold">{t(meta.titleKey)}</h1>
-          <span className={valueClass(statusKey === "won" ? "success" : statusKey === "waitingSettle" ? "warning" : "neutral")}>
-            {rejectedSlip(slip) ? en ? "Rejected" : "ถูกปฏิเสธ" : t(`slips.status.${statusKey}`)}
-          </span>
-        </div>
-        <button onClick={handleCopyId} aria-label={t("summary.copyAria")} className="inline-flex items-center gap-2 text-sm">
-          {t("summary.slipId", { id: slip.shortId })}<CopyIcon className="size-4"/>
-        </button>
-        <div className="my-3 grid grid-cols-2 rounded-xl bg-[var(--surface-1)] p-3 text-sm">
-          <div>{en ? "Stake" : "ยอดแทง"} · {t("slip.itemCount",{count:slip.lines.length})}
-            <strong className="block text-xl">{formatBaht(slip.totalStake)}</strong>
-          </div>
-          <div className="text-right">{isSettled ? en ? "Net" : "ได้ / เสีย" : en ? "Result" : "ผลรางวัล"}
-            {slip.winLoss === null ? <strong className="block">–</strong> :
-              <strong className={signedMoneyValueClass(slip.winLoss,"block text-xl")}>{formatSignedBaht(slip.winLoss)}</strong>}
-          </div>
-        </div>
-        <dl className="grid grid-cols-2 gap-2 text-sm">
-          <div><dt>{en ? "Draw" : "งวด"}</dt><dd>{drawSchedule}</dd></div>
-          <div className="text-right"><dt>{en ? "Purchased" : "ซื้อเมื่อ"}</dt><dd>{purchasedLabel}</dd></div>
-        </dl>
-        {slip.note?.trim() && <p>{t("summary.note",{note:slip.note})}</p>}
+    <article className="slip-receipt" aria-label={t("summary.aria")}>
+      <header className="slip-receipt__bar">
+        <Link href="/lottery/slips" aria-label={en ? "Back to slips" : "กลับไปหน้าโพยหวย"}><ArrowLeft size={19} /></Link>
+        <h1>
+          <LotteryMarketIcon marketSlug={slip.market} size="sm" className="size-7!" fallbackLabel={meta.flagLabel} fallbackTone={meta.flagTone} />
+          <span>{t(meta.titleKey)}</span>
+        </h1>
+        <Link href={lotteryRulesHref(slip.market)}>{en ? "Rules" : "กติกา"}</Link>
       </header>
-      <div className="overflow-x-auto rounded-[var(--radius-panel)] border border-[var(--border-subtle)] bg-[var(--surface-2)]">
-        <table className="w-full text-center text-sm tabular-nums">
-          <thead><tr>{headings.map(label => <th key={label} scope="col" className="h-10">{label}</th>)}</tr></thead>
-          {groups.map(group => <tbody key={group.typeLabelKey}>
-            <tr><th scope="rowgroup" colSpan={headings.length} className="bg-[var(--surface-3)] px-3 py-2 text-left">
-              {t(group.typeLabelKey)} <small>{t("slip.itemCount",{count:group.items.length})}</small>
+      <section className="slip-receipt__overview">
+        <div className="slip-receipt__reference">
+          <SlipStatusBadge slip={slip} />
+          <button type="button" onClick={handleCopyId} aria-label={t("summary.copyAria")}>
+            {t("summary.slipId", { id: shortId })}<Copy size={16} />
+          </button>
+        </div>
+        <dl className="slip-receipt__totals">
+          <div>
+            <dt>{en ? "Stake" : "ยอดแทง"} · {t("slip.itemCount", { count: slip.lines.length })}</dt>
+            <dd>{formatBaht(slip.totalStake)}</dd>
+          </div>
+          {pending ? <DrawCountdown drawAt={slip.drawAt} /> : <div>
+            <dt>{en ? "Net" : "ได้ / เสีย"}</dt>
+            <dd data-value={Math.sign(slip.winLoss ?? 0)}>{slip.winLoss == null ? "—" : formatSignedBaht(slip.winLoss)}</dd>
+          </div>}
+        </dl>
+        <dl className="slip-receipt__dates">
+          <dt>{en ? "Draw" : "งวด"}</dt><dd>{dateTime(slip.drawAt)}</dd>
+          <dt>{en ? "Purchased" : "ซื้อเมื่อ"}</dt><dd>{dateTime(slip.purchasedAt)}</dd>
+          {slip.settledAt && <><dt>{en ? "Settled" : "สรุปผลเมื่อ"}</dt><dd>{dateTime(slip.settledAt)}</dd></>}
+        </dl>
+        {slip.note?.trim() && <p>{t("summary.note", { note: slip.note })}</p>}
+      </section>
+      <div className="slip-receipt__lines">
+        <table aria-label={t("slip.itemCount", { count: slip.lines.length })}>
+          <thead><tr>
+            <th scope="col">{en ? "Number" : "เลข"}</th>
+            <th scope="col">{en ? "Stake" : "แทง"}</th>
+            <th scope="col">{en ? "Rate" : "จ่าย"}</th>
+            <th scope="col">{pending ? (en ? "To win" : "ถูกได้") : (en ? "Result" : "ผล")}</th>
+          </tr></thead>
+          {groups.map(group => <tbody key={group[0].typeKey}>
+            <tr><th scope="rowgroup" colSpan={4}>
+              {t(group[0].typeLabelKey)} <span>{t("slip.itemCount", { count: group.length })}</span>
             </th></tr>
-            {group.items.map((line,i) => <tr key={i} className="h-10 border-b border-[var(--border-subtle)]">
-              <td className="font-bold">{formatLotteryDigitsDisplay(line.number)}</td>
-              <td>{formatBaht(line.amount)}</td><td>x{line.payoutRate}</td>
-              {isSettled ? <>
-                <td>{line.won ? formatBaht(line.payout ?? line.potentialWin) : line.won === false ? en ? "Lost" : "ไม่ถูก" : "—"}</td>
-                <td>—</td>
-              </> : <td>{formatBaht(line.potentialWin)}</td>}
+            {group.map((line, i) => <tr key={i}>
+              <td>{formatLotteryDigitsDisplay(line.number)}</td>
+              <td>{formatBaht(line.amount)}</td>
+              <td>×{line.payoutRate}</td>
+              <td>{pending ? formatBaht(line.potentialWin) : line.won ? formatBaht(line.payout ?? line.potentialWin)
+                : line.won === false ? (en ? "Lost" : "ไม่ถูก") : "—"}</td>
             </tr>)}
           </tbody>)}
         </table>
       </div>
-      <div className="grid grid-cols-[2fr_3fr] gap-2">
-        <Link
-          href="/lottery/slips"
-          className="lottery-slip-summary__back grid place-items-center px-3 text-center no-underline"
-        >
-          {t("summary.allSlips")}
-        </Link>
-        <Link
-          href={playHref}
-          className={`${COSMIC_BTN_PRIMARY} cosmic-cta-primary--lg lottery-slip-summary__continue px-3 text-center no-underline`}
-        >
-          {t("summary.continue")}
-        </Link>
+      <div className="slip-receipt__actions" style={{ bottom: clearance }}>
+        <Link href="/lottery/slips">{t("summary.allSlips")}</Link>
+        <Link href={playHref}>{t("summary.continue")}</Link>
       </div>
     </article>
   );

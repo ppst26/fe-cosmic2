@@ -19,7 +19,7 @@ type HubNavLinkProps = Omit<LinkProps, "href"> & {
   onClick?: React.MouseEventHandler<HTMLAnchorElement>;
 };
 
-/** Promotions and activities open in a dialog at every breakpoint. */
+/** Let the hub provider decide how to open account links on mobile. */
 export function HubNavLink({
   href,
   className,
@@ -36,7 +36,7 @@ export function HubNavLink({
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
     const parsed = parseHubFromHref(href);
-    if (!getIsDesktopViewport() && parsed.id !== "promotions" && parsed.id !== "activities") return;
+    if (!getIsDesktopViewport() && parsed.id !== "activities" && parsed.id !== "account") return;
     if (!parsed.id) return;
 
     event.preventDefault();

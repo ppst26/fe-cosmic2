@@ -2,7 +2,6 @@
 
 import { useMemberSlips } from "@/app/hooks/api/pendingSlipRange";
 import { selectMemberSlips } from "@/lib/lottery/memberSlips";
-import { useLocale } from "@/lib/i18n/navigation";
 import React, { useState } from "react";
 import { useUrlParams } from "@/app/hooks/useUrlParams";
 import { lotteryPlayMarketMeta } from "@/lib/lottery/resolvePlayRound";
@@ -48,11 +47,11 @@ function sanitize(key: ParamKey, raw: string): string {
 }
 
 export function LotterySlipsPageContent() {
-  const { t, shortDate } = useLotteryI18n();
+  const { t, locale } = useLotteryI18n();
   const [params, setParams] = useUrlParams<ParamKey>(DEFAULTS, sanitize);
   const [now] = useState(() => new Date());
 
-  const en = useLocale() === "en";
+  const en = locale === "en";
   const scope = params.tab;
   const range = params.range as SlipRangeId;
   const result = scope === "pending" ? "" : params.result;
@@ -72,46 +71,58 @@ export function LotterySlipsPageContent() {
   ];
 
   const customFrom = parseDateOnly(params.from) ?? now;
+  const selectedDate = {
+    today: t("slips.filters.today"),
+    "7d": t("slips.filters.days7"),
+    "30d": "",
+    custom: customFrom.toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" }),
+  }[range];
   const filtersActive =
     Boolean(params.market) || Boolean(result) || range !== DEFAULTS.range;
   const clearFilters = () => setParams({ market: "", result: "", range: DEFAULTS.range, from: "", to: "" });
 
   return (
-    <div className="mx-auto flex w-full flex-col gap-3 pt-2">
-      <LotteryToolbar active="slips"/>
-      <div className="flex items-center justify-end gap-2 text-sm">
+    <div className="lottery-history mx-auto flex w-full flex-col gap-3 pt-2">
+      <div className="flex flex-wrap items-center justify-end gap-2 text-sm">
         <h1 className="mr-auto text-xl font-bold">{en ? "Slips" : "โพยหวย"}</h1>
         {filtersActive && <button type="button" onClick={clearFilters}>{en ? "Clear search" : "ล้างการค้นหา"}</button>}
-        <div className="flex w-44 max-w-full">
-          <LotteryDatePicker value={range === "custom" ? params.from : undefined}
-            label={range === "custom" ? shortDate(customFrom.toISOString(), false) : en ? "Choose date" : "เลือกวันที่"}
-            clear={clearFilters}
-            onSelect={iso=>setParams({range:"custom",from:iso,to:iso})}/>
-        </div>
-        {range !== DEFAULTS.range && <button type="button" aria-label={en ? "Clear date" : "ล้างวันที่"}
-          onClick={() => setParams({ range: DEFAULTS.range, from: "", to: "" })}>×</button>}
+        {selectedDate && (
+          <button type="button" className="flex min-h-10 items-center gap-2 rounded-full bg-[var(--member-shell)] px-3"
+            aria-label={(en ? "Clear date" : "ล้างวันที่") + " " + selectedDate}
+            onClick={() => setParams({ range: DEFAULTS.range, from: "", to: "" })}>
+            {selectedDate}<span aria-hidden>×</span>
+          </button>
+        )}
       </div>
       <div className="lotto-tabs" role="group" aria-label={t("slips.tabs.aria")}>
         {tabs.map(({id,label})=><button key={id} aria-pressed={scope===id}
           onClick={()=>setParams({tab:id,result:""})}>{label}</button>)}
       </div>
 
-      <div className="lotto-pills" role="group" aria-label={t("slips.filters.aria")}>
-        {scope !== "pending" && RESULTS.map(id => (
-          <button key={id} type="button" aria-pressed={result === id}
-            className="shrink-0"
-            onClick={() => setParams({ result: result === id ? "" : id })}>
-            {t(`slips.status.${id}`)}
-          </button>
-        ))}
-        {options.map(id => {
-          const active = markets.includes(id);
-          return <button key={id} type="button" aria-pressed={active}
-            className="shrink-0"
-            onClick={() => setParams({ market: (active ? markets.filter(m => m !== id) : [...markets, id]).join(",") })}>
-            {t(lotteryPlayMarketMeta(id).titleKey)}
-          </button>;
-        })}
+      <div className="lottery-filter-row">
+        <div className="lotto-pills" role="group" aria-label={t("slips.filters.aria")}>
+          {scope !== "pending" && RESULTS.map(id => (
+            <button key={id} type="button" aria-pressed={result === id}
+              className="shrink-0"
+              onClick={() => setParams({ result: result === id ? "" : id })}>
+              {t(`slips.status.${id}`)}
+            </button>
+          ))}
+          {options.map(id => {
+            const active = markets.includes(id);
+            return <button key={id} type="button" aria-pressed={active}
+              className="shrink-0"
+              onClick={() => setParams({ market: (active ? markets.filter(m => m !== id) : [...markets, id]).join(",") })}>
+              {t(lotteryPlayMarketMeta(id).titleKey)}
+            </button>;
+          })}
+        </div>
+        <LotteryToolbar active="slips">
+          <LotteryDatePicker iconOnly value={range === "custom" ? params.from : undefined}
+            label={en ? "Choose date" : "เลือกวันที่"}
+            clear={clearFilters}
+            onSelect={iso => setParams({ range: "custom", from: iso, to: iso })} />
+        </LotteryToolbar>
       </div>
 
       <TabPanelTransition tabKey={scope} order={TAB_ORDER}>

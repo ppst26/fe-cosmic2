@@ -75,7 +75,7 @@ export function ClassicPicker({ types, rows, change, disabled }: Props) {
           ? change(rows.filter(r => r.typeKey !== type.id || r.number !== n)) : add([n])}/> :
       <>
         <p className="mb-2 text-center font-bold">{en ? "Enter numbers" : "ช่องใส่เลข"}</p>
-        <label className="relative mx-auto flex w-fit max-w-full justify-center gap-1 rounded-lg focus-within:ring">
+        <label className="cb-number-input relative mx-auto flex w-fit max-w-full justify-center gap-1 rounded-lg">
           {Array.from({ length: digits }, (_,i) => <span key={i} className="grid h-12 w-10 min-w-0 place-items-center rounded-lg bg-[var(--surface-1)] text-xl font-bold">{input[i]}</span>)}
           <input className="absolute inset-0 w-full opacity-0" aria-label={en ? "Enter numbers" : "ใส่เลข"}
             inputMode="numeric" autoComplete="off" value={input} onChange={e => enter(e.target.value)}/>

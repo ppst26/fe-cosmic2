@@ -42,6 +42,8 @@ const SelectContent = React.forwardRef<
       ref={ref}
       className={cn("cosmic-select-content", position === "popper" && "cosmic-select-content--popper", className)}
       position={position}
+      collisionPadding={8}
+      sideOffset={4}
       {...props}
     >
       <SelectPrimitive.Viewport className={cn("cosmic-select-viewport", position === "popper" && "cosmic-select-viewport--popper")}>

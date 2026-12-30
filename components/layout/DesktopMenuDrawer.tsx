@@ -67,7 +67,7 @@ export function DesktopMenuDrawer({
   const go = (href: string) => {
     onClose();
     const parsed = parseHubFromHref(href);
-    if (parsed.id && (getIsDesktopViewport() || feature || parsed.id === "promotions" || parsed.id === "activities")) openHub(parsed.id, parsed.options);
+    if (parsed.id && (getIsDesktopViewport() || feature || parsed.id === "activities")) openHub(parsed.id, parsed.options);
     else router.push(href);
   };
 

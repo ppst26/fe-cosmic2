@@ -52,7 +52,37 @@
   appearance: textfield;
 }
 .classic-board input::-webkit-inner-spin-button { appearance: none; }
-.classic-board input[aria-invalid=true] { outline: 1px solid var(--destructive); }
+.classic-board .cb-number-input:focus-within > span {background:var(--member-heading)}
+/* Both per-number and shared stakes sit on variable row/card surfaces. */
+html[data-theme][data-mode] .classic-board.cb-main input[type="number"] {
+  background: var(--member-control);
+  border: 1px solid color-mix(in srgb, var(--member-secondary) 72%, var(--member-control));
+  color: var(--text-primary);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  padding-inline: .25rem;
+
+  &::placeholder {
+    color: var(--member-secondary);
+    font-weight: 400;
+    opacity: 1;
+  }
+  &:enabled:hover { border-color: var(--member-secondary); }
+  &:focus {
+    border-color: var(--t-active);
+  }
+  &[aria-invalid=true] {
+    background: var(--member-danger-bg);
+    border-color: var(--member-danger);
+    color: var(--member-danger);
+  }
+  &:disabled {
+    background: var(--member-row);
+    color: var(--member-secondary);
+    border-style: dashed;
+    cursor: not-allowed;
+  }
+}
 .classic-board .cb-slip-row {
   margin: .25rem 0;
   padding-left: .5rem;
@@ -79,7 +109,7 @@
   display: grid;
   align-items: center;
   text-align: center;
-  grid-template-columns: clamp(2.5rem,13vw,3.25rem) minmax(3rem,1fr) clamp(2.75rem,14vw,3.75rem) minmax(0,1.45fr) 2rem;
+  grid-template-columns: clamp(2.5rem,13vw,3.25rem) minmax(4rem,1fr) clamp(2.75rem,14vw,3.75rem) minmax(0,1.45fr) 2rem;
   gap: .25rem;
   font-variant-numeric: tabular-nums;
   font-size: clamp(.75rem,3.5vw,1rem);
@@ -128,8 +158,6 @@ main.classic-play:has(.cb-main) { padding: 0 .5rem !important; }
     overflow: clip;
   }
   .cb-main aside { padding-bottom: 3.5rem; }
-  .cb-main:has(.cb-prices) .cb-actions { padding-right: 3.5rem; }
-  body:has(.cb-main .cb-prices) .fixed[class*="80px+env"] {
-    bottom: calc(4.5rem + env(safe-area-inset-bottom));
-  }
+  /* The price header provides chat access without covering the confirm button. */
+  body:has(.cb-main .cb-price-chat) .cm2-controls > button { display: none; }
 }

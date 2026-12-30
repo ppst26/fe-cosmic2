@@ -7,6 +7,7 @@ import { useMemberDialog } from "@/app/hooks/useMemberDialog";
 import { useMemberSlips } from "@/app/hooks/api/pendingSlipRange";
 import { useMemberSession } from "@/app/hooks/api/memberSession";
 import { bangkokToday } from "@/lib/lottery/resultDates";
+import { parseDateOnly } from "@/lib/lottery/slipRange";
 import { lotteryPlayMarketMeta } from "@/lib/lottery/resolvePlayRound";
 import { useLocale } from "@/lib/i18n/navigation";
 import { LotteryDatePicker } from "./LotteryDatePicker";
@@ -23,7 +24,8 @@ interface Props {
 }
 
 export function ClassicPull({ owner, types, rows, close, load }: Props) {
-  const en = useLocale() === "en";
+  const locale = useLocale();
+  const en = locale === "en";
   const { t } = useLotteryI18n();
   const [tab, select] = useState(2);
   const [date, setDate] = useState(bangkokToday);
@@ -58,7 +60,8 @@ export function ClassicPull({ owner, types, rows, close, load }: Props) {
       </> : tab === 1 ? <>
         <div className="flex items-center justify-between">
           <span>{en ? "Choose date" : "เลือกวันที่"}</span>
-          <div className="w-44"><LotteryDatePicker value={date} label={date.split("-").reverse().join("/")}
+          <div className="w-44"><LotteryDatePicker value={date}
+            label={parseDateOnly(date)?.toLocaleDateString(locale, { day: "2-digit", month: "2-digit", year: "numeric" }) ?? date}
             clear={() => setDate(bangkokToday())} onSelect={setDate}/></div>
         </div>
         {previous?.map(s => <button key={s.id} className="flex items-center justify-between gap-2 p-2 text-left text-sm" onClick={() => load(s.lines)}>

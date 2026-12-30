@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { ChevronLeft } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ChevronLeft, MessageCircle } from "lucide-react";
 import Link, { usePathname, useLocale } from "@/lib/i18n/navigation";
 import { useAuth } from "@/app/components/auth/AuthProvider";
 import { lotteryRulesHref } from "@/lib/lottery/rules";
@@ -33,6 +33,8 @@ export function ClassicBoard({ marketSlug, title, backHref, types, closeAt, min=
   const [pull, open] = useState(false);
   const [notice, notify] = useState("");
   const [closed, setClosed] = useState(false);
+  const [submitTransition, setSubmitTransition] = useState(false);
+  const submitLocked = useRef(false);
   const price = path.endsWith("/price") && !!rows.length;
   useEffect(() => {
     function tick() { setClosed(Date.now() >= Date.parse(closeAt)); }
@@ -46,11 +48,12 @@ export function ClassicBoard({ marketSlug, title, backHref, types, closeAt, min=
     return () => clearTimeout(timer);
   }, [notice]);
   useEffect(() => {
+    if (submitTransition) return;
     onStepChange(price ? "price" : "pick");
     if (!price && location.pathname.endsWith("/price")) {
       history.replaceState(null, "", location.pathname.slice(0,-6) + location.search);
     }
-  }, [price, path, onStepChange]);
+  }, [price, path, onStepChange, submitTransition]);
   function back() {
     if (history.state?.classicPrice) history.back();
     else history.replaceState(null, "", location.pathname.replace(/\/price$/, "") + location.search);
@@ -73,12 +76,25 @@ export function ClassicBoard({ marketSlug, title, backHref, types, closeAt, min=
         <LotteryMarketIcon marketSlug={marketSlug} size="sm" className="size-6!"/><span className="truncate">{title}</span>
       </h1>
       {!price && <Link href={lotteryRulesHref(marketSlug)} className="absolute right-2 text-sm underline">{en ? "Rules" : "กติกา"}</Link>}
+      {price && <button type="button" className="cb-price-chat absolute right-1 grid size-8 place-items-center md:hidden"
+        aria-label={en ? "Open chat" : "เปิดแชท"} onClick={() => window.dispatchEvent(new Event("member-support"))}>
+        <MessageCircle size={18} aria-hidden="true" />
+      </button>}
     </header>
-    {price ? <ClassicPrice types={choices} rows={rows} change={change} back={back} busy={busy} closed={closed} min={min} max={max}
+    {price ? <ClassicPrice types={choices} rows={rows} change={change} back={back} busy={busy || submitTransition} closed={closed} min={min} max={max}
       submit={async () => {
-        if (!busy && Date.now() < Date.parse(closeAt) && await onSubmit(rows)) {
-          history.replaceState(null, "", location.pathname.replace(/\/price$/, "") + location.search);
-          change([]);
+        if (busy || submitLocked.current || Date.now() >= Date.parse(closeAt)) return;
+        submitLocked.current = true;
+        setSubmitTransition(true);
+        let accepted = false;
+        try {
+          accepted = await onSubmit(rows);
+        } finally {
+          // The submit hook navigates to the receipt. Replacing history here cancels that navigation.
+          if (!accepted) {
+            submitLocked.current = false;
+            setSubmitTransition(false);
+          }
         }
       }}/> : <>
       <ClassicPicker types={choices} rows={rows} change={change} disabled={closed}/>
