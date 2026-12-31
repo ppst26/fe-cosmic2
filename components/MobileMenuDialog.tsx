@@ -222,7 +222,7 @@ export function MobileMenuDialog({
       Icon: Gift,
       action: () => {
         onClose();
-        router.push("/promotions");
+        openHub("promotions");
       },
     },
     {

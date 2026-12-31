@@ -17,7 +17,7 @@ import { useEverOpen } from "@/lib/useEverOpen";
 import type { DesktopHubId, OpenHubOptions } from "./hubModalRegistry";
 import { HUB_REQUIRES_AUTH, isDesktopHubId } from "./hubModalRegistry";
 import { vipPageHref } from "@/lib/vipRoutes";
-import { getIsDesktopViewport } from "./useIsDesktop";
+import { getIsDesktopViewport, useIsDesktop } from "./useIsDesktop";
 import { useOverlayLayer } from "@/app/hooks/useOverlayLayer";
 import {
   OVERLAY_HUB_KEY,
@@ -50,6 +50,7 @@ export function DesktopHubModalProvider({ children }: { children: React.ReactNod
   const { isAuthenticated, isLoading } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
+  const isDesktop = useIsDesktop();
   const searchParams = useUrlSearchParams();
   const [state, setState] = useState<HubModalState | null>(null);
   const mounted = useEverOpen(state !== null);
@@ -61,23 +62,30 @@ export function DesktopHubModalProvider({ children }: { children: React.ReactNod
    */
   /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
+    if (pathname === "/promotions" && isDesktop) {
+      const params = new URLSearchParams(searchParams.toString());
+      params.set(OVERLAY_LAYER_KEY, "hub");
+      params.set(OVERLAY_HUB_KEY, "promotions");
+      router.replace(`/?${params.toString()}`, { scroll: false });
+      return;
+    }
     const layer = readOverlayLayer(searchParams);
     if (layer !== "hub") {
       setState(null);
       return;
     }
     const hubId = searchParams.get(OVERLAY_HUB_KEY);
-    if (hubId === "promotions") {
-      setState(null);
-      router.replace(searchParams.get("tab") === "mine" ? "/promotions?tab=mine" : "/promotions");
-      return;
-    }
     if (!isDesktopHubId(hubId)) {
       setState(null);
       return;
     }
     /** หน้าแรกเปิดโปรไฟล์ใน modal ทุกขนาดจอ */
     if (typeof window !== "undefined" && !getIsDesktopViewport()) {
+      if (hubId === "promotions") {
+        setState(null);
+        router.replace(searchParams.get("tab") === "mine" ? "/promotions?tab=mine" : "/promotions");
+        return;
+      }
       if (hubId === "account" && pathname !== "/") {
         setState(null);
         router.replace("/profile/account", { scroll: false });
@@ -107,11 +115,14 @@ export function DesktopHubModalProvider({ children }: { children: React.ReactNod
       if (prev?.id === hubId && !options && !prev.options?.vipTab) return prev;
       return options ? { id: hubId, options } : prev?.id === hubId ? prev : { id: hubId };
     });
-  }, [isAuthenticated, isLoading, openLogin, pathname, router, searchParams]);
+  }, [isAuthenticated, isDesktop, isLoading, openLogin, pathname, router, searchParams]);
   /* eslint-enable react-hooks/set-state-in-effect */
 
   const closeHub = useCallback(() => {
     const params = new URLSearchParams(searchParams.toString());
+    if (pathname === "/" && params.get(OVERLAY_HUB_KEY) === "promotions" && params.get("tab") === "mine") {
+      params.delete("tab");
+    }
     clearLayerParams(params, "hub");
     const qs = params.toString();
     router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
@@ -125,6 +136,10 @@ export function DesktopHubModalProvider({ children }: { children: React.ReactNod
         return;
       }
       if (typeof window !== "undefined" && !getIsDesktopViewport()) {
+        if (id === "promotions") {
+          router.push("/promotions");
+          return;
+        }
         if (id === "account" && pathname !== "/") {
           router.push("/profile/account");
           return;

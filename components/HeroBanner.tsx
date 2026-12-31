@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "@/lib/i18n/navigation";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import welcomeBonus from "@/public/cm2/welcome-bonus.webp";
@@ -15,7 +14,6 @@ const slides = [
 const track = buildLoopedTrack(slides);
 
 export function HeroSection() {
-  const router = useRouter();
   const { openHub } = useDesktopHubModal();
   const { rootRef, scrollContainerRef, logicalIndex, step, scrollToLogicalIndex, pauseFor } =
     useInfiniteSnapCarousel(slides.length);
@@ -41,7 +39,7 @@ export function HeroSection() {
         type="button"
         className="banner-link block w-full overflow-hidden rounded-[var(--radius-panel)]"
         aria-label={current.alt}
-        onClick={() => current.id === "promotions" ? router.push("/promotions") : openHub(current.id)}
+        onClick={() => openHub(current.id)}
       >
         <span ref={scrollContainerRef} className="banner-track no-scrollbar" aria-hidden="true">
           {track.map(({ item, key, isClone }) => (

@@ -10,6 +10,9 @@ import { HUB_MODAL_TITLE_KEYS, getHubSheetSize } from "./hubModalRegistry";
 import { useT } from "@/lib/i18n/I18nProvider";
 
 /** เนื้อหา hub โหลดแยก chunk ตอนเปิด — ไม่ลากทุกหน้า hub เข้า bundle หลักของทุก route */
+const PromotionsHubPageContent = dynamic(() =>
+  import("@/app/components/promotions/PromotionsHubPageContent").then((m) => m.PromotionsHubPageContent),
+);
 const ActivitiesHubPageContent = dynamic(() =>
   import("@/app/components/activities/ActivitiesHubPageContent").then((m) => m.ActivitiesHubPageContent),
 );
@@ -55,6 +58,7 @@ function HubModalBody({
 }) {
   return (
     <>
+      {hubId === "promotions" ? <PromotionsHubPageContent /> : null}
       {hubId === "activities" ? <ActivitiesHubPageContent /> : null}
       {hubId === "cashback" ? (
         <CashbackPageContent

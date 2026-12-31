@@ -5,6 +5,7 @@ import type { MessageKey } from "@/lib/i18n/messages";
 
 /** หมวด hub ที่เปิดเป็น modal บน desktop (lg+) */
 export type DesktopHubId =
+  | "promotions"
   | "activities"
   | "cashback"
   | "gems-store"
@@ -23,6 +24,7 @@ export interface OpenHubOptions {
 
 /** หัวข้อ hub modal — key ใน dictionary nav (render ด้วย useT("nav")) */
 export const HUB_MODAL_TITLE_KEYS: Record<DesktopHubId, MessageKey<"nav">> = {
+  promotions: "menu.promotions",
   activities: "hub.activities",
   cashback: "hub.cashback",
   "gems-store": "hub.gemsStore",
@@ -36,6 +38,7 @@ export const HUB_MODAL_TITLE_KEYS: Record<DesktopHubId, MessageKey<"nav">> = {
 
 /** ไอคอน 3D นำหน้าหัวข้อ hub modal บน desktop — อ้าง menuIconAssets */
 export const HUB_MODAL_ICON_IDS: Record<DesktopHubId, string> = {
+  promotions: "promotions",
   activities: "activities",
   cashback: "cashback",
   "gems-store": "gems",
@@ -48,6 +51,8 @@ export const HUB_MODAL_ICON_IDS: Record<DesktopHubId, string> = {
 };
 
 const PATH_TO_HUB: Record<string, DesktopHubId> = {
+  "/promotions": "promotions",
+  "/promotion": "promotions",
   "/event": "activities",
   "/cashback": "cashback",
   "/gems-store": "gems-store",
@@ -160,6 +165,7 @@ export function getHubSheetSize(
   }
   if (
     id === "referral" ||
+    id === "promotions" ||
     id === "activities" ||
     id === "transactions" ||
     id === "vip"

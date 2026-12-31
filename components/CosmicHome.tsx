@@ -114,7 +114,7 @@ function useLobbyNavigation(items:CategoryItem[], active:string) {
     ["gems","ร้านค้าเพชร","Gems store",()=>openHub("gems-store")],
     ["coupon","คูปอง","Coupons",()=>{ if (requireAuth()) openCoupon(); }],
     ["rank","ระดับ VIP","VIP",()=>openHub("vip")],
-    ["promotions","โปรโมชั่น","Promos",()=>router.push("/promotions")],
+    ["promotions","โปรโมชั่น","Promos",()=>openHub("promotions")],
     ["cashback","คืนยอด","Cashback",()=>openHub("cashback")],
     ["activities","กิจกรรม","Activities",()=>openHub("activities")],
   ] as const;

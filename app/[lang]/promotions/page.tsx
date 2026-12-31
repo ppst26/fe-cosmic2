@@ -7,8 +7,10 @@ import { useT } from "@/lib/i18n/I18nProvider";
 export default function PromotionsPage() {
   const t = useT("promotions");
   return (
-    <LoggedInStandaloneShell title={t("title")} breadcrumbLabel={t("title")} backHref="/" activeCat="home">
-      <PromotionsHubPageContent />
-    </LoggedInStandaloneShell>
+    <div className="lg:hidden">
+      <LoggedInStandaloneShell title={t("title")} breadcrumbLabel={t("title")} backHref="/" activeCat="home">
+        <PromotionsHubPageContent />
+      </LoggedInStandaloneShell>
+    </div>
   );
 }
